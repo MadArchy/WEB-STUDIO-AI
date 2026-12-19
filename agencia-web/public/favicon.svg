@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="VANTIX">
+  <rect width="64" height="64" rx="14" fill="#0B0F1A"/>
+  <path d="M32 12 50 22v20L32 52 14 42V22Z" fill="none" stroke="#22D3EE" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="m23 26 9 14 9-14" fill="none" stroke="#38BDF8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

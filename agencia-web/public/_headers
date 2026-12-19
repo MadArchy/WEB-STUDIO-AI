@@ -1,0 +1,16 @@
+# Cabeceras de seguridad y caché (formato compatible con Netlify y Cloudflare Pages).
+# En Vercel u otro hosting, replica estas mismas cabeceras en su configuración.
+# Content-Security-Policy no se activa aún: debe definirse después de que los recursos
+# multimedia pasen a un origen propio (ver VANTIX_V2_FINAL_ACCEPTANCE.md).
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/favicon.svg
+  Cache-Control: public, max-age=86400
