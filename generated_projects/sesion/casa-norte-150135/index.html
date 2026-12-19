@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Casa Norte</title>
+<meta name="description" content="Cafe de especialidad para desayunos lentos en casa." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23DED5C4'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%2351372B'/%3E%3C/svg%3E" />
+<style>
+/* local-fonts */
+@font-face{font-family:'Inter';font-style:italic;font-weight:100 900;font-display:swap;src:url('assets/fonts/inter-1216f766772aaf01.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Inter';font-style:italic;font-weight:100 900;font-display:swap;src:url('assets/fonts/inter-ae0fd3a8c9c20bbd.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url('assets/fonts/inter-493f806e55dbaf8a.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url('assets/fonts/inter-6327a85b529dde2b.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+
+
+
+
+
+
+
+
+
+
+
+
+
+:root {
+  --ink: #51372B; --hero: #DED5C4; --white: #F6F3EE; --orbit: #EEE8DC;
+  --dark: #17130A; --story: #E7DFD2; --cream: #F3EEE6; --body: #6a4f42;
+  --u: min(calc(100vw / 1440), calc(100vh / 900));
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; touch-action: none; background: var(--hero); color: var(--ink); }
+body { font-family: "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+#stage { position: fixed; inset: 0; }
+.layer { position: absolute; inset: 0; pointer-events: none; }
+#bg { background: var(--hero); }
+#heroImg, #heroVid, #storyVid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#nav { pointer-events: auto; height: calc(110 * var(--u)); }
+#nav .lang { position: absolute; top: calc(34 * var(--u)); left: calc(42 * var(--u)); font-size: max(11px, calc(12 * var(--u))); letter-spacing: .14em; font-weight: 500; }
+#nav .menu { position: absolute; top: calc(34 * var(--u)); right: calc(42 * var(--u)); display: flex; align-items: center; gap: calc(12 * var(--u)); font-size: max(11px, calc(12 * var(--u))); letter-spacing: .14em; font-weight: 500; cursor: pointer; }
+#nav .menu i { display: block; width: max(16px, calc(20 * var(--u))); height: max(6px, calc(7 * var(--u))); border-top: 1.4px solid var(--ink); border-bottom: 1.4px solid var(--ink); }
+#nav .brand { position: absolute; top: calc(16 * var(--u)); left: 50%; transform: translateX(-50%); text-align: center; }
+#nav .brand svg { width: max(24px, calc(34 * var(--u))); margin: 0 auto calc(4 * var(--u)); }
+#nav .brand strong { display: block; font-family: Georgia, serif; font-weight: 500; letter-spacing: .2em; font-size: max(17px, calc(26 * var(--u))); padding-left: .2em; }
+#hint { position: absolute; left: 50%; bottom: calc(26 * var(--u)); transform: translateX(-50%); font-size: max(10px, calc(11 * var(--u))); letter-spacing: .24em; font-weight: 500; }
+#jar {
+  position: absolute; left: 50%; top: 50%; width: min(28vw, 280px); transform: translate(-50%, -42%);
+  opacity: 0; pointer-events: none;
+}
+#jar img { width: 100%; display: block; background: transparent; filter: drop-shadow(0 18px 24px rgba(40, 24, 12, .28)); }
+.sidejar { background: transparent; }
+#lid {
+  position: absolute; left: 50%; width: 42%; height: 8%; background: #1c1612; border-radius: 8px;
+  transform: translate(-50%, -180%); opacity: 0;
+}
+#orbitTitle, #orbitSub { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; opacity: 0; text-align: center; }
+#orbitTitle { font-family: Georgia, serif; font-weight: 500; letter-spacing: .2em; font-size: max(20px, calc(36 * var(--u))); padding-left: .2em; }
+#orbitSub { font-family: "Segoe Script", "Brush Script MT", cursive; font-size: max(17px, calc(30 * var(--u))); }
+.call { position: absolute; font-family: "Segoe Script", "Brush Script MT", cursive; font-size: max(15px, calc(24 * var(--u))); white-space: nowrap; opacity: 0; }
+.call b { display: inline-block; width: .22em; height: .22em; border-radius: 50%; background: var(--ink); opacity: .8; margin: 0 .35em; vertical-align: middle; }
+.chunk { position: absolute; width: calc(78 * var(--u)); opacity: 0; }
+#ring { position: absolute; left: 50%; top: 45.5%; transform: translate(-50%, -50%); opacity: 0; }
+#car { color: var(--cream); opacity: 0; }
+#carTitle, #carSub, #flavName, #flavDesc, #carCtl { position: absolute; left: 50%; transform: translateX(-50%); text-align: center; white-space: nowrap; }
+#carTitle { top: 7.5%; font-family: Georgia, serif; letter-spacing: .2em; font-size: max(20px, calc(36 * var(--u))); padding-left: .2em; }
+#carSub { top: calc(7.5% + 46 * var(--u)); font-family: "Segoe Script", cursive; font-size: max(16px, calc(25 * var(--u))); }
+#flavName { font-family: "Segoe Script", cursive; font-size: max(24px, calc(38 * var(--u))); }
+#flavDesc { font-size: max(12px, calc(15 * var(--u))); line-height: 1.3; color: rgba(243,238,230,.88); max-width: 84vw; white-space: normal; }
+#carCtl { display: flex; align-items: center; gap: calc(110 * var(--u)); pointer-events: auto; }
+.rnd { width: max(32px, calc(40 * var(--u))); height: max(32px, calc(40 * var(--u))); border-radius: 50%; border: 1.2px solid rgba(243,238,230,.75); display: grid; place-items: center; }
+.pill { background: #F3EEE6; color: #1d150c; border-radius: 999px; padding: calc(13 * var(--u)) calc(26 * var(--u)); min-height: 32px; font-weight: 600; font-size: max(12px, calc(14 * var(--u))); }
+#glow { position: absolute; left: 50%; border-radius: 50%; filter: blur(calc(18 * var(--u))); mix-blend-mode: screen; opacity: 0; transform: translate(-50%, -50%); }
+.sidejar { position: absolute; width: 12vw; opacity: 0; transform: translate(-50%, -50%); }
+#storyUI { opacity: 0; }
+#storyText { position: absolute; left: 55.5%; top: 24%; width: min(40vw, calc(520 * var(--u))); }
+#storyText h2 { font-family: Georgia, serif; font-weight: 500; letter-spacing: .16em; font-size: max(22px, calc(40 * var(--u))); line-height: 1.12; padding-left: .12em; }
+#storyText .script { margin-top: calc(10 * var(--u)); font-family: "Segoe Script", cursive; font-size: max(18px, calc(31 * var(--u))); }
+#storyText p { margin-top: calc(22 * var(--u)); max-width: calc(440 * var(--u)); font-size: max(13px, calc(16 * var(--u))); line-height: 1.6; color: var(--body); }
+#storyText hr { border: 0; height: 1px; background: rgba(81,55,43,.18); margin: calc(30 * var(--u)) 0 calc(26 * var(--u)); }
+.stats { display: flex; gap: 18px; }
+.stats div { flex: 1; }
+.stats b { display: block; font-family: Georgia, serif; font-weight: 500; font-size: max(28px, calc(48 * var(--u))); }
+.stats span { display: block; margin-top: 4px; font-size: max(12px, calc(15 * var(--u))); color: var(--body); }
+.shop { margin-top: calc(34 * var(--u)); background: var(--ink); color: #F3EEE6; border-radius: 999px; padding: calc(13 * var(--u)) calc(26 * var(--u)); font-weight: 600; pointer-events: auto; }
+#diss { position: absolute; inset: 0; pointer-events: none; }
+@media (max-width: 819px) {
+  #storyText { left: 7vw; right: 7vw; top: 56%; width: auto; }
+  #storyVid { height: 54%; }
+  #carCtl { gap: 22vw; }
+  #flavDesc { white-space: normal; width: 84vw; }
+}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="layer" id="bg"></div>
+  <img class="layer" id="heroImg" src="assets/images/kalapa-hero.webp" alt="Taza de café y granos sobre lino beige" />
+  <video class="layer" id="heroVid" muted playsinline preload="auto"></video>
+  <video id="storyVid" muted loop playsinline preload="none" poster="assets/images/kalapa-story.webp"></video>
+  <canvas class="layer" id="diss"></canvas>
+  <div id="glow"></div>
+  <svg id="ring" width="420" height="420" viewBox="0 0 420 420" aria-hidden="true">
+    <circle cx="210" cy="210" r="196" fill="none" stroke="#51372B" stroke-opacity=".38" stroke-width="1.3" stroke-dasharray="1.2 6.5" stroke-linecap="round"/>
+  </svg>
+  <div id="jar"><img id="jarImg" src="assets/images/kalapa-jar-classic.webp" alt="Frasco de café Casa Norte" /><div id="lid"></div></div>
+  <img class="sidejar" data-i="1" alt="" src="assets/images/kalapa-jar-pandan.webp" />
+  <img class="sidejar" data-i="2" alt="" src="assets/images/kalapa-jar-gula.webp" />
+  <img class="sidejar" data-i="3" alt="" src="assets/images/kalapa-jar-coffee.webp" />
+  <img class="sidejar" data-i="4" alt="" src="assets/images/kalapa-jar-salted.webp" />
+  <img class="sidejar" data-i="5" alt="" src="assets/images/kalapa-jar-ube.webp" />
+  <div id="orbitTitle">CAFÉ DE CASA</div>
+  <div id="orbitSub">desayunos lentos en casa</div>
+  <div class="call" data-x="-1.14" data-y="-0.5">Tueste lento<b></b></div>
+  <div class="call" data-x="1.05" data-y="-0.78"><b></b>Grano entero</div>
+  <div class="call" data-x="-1.12" data-y="0.5">Café de origen<b></b></div>
+  <div class="call" data-x="1.13" data-y="0.42"><b></b>Molienda al momento</div>
+  <div class="call" data-x="0.5" data-y="1.02"><b></b>Para la mañana</div>
+  <img class="chunk" alt="" src="assets/images/kalapa-chunk-1.webp" />
+  <img class="chunk" alt="" src="assets/images/kalapa-chunk-2.webp" />
+  <img class="chunk" alt="" src="assets/images/kalapa-chunk-3.webp" />
+  <img class="chunk" alt="" src="assets/images/kalapa-chunk-4.webp" />
+  <img class="chunk" alt="" src="assets/images/kalapa-chunk-5.webp" />
+  <div id="car">
+    <div id="carTitle">HECHO EN CASA</div>
+    <div id="carSub">una taza a la vez</div>
+    <div id="flavName">Casa</div>
+    <div id="flavDesc">Café de la casa, tostado lento y servido solo.</div>
+    <div id="carCtl">
+      <button class="rnd" id="prevFlav" type="button" aria-label="Sabor anterior"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#F3EEE6" stroke-width="1.6"><path d="M10 3 5 8l5 5"/></svg></button>
+      <button class="pill" type="button">Pedir café</button>
+      <button class="rnd" id="nextFlav" type="button" aria-label="Siguiente sabor"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#F3EEE6" stroke-width="1.6"><path d="m6 3 5 5-5 5"/></svg></button>
+    </div>
+  </div>
+  <div id="storyUI">
+    <div id="storyText">
+      <h2>DE LA MESA<br />DE CASA</h2>
+      <div class="script">para un desayuno lento</div>
+      <p>Café de especialidad para desayunos lentos en casa. Grano, agua y tiempo, servido sin prisa.</p>
+      <hr />
+      <div class="stats">
+        <div><b>3</b><span>pasos</span></div>
+        <div><b>12</b><span>tazas</span></div>
+        <div><b>250g</b><span>cada bolsa</span></div>
+      </div>
+      <button class="shop" type="button">Pedir café</button>
+    </div>
+  </div>
+  <header id="nav">
+    <div class="lang">ES / EN</div>
+    <div class="brand">
+      <svg viewBox="0 0 40 30" fill="none" stroke="#51372B" stroke-width="1.3" stroke-linecap="round" aria-hidden="true">
+        <path d="M6 27 C14 21 22 13 33 4"/>
+        <path d="M14 20 C10 16 8 14 6 12"/><path d="M14 20 C16 15 18 12 17 8"/>
+        <path d="M20 15 C16 12 14 9 13 6"/><path d="M20 15 C23 11 26 9 28 6"/>
+        <path d="M26 10 C23 8 22 5 22 3"/><path d="M26 10 C29 8 32 7 35 6"/>
+        <path d="M31 6 C29 4 28 2 29 1"/><path d="M31 6 C34 5 36 5 38 4"/>
+      </svg>
+      <strong>Casa Norte</strong>
+    </div>
+    <div class="menu">MENÚ <i></i></div>
+  </header>
+  <div id="hint">DESLIZA</div>
+</div>
+<script>
+const FLAV = [
+  ["Casa", "Café de la casa, tostado lento y servido solo.", "#6B4226", "#C4A484", "kalapa-jar-classic.webp"],
+  ["Miel", "Tueste medio con una nota cálida de miel.", "#C48A3A", "#E0B56A", "kalapa-jar-pandan.webp"],
+  ["Cacao", "Café oscuro con un fondo de cacao.", "#5A3424", "#A56A45", "kalapa-jar-gula.webp"],
+  ["Origen", "Grano de origen, limpio y aromático.", "#8A5534", "#CFA07A", "kalapa-jar-coffee.webp"],
+  ["Leche", "Café suave con leche, para la mañana.", "#D8C3A5", "#EFE4D2", "kalapa-jar-salted.webp"],
+  ["Noche", "Tueste oscuro, intenso y pausado.", "#3E2A22", "#8C6754", "kalapa-jar-ube.webp"],
+];
+const heroVid = document.getElementById("heroVid");
+const storyVid = document.getElementById("storyVid");
+const heroImg = document.getElementById("heroImg");
+const bg = document.getElementById("bg");
+const jar = document.getElementById("jar");
+const jarImg = document.getElementById("jarImg");
+const lid = document.getElementById("lid");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+let heroP = 0, heroTarget = 0, T = 0, Tt = 0;
+let lastStep = 0, queued = 0, lastWheel = 0, peak = 0;
+const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
+const seg = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
+const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+
+heroVid.src = "assets/video/kalapa-clip-a.mp4";
+heroVid.addEventListener("loadeddata", () => { heroImg.style.opacity = "0"; heroVid.style.opacity = "1"; });
+
+function stageColor(t) {
+  if (t <= 0.45) return "#DED5C4";
+  if (t <= 1) return "#F6F3EE";
+  if (t <= 2.35) return "#EEE8DC";
+  if (t <= 8.45) return "#17130A";
+  return "#E7DFD2";
+}
+function setJar(i) {
+  const f = FLAV[i];
+  jarImg.src = "assets/images/" + f[4];
+  document.getElementById("flavName").textContent = f[0];
+  document.getElementById("flavName").style.color = f[3];
+  document.getElementById("flavDesc").textContent = f[1];
+  document.getElementById("glow").style.background = `radial-gradient(closest-side, ${f[2]}, transparent)`;
+}
+
+function paint() {
+  bg.style.background = stageColor(T);
+  const navOp = 1 - seg(T, 0, 0.3);
+  document.getElementById("nav").style.opacity = String(navOp);
+  document.getElementById("hint").style.opacity = String(0.6 * (1 - seg(heroP, 0, 0.06)) * (T > 0 ? 0 : 1));
+
+  // hero media
+  const heroOn = T < 0.45;
+  heroImg.style.visibility = heroOn && heroVid.readyState < 2 ? "visible" : "hidden";
+  heroVid.style.opacity = heroOn ? "1" : "0";
+  if (heroVid.duration) {
+    const split = 0.66;
+    if (heroP <= split) {
+      if (!heroVid.src.includes("clip-a")) heroVid.src = "assets/video/kalapa-clip-a.mp4";
+      const t = (heroP / split) * Math.max(0.01, heroVid.duration - 0.04);
+      if (!heroVid.seeking) try { heroVid.currentTime = t; } catch (e) {}
+    } else {
+      if (!heroVid.src.includes("clip-b")) heroVid.src = "assets/video/kalapa-clip-b.mp4";
+      const t = ((heroP - split) / (1 - split)) * Math.max(0.01, (heroVid.duration || 1.5) - 0.04);
+      if (heroVid.readyState >= 1 && !heroVid.seeking) try { heroVid.currentTime = t; } catch (e) {}
+    }
+  }
+
+  // jar appears after hero
+  const jarOn = T > 0.02 && T < 8.45;
+  jar.style.opacity = jarOn ? String(1 - seg(T, 8.25, 8.45)) : "0";
+  const orbit = easeOut(seg(T, 1, 1.4));
+  const car = easeOut(seg(T, 2.2, 2.8));
+  let scale = 1 - orbit * 0.08;
+  let rot = -15 * orbit * (1 - car);
+  let y = 50 - car * 2;
+  jar.style.top = y + "%";
+  jar.style.transform = `translate(-50%, -42%) rotate(${rot}deg) scale(${scale})`;
+  const lp = seg(T, 0.45, 0.85);
+  lid.style.opacity = T > 0.45 && T < 2.4 ? "1" : "0";
+  lid.style.transform = `translate(-50%, ${(-180 + lp * 150)}%)`;
+
+  const orbitOn = T > 1 && T < 2.35;
+  document.getElementById("ring").style.opacity = orbitOn ? String(easeOut(seg(T, 1.1, 1.4)) * (1 - seg(T, 2, 2.2))) : "0";
+  document.getElementById("orbitTitle").style.opacity = orbitOn ? String(easeOut(seg(T, 1.05, 1.5))) : "0";
+  document.getElementById("orbitSub").style.opacity = orbitOn ? String(easeOut(seg(T, 1.12, 1.55))) : "0";
+  document.getElementById("orbitTitle").style.top = "68%";
+  document.getElementById("orbitSub").style.top = "76%";
+  const cx = innerWidth / 2, cy = innerHeight * 0.455, rr = Math.min(innerWidth, innerHeight) * 0.28;
+  document.querySelectorAll(".call").forEach((el, i) => {
+    const x = cx + (+el.dataset.x) * rr;
+    const y2 = cy + (+el.dataset.y) * rr;
+    el.style.left = x + "px"; el.style.top = y2 + "px";
+    el.style.transform = "translate(-50%, -50%)";
+    el.style.opacity = orbitOn ? String(easeOut(seg(T, 1.22 + 0.12 * i, 1.48 + 0.12 * i))) : "0";
+  });
+  const chunkPos = [[-0.62, -0.6, 14], [0.6, -0.62, -22], [0.98, 0.1, 8], [0.66, 0.66, -12], [-0.7, 0.62, 18]];
+  document.querySelectorAll(".chunk").forEach((el, i) => {
+    const p = chunkPos[i];
+    const bob = Math.sin(performance.now() / 1000 * 2.1 + i) * 4;
+    el.style.left = (cx + p[0] * rr) + "px";
+    el.style.top = (cy + p[1] * rr + bob) + "px";
+    el.style.transform = `translate(-50%, -50%) rotate(${p[2]}deg)`;
+    el.style.opacity = orbitOn ? String(easeOut(seg(T, 1.12 + 0.05 * i, 1.35 + 0.05 * i))) : "0";
+  });
+
+  const carOn = T > 2.3 && T < 8.5;
+  document.getElementById("car").style.opacity = carOn ? "1" : "0";
+  const flav = clamp(Math.round(T) - 3, 0, 5);
+  if (T >= 3) setJar(flav);
+  else setJar(0);
+  const nameY = innerHeight * 0.62;
+  document.getElementById("flavName").style.top = nameY + "px";
+  document.getElementById("flavDesc").style.top = (nameY + 48) + "px";
+  document.getElementById("carCtl").style.top = (nameY + 96) + "px";
+  const glow = document.getElementById("glow");
+  glow.style.width = "280px"; glow.style.height = "70px";
+  glow.style.top = (innerHeight * 0.58) + "px";
+  glow.style.opacity = carOn ? String(seg(T, 2.5, 3) * (1 - seg(T, 8, 8.3))) : "0";
+
+  document.querySelectorAll(".sidejar").forEach((el) => {
+    const i = +el.dataset.i;
+    const show = T > 2.3 && T < 8.4;
+    const d = i - flav;
+    el.style.opacity = show ? String(Math.max(0.18, 1 - Math.abs(d) * 0.28) * seg(T, 2.3, 3)) : "0";
+    el.style.left = (50 + d * 16) + "%";
+    el.style.top = "48%";
+    el.style.width = (d === 0 ? 0 : 12) + "vw";
+    el.style.transform = `translate(-50%, -50%) rotate(${-Math.sign(d) * 12}deg) scale(${0.68})`;
+    el.style.filter = `brightness(${Math.max(0.3, 1 - Math.abs(d) * 0.25)})`;
+  });
+
+  const storyOn = T > 8.4;
+  document.getElementById("storyUI").style.opacity = storyOn ? String(easeOut(seg(T, 8.55, 8.9))) : "0";
+  storyVid.style.opacity = storyOn ? String(easeOut(seg(T, 8.45, 8.7))) : "0";
+  if (storyOn && !storyVid.src) {
+    storyVid.src = "assets/video/kalapa-story.mp4";
+    storyVid.play().catch(() => {});
+  }
+  if (!storyOn) storyVid.pause();
+
+  drawDissolve();
+}
+
+const diss = document.getElementById("diss");
+const dctx = diss.getContext("2d");
+let cells = [];
+function buildCells() {
+  diss.width = innerWidth; diss.height = innerHeight;
+  const cs = Math.max(9, Math.round(0.012 * innerWidth));
+  cells = [];
+  let seed = 7;
+  for (let y = 0; y < innerHeight; y += cs) {
+    for (let x = 0; x < innerWidth; x += cs) {
+      seed = (seed * 16807) % 2147483647;
+      cells.push({ x, y, cs, r: seed / 2147483647 });
+    }
+  }
+}
+function drawDissolve() {
+  let p = 0, color = "#F6F3EE";
+  if (T > 0 && T < 0.5) { p = seg(T, 0, 0.45); color = "#F6F3EE"; }
+  else if (T > 2 && T < 2.4) { p = seg(T, 2, 2.35); color = "#17130A"; }
+  else if (T > 8 && T < 8.5) { p = seg(T, 8, 8.45); color = "#E7DFD2"; }
+  if (reduce && p > 0) p = p < 0.5 ? 0 : 1;
+  if (p <= 0) { diss.style.visibility = "hidden"; return; }
+  diss.style.visibility = "visible";
+  dctx.clearRect(0, 0, diss.width, diss.height);
+  dctx.fillStyle = color;
+  const cx = innerWidth / 2, cy = innerHeight * 0.48;
+  const maxD = Math.hypot(cx, cy);
+  cells.forEach((c) => {
+    const dist = Math.hypot(c.x - cx, c.y - cy) / maxD;
+    if (0.6 * dist + 0.4 * c.r < p) dctx.fillRect(c.x, c.y, c.cs + 1, c.cs + 1);
+  });
+}
+
+function step(dir) {
+  const now = performance.now();
+  if (T !== Tt) { queued = dir; return; }
+  const wait = (Tt >= 3 && Tt <= 8) ? 1100 : 350;
+  if (now - lastStep < wait) { queued = dir; return; }
+  if (Tt <= 0 && dir > 0 && heroTarget < 1) return;
+  let next = Tt + dir;
+  if (Tt === 1 && dir < 0) { next = 0; heroTarget = 0.97; }
+  next = clamp(next, 0, 9);
+  if (next === Tt) return;
+  Tt = next;
+  lastStep = now;
+  queued = 0;
+}
+function duration(from) {
+  if (reduce) return 0.25;
+  if (from < 1) return 1.2;
+  if (from < 2) return 1.8;
+  if (from < 3) return 1.6;
+  if (from < 8) return 0.75;
+  return 2.0;
+}
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.1, (now - last) / 1000);
+  last = now;
+  heroP += (heroTarget - heroP) * (1 - Math.exp(-7 * dt));
+  if (T === 0 && Tt === 0 && heroTarget >= 1 && heroP > 0.985) { Tt = 1; lastStep = now; }
+  if (T !== Tt) {
+    const dir = Math.sign(Tt - T);
+    const speed = 1 / duration(Math.min(T, Tt));
+    T += dir * speed * dt;
+    if ((dir > 0 && T >= Tt) || (dir < 0 && T <= Tt)) T = Tt;
+    // don't cross integer in one conceptual step — already clamped to Tt
+  } else if (queued) step(queued);
+  paint();
+  requestAnimationFrame(frame);
+}
+
+addEventListener("wheel", (e) => {
+  e.preventDefault();
+  const now = performance.now();
+  let d = e.deltaY;
+  if (e.deltaMode === 1) d *= 40;
+  if (T === 0 && Tt === 0) {
+    heroTarget = clamp(heroTarget + d / 2400, 0, 1);
+  } else {
+    const gap = now - lastWheel;
+    const spike = Math.abs(d) > Math.max(14, 1.8 * peak);
+    peak = Math.max(Math.abs(d), peak * 0.9);
+    if (gap > 180 || spike || (Math.abs(d) > 8 && now - lastStep > 1500)) step(d > 0 ? 1 : -1);
+  }
+  lastWheel = now;
+}, { passive: false });
+
+let touchY = 0, touchAcc = 0;
+addEventListener("touchstart", (e) => { touchY = e.touches[0].clientY; touchAcc = 0; }, { passive: true });
+addEventListener("touchmove", (e) => {
+  const y = e.touches[0].clientY;
+  const dy = touchY - y; touchY = y;
+  if (T === 0 && Tt === 0) heroTarget = clamp(heroTarget + dy * 2.4 / 2400, 0, 1);
+  else {
+    touchAcc += dy;
+    if (Math.abs(touchAcc) > 70) { step(touchAcc > 0 ? 1 : -1); touchAcc = 0; }
+  }
+}, { passive: true });
+addEventListener("keydown", (e) => {
+  if (["ArrowDown", "PageDown", " "].includes(e.key)) {
+    e.preventDefault();
+    if (T === 0 && Tt === 0) heroTarget = clamp(heroTarget + 0.16, 0, 1);
+    else step(1);
+  }
+  if (["ArrowUp", "PageUp"].includes(e.key)) {
+    e.preventDefault();
+    if (T === 0 && Tt === 0) heroTarget = clamp(heroTarget - 0.16, 0, 1);
+    else step(-1);
+  }
+});
+document.getElementById("nextFlav").onclick = () => { if (Tt >= 3 && Tt < 8) step(1); };
+document.getElementById("prevFlav").onclick = () => { if (Tt > 3 && Tt <= 8) step(-1); };
+addEventListener("resize", buildCells);
+buildCells();
+setJar(0);
+requestAnimationFrame(frame);
+</script>
+
+<script id="session-adapt">
+(function () {
+  var brand = "Casa Norte";
+  var idea = "Cafe de especialidad para desayunos lentos en casa.";
+  var logoName = "session-logo.png";
+  document.title = brand;
+  var meta = document.querySelector('meta[name="description"]');
+  if (meta) meta.setAttribute("content", idea);
+  if (!logoName) return;
+  var logo = document.createElement("img");
+  logo.src = "assets/" + logoName;
+  logo.alt = brand;
+  logo.setAttribute("data-session-logo", "1");
+  logo.style.cssText = "height:28px;width:auto;max-width:96px;object-fit:contain;vertical-align:middle;margin-right:8px";
+  var host = document.querySelector(".brand, [class*='logo'], header a, nav a, header, nav");
+  if (host) host.insertBefore(logo, host.firstChild);
+})();
+</script>
+
+</body>
+</html>

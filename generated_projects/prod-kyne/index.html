@@ -1,60 +1,300 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><link rel="icon" href="data:,"/><title>Kyne — Boutique</title><style>
-:root{--bg:#05060A;--surface:#0B0F1A;--accent:#C6FF3D;--text:#F8FAFC;--muted:#94A3B8;--border:rgba(255,255,255,0.09);}
-*{box-sizing:border-box;margin:0;padding:0;overflow-wrap:anywhere;}
-body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.55;}
-header{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px);background:rgba(5,6,10,0.84);border-bottom:1px solid var(--border);}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px;}
-.nav{display:flex;align-items:center;justify-content:space-between;min-height:66px;gap:12px;}
-.brand{font-family:'Inter Tight', Inter, system-ui, sans-serif;font-weight:800;font-size:18px;letter-spacing:-0.02em;}
-.btn{background:var(--accent);color:#05060A;border:none;padding:9px 16px;border-radius:10px;font-weight:700;font-size:12px;cursor:pointer;text-decoration:none;}
-.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border);padding:8px 14px;border-radius:10px;font-size:12px;cursor:pointer;}
-.btn-ghost.active{background:var(--accent);color:#05060A;border-color:transparent;font-weight:700;}
-.eyebrow{font-family:monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);}
-h1{font-family:'Inter Tight', Inter, system-ui, sans-serif;font-size:clamp(2rem,4.2vw,3.6rem);line-height:1.06;letter-spacing:-0.03em;}
-.lead{color:var(--muted);font-size:15px;margin-top:12px;max-width:640px;}
-footer{border-top:1px solid var(--border);padding:26px 20px;margin-top:48px;text-align:center;font-size:12px;color:var(--muted);}
-.hero-ec{padding:48px 0 28px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;}
-.filters{display:flex;flex-wrap:wrap;gap:8px;}
-.grid-ec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:12px 0 40px;}
-.prod{background:var(--surface);border:1px solid var(--border);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;}
-.swatch{height:160px;padding:14px;display:flex;align-items:flex-end;font-family:monospace;font-size:12px;color:var(--accent);}
-.pbody{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1;}
-.pbody h3{font-family:'Inter Tight', Inter, system-ui, sans-serif;font-size:16px;}
-.pbody p{font-size:12px;color:var(--muted);flex:1;}
-.pfoot{display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--border);}
-@media(max-width:860px){.grid-ec{grid-template-columns:repeat(2,minmax(0,1fr));}}
-@media(max-width:540px){.grid-ec{grid-template-columns:1fr;}}
-</style></head><body>
-<header><div class="wrap nav"><span class="brand">Kyne</span><div class="filters"><button type="button" class="btn-ghost active" data-f="all">All</button><button type="button" class="btn-ghost" data-f="new">New Drop</button><button type="button" class="btn-ghost" data-f="core">Core</button></div><button type="button" class="btn" id="bagBtn">Bag (<span id="bagCnt">0</span>)</button></div></header>
-<main class="wrap"><section class="hero-ec"><div><span class="eyebrow">E-Commerce &amp; Moda · E-Commerce Lookbook</span><h1>Kyne</h1><p class="lead">Free AI website template. A dark, flashy pre-order site for future-style sunglasses, with neon green lenses on a glowing stand and huge shiny chrome letters…</p></div></section>
-<section class="grid-ec"><article class="prod" data-col="new">
-            <div class="swatch" style="background:linear-gradient(135deg,#C6FF3D1e,#0B0F1A);"><span>01</span></div>
-            <div class="pbody"><h3>KYNE AERO</h3>
-            <p>(Texto Íntegro Original)</p>
-            <div class="pfoot"><strong>$120</strong><button type="button" class="btn add-bag">+ Add</button></div></div></article><article class="prod" data-col="new">
-            <div class="swatch" style="background:linear-gradient(135deg,#C6FF3D28,#0B0F1A);"><span>02</span></div>
-            <div class="pbody"><h3>Hero</h3>
-            <p>KYNE AERO.VISION — cinematic 4-scene product page for liquid-chrome sport sunglasses</p>
-            <div class="pfoot"><strong>$155</strong><button type="button" class="btn add-bag">+ Add</button></div></div></article><article class="prod" data-col="new">
-            <div class="swatch" style="background:linear-gradient(135deg,#C6FF3D32,#0B0F1A);"><span>03</span></div>
-            <div class="pbody"><h3>Detail</h3>
-            <p>The page is one 100vh screen with **four scenes**:</p>
-            <div class="pfoot"><strong>$190</strong><button type="button" class="btn add-bag">+ Add</button></div></div></article><article class="prod" data-col="core">
-            <div class="swatch" style="background:linear-gradient(135deg,#C6FF3D3c,#0B0F1A);"><span>04</span></div>
-            <div class="pbody"><h3>Quick facts</h3>
-            <p>1. **Hero:** keyed spinning glasses on a neon-rimmed plinth, in front of a giant scrolling 3D w</p>
-            <div class="pfoot"><strong>$225</strong><button type="button" class="btn add-bag">+ Add</button></div></div></article><article class="prod" data-col="core">
-            <div class="swatch" style="background:linear-gradient(135deg,#C6FF3D46,#0B0F1A);"><span>05</span></div>
-            <div class="pbody"><h3>Outro</h3>
-            <p>2. **Detail:** a close-up with hotspots.</p>
-            <div class="pfoot"><strong>$260</strong><button type="button" class="btn add-bag">+ Add</button></div></div></article><article class="prod" data-col="core">
-            <div class="swatch" style="background:linear-gradient(135deg,#C6FF3D50,#0B0F1A);"><span>06</span></div>
-            <div class="pbody"><h3>Fonts</h3>
-            <p>Fonts** (Google Fonts):</p>
-            <div class="pfoot"><strong>$295</strong><button type="button" class="btn add-bag">+ Add</button></div></div></article></section></main>
-<footer>Kyne · Original E-Commerce Archetype · Zero external unlicensed media</footer>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>KYNE AERO.VISION</title>
+<link rel="icon" href="data:," />
+<style>
+/* local-fonts */
+@font-face{font-family:'Inter';font-style:italic;font-weight:100 900;font-display:swap;src:url('assets/fonts/inter-1216f766772aaf01.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Inter';font-style:italic;font-weight:100 900;font-display:swap;src:url('assets/fonts/inter-ae0fd3a8c9c20bbd.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url('assets/fonts/inter-493f806e55dbaf8a.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url('assets/fonts/inter-6327a85b529dde2b.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+
+
+
+
+
+
+
+
+
+
+
+
+
+  :root { --lime:#c6ff3d; --txt:#f1f3ee; --mute:rgba(241,243,238,.55); --line:rgba(241,243,238,.22); --hue:0deg; --out:cubic-bezier(.16,1,.3,1); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { overflow:hidden; height:100%; background:#000; color:var(--txt); }
+  body { font-family:"Segoe UI", Arial, sans-serif; cursor:none; }
+  button, a { cursor:none; color:inherit; background:none; border:0; font:inherit; }
+  #stage { position:fixed; inset:0; background:radial-gradient(circle at 50% 60%, rgba(198,255,61,.12), transparent 42%), #000; }
+  #grain { position:fixed; inset:0; pointer-events:none; opacity:.18; z-index:30; mix-blend-mode:screen; }
+  header { position:absolute; top:0; left:2.2vw; right:2.2vw; height:clamp(54px,8.6vh,80px); border-bottom:1px solid var(--line); display:flex; align-items:center; gap:1.4vw; z-index:20; }
+  .brand { display:flex; align-items:center; gap:8px; font-weight:500; letter-spacing:.04em; }
+  .welcome, .clock, nav, .prg { font-family:Consolas, "Courier New", monospace; font-size:11px; letter-spacing:.08em; color:var(--mute); }
+  nav { display:flex; gap:1.2vw; margin-left:auto; }
+  nav a { position:relative; color:var(--txt); text-decoration:none; }
+  nav a::after { content:""; position:absolute; left:0; right:0; bottom:-4px; height:1px; background:var(--lime); transform:scaleX(0); transform-origin:left; transition:transform .25s; }
+  nav a:hover::after { transform:scaleX(1); }
+  .pre { margin-left:1vw; border:1px solid var(--line); border-radius:999px; padding:6px 8px 6px 14px; display:flex; align-items:center; gap:8px; font-family:Consolas, monospace; font-size:11px; letter-spacing:.08em; }
+  .pre i { width:22px; height:22px; border-radius:50%; background:#fff; color:#000; display:grid; place-items:center; font-style:normal; transition:transform .25s; }
+  .pre:hover { background:var(--lime); color:#000; }
+  .pre:hover i { transform:rotate(-45deg); }
+  .ping { width:8px; height:8px; border-radius:50%; background:var(--lime); box-shadow:0 0 0 0 rgba(198,255,61,.7); animation:ping 1.6s infinite; }
+  @keyframes ping { 70% { box-shadow:0 0 0 8px transparent; } }
+  .corner { position:absolute; top:calc(clamp(54px,8.6vh,80px) + 18px); z-index:12; max-width:34vw; }
+  .corner.left { left:2.2vw; }
+  .corner.right { right:2.2vw; text-align:right; }
+  .corner b { display:block; font-weight:500; font-size:clamp(18px,2vw,28px); }
+  .corner span { font-family:Consolas, monospace; font-size:11px; letter-spacing:.12em; color:var(--mute); }
+  footer { position:absolute; left:2.2vw; right:2.2vw; bottom:14px; display:flex; justify-content:space-between; align-items:center; font-family:Consolas, monospace; font-size:11px; color:var(--mute); z-index:20; }
+  .dashes { display:flex; gap:8px; align-items:center; }
+  .dashes button { width:14px; height:2px; background:rgba(241,243,238,.35); }
+  .dashes button.on { width:30px; background:var(--lime); }
+  #word { position:absolute; left:0; right:0; top:25vh; height:min(46vh, 28vw); overflow:hidden; z-index:1; mask-image:linear-gradient(transparent, #000 18%, #000 82%, transparent); }
+  #wordTrack { display:flex; width:max-content; height:100%; align-items:center; }
+  #wordTrack span { font-family:"Arial Black", sans-serif; font-size:min(18vh, 11vw); letter-spacing:-.04em; padding:0 .4em; white-space:nowrap; background:linear-gradient(180deg,#f4f0ff,#8d86b8 45%,#ece7ff 55%,#6d6794); -webkit-background-clip:text; background-clip:text; color:transparent; transform:skewX(-8deg); }
+  #plinth { position:absolute; left:50%; width:100vw; transform:translateX(-50%); top:calc(74vh - 31vw); z-index:2; mix-blend-mode:screen; filter:hue-rotate(var(--hue)); pointer-events:none; }
+  #plinth img { width:100%; display:block; }
+  #glassesWrap { position:absolute; left:50%; top:calc(74vh - 9vw); width:86vw; transform:translate(-50%,-20%); z-index:4; filter:hue-rotate(var(--hue)); }
+  #glasses { width:100%; display:block; }
+  #spin { display:none; }
+  .hint { position:absolute; left:50%; bottom:18vh; transform:translateX(-50%); z-index:6; font-family:Consolas, monospace; font-size:11px; letter-spacing:.14em; color:var(--lime); }
+  #detail { position:absolute; right:0; top:18vh; width:72vw; z-index:3; mix-blend-mode:screen; filter:hue-rotate(var(--hue)); opacity:0; clip-path:inset(0 0 0 100%); }
+  #detail img { width:100%; display:block; }
+  .copy { position:absolute; left:4vw; top:30vh; width:min(34vw, 420px); z-index:8; opacity:0; }
+  .swatch { width:72px; height:10px; background:repeating-linear-gradient(90deg, var(--lime) 0 8px, transparent 8px 12px); margin-bottom:12px; }
+  .copy h2 { font-weight:500; font-size:28px; }
+  .copy h2 em { color:var(--lime); font-style:normal; }
+  .copy p { margin-top:12px; font-family:Consolas, monospace; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--mute); line-height:1.5; }
+  .hot { position:absolute; width:30px; height:30px; border-radius:50%; border:1px solid var(--lime); color:var(--lime); display:grid; place-items:center; z-index:9; opacity:0; }
+  .cardlet { position:absolute; top:36px; left:0; width:220px; padding:12px; background:rgba(10,12,8,.72); backdrop-filter:blur(10px); clip-path:inset(0 0 100% 0); transition:clip-path .35s var(--out); }
+  .hot.open .cardlet { clip-path:inset(0); }
+  .cardlet b { display:block; color:var(--lime); font-family:Consolas, monospace; font-size:11px; margin-bottom:6px; }
+  .cardlet p { font-size:12px; color:var(--txt); }
+  #blob { position:absolute; left:50%; top:28%; width:min(96vw, 1100px); transform:translateX(-50%); z-index:3; mix-blend-mode:screen; opacity:0; }
+  #blob video, #logoVid { width:100%; display:block; }
+  .facts { position:absolute; left:0; right:0; top:62%; z-index:8; opacity:0; display:flex; justify-content:space-around; font-family:Consolas, monospace; }
+  .facts b { display:block; font-family:"Arial Black", sans-serif; font-size:22px; }
+  #factsMarq { position:absolute; left:0; right:0; top:76%; overflow:hidden; opacity:0; z-index:5; font-family:"Arial Black", sans-serif; font-size:42px; white-space:nowrap; }
+  #factsMarq span { margin-right:1.2em; }
+  #outro { position:absolute; inset:0; display:grid; place-items:center; z-index:7; opacity:0; pointer-events:none; text-align:center; }
+  #logo { width:min(42vw, 280px); filter:hue-rotate(var(--hue)); }
+  #outro h2 { margin-top:18px; font-family:"Arial Black", sans-serif; transform:skewX(-8deg); font-size:clamp(28px,4vw,56px); }
+  .buy { pointer-events:auto; margin-top:16px; background:var(--lime); color:#000; border-radius:999px; padding:12px 22px; font-weight:700; }
+  .lens { position:absolute; right:2.2vw; bottom:8vh; z-index:16; display:flex; gap:8px; align-items:center; font-family:Consolas, monospace; font-size:11px; }
+  .orb { width:18px; height:18px; border-radius:50%; border:1px solid #fff; }
+  #cursor { position:fixed; width:12px; height:12px; border:1px solid var(--lime); border-radius:50%; pointer-events:none; z-index:50; transform:translate(-50%,-50%); }
+  #panel { position:fixed; inset:0; background:rgba(0,0,0,.45); backdrop-filter:blur(16px); z-index:40; display:none; place-items:center; }
+  #panel.open { display:grid; }
+  .sheet { width:min(420px, 90vw); background:#0b0d09; border:1px solid var(--line); padding:28px; }
+  .chips { display:flex; gap:8px; flex-wrap:wrap; margin:12px 0 18px; }
+  .chips button { border:1px solid var(--line); border-radius:999px; padding:6px 12px; }
+  .chips button.on { background:var(--lime); color:#000; }
+  #toast { position:fixed; left:50%; bottom:28px; transform:translateX(-50%); background:var(--lime); color:#000; padding:8px 14px; border-radius:999px; opacity:0; z-index:45; }
+  #slices { position:fixed; inset:0; display:flex; z-index:25; pointer-events:none; }
+  #slices i { flex:1; background:#000; transform:scaleY(0); transform-origin:center; }
+  .scene-off { opacity:0 !important; pointer-events:none; }
+  @media (max-width:760px) {
+    nav, .clock, .ping, .welcome, .corner { display:none; }
+    header { gap:8px; }
+    .brand { font-size:13px; max-width:42vw; }
+    .pre { margin-left:auto; padding:6px 8px; font-size:10px; }
+    #glassesWrap { width:100vw; top:52vh; }
+    #plinth { width:130vw; top:64vh; }
+    #blob { width:120vw; }
+    .hint { bottom:auto; top:42vh; }
+    footer { gap:8px; font-size:9px; }
+    footer span:last-child { display:none; }
+    .copy { width:auto; right:4vw; }
+    #detail { top:48vh; width:100vw; }
+    body, button, a { cursor:auto; }
+    #cursor { display:none; }
+  }
+</style>
+</head>
+<body>
+  <div id="stage"></div>
+  <canvas id="grain"></canvas>
+  <header>
+    <div class="brand">
+      <svg width="28" height="22" viewBox="0 0 28 22" aria-hidden="true"><path d="M3 20 L11 2 L15 2 L9 20 Z" fill="#fff"/><path d="M13 20 L21 2 L26 4 L18 20 Z" fill="#c6ff3d"/></svg>
+      KYNE AERO.VISION
+    </div>
+    <div class="welcome">N.1 • WELCOME TO THE FUTURE</div>
+    <nav><a href="#">.shop</a><a href="#">.about</a><a href="#">.collection</a><a href="#">.info</a></nav>
+    <div class="prg">[PRG] <span id="clock">00:00</span></div>
+    <i class="ping"></i>
+    <button class="pre" type="button">PRE-ORDER <i>→</i></button>
+  </header>
+  <div class="corner left"><b id="cLeft">bangers only</b><span id="cLeftSub">IT'S ALWAYS TIME TO ENJOY.</span></div>
+  <div class="corner right"><b id="cRight">inspired</b><span id="cRightSub">FROM 10:00 TO 19:00</span></div>
+
+  <div id="word"><div id="wordTrack"><span>KYNE AERO.VISION</span><span>KYNE AERO.VISION</span><span>KYNE AERO.VISION</span><span>KYNE AERO.VISION</span></div></div>
+  <div id="plinth"><img src="assets/plinth.png" alt="" /></div>
+  <div id="glassesWrap"><canvas id="glasses"></canvas><video id="spin" src="assets/glasses.mp4" muted loop playsinline></video></div>
+  <div class="hint" id="hint">● HOVER TO SPIN · SCROLL TO EXPLORE</div>
+
+  <div class="copy" id="detailCopy">
+    <div class="swatch"></div>
+    <h2>lens.{<em id="lensName">acid</em>}</h2>
+    <p>Photochromic lenses shift with the light and keep the horizon sharp through a full day of speed.</p>
+    <p>A liquid-chrome frame, twenty-four grams, balanced for a wrapped fit.</p>
+  </div>
+  <div id="detail"><img src="assets/detail.png" alt="KYNE sunglasses, three-quarter view" /></div>
+  <button class="hot" style="left:62%; top:38%" type="button"><span>+</span><div class="cardlet"><b>PHOTOCHROMIC LENS</b><p>The lime lens deepens outdoors and clears again indoors.</p></div></button>
+  <button class="hot" style="left:74%; top:52%" type="button"><span>+</span><div class="cardlet"><b>LIQUID-CHROME FRAME</b><p>A seamless chrome shell with no painted edge.</p></div></button>
+  <button class="hot" style="left:68%; top:66%" type="button"><span>+</span><div class="cardlet"><b>GRIP TEMPLES</b><p>Soft inner grip keeps the wrap stable on long rides.</p></div></button>
+
+  <div id="blob"><video id="bubble" src="assets/bubble.mp4" muted playsinline></video></div>
+  <div class="facts" id="facts"><div><span>WEIGHT</span><b>.24g</b></div><div><span>LENS</span><b>.photochromic</b></div><div><span>FIT</span><b>.wrap</b></div></div>
+  <div id="factsMarq"><span>QUICK FACTS . QUICK FACTS .</span><span>QUICK FACTS . QUICK FACTS .</span><span>QUICK FACTS . QUICK FACTS .</span></div>
+
+  <div id="outro">
+    <svg id="logo" viewBox="0 0 120 80" aria-hidden="true"><path d="M18 70 L48 8 L62 8 L36 70 Z" fill="#f1f3ee"/><path d="M52 70 L86 8 L104 14 L72 70 Z" fill="#c6ff3d"/></svg>
+    <h2>SEE IT BEFORE IT HAPPENS.</h2>
+    <button class="buy preorder" type="button">PRE-ORDER · $289</button>
+  </div>
+  <div id="slices"></div>
+
+  <div class="lens">LENS
+    <button class="orb" data-hue="0" style="background:#c6ff3d" type="button" aria-label="Acid"></button>
+    <button class="orb" data-hue="95" style="background:#9ad7ff" type="button" aria-label="Ice"></button>
+    <button class="orb" data-hue="-62" style="background:#ff8a3d" type="button" aria-label="Ember"></button>
+    <button class="orb" data-hue="175" style="background:#b48cff" type="button" aria-label="Ultra"></button>
+  </div>
+  <footer>
+    <span>✦ <span id="date"></span></span>
+    <span>+</span>
+    <div class="dashes"><button class="on" type="button"></button><button type="button"></button><button type="button"></button><button type="button"></button><span>©2026 KYNE AERO.VISION</span></div>
+    <span>+</span>
+    <span>⌜ 50°05′36.2″N 14°26′51.5″E</span>
+  </footer>
+  <div id="cursor"></div>
+  <div id="panel"><div class="sheet">
+    <h2>AERO.VISION</h2>
+    <div class="chips" id="lensChips"><button class="on" type="button">Acid</button><button type="button">Ice</button><button type="button">Ember</button><button type="button">Ultra</button></div>
+    <div class="chips" id="fitChips"><button type="button">Narrow</button><button class="on" type="button">Regular</button><button type="button">Wide</button></div>
+    <p>$289</p>
+    <button class="buy" id="reserve" type="button">Reserve pair →</button>
+  </div></div>
+  <div id="toast">Pair reserved</div>
 <script>
-let cnt=0;
-document.querySelectorAll('.add-bag').forEach(b=>b.addEventListener('click',()=>{cnt++;document.getElementById('bagCnt').textContent=cnt;b.textContent='Added ✓';setTimeout(()=>b.textContent='+ Add',900);}));
-document.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-f]').forEach(x=>x.classList.remove('active'));b.classList.add('active');const f=b.dataset.f;document.querySelectorAll('.prod').forEach(p=>p.style.display=(f==='all'||p.dataset.col===f)?'':'none');}));
-</script></body></html>
+  const scenes = [
+    ["bangers only","IT'S ALWAYS TIME TO ENJOY.","inspired","FROM 10:00 TO 19:00"],
+    ["detail.{01}","LOOK CLOSER. HOVER THE POINTS.","built light","24 GRAMS OF CHROME"],
+    ["quick facts","THE NUMBERS THAT MATTER.","tested","2,400 KM OF RIDES"],
+    ["ready?","DROP 01 · 500 PAIRS WORLDWIDE.","ships","JUNE 2026 FREE RETURNS"]
+  ];
+  const anchors = [0, .45, .79, 1];
+  let scene = 0, locked = false, pv = 0;
+  const corners = ["cLeft","cLeftSub","cRight","cRightSub"];
+  function setScene(next) {
+    if (locked || next === scene || next < 0 || next > 3) return;
+    locked = true;
+    scene = next;
+    scenes[scene].forEach((text, i) => document.getElementById(corners[i]).textContent = text);
+    document.querySelectorAll(".dashes button").forEach((b, i) => b.classList.toggle("on", i === scene));
+    const hero = scene === 0, detail = scene === 1, facts = scene === 2, outro = scene === 3;
+    document.getElementById("word").style.opacity = hero ? 1 : 0;
+    document.getElementById("plinth").style.opacity = hero ? 1 : 0;
+    document.getElementById("glassesWrap").style.opacity = hero ? 1 : 0;
+    document.getElementById("hint").style.opacity = hero ? 1 : 0;
+    document.getElementById("detail").style.opacity = detail ? 1 : 0;
+    document.getElementById("detail").style.clipPath = detail ? "inset(0)" : "inset(0 0 0 100%)";
+    document.getElementById("detailCopy").style.opacity = detail ? 1 : 0;
+    document.querySelectorAll(".hot").forEach((h) => h.style.opacity = detail ? 1 : 0);
+    document.getElementById("blob").style.opacity = facts ? 1 : 0;
+    document.getElementById("facts").style.opacity = facts ? 1 : 0;
+    document.getElementById("factsMarq").style.opacity = facts ? 1 : 0;
+    document.getElementById("outro").style.opacity = outro ? 1 : 0;
+    document.getElementById("outro").style.pointerEvents = outro ? "auto" : "none";
+    if (facts) { const v = document.getElementById("bubble"); v.currentTime = 0; v.play().catch(()=>{}); }
+    if (outro) slash();
+    const wait = scene === 2 ? 5400 : 1850;
+    setTimeout(() => locked = false, wait);
+  }
+  function slash() {
+    const box = document.getElementById("slices");
+    box.innerHTML = Array.from({length:12}, () => "<i></i>").join("");
+    [...box.children].forEach((el, i) => {
+      el.style.transform = "scaleY(1)";
+      setTimeout(() => { el.style.transition = "transform .45s cubic-bezier(.16,1,.3,1)"; el.style.transform = "scaleY(0)"; }, Math.abs(i-5.5) * 40);
+    });
+  }
+  let wheel = 0;
+  addEventListener("wheel", (e) => { e.preventDefault(); wheel += e.deltaY; if (Math.abs(wheel) > 40) { setScene(scene + (wheel > 0 ? 1 : -1)); wheel = 0; } }, { passive:false });
+  addEventListener("keydown", (e) => {
+    if (["ArrowDown","PageDown"," "].includes(e.key)) setScene(scene + 1);
+    if (["ArrowUp","PageUp"].includes(e.key)) setScene(scene - 1);
+  });
+  let touchY = 0;
+  addEventListener("touchstart", (e) => touchY = e.touches[0].clientY);
+  addEventListener("touchend", (e) => { const dy = touchY - e.changedTouches[0].clientY; if (Math.abs(dy) > 40) setScene(scene + (dy > 0 ? 1 : -1)); });
+  document.querySelectorAll(".dashes button").forEach((b, i) => b.addEventListener("click", () => setScene(i)));
+
+  const hues = { Acid:0, Ice:95, Ember:-62, Ultra:175 };
+  function setHue(deg, name) {
+    document.documentElement.style.setProperty("--hue", deg + "deg");
+    document.getElementById("lensName").textContent = name.toLowerCase();
+    toast(name + " lens");
+  }
+  document.querySelectorAll(".orb").forEach((orb) => orb.addEventListener("click", () => setHue(+orb.dataset.hue, orb.getAttribute("aria-label"))));
+  function toast(text) { const t = document.getElementById("toast"); t.textContent = text; t.style.opacity = 1; setTimeout(() => t.style.opacity = 0, 1400); }
+
+  document.querySelectorAll(".hot").forEach((h) => h.addEventListener("click", () => h.classList.toggle("open")));
+  const panel = document.getElementById("panel");
+  document.querySelectorAll(".pre, .preorder").forEach((b) => b.addEventListener("click", () => panel.classList.add("open")));
+  panel.addEventListener("click", (e) => { if (e.target === panel) panel.classList.remove("open"); });
+  document.getElementById("reserve").addEventListener("click", () => { panel.classList.remove("open"); toast("Pair reserved"); });
+  document.querySelectorAll(".chips").forEach((group) => group.addEventListener("click", (e) => {
+    const btn = e.target.closest("button"); if (!btn) return;
+    group.querySelectorAll("button").forEach((b) => b.classList.remove("on")); btn.classList.add("on");
+  }));
+
+  const cursor = document.getElementById("cursor");
+  addEventListener("mousemove", (e) => { cursor.style.left = e.clientX + "px"; cursor.style.top = e.clientY + "px"; });
+  function tickClock(){ const d = new Date(); document.getElementById("clock").textContent = String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0"); document.getElementById("date").textContent = d.toISOString().slice(0,10); }
+  tickClock(); setInterval(tickClock, 1000);
+
+  const grain = document.getElementById("grain");
+  const gtx = grain.getContext("2d");
+  function paintGrain(){ grain.width = innerWidth; grain.height = innerHeight; const img = gtx.createImageData(grain.width, grain.height); for (let i=0;i<img.data.length;i+=4){ const n = Math.random()*255; img.data[i]=img.data[i+1]=img.data[i+2]=n; img.data[i+3]=40;} gtx.putImageData(img,0,0); }
+  paintGrain(); addEventListener("resize", paintGrain);
+
+  const video = document.getElementById("spin");
+  const canvas = document.getElementById("glasses");
+  const ctx = canvas.getContext("2d");
+  const wrap = document.getElementById("glassesWrap");
+  video.play().catch(()=>{});
+  wrap.addEventListener("mouseenter", () => { video.playbackRate = 2.6; document.getElementById("hint").textContent = "SPINNING · 2.6×"; });
+  wrap.addEventListener("mouseleave", () => { video.playbackRate = 1; document.getElementById("hint").textContent = "● HOVER TO SPIN · SCROLL TO EXPLORE"; });
+  let wx = 0;
+  function draw(){
+    wx -= 1.2; document.getElementById("wordTrack").style.transform = `translateX(${wx}px)`;
+    if (Math.abs(wx) > document.getElementById("wordTrack").scrollWidth / 2) wx = 0;
+    document.getElementById("factsMarq").style.transform = `translateX(${(wx*1.4)%400}px)`;
+    if (video.readyState >= 2) {
+      canvas.width = video.videoWidth; canvas.height = video.videoHeight;
+      ctx.drawImage(video, 0, 0);
+      const frame = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const d = frame.data;
+      for (let i=0; i<d.length; i+=4) {
+        const dist = Math.min(d[i], d[i+2]) - d[i+1];
+        const a = 1 - Math.min(1, Math.max(0, (dist - 0.10*255) / (0.26*255)));
+        const spill = Math.max(0, Math.min(d[i], d[i+2]) - d[i+1]);
+        d[i] = Math.max(0, d[i] - spill * 0.92);
+        d[i+2] = Math.max(0, d[i+2] - spill * 0.92);
+        d[i+3] = a * 255;
+      }
+      ctx.putImageData(frame, 0, 0);
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+  document.querySelectorAll("#detail, #blob, #facts, #factsMarq, #outro, .copy, .hot").forEach((el) => el.style.transition = "opacity .45s, clip-path .6s");
+</script>
+</body>
+</html>

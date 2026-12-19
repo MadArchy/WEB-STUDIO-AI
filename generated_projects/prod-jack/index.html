@@ -1,36 +1,249 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><link rel="icon" href="data:,"/><title>Jack — Studio</title><style>
-:root{--bg:#0C0C0C;--surface:#0B0F1A;--accent:#646973;--text:#F8FAFC;--muted:#94A3B8;--border:rgba(255,255,255,0.09);}
-*{box-sizing:border-box;margin:0;padding:0;overflow-wrap:anywhere;}
-body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.55;}
-header{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px);background:rgba(5,6,10,0.84);border-bottom:1px solid var(--border);}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px;}
-.nav{display:flex;align-items:center;justify-content:space-between;min-height:66px;gap:12px;}
-.brand{font-family:Georgia, 'Playfair Display', serif;font-weight:800;font-size:18px;letter-spacing:-0.02em;}
-.btn{background:var(--accent);color:#05060A;border:none;padding:9px 16px;border-radius:10px;font-weight:700;font-size:12px;cursor:pointer;text-decoration:none;}
-.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border);padding:8px 14px;border-radius:10px;font-size:12px;cursor:pointer;}
-.btn-ghost.active{background:var(--accent);color:#05060A;border-color:transparent;font-weight:700;}
-.eyebrow{font-family:monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);}
-h1{font-family:Georgia, 'Playfair Display', serif;font-size:clamp(2rem,4.2vw,3.6rem);line-height:1.06;letter-spacing:-0.03em;}
-.lead{color:var(--muted);font-size:15px;margin-top:12px;max-width:640px;}
-footer{border-top:1px solid var(--border);padding:26px 20px;margin-top:48px;text-align:center;font-size:12px;color:var(--muted);}
-.mast{padding:64px 0 36px;border-bottom:1px solid var(--border);}
-.asym{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:36px 0;}
-.case{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:26px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;transition:0.25s;}
-.case.wide{grid-column:span 2;background:radial-gradient(circle at 85% 20%,#64697322,transparent 55%),var(--surface);}
-.case:hover{border-color:var(--accent);transform:translateY(-3px);}
-.case h3{font-family:Georgia, 'Playfair Display', serif;font-size:21px;margin-top:8px;}
-.case p{font-size:13px;color:var(--muted);margin-top:10px;}
-@media(max-width:780px){.asym{grid-template-columns:1fr;}.case.wide{grid-column:span 1;}}
-</style></head><body>
-<header><div class="wrap nav"><span class="brand">Jack</span><span class="eyebrow">Portafolios &amp; Creativos</span><a class="btn" href="#work">Selected Work</a></div></header>
-<main class="wrap"><section class="mast"><span class="eyebrow">EDITORIAL STUDIO ARCHETYPE</span><h1 style="margin-top:10px;max-width:840px;">Jack</h1><p class="lead">Free AI website template. A bold website for a 3D artist named Jack, with a big cartoon 3D head wearing hoop earrings in black, silver and pink-purple.</p></section>
-<section id="work" class="asym"><article class="case wide">
-            <span class="eyebrow">Case 01</span><h3>Overview</h3>
-            <p>(Texto Íntegro Original)</p></article><article class="case ">
-            <span class="eyebrow">Case 02</span><h3>Core Architecture</h3>
-            <p>Background: #0C0C0C on html, body, #root, and the main wrapper</p></article><article class="case ">
-            <span class="eyebrow">Case 03</span><h3>Interactive Modules</h3>
-            <p>Font family: &#x27;Kanit&#x27;, sans-serif</p></article><article class="case wide">
-            <span class="eyebrow">Case 04</span><h3>Analytics</h3>
-            <p>Global reset: box-sizing border-box, margin 0, padding 0</p></article></section></main>
-<footer>Jack · Editorial Portfolio &amp; Architecture Archetype</footer></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Jack -- 3D Creator</title>
+<link rel="icon" href="data:," />
+<style>
+/* local-fonts */
+@font-face{font-family:'Inter';font-style:italic;font-weight:100 900;font-display:swap;src:url('assets/fonts/inter-1216f766772aaf01.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Inter';font-style:italic;font-weight:100 900;font-display:swap;src:url('assets/fonts/inter-ae0fd3a8c9c20bbd.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url('assets/fonts/inter-493f806e55dbaf8a.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url('assets/fonts/inter-6327a85b529dde2b.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+
+
+
+
+
+
+
+
+
+
+
+
+
+  :root { --bg:#0C0C0C; --ink:#D7E2EA; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { background:var(--bg); color:var(--ink); }
+  body { font-family:"Segoe UI", Arial, sans-serif; overflow-x:clip; }
+  a { color:inherit; text-decoration:none; }
+  .grad { background:linear-gradient(180deg,#646973 0%,#BBCCD7 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+  .hero { position:relative; height:100vh; min-height:640px; display:flex; flex-direction:column; overflow-x:clip; }
+  nav { display:flex; justify-content:space-between; padding:24px 24px 0; }
+  nav a { color:var(--ink); font-weight:500; text-transform:uppercase; letter-spacing:.12em; font-size:14px; transition:opacity .2s; }
+  nav a:hover { opacity:.7; }
+  h1.hero-title { margin-top:18px; overflow:hidden; font-family:"Arial Black", "Segoe UI", sans-serif; font-weight:900; text-transform:uppercase; letter-spacing:-.04em; line-height:.9; white-space:nowrap; width:100%; text-align:center; font-size:var(--hero, 12vw); }
+  .hero-title span { display:inline-block; }
+  .bottom { margin-top:auto; display:flex; justify-content:space-between; align-items:flex-end; padding:0 24px 28px; position:relative; z-index:20; }
+  .bottom p { color:var(--ink); font-weight:300; text-transform:uppercase; letter-spacing:.08em; line-height:1.25; font-size:clamp(.75rem,1.4vw,1.5rem); max-width:160px; }
+  .contact { display:inline-flex; align-items:center; justify-content:center; border:0; cursor:pointer; border-radius:999px; color:#fff; font-weight:500; text-transform:uppercase; letter-spacing:.14em; font-size:12px; padding:12px 32px; background:linear-gradient(123deg,#18011F 7%,#B600A8 37%,#7621B0 72%,#BE4C00 100%); box-shadow:0 4px 4px rgba(181,1,167,.25), inset 4px 4px 12px #7721B1; outline:2px solid #fff; outline-offset:-3px; }
+  .portrait { position:absolute; left:50%; top:50%; width:280px; transform:translate(-50%,-50%); z-index:10; will-change:transform; }
+  .portrait img { width:100%; max-height:62vh; object-fit:contain; display:block; mix-blend-mode:lighten; }
+  .fade { opacity:0; transform:translateY(24px); animation:rise .7s cubic-bezier(.25,.1,.25,1) forwards; }
+  @keyframes rise { to { opacity:1; transform:none; } }
+  .marquee { background:var(--bg); padding:96px 0 40px; overflow:hidden; }
+  .row { display:flex; gap:12px; width:max-content; will-change:transform; }
+  .row + .row { margin-top:12px; }
+  .row img { width:420px; height:270px; object-fit:cover; border-radius:16px; background:#161616; flex:none; }
+  .about { position:relative; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:80px 20px; gap:40px; }
+  .about h2, .projects h2 { font-family:"Arial Black", "Segoe UI", sans-serif; font-weight:900; text-transform:uppercase; line-height:.9; letter-spacing:-.04em; font-size:clamp(3rem,12vw,160px); }
+  .deco { position:absolute; pointer-events:none; }
+  .deco img { width:100%; display:block; mix-blend-mode:lighten; }
+  .moon { width:120px; top:4%; left:1%; }
+  .shape { width:100px; bottom:8%; left:3%; }
+  .brick { width:120px; top:4%; right:1%; }
+  .cluster { width:130px; bottom:8%; right:3%; }
+  .about-copy { max-width:560px; color:var(--ink); font-weight:500; line-height:1.6; font-size:clamp(1rem,2vw,1.35rem); }
+  .about-copy span { opacity:.2; }
+  .services { background:#fff; color:#0C0C0C; border-radius:40px 40px 0 0; padding:80px 20px; }
+  .services h2 { font-family:"Arial Black", "Segoe UI", sans-serif; font-weight:900; text-transform:uppercase; text-align:center; font-size:clamp(3rem,12vw,160px); margin-bottom:64px; }
+  .svc { max-width:1024px; margin:0 auto; }
+  .svc article { display:flex; gap:24px; align-items:flex-start; padding:32px 0; border-top:1px solid rgba(12,12,12,.15); }
+  .svc article:last-child { border-bottom:1px solid rgba(12,12,12,.15); }
+  .num { font-family:"Arial Black", sans-serif; font-weight:900; font-size:clamp(3rem,10vw,140px); line-height:.8; color:#0C0C0C; }
+  .svc h3 { font-weight:500; text-transform:uppercase; font-size:clamp(1rem,2.2vw,2.1rem); }
+  .svc p { font-weight:300; line-height:1.6; max-width:42rem; font-size:clamp(.85rem,1.6vw,1.25rem); opacity:.6; margin-top:8px; }
+  .projects { position:relative; z-index:10; margin-top:-40px; background:var(--bg); border-radius:40px 40px 0 0; padding:80px 16px 40px; }
+  .projects h2 { text-align:center; margin-bottom:40px; }
+  .stack { height:85vh; }
+  .card { position:sticky; top:96px; border:2px solid #D7E2EA; background:#0C0C0C; border-radius:40px; padding:16px; transform-origin:top center; }
+  .card-top { display:flex; justify-content:space-between; gap:16px; align-items:flex-start; margin-bottom:16px; }
+  .card-top .num { color:#D7E2EA; }
+  .meta small { display:block; text-transform:uppercase; letter-spacing:.12em; opacity:.7; font-size:12px; }
+  .meta strong { display:block; font-size:clamp(1.2rem,3vw,2rem); font-weight:500; text-transform:uppercase; }
+  .live { border:2px solid #D7E2EA; color:#D7E2EA; border-radius:999px; padding:12px 28px; text-transform:uppercase; letter-spacing:.14em; font-size:14px; font-weight:500; background:transparent; }
+  .live:hover { background:rgba(215,226,234,.1); }
+  .shots { display:grid; grid-template-columns:40% 60%; gap:12px; }
+  .shots .col { display:flex; flex-direction:column; gap:12px; }
+  .shots img { width:100%; object-fit:cover; border-radius:40px; display:block; background:#161616; }
+  .shots .col img:first-child { height:clamp(130px,16vw,230px); }
+  .shots .col img:last-child { height:clamp(160px,22vw,340px); }
+  .shots .tall { height:100%; min-height:clamp(300px,40vw,580px); }
+  @media (min-width:640px) {
+    h1.hero-title { font-size:var(--hero, 12vw); }
+    nav { padding:32px 40px 0; }
+    nav a { font-size:18px; }
+    h1.hero-title { margin-top:8px; }
+    .bottom { padding:0 40px 32px; }
+    .bottom p { max-width:220px; }
+    .contact { font-size:14px; padding:14px 40px; }
+    .portrait { width:360px; top:auto; bottom:0; transform:translate(-50%,0); }
+    .moon, .brick { width:160px; }
+    .shape { width:140px; }
+    .cluster { width:170px; }
+    .services, .projects { border-radius:50px 50px 0 0; }
+    .card, .shots img { border-radius:50px; }
+  }
+  @media (min-width:768px) {
+    nav a { font-size:1.4rem; }
+    h1.hero-title { margin-top:10px; }
+    .bottom p { max-width:260px; }
+    .portrait { width:440px; }
+    .contact { font-size:16px; padding:16px 48px; }
+    .moon, .brick { width:210px; left:4%; }
+    .brick { left:auto; right:4%; }
+    .shape { width:180px; left:10%; }
+    .cluster { width:220px; right:10%; }
+    .services { padding:128px 40px; border-radius:60px 60px 0 0; }
+    .projects { margin-top:-56px; border-radius:60px 60px 0 0; padding:96px 32px 48px; }
+    .card { top:128px; padding:32px; border-radius:60px; }
+    .shots img { border-radius:60px; }
+  }
+  @media (min-width:1024px) { .portrait { width:520px; } }
+  @media (max-width:700px) {
+    .shots { grid-template-columns:1fr; }
+    .shots .tall { min-height:220px; height:220px; }
+    .card-top { flex-wrap:wrap; }
+    .row img { width:280px; height:180px; }
+  }
+</style>
+</head>
+<body>
+  <section class="hero" id="top">
+    <nav class="fade" style="animation-delay:0s">
+      <a href="#about">About</a><a href="#price">Price</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+    </nav>
+    <h1 class="hero-title grad fade" style="animation-delay:.15s"><span>Hi, i&apos;m jack</span></h1>
+    <div class="portrait" id="magnet"><img src="assets/portrait.png" alt="Jack, a 3D character with hoop earrings" /></div>
+    <div class="bottom">
+      <p class="fade" style="animation-delay:.35s">a 3d creator driven by crafting striking and unforgettable projects</p>
+      <button class="contact fade" id="contact" style="animation-delay:.5s" type="button">Contact Me</button>
+    </div>
+  </section>
+
+  <section class="marquee" id="price" aria-label="Selected frames">
+    <div class="row" id="rowA"></div>
+    <div class="row" id="rowB"></div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="deco moon"><img src="assets/moon.png" alt="" /></div>
+    <div class="deco shape"><img src="assets/shape.png" alt="" /></div>
+    <div class="deco brick"><img src="assets/brick.png" alt="" /></div>
+    <div class="deco cluster"><img src="assets/cluster.png" alt="" /></div>
+    <h2 class="grad">About me</h2>
+    <p class="about-copy" id="aboutCopy"></p>
+    <button class="contact" type="button">Contact Me</button>
+  </section>
+
+  <section class="services" id="services">
+    <h2>Services</h2>
+    <div class="svc">
+      <article><div class="num">01</div><div><h3>3D Modeling</h3><p>Creation of detailed objects, characters, or environments tailored to specific client needs, ideal for games, products, and visualizations.</p></div></article>
+      <article><div class="num">02</div><div><h3>Rendering</h3><p>High-quality, photorealistic renders that showcase designs with custom lighting, textures, and materials to bring concepts to life.</p></div></article>
+      <article><div class="num">03</div><div><h3>Motion Design</h3><p>Dynamic animations and motion graphics that add energy and storytelling to brands, products, and digital experiences.</p></div></article>
+      <article><div class="num">04</div><div><h3>Branding</h3><p>Crafting cohesive visual identities — from logos to full brand systems — that communicate a clear and memorable presence.</p></div></article>
+      <article><div class="num">05</div><div><h3>Web Design</h3><p>Designing clean, modern, and conversion-focused websites with attention to layout, typography, and user experience.</p></div></article>
+    </div>
+  </section>
+
+  <section class="projects" id="projects">
+    <h2 class="grad">Project</h2>
+    <div class="stack"><article class="card" data-i="0">
+      <div class="card-top"><div class="num">01</div><div class="meta"><small>Client</small><strong>Nextlevel Studio</strong></div><button class="live" type="button">Live Project</button></div>
+      <div class="shots"><div class="col"><img src="assets/p1a.png" alt="Nextlevel Studio interior" /><img src="assets/p1b.png" alt="Nextlevel Studio object" /></div><img class="tall" src="assets/p1c.png" alt="Nextlevel Studio scene" /></div>
+    </article></div>
+    <div class="stack"><article class="card" data-i="1">
+      <div class="card-top"><div class="num">02</div><div class="meta"><small>Personal</small><strong>Aura Brand Identity</strong></div><button class="live" type="button">Live Project</button></div>
+      <div class="shots"><div class="col"><img src="assets/p2a.png" alt="Aura packaging" /><img src="assets/p2b.png" alt="Aura poster" /></div><img class="tall" src="assets/p2c.png" alt="Aura still life" /></div>
+    </article></div>
+    <div class="stack"><article class="card" data-i="2">
+      <div class="card-top"><div class="num">03</div><div class="meta"><small>Client</small><strong>Solaris Digital</strong></div><button class="live" type="button">Live Project</button></div>
+      <div class="shots"><div class="col"><img src="assets/p3a.png" alt="Solaris composition" /><img src="assets/p3b.png" alt="Solaris form" /></div><img class="tall" src="assets/p3c.png" alt="Solaris material" /></div>
+    </article></div>
+  </section>
+
+<script>
+  function fitHero() {
+    const h1 = document.querySelector(".hero-title");
+    h1.style.fontSize = "100px";
+    const size = Math.min(100 * (document.documentElement.clientWidth - 48) / Math.max(1, h1.scrollWidth), window.innerHeight * 0.16);
+    document.documentElement.style.setProperty("--hero", size + "px");
+    h1.style.fontSize = "";
+  }
+  fitHero();
+  addEventListener("resize", fitHero);
+  const copy = "With more than five years of experience in design, i focus on branding, web design, and user experience, i truly enjoy working with businesses that aim to stand out and present their best image. Let's build something incredible together!";
+  const aboutCopy = document.getElementById("aboutCopy");
+  aboutCopy.innerHTML = [...copy].map((ch) => `<span>${ch === " " ? " " : ch}</span>`).join("");
+  const chars = [...aboutCopy.querySelectorAll("span")];
+
+  function tiles(from, to) {
+    const srcs = [];
+    for (let i = from; i <= to; i++) srcs.push(`assets/marquee/${String(i).padStart(2,"0")}.jpg`);
+    return srcs.concat(srcs, srcs).map((src) => `<img src="${src}" alt="" />`).join("");
+  }
+  document.getElementById("rowA").innerHTML = tiles(1, 11);
+  document.getElementById("rowB").innerHTML = tiles(12, 21);
+
+  const magnet = document.getElementById("magnet");
+  const portrait = magnet.querySelector("img");
+  let mx = 0, my = 0, tx = 0, ty = 0, active = false;
+  window.addEventListener("mousemove", (e) => {
+    const r = magnet.getBoundingClientRect();
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    const dx = e.clientX - cx, dy = e.clientY - cy;
+    const near = Math.abs(dx) < r.width / 2 + 150 && Math.abs(dy) < r.height / 2 + 150;
+    active = near;
+    tx = near ? dx / 3 : 0;
+    ty = near ? dy / 3 : 0;
+    portrait.style.transition = near ? "transform .3s ease-out" : "transform .6s ease-in-out";
+  });
+
+  const marquee = document.querySelector(".marquee");
+  const rowA = document.getElementById("rowA");
+  const rowB = document.getElementById("rowB");
+  const cards = [...document.querySelectorAll(".card")];
+
+  function frame() {
+    mx += (tx - mx) * 0.18;
+    my += (ty - my) * 0.18;
+    const base = window.innerWidth >= 640 ? "translate(-50%, 0)" : "translate(-50%, -50%)";
+    portrait.style.transform = `translate(${mx}px, ${my}px)`;
+    magnet.style.transform = base;
+    const top = marquee.offsetTop;
+    const offset = (window.scrollY - top + window.innerHeight) * 0.3;
+    rowA.style.transform = `translateX(${offset - 200}px)`;
+    rowB.style.transform = `translateX(${-(offset - 200)}px)`;
+    const start = aboutCopy.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, (window.innerHeight * 0.8 - start.top) / (start.height + window.innerHeight * 0.6)));
+    chars.forEach((el, i) => {
+      const local = Math.min(1, Math.max(0, p * chars.length - i));
+      el.style.opacity = String(0.2 + 0.8 * local);
+    });
+    cards.forEach((card, i) => {
+      const wrap = card.parentElement.getBoundingClientRect();
+      const progress = Math.min(1, Math.max(0, -wrap.top / Math.max(1, wrap.height)));
+      const target = 1 - (cards.length - 1 - i) * 0.03;
+      const scale = 1 - (1 - target) * progress;
+      card.style.transform = `scale(${scale})`;
+      card.style.top = `${(window.innerWidth >= 768 ? 128 : 96) + i * 28}px`;
+    });
+    requestAnimationFrame(frame);
+  }
+  frame();
+</script>
+</body>
+</html>

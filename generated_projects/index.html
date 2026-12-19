@@ -16,6 +16,7 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
+    #grid, #olas, #sesion { scroll-margin-top: 96px; }
     body {
       background: var(--bg);
       color: var(--ink);
@@ -35,9 +36,14 @@
     .brand { display: flex; flex-direction: column; gap: 2px; text-decoration: none; }
     .brand b { font-size: 15px; letter-spacing: 0.08em; }
     .brand span { color: var(--mute); font-size: 12px; }
-    .top nav { display: flex; gap: 18px; color: var(--mute); font-size: 13px; }
+    .top nav { display: flex; gap: 18px; color: var(--mute); font-size: 13px; flex-wrap: wrap; justify-content: flex-end; align-items: center; }
     .top nav a { text-decoration: none; }
-    .top nav a:hover { color: var(--ink); }
+    .top nav a:hover, .top nav a:focus-visible { color: var(--ink); }
+    .nav-config {
+      border: 1px solid var(--line); background: transparent; color: var(--ink);
+      padding: 8px 12px; border-radius: 999px; cursor: pointer;
+    }
+    .nav-config:hover, .nav-config:focus-visible { background: var(--ink); color: #141210; border-color: var(--ink); outline: none; }
     .hero {
       display: grid;
       grid-template-columns: 1.05fr 0.95fr;
@@ -123,6 +129,21 @@
     .body p { color: #e4d9cc; font-size: 14px; line-height: 1.45; flex: 1; }
     .foot { display: flex; justify-content: space-between; gap: 12px; color: #f0d2a8; font-size: 13px; }
     .empty { grid-column: 1 / -1; color: var(--mute); padding: 40px 0; }
+    .panel {
+      max-width: 1440px; margin: 0 auto; padding: 8px 28px 56px;
+    }
+    .panel h2 {
+      font-family: Georgia, serif; font-weight: 500; font-size: clamp(32px, 4vw, 48px);
+      letter-spacing: -0.03em; margin: 10px 0 10px;
+    }
+    .panel .lead { max-width: 52ch; }
+    .config-sheet {
+      position: fixed; inset: 0; z-index: 55; display: none; place-items: center;
+      background: rgba(8, 7, 6, 0.72); padding: 18px;
+    }
+    .config-sheet.on { display: grid; }
+    .config-status { color: var(--accent); font-size: 14px; margin-top: 12px; }
+    .config-note { color: var(--mute); font-size: 14px; line-height: 1.45; margin-top: 10px; }
     .viewer {
       position: fixed; inset: 0; z-index: 40; display: none; flex-direction: column;
       background: #080706;
@@ -142,6 +163,38 @@
       background: var(--ink); color: #141210; border-color: var(--ink);
     }
     .viewer-size { color: var(--mute); font-size: 12px; min-width: 92px; }
+    .viewer-detail {
+      display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap;
+      padding: 10px 16px; border-bottom: 1px solid var(--line); color: var(--mute); font-size: 14px;
+    }
+    .viewer-detail p { max-width: 72ch; line-height: 1.4; }
+    .viewer-detail button, .idea-actions button, .session-empty button {
+      border: 1px solid var(--ink); background: var(--ink); color: #141210;
+      border-radius: 999px; padding: 10px 16px; cursor: pointer;
+    }
+    .idea-sheet {
+      position: fixed; inset: 0; z-index: 50; display: none; place-items: center;
+      background: rgba(8, 7, 6, 0.72); padding: 18px;
+    }
+    .idea-sheet.on { display: grid; }
+    .idea-card {
+      width: min(520px, 100%); background: var(--panel); border: 1px solid var(--line);
+      border-radius: 22px; padding: 22px;
+    }
+    .idea-card h2 { font-family: Georgia, serif; font-weight: 500; font-size: 32px; margin: 8px 0; }
+    .idea-card label { display: block; color: var(--mute); font-size: 13px; margin: 12px 0 6px; }
+    .idea-card input, .idea-card textarea {
+      width: 100%; background: #100e0c; color: var(--ink); border: 1px solid var(--line);
+      border-radius: 14px; padding: 11px 12px; outline: none;
+    }
+    .idea-card textarea { min-height: 92px; resize: vertical; }
+    .idea-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+    .idea-actions .ghost, .session-empty button.ghost {
+      background: transparent; color: var(--ink); border-color: var(--line);
+    }
+    .idea-status { color: var(--accent); font-size: 14px; margin-top: 12px; }
+    .session-empty { color: var(--mute); padding: 8px 0 28px; }
+    .session-grid { padding-bottom: 28px; }
     .stage { flex: 1; display: grid; place-items: center; overflow: hidden; padding: 16px; }
     .fit { position: relative; overflow: hidden; }
     .shell { transform-origin: top left; background: #000; box-shadow: 0 18px 50px rgba(0,0,0,.45); overflow: hidden; }
@@ -152,13 +205,15 @@
       .feature { min-height: 280px; }
       .feature .open { min-height: 280px; }
       .grid { grid-template-columns: 1fr 1fr; }
-      .top nav { display: none; }
       .viewer-bar strong { width: 100%; margin-right: 0; }
     }
     @media (max-width: 640px) {
-      .top, .hero, .toolbar, .meta-line, .grid { padding-left: 16px; padding-right: 16px; }
+      .top, .hero, .toolbar, .meta-line, .grid, .panel { padding-left: 16px; padding-right: 16px; }
+      .top { align-items: flex-start; flex-direction: column; }
+      .top nav { justify-content: flex-start; gap: 12px 16px; }
       .grid { grid-template-columns: 1fr; }
       h1 { font-size: 44px; }
+      #grid, #olas, #sesion { scroll-margin-top: 128px; }
     }
   </style>
 </head>
@@ -171,6 +226,8 @@
     <nav>
       <a href="#grid">Catálogo</a>
       <a href="#olas">Olas</a>
+      <a href="#sesion">Mi sesión</a>
+      <button type="button" class="nav-config" id="openConfig">Configuración</button>
     </nav>
   </header>
 
@@ -180,8 +237,8 @@
       <h1>La vitrina de las olas ya construidas.</h1>
       <p class="lead">Cada tarjeta abre un visor. Ahí eliges escritorio, tablet o móvil y puedes cambiar de tamaño sin volver al catálogo. El icono descarga el Markdown con el que se creó.</p>
       <div class="stats">
-        <div><b id="statPages">66</b><span>páginas</span></div>
-        <div><b>8</b><span>olas reconstruidas</span></div>
+        <div><b id="statPages">71</b><span>páginas</span></div>
+        <div><b>9</b><span>olas reconstruidas</span></div>
         <div><b>local</b><span>sin salir de esta máquina</span></div>
       </div>
     </div>
@@ -207,6 +264,14 @@
   <p class="meta-line" id="metaLine"></p>
   <main class="grid" id="grid"></main>
 
+  <section class="panel" id="sesion">
+    <div class="kicker">Mi sesión</div>
+    <h2>Tus páginas nuevas.</h2>
+    <p class="lead">Aquí se guardan las versiones que creas. El catálogo original se queda aparte.</p>
+    <p class="session-empty" id="sessionEmpty">Todavía no hay páginas en tu sesión. Abre una del catálogo y usa esa idea.</p>
+    <div class="grid session-grid" id="sessionGrid"></div>
+  </section>
+
   <div class="viewer" id="viewer" hidden>
     <div class="viewer-bar">
       <strong id="viewerName">Vista</strong>
@@ -219,6 +284,10 @@
       <a class="full" id="viewerFull" href="#" target="_blank" rel="noopener">Abrir completa</a>
       <button type="button" id="viewerClose">Cerrar</button>
     </div>
+    <div class="viewer-detail" id="viewerDetail">
+      <p id="viewerDesc">Mira la página con calma. Si te gusta, úsala como plantilla.</p>
+      <button type="button" id="useIdea" hidden>Usar esta idea</button>
+    </div>
     <div class="stage" id="viewerStage">
       <div class="fit" id="viewerFit">
         <div class="shell" id="viewerShell">
@@ -226,6 +295,45 @@
         </div>
       </div>
     </div>
+  </div>
+
+  <div class="idea-sheet" id="ideaSheet" hidden>
+    <form class="idea-card" id="ideaForm">
+      <div class="kicker">Nueva página</div>
+      <h2>Adapta esta idea.</h2>
+      <p class="lead" id="ideaTemplate">La página nueva conservará los efectos de la plantilla.</p>
+      <label for="ideaBrand">Marca</label>
+      <input id="ideaBrand" maxlength="60" autocomplete="organization" />
+      <label for="ideaLogo">Logo, si lo tienes</label>
+      <input id="ideaLogo" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" />
+      <label for="ideaText">Tu idea</label>
+      <textarea id="ideaText" maxlength="280" placeholder="Qué vendes y para quién es."></textarea>
+      <div class="idea-actions">
+        <button type="submit">Crear mi versión</button>
+        <button type="button" class="ghost" id="ideaCancel">Cancelar</button>
+      </div>
+      <p class="idea-status" id="ideaStatus" hidden></p>
+    </form>
+  </div>
+
+  <div class="config-sheet" id="configSheet" hidden>
+    <form class="idea-card" id="configForm">
+      <div class="kicker">Configuración</div>
+      <h2>Clave de API.</h2>
+      <p class="lead">Pega la clave que usarás en esta máquina. El portal solo muestra si ya está guardada.</p>
+      <p class="config-note">La clave se guarda en local y se usa para desarrollo, creación de imágenes y creación de videos cuando esas funciones se ejecutan.</p>
+      <p class="config-status" id="configState">Comprobando la clave…</p>
+      <label for="configProvider">Proveedor, si quieres nombrarlo</label>
+      <input id="configProvider" maxlength="80" autocomplete="off" placeholder="OpenAI o clave de API" />
+      <label for="configKey">Clave de API</label>
+      <input id="configKey" type="password" maxlength="512" autocomplete="off" spellcheck="false" />
+      <div class="idea-actions">
+        <button type="submit">Guardar</button>
+        <button type="button" class="ghost" id="configClear">Borrar clave</button>
+        <button type="button" class="ghost" id="configClose">Cerrar</button>
+      </div>
+      <p class="idea-status" id="configMessage" hidden></p>
+    </form>
   </div>
 
   <script>
@@ -275,6 +383,11 @@
       { slug: "prod-haul", name: "HAUL!", wave: "Ola 8", cat: "Logística", desc: "Pie con el camión que se mueve a otra velocidad que el fondo." },
       { slug: "prod-helio", name: "Helio & Co", wave: "Ola 8", cat: "Mesa", desc: "Botella de salsa que se queda fija mientras cambian SOLAR y FLARE." },
       { slug: "prod-honey-lab", name: "Hiveform", wave: "Ola 8", cat: "Mesa", desc: "Miel ámbar sobre un pedestal de cromo, entre NEC y TAR." },
+      { slug: "prod-jack", name: "Jack", wave: "Ola 9", cat: "Portafolio", desc: "Creador 3D con retrato magnético, marquesina y proyectos." },
+      { slug: "prod-kyne", name: "Kyne", wave: "Ola 9", cat: "Producto", desc: "Gafas fotocromáticas sobre un plinto, con lentes que cambian de color." },
+      { slug: "prod-litho", name: "Litho", wave: "Ola 9", cat: "Estudio", desc: "Un pabellón de puntos que se transforma en cúpula y en columna." },
+      { slug: "prod-matcha-latte", name: "Kumo", wave: "Ola 9", cat: "Mesa", desc: "Latte de matcha y fresa que gira y cambia de pose al hacer scroll." },
+      { slug: "prod-meli", name: "Meli", wave: "Ola 9", cat: "Mesa", desc: "La miel cubre el cubo de vidrio hasta convertirlo en tarro." },
       { slug: "demo-ember-bun", name: "Ember & Bun", wave: "Etapas", cat: "Mesa", desc: "Hamburguesas a la leña con video y galería." },
       { slug: "demo-novu-couture", name: "Novu Couture", wave: "Etapas", cat: "Moda", desc: "Lookbook oscuro de alta costura." },
       { slug: "demo-harborlux", name: "HarborLux", wave: "Etapas", cat: "Arquitectura", desc: "Residencias costeras con video aéreo." },
@@ -298,7 +411,7 @@
       { slug: "prod-halo", name: "Halo USD", wave: "Etapas", cat: "Finanzas", desc: "Dólar digital en lavanda." }
     ];
 
-    const waves = ["Todas", "Ola 1", "Ola 2", "Ola 3", "Ola 4", "Ola 5", "Ola 6", "Ola 7", "Ola 8", "Etapas"];
+    const waves = ["Todas", "Ola 1", "Ola 2", "Ola 3", "Ola 4", "Ola 5", "Ola 6", "Ola 7", "Ola 8", "Ola 9", "Etapas"];
     let active = "Todas";
     const filtersEl = document.getElementById("filters");
     const gridEl = document.getElementById("grid");
@@ -326,7 +439,7 @@
         <article class="card">
           <a class="open" href="./${item.slug}/index.html">
             <div class="media">
-              <img src="./${item.slug}/assets/hero-poster.jpg" alt="${item.name}" loading="lazy" />
+              <img src="./${item.slug}/assets/hero-poster.jpg?v=etapas3" alt="${item.name}" loading="lazy" />
               <span class="badge">${item.wave} · ${item.cat}</span>
             </div>
             <div class="body">
@@ -360,6 +473,14 @@
     const viewerFrame = document.getElementById("viewerFrame");
     let device = "desktop";
     let viewerHref = "";
+    let viewerTemplate = null;
+    const sessionGrid = document.getElementById("sessionGrid");
+    const sessionEmpty = document.getElementById("sessionEmpty");
+    const viewerDesc = document.getElementById("viewerDesc");
+    const useIdea = document.getElementById("useIdea");
+    const ideaSheet = document.getElementById("ideaSheet");
+    const ideaForm = document.getElementById("ideaForm");
+    const ideaStatus = document.getElementById("ideaStatus");
 
     function fitViewer() {
       const spec = devices[device];
@@ -379,13 +500,18 @@
       viewer.querySelectorAll("[data-device]").forEach((btn) => btn.classList.toggle("on", btn.dataset.device === device));
     }
 
-    function openViewer(href, name) {
+    function openViewer(href, name, detail) {
       device = "desktop";
       viewerHref = href;
+      viewerTemplate = detail && detail.slug ? detail : null;
       viewerName.textContent = name;
       viewerFrame.title = "Vista de " + name;
       viewerFull.href = href;
       viewerFrame.src = href;
+      viewerDesc.textContent = detail && detail.desc
+        ? detail.desc
+        : "Esta página es tuya. El catálogo original no cambia.";
+      useIdea.hidden = !viewerTemplate;
       viewer.hidden = false;
       viewer.classList.add("on");
       document.body.classList.add("viewing");
@@ -400,6 +526,61 @@
       document.body.classList.remove("viewing");
     }
 
+    function catalogDetail(slug, fallback) {
+      const item = items.find((entry) => entry.slug === slug);
+      return item || fallback || null;
+    }
+
+    function escapeHtml(value) {
+      return String(value || "").replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[ch]));
+    }
+
+    function renderSession(pages) {
+      const list = pages || [];
+      sessionEmpty.hidden = list.length > 0;
+      sessionGrid.innerHTML = list.map((page) => `
+        <article class="card">
+          <a class="open" href="${escapeHtml(page.href)}">
+            <div class="media">
+              <img src="${escapeHtml(page.poster)}?v=${escapeHtml(page.media || page.created || "")}" alt="${escapeHtml(page.name)}" loading="lazy" />
+              <span class="badge">Mi sesión · ${escapeHtml(page.templateName)}</span>
+            </div>
+            <div class="body">
+              <h2>${escapeHtml(page.name)}</h2>
+              <p>${escapeHtml(page.idea)}</p>
+              <div class="foot"><span>Elegir vista</span><span>→</span></div>
+            </div>
+          </a>
+        </article>
+      `).join("");
+    }
+
+    function loadSession() {
+      return fetch("/api/sesion").then((res) => res.json()).then((data) => {
+        renderSession(data.pages || []);
+      }).catch(() => {
+        sessionEmpty.hidden = false;
+        sessionEmpty.textContent = "La sesión local no respondió. Recarga la página.";
+      });
+    }
+
+    function openIdea() {
+      if (!viewerTemplate) return;
+      document.getElementById("ideaTemplate").textContent =
+        "Plantilla: " + viewerTemplate.name + ". Se conservan sus efectos y se guarda aparte del catálogo.";
+      ideaStatus.hidden = true;
+      ideaSheet.hidden = false;
+      ideaSheet.classList.add("on");
+      document.getElementById("ideaBrand").focus();
+    }
+
+    function closeIdea() {
+      ideaSheet.classList.remove("on");
+      ideaSheet.hidden = true;
+    }
+
     function wantsViewer(event) {
       return !(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0);
     }
@@ -408,13 +589,61 @@
       const open = event.target.closest("a.open");
       if (!open || !wantsViewer(event)) return;
       event.preventDefault();
-      openViewer(open.getAttribute("href"), open.closest(".card").querySelector("h2").textContent);
+      const href = open.getAttribute("href");
+      const slug = href.replace(/^\.\//, "").split("/")[0];
+      const name = open.closest(".card").querySelector("h2").textContent;
+      openViewer(href, name, slug === "sesion" ? null : catalogDetail(slug, { slug: slug, name: name, desc: "" }));
+    });
+    sessionGrid.addEventListener("click", (event) => {
+      const open = event.target.closest("a.open");
+      if (!open || !wantsViewer(event)) return;
+      event.preventDefault();
+      openViewer(open.getAttribute("href"), open.closest(".card").querySelector("h2").textContent, null);
     });
     document.querySelector(".feature .open").addEventListener("click", (event) => {
       if (!wantsViewer(event)) return;
       event.preventDefault();
-      openViewer("./prod-kalapa/index.html", "Kalapa");
+      openViewer("./prod-kalapa/index.html", "Kalapa", catalogDetail("prod-kalapa"));
     });
+    useIdea.addEventListener("click", openIdea);
+    document.getElementById("ideaCancel").addEventListener("click", closeIdea);
+    ideaForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!viewerTemplate) return;
+      const brand = document.getElementById("ideaBrand").value.trim();
+      const idea = document.getElementById("ideaText").value.trim();
+      const logo = document.getElementById("ideaLogo").files[0];
+      if (brand.length < 2) {
+        ideaStatus.hidden = false;
+        ideaStatus.textContent = "Escribe el nombre de tu marca.";
+        return;
+      }
+      if (idea.length < 8) {
+        ideaStatus.hidden = false;
+        ideaStatus.textContent = "Cuenta tu idea en una frase.";
+        return;
+      }
+      const data = new FormData();
+      data.append("template", viewerTemplate.slug);
+      data.append("brand", brand);
+      data.append("idea", idea);
+      if (logo) data.append("logo", logo);
+      ideaStatus.hidden = false;
+      ideaStatus.textContent = "Creando tu página…";
+      fetch("/api/sesion/crear", { method: "POST", body: data }).then(async (res) => {
+        const payload = await res.json();
+        if (!res.ok) throw new Error(payload.error || "No se pudo crear.");
+        ideaForm.reset();
+        closeIdea();
+        closeViewer();
+        await loadSession();
+        document.getElementById("sesion").scrollIntoView();
+      }).catch((err) => {
+        ideaStatus.hidden = false;
+        ideaStatus.textContent = err.message || "No se pudo crear la página.";
+      });
+    });
+    loadSession();
     viewer.querySelectorAll("[data-device]").forEach((btn) => btn.addEventListener("click", () => {
       device = btn.dataset.device;
       fitViewer();
@@ -422,6 +651,93 @@
     document.getElementById("viewerClose").addEventListener("click", closeViewer);
     addEventListener("keydown", (event) => { if (event.key === "Escape" && viewer.classList.contains("on")) closeViewer(); });
     addEventListener("resize", () => { if (viewer.classList.contains("on")) fitViewer(); });
+
+    const configSheet = document.getElementById("configSheet");
+    const configForm = document.getElementById("configForm");
+    const configState = document.getElementById("configState");
+    const configMessage = document.getElementById("configMessage");
+    const configKey = document.getElementById("configKey");
+    const configProvider = document.getElementById("configProvider");
+
+    function describeConfig(data) {
+      if (data && data.configured) {
+        const hint = data.hint ? " · termina en " + data.hint : "";
+        const provider = data.provider ? data.provider + " · " : "";
+        return "Clave configurada. " + provider + "lista para usar en local" + hint + ".";
+      }
+      return "Todavía no hay una clave configurada.";
+    }
+
+    function showConfigMessage(text) {
+      configMessage.hidden = false;
+      configMessage.textContent = text;
+    }
+
+    function refreshConfig() {
+      return fetch("/api/config").then((res) => res.json()).then((data) => {
+        configState.textContent = describeConfig(data);
+        if (data && data.provider) configProvider.value = data.provider;
+        return data;
+      }).catch(() => {
+        configState.textContent = "No se pudo leer la configuración local.";
+      });
+    }
+
+    function openConfig() {
+      configKey.value = "";
+      configMessage.hidden = true;
+      configSheet.hidden = false;
+      configSheet.classList.add("on");
+      refreshConfig().then(() => configKey.focus());
+    }
+
+    function closeConfig() {
+      configKey.value = "";
+      configSheet.classList.remove("on");
+      configSheet.hidden = true;
+    }
+
+    document.getElementById("openConfig").addEventListener("click", openConfig);
+    document.getElementById("configClose").addEventListener("click", closeConfig);
+    configSheet.addEventListener("click", (event) => {
+      if (event.target === configSheet) closeConfig();
+    });
+    configForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const key = configKey.value.trim();
+      if (!key) {
+        showConfigMessage("Pega una clave de API.");
+        return;
+      }
+      fetch("/api/config", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ api_key: key, provider: configProvider.value.trim() })
+      }).then(async (res) => {
+        const payload = await res.json();
+        if (!res.ok) throw new Error(payload.error || "No se pudo guardar la clave.");
+        configKey.value = "";
+        configState.textContent = describeConfig(payload);
+        showConfigMessage("Clave guardada en este equipo.");
+      }).catch((err) => {
+        showConfigMessage(err.message || "No se pudo guardar la clave.");
+      });
+    });
+    document.getElementById("configClear").addEventListener("click", () => {
+      fetch("/api/config/clear", { method: "POST" }).then(async (res) => {
+        const payload = await res.json();
+        if (!res.ok) throw new Error(payload.error || "No se pudo borrar la clave.");
+        configKey.value = "";
+        configProvider.value = "";
+        configState.textContent = describeConfig(payload);
+        showConfigMessage("La clave se borró de este equipo.");
+      }).catch((err) => {
+        showConfigMessage(err.message || "No se pudo borrar la clave.");
+      });
+    });
+    addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && configSheet.classList.contains("on")) closeConfig();
+    });
   </script>
 </body>
 </html>

@@ -1,11 +1,32 @@
 """Static portal on 8095 with byte-range support so scroll-scrubbed videos can seek."""
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import unquote
+import json
 import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+from pathsafe import PathRejected
+from portal_config import clear as clear_api_config
+from portal_config import save as save_api_config
+from portal_config import status as api_config_status
+from session_pages import create_page, list_pages
 
 ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "generated_projects")
+MAX_BODY = 2_000_000
+MAX_CONFIG_BODY = 4_096
 
 
 class RangeHandler(SimpleHTTPRequestHandler):
+    extensions_map = {
+        **SimpleHTTPRequestHandler.extensions_map,
+        ".woff2": "font/woff2",
+        ".woff": "font/woff",
+        ".mp4": "video/mp4",
+        ".webp": "image/webp",
+    }
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=ROOT, **kwargs)
 
@@ -62,6 +83,127 @@ class RangeHandler(SimpleHTTPRequestHandler):
     def end_headers(self):
         self.send_header("Accept-Ranges", "bytes")
         super().end_headers()
+
+    def _json(self, status, payload):
+        raw = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(raw)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(raw)
+
+    def _read_json_body(self, max_bytes: int) -> dict:
+        try:
+            length = int(self.headers.get("Content-Length", "0"))
+        except ValueError:
+            raise ValueError("La solicitud no es válida.")
+        if length <= 0 or length > max_bytes:
+            raise ValueError("La solicitud es demasiado grande.")
+        raw = self.rfile.read(length)
+        try:
+            payload = json.loads(raw.decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError):
+            raise ValueError("Envía la configuración en JSON.")
+        if not isinstance(payload, dict):
+            raise ValueError("La solicitud no es válida.")
+        return payload
+
+    def do_GET(self):
+        path = unquote(self.path.split("?", 1)[0])
+        if path == "/api/sesion":
+            self._json(200, list_pages())
+            return
+        if path == "/api/config":
+            self._json(200, api_config_status())
+            return
+        return super().do_GET()
+
+    def do_POST(self):
+        path = unquote(self.path.split("?", 1)[0])
+        if path == "/api/config":
+            try:
+                payload = self._read_json_body(MAX_CONFIG_BODY)
+                result = save_api_config(
+                    str(payload.get("api_key") or payload.get("key") or ""),
+                    str(payload.get("provider") or ""),
+                )
+            except ValueError as exc:
+                self._json(400, {"error": str(exc)})
+                return
+            except Exception:
+                self._json(500, {"error": "No se pudo guardar la clave."})
+                return
+            self._json(200, result)
+            return
+        if path == "/api/config/clear":
+            try:
+                length = int(self.headers.get("Content-Length", "0") or "0")
+            except ValueError:
+                length = 0
+            if length > 0:
+                self.rfile.read(min(length, MAX_CONFIG_BODY))
+            self._json(200, clear_api_config())
+            return
+        if path != "/api/sesion/crear":
+            self.send_error(404, "No encontrado")
+            return
+        try:
+            length = int(self.headers.get("Content-Length", "0"))
+        except ValueError:
+            self._json(400, {"error": "La solicitud no es válida."})
+            return
+        if length <= 0 or length > MAX_BODY:
+            self._json(400, {"error": "La solicitud es demasiado grande."})
+            return
+        body = self.rfile.read(length)
+        try:
+            fields, logo_name, logo_bytes = _parse_multipart(self.headers.get("Content-Type", ""), body)
+            entry = create_page(
+                fields.get("template", ""),
+                fields.get("brand", ""),
+                fields.get("idea", ""),
+                logo_name,
+                logo_bytes,
+            )
+        except (ValueError, PathRejected) as exc:
+            self._json(400, {"error": str(exc)})
+            return
+        except Exception:
+            self._json(500, {"error": "No se pudo crear la página."})
+            return
+        self._json(201, entry)
+
+
+def _parse_multipart(content_type: str, body: bytes):
+    if "multipart/form-data" not in content_type or "boundary=" not in content_type:
+        raise ValueError("Envía la marca y la idea desde el formulario.")
+    boundary = content_type.split("boundary=", 1)[1].strip().strip('"').encode("utf-8")
+    fields = {}
+    logo_name = ""
+    logo_bytes = b""
+    for part in body.split(b"--" + boundary):
+        if b"Content-Disposition" not in part:
+            continue
+        header, _, data = part.partition(b"\r\n\r\n")
+        if not data:
+            continue
+        data = data.rsplit(b"\r\n", 1)[0]
+        disposition = header.decode("utf-8", "ignore")
+        name = ""
+        filename = ""
+        for item in disposition.split(";"):
+            item = item.strip()
+            if item.startswith("name="):
+                name = item.split("=", 1)[1].strip('"')
+            elif item.startswith("filename="):
+                filename = item.split("=", 1)[1].strip('"')
+        if name == "logo" and filename:
+            logo_name = os.path.basename(filename)
+            logo_bytes = data
+        elif name:
+            fields[name] = data.decode("utf-8", "ignore")
+    return fields, logo_name, logo_bytes
 
 
 if __name__ == "__main__":

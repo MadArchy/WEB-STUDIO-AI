@@ -10,6 +10,8 @@ backend/data/*.db
 !backend/data/web_studio.db
 backend/data/*.db-*
 backend/data/operator.token
+backend/data/portal_api.json
+backend/data/portal_api_*.tmp
 backend/data/backups/
 backend/web_studio.db
 backend/*.db

@@ -113,7 +113,16 @@ def list_providers() -> List[Dict[str, Any]]:
     out = []
     for r in rows:
         meta = _META_MAP.get(r["provider_id"], {})
-        has_key = bool((r["api_key"] or "").strip())
+        stored_key = (r["api_key"] or "").strip()
+        portal_key = ""
+        if not stored_key:
+            try:
+                from portal_config import portal_key_for_provider
+
+                portal_key = portal_key_for_provider(r["provider_id"])
+            except Exception:
+                portal_key = ""
+        has_key = bool(stored_key or portal_key)
         out.append(
             {
                 "provider_id": r["provider_id"],
@@ -124,8 +133,8 @@ def list_providers() -> List[Dict[str, Any]]:
                 "code_model": r["code_model"],
                 "image_model": r["image_model"],
                 "has_key": has_key,
-                "masked_key": _mask_key(r["api_key"]),
-                "enabled": bool(r["enabled"]) and has_key,
+                "masked_key": _mask_key(stored_key or portal_key),
+                "enabled": (bool(r["enabled"]) or bool(portal_key)) and has_key,
                 "code_models": meta.get("code_models", [r["code_model"]]),
                 "image_models": meta.get("image_models", [r["image_model"]] if r["image_model"] else []),
                 "updated_at": r["updated_at"],
@@ -179,7 +188,18 @@ def _get_provider_raw(provider_id: str) -> Dict[str, Any]:
     conn.close()
     if not row:
         raise ValueError(f"Unknown provider: {provider_id}")
-    return dict(row)
+    cfg = dict(row)
+    if not str(cfg.get("api_key") or "").strip():
+        try:
+            from portal_config import portal_key_for_provider
+
+            fallback = portal_key_for_provider(provider_id)
+        except Exception:
+            fallback = ""
+        if fallback:
+            cfg["api_key"] = fallback
+            cfg["enabled"] = 1
+    return cfg
 
 
 def test_provider_connection(provider_id: str) -> Dict[str, Any]:

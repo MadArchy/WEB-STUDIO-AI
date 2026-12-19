@@ -133,6 +133,15 @@ def _probe_external_byok() -> Dict[str, Any]:
         configured = [f"{r['display_name']} ({r['image_model']})" for r in rows]
     except Exception:
         configured = []
+    try:
+        from portal_config import status as portal_status
+
+        portal = portal_status()
+        if portal.get("configured"):
+            label = portal.get("provider") or "Clave de API"
+            configured.append(f"Portal local ({label})")
+    except Exception:
+        pass
 
     if configured:
         return {

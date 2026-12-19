@@ -1,48 +1,250 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><link rel="icon" href="data:,"/><title>Matcha Latte — Restaurantes &amp; Gastronomía</title><style>
-:root{--bg:#05060A;--surface:#0B0F1A;--accent:#F4A3B8;--text:#F8FAFC;--muted:#94A3B8;--border:rgba(255,255,255,0.09);}
-*{box-sizing:border-box;margin:0;padding:0;overflow-wrap:anywhere;}
-body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.55;}
-header{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px);background:rgba(5,6,10,0.84);border-bottom:1px solid var(--border);}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px;}
-.nav{display:flex;align-items:center;justify-content:space-between;min-height:66px;gap:12px;}
-.brand{font-family:'Inter Tight', Inter, system-ui, sans-serif;font-weight:800;font-size:18px;letter-spacing:-0.02em;}
-.btn{background:var(--accent);color:#05060A;border:none;padding:9px 16px;border-radius:10px;font-weight:700;font-size:12px;cursor:pointer;text-decoration:none;}
-.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border);padding:8px 14px;border-radius:10px;font-size:12px;cursor:pointer;}
-.btn-ghost.active{background:var(--accent);color:#05060A;border-color:transparent;font-weight:700;}
-.eyebrow{font-family:monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);}
-h1{font-family:'Inter Tight', Inter, system-ui, sans-serif;font-size:clamp(2rem,4.2vw,3.6rem);line-height:1.06;letter-spacing:-0.03em;}
-.lead{color:var(--muted);font-size:15px;margin-top:12px;max-width:640px;}
-footer{border-top:1px solid var(--border);padding:26px 20px;margin-top:48px;text-align:center;font-size:12px;color:var(--muted);}
-.hero-h{padding:60px 0 36px;text-align:center;max-width:780px;margin:0 auto;}
-.tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-bottom:24px;}
-.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
-.mcard{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:22px;}
-.mcard h3{font-family:'Inter Tight', Inter, system-ui, sans-serif;font-size:18px;margin-top:6px;}
-.mcard p{font-size:13px;color:var(--muted);margin-top:8px;}
-.book{margin-top:36px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;}
-@media(max-width:680px){.mgrid{grid-template-columns:1fr;}}
-</style></head><body>
-<header><div class="wrap nav"><span class="brand">Matcha Latte</span><a class="btn" href="#reserve">Reserve</a></div></header>
-<main class="wrap">
-  <section class="hero-h"><span class="eyebrow">Restaurantes &amp; Gastronomía · Signature Experience</span><h1 style="margin-top:10px;">Matcha Latte</h1><p class="lead" style="margin:14px auto 0;">Free AI website template. A bright blue cookie shop with a round blue tin full of butter cookies, pretzel-shaped cookies floating around it and a price below.</p></section>
-  <div class="tabs"><button type="button" class="btn-ghost active" data-t="all">All Offerings</button><button type="button" class="btn-ghost" data-t="a">Signature</button><button type="button" class="btn-ghost" data-t="b">Curated</button><button type="button" class="btn-ghost" data-t="c">Private</button></div>
-  <section class="mgrid"><article class="mcard" data-tab="a">
-            <span class="eyebrow">01</span><h3>Kumo — spinning 3D matcha-strawberry</h3>
-            <p>(Texto Íntegro Original)</p></article><article class="mcard" data-tab="a">
-            <span class="eyebrow">02</span><h3>Fixed canvas</h3>
-            <p>Kumo — spinning 3D matcha-strawberry latte scroll page: exact recreation prompt</p></article><article class="mcard" data-tab="b">
-            <span class="eyebrow">03</span><h3>Hero</h3>
-            <p>2. Fonts (self-hosted latin woff2 from Google Fonts)</p></article><article class="mcard" data-tab="b">
-            <span class="eyebrow">04</span><h3>Section 2</h3>
-            <p>The display class (.disp) uses Sour Gummy 900 with letter-spacing −0.01em. Preload the Sour Gummy font and the</p></article><article class="mcard" data-tab="c">
-            <span class="eyebrow">05</span><h3>Section 3</h3>
-            <p>Desktop unit: --u = min(100vw/1440, 100vh/900), so one design pixel on a 1440×900 frame.</p></article><article class="mcard" data-tab="c">
-            <span class="eyebrow">06</span><h3>Section 4</h3>
-            <p>Small-screen unit (below 820 px wide or aspect ratio below 4/5): --u = min(100vw/390, 100vh/844).</p></article></section>
-  <section id="reserve" class="book"><div><strong style="font-family:'Inter Tight', Inter, system-ui, sans-serif;font-size:18px;">Plan your experience with Matcha Latte</strong><p style="font-size:13px;color:var(--muted);">Instant confirmation in preview mode.</p></div><button type="button" class="btn" id="resBtn">Request Reservation</button></section>
-</main>
-<footer>Matcha Latte · Hospitality &amp; Experience Archetype</footer>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Kumo — Matcha Latte</title>
+<link rel="icon" href="data:," />
+<style>
+/* local-fonts */
+@font-face{font-family:'Inter';font-style:italic;font-weight:100 900;font-display:swap;src:url('assets/fonts/inter-1216f766772aaf01.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Inter';font-style:italic;font-weight:100 900;font-display:swap;src:url('assets/fonts/inter-ae0fd3a8c9c20bbd.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url('assets/fonts/inter-493f806e55dbaf8a.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url('assets/fonts/inter-6327a85b529dde2b.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+
+
+
+
+
+
+
+
+
+
+
+
+
+  :root { --stage:#F4A3B8; --deep:#D97A96; --ink:#4A1B2C; --mark:#C9476E; --u: 1px; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { overflow-x:hidden; }
+  html { background:var(--deep); }
+  body { background:var(--stage); color:var(--ink); font-family:"Segoe UI", Arial, sans-serif; }
+  button, a { font:inherit; color:inherit; }
+  .disp { font-family:"Arial Black", "Segoe UI", sans-serif; letter-spacing:-.01em; }
+  section { position:relative; height:100vh; min-height:620px; overflow:hidden; }
+  #s2, #s3 { overflow:visible; }
+  .bg { position:absolute; inset:0; background:
+    radial-gradient(var(--gw) var(--gh) at var(--gx) var(--gy), rgba(255,222,231,.95) 0%, rgba(255,222,231,.55) 30%, transparent 70%),
+    linear-gradient(90deg, #E58AA4 0%, transparent 24%, transparent 76%, #E58AA4 100%),
+    var(--stage); }
+  #hero { --gw:48%; --gh:60%; --gx:50%; --gy:46%; }
+  #s2 { --gw:44%; --gh:62%; --gx:70%; --gy:58%; }
+  #s3 { --gw:44%; --gh:60%; --gx:28%; --gy:48%; }
+  #s4 { --gw:44%; --gh:62%; --gx:70%; --gy:55%; }
+  nav { position:absolute; top:calc(40 * var(--u)); left:0; right:0; height:calc(50 * var(--u)); padding:0 calc(56 * var(--u)); display:flex; justify-content:space-between; align-items:center; z-index:8; }
+  .logo { font-family:Georgia, "Palatino Linotype", serif; font-size:calc(50 * var(--u)); line-height:1; color:var(--ink); text-decoration:none; }
+  .pills { position:absolute; left:50%; transform:translateX(-50%); display:flex; gap:calc(10 * var(--u)); }
+  .pill, .shop, .cta, .chip, .bag { border:0; border-radius:999px; }
+  .pill { height:calc(50 * var(--u)); padding:0 calc(24 * var(--u)); }
+  .pill.light, .shop { background:#fff; color:var(--ink); }
+  .pill.dark, .cta, .bag { background:var(--ink); color:#fff; }
+  .shop { height:calc(50 * var(--u)); padding:0 calc(24 * var(--u)); font-weight:700; letter-spacing:.04em; }
+  .bag { width:calc(50 * var(--u)); height:calc(50 * var(--u)); position:relative; }
+  .bag b { position:absolute; top:calc(-8 * var(--u)); right:calc(-8 * var(--u)); width:calc(24 * var(--u)); height:calc(24 * var(--u)); border-radius:50%; background:var(--ink); border:2px solid var(--stage); display:grid; place-items:center; font-size:calc(12 * var(--u)); }
+  h1 { position:absolute; left:calc(40 * var(--u)); bottom:28vh; z-index:7; font-size:calc(76 * var(--u)); line-height:.9; transform:rotate(-90deg) translateY(100%); transform-origin:left bottom; white-space:nowrap; }
+  .prop { position:absolute; z-index:7; filter:drop-shadow(0 calc(16 * var(--u)) calc(18 * var(--u)) rgba(120,30,60,.25)); object-fit:contain; }
+  #cupStage { position:fixed; inset:0; z-index:6; pointer-events:none; }
+  #cup { position:absolute; width:calc(280 * var(--u)); transform-origin:center center; }
+  #cup img { width:100%; display:block; }
+  .ring { position:absolute; left:50%; top:70.5%; width:calc(900 * var(--u)); height:calc(130 * var(--u)); transform:translate(-50%,-50%); z-index:5; }
+  .handle { position:absolute; left:50%; top:76%; width:calc(34 * var(--u)); height:calc(34 * var(--u)); margin:calc(-17 * var(--u)); border:0; border-radius:50%; background:var(--ink); z-index:9; cursor:grab; }
+  .thumbs { position:absolute; left:calc(48 * var(--u)); top:78%; display:flex; gap:calc(12 * var(--u)); z-index:7; }
+  .thumbs button { width:calc(80 * var(--u)); height:calc(80 * var(--u)); border-radius:calc(16 * var(--u)); border:calc(3 * var(--u)) solid transparent; background:#E9E2D2 center/cover; }
+  .thumbs button.on { border-color:#fff; }
+  .review { position:absolute; left:calc(48 * var(--u)); top:88%; width:calc(390 * var(--u)); font-size:calc(16 * var(--u)); line-height:1.35; z-index:7; }
+  .price { position:absolute; left:49.5%; top:85.5%; transform:translate(-50%, -50%); font-size:calc(92 * var(--u)); line-height:1; z-index:7; }
+  .step { position:absolute; left:49.8%; top:94.2%; transform:translate(-50%,-50%); display:flex; gap:calc(6 * var(--u)); z-index:7; }
+  .step button { width:calc(46 * var(--u)); height:calc(46 * var(--u)); border:0; border-radius:50%; background:var(--ink); color:#fff; font-weight:700; }
+  .arrows { position:absolute; right:calc(100 * var(--u)); top:75.5%; display:flex; gap:calc(12 * var(--u)); z-index:7; }
+  .arrows button { width:calc(66 * var(--u)); height:calc(66 * var(--u)); border-radius:50%; border:2px solid rgba(255,255,255,.85); background:transparent; color:#fff; font-size:28px; }
+  .arrows .go { background:#fff; color:var(--ink); border-color:#fff; }
+  .sizes { position:absolute; right:calc(52 * var(--u)); top:84%; display:flex; gap:calc(8 * var(--u)); z-index:7; }
+  .chip { height:calc(44 * var(--u)); padding:0 calc(18 * var(--u)); border:1.5px solid rgba(74,27,44,.55); background:transparent; }
+  .chip.on { background:var(--ink); color:#fff; }
+  .sizes .chip:first-child { background:#fff; }
+  .cta { position:absolute; right:calc(80 * var(--u)); top:93%; transform:translateY(-50%); height:calc(64 * var(--u)); padding:0 calc(34 * var(--u)); z-index:7; font-size:calc(26 * var(--u)); }
+  .copy { position:absolute; z-index:7; width:calc(520 * var(--u)); }
+  .copy h2 { font-size:calc(78 * var(--u)); line-height:.95; margin-bottom:calc(26 * var(--u)); white-space:nowrap; }
+  .copy p { font-size:calc(19 * var(--u)); line-height:1.42; max-width:calc(430 * var(--u)); margin-bottom:calc(34 * var(--u)); }
+  .copy button { height:calc(58 * var(--u)); padding:0 calc(32 * var(--u)); border:0; border-radius:999px; background:var(--ink); color:#fff; font-size:calc(22 * var(--u)); }
+  #s2 .copy { left:calc(56 * var(--u)); top:54%; transform:translateY(-50%); }
+  #s3 .copy { left:56.5%; top:47%; width:calc(600 * var(--u)); }
+  #s4 .copy { left:calc(56 * var(--u)); top:50%; }
+  .ribbon { position:absolute; left:0; right:0; top:calc(-30 * var(--u)); height:calc(260 * var(--u)); z-index:4; }
+  .wave { position:absolute; left:0; right:0; bottom:calc(-150 * var(--u)); height:calc(300 * var(--u)); z-index:4; }
+  @media (max-width:820px), (max-aspect-ratio: 4/5) {
+    section { min-height:560px; }
+    nav { top:calc(18 * var(--u)); height:calc(36 * var(--u)); padding:0 calc(16 * var(--u)); }
+    .logo { font-size:calc(24 * var(--u)); }
+    .pills { gap:calc(5 * var(--u)); }
+    .pill, .shop, .bag { height:calc(30 * var(--u)); }
+    .pill { padding:0 calc(10 * var(--u)); font-size:calc(11.5 * var(--u)); }
+    .shop { padding:0 calc(10 * var(--u)); font-size:calc(10.5 * var(--u)); }
+    .bag { width:calc(30 * var(--u)); }
+    .bag b { width:calc(17 * var(--u)); height:calc(17 * var(--u)); font-size:calc(9 * var(--u)); top:calc(-5 * var(--u)); right:calc(-5 * var(--u)); }
+    h1 { left:calc(14 * var(--u)); bottom:38vh; font-size:calc(50 * var(--u)); }
+    .prop { width:auto !important; }
+    #p1 { left:38% !important; top:12.5% !important; width:calc(80 * var(--u)) !important; }
+    #p2 { left:79% !important; top:15% !important; width:calc(76 * var(--u)) !important; }
+    #p3 { left:80% !important; top:41% !important; width:calc(66 * var(--u)) !important; }
+    #p4 { left:31% !important; top:44% !important; width:calc(76 * var(--u)) !important; }
+    .ring { left:62%; top:50.5%; width:calc(250 * var(--u)); height:calc(56 * var(--u)); }
+    .handle { left:62%; top:54%; width:calc(28 * var(--u)); height:calc(28 * var(--u)); margin:calc(-14 * var(--u)); }
+    .price { left:60%; top:60.5%; font-size:calc(50 * var(--u)); }
+    .step { left:60%; top:67%; }
+    .step button { width:calc(34 * var(--u)); height:calc(34 * var(--u)); font-size:calc(15 * var(--u)); }
+    .thumbs { left:calc(16 * var(--u)); top:74%; gap:calc(8 * var(--u)); }
+    .thumbs button { width:calc(50 * var(--u)); height:calc(50 * var(--u)); border-radius:calc(11 * var(--u)); }
+    .review { left:calc(16 * var(--u)); top:82.5%; width:calc(175 * var(--u)); font-size:calc(12 * var(--u)); }
+    .arrows { right:calc(16 * var(--u)); top:74%; gap:calc(8 * var(--u)); }
+    .arrows button { width:calc(44 * var(--u)); height:calc(44 * var(--u)); font-size:22px; }
+    .sizes { right:calc(16 * var(--u)); top:82%; }
+    .chip { height:calc(30 * var(--u)); padding:0 calc(10 * var(--u)); font-size:calc(11.5 * var(--u)); }
+    .cta { right:calc(16 * var(--u)); top:91.5%; height:calc(46 * var(--u)); padding:0 calc(24 * var(--u)); font-size:calc(18 * var(--u)); }
+    .ribbon { top:calc(-8 * var(--u)); height:calc(80 * var(--u)); }
+    .ribbon text { font-size:28px; }
+    .wave { bottom:calc(-50 * var(--u)); height:calc(100 * var(--u)); }
+    .copy { left:calc(22 * var(--u)) !important; right:calc(22 * var(--u)); width:auto !important; transform:none !important; }
+    #s2 .copy { top:calc(110 * var(--u)) !important; }
+    #s3 .copy { top:calc(120 * var(--u)) !important; }
+    #s4 .copy { top:calc(140 * var(--u)) !important; }
+    .copy h2 { font-size:calc(44 * var(--u)); white-space:normal; margin-bottom:calc(12 * var(--u)); }
+    .copy p { font-size:calc(14.5 * var(--u)); max-width:none; margin-bottom:calc(16 * var(--u)); }
+    .copy button { height:calc(46 * var(--u)); font-size:calc(17 * var(--u)); padding:0 calc(22 * var(--u)); }
+  }
+</style>
+</head>
+<body>
+  <div id="cupStage"><div id="cup"><img src="assets/cup.png" alt="Kumo matcha strawberry latte" /></div></div>
+
+  <section id="hero">
+    <div class="bg"></div>
+    <nav>
+      <a class="logo" href="#hero">Kumo</a>
+      <div class="pills"><button class="pill light disp" type="button">Products</button><button class="pill dark disp" type="button">Collection</button></div>
+      <div style="display:flex; gap:10px; align-items:center"><button class="shop" type="button">SHOP</button><button class="bag" type="button" aria-label="Cart">▢<b>3</b></button></div>
+    </nav>
+    <h1 class="disp">Not just<br />a latte.</h1>
+    <img class="prop" id="p1" src="assets/strawberry-half.png" alt="" style="left:22.5%; top:15.5%; width:165px; transform:rotate(-8deg)" />
+    <img class="prop" id="p2" src="assets/whisk.png" alt="" style="left:69.2%; top:23%; width:170px; transform:rotate(14deg)" />
+    <img class="prop" id="p3" src="assets/strawberry.png" alt="" style="left:73.6%; top:43.5%; width:150px; transform:rotate(-6deg)" />
+    <img class="prop" id="p4" src="assets/powder.png" alt="" style="left:22%; top:61.5%; width:165px; transform:rotate(-24deg)" />
+    <svg class="ring" viewBox="0 0 900 130" aria-hidden="true"><ellipse cx="450" cy="65" rx="447" ry="62" fill="none" stroke="rgba(74,27,44,.55)" stroke-width="1.6"/></svg>
+    <button class="handle" id="handle" type="button" aria-label="Spin the cup">↔</button>
+    <div class="thumbs"><button class="on" type="button" style="background-image:url(assets/cup.png)"></button><button type="button" style="background-image:url(assets/strawberry-half.png); background-color:#FFE3EA"></button></div>
+    <p class="review">“Creamy, dreamy and so pretty. My new daily treat, every single day!”</p>
+    <div class="price disp">$6.49</div>
+    <div class="step"><button type="button" id="minus">−</button><button type="button" id="qty">2</button><button type="button" id="plus">+</button></div>
+    <div class="arrows"><button type="button" id="prev">←</button><button class="go" type="button" id="next">→</button></div>
+    <div class="sizes"><button class="chip" type="button">S</button><button class="chip on" type="button">M</button><button class="chip" type="button">L</button></div>
+    <button class="cta disp" type="button">Sip It</button>
+  </section>
+
+  <section id="s2">
+    <div class="bg"></div>
+    <svg class="ribbon" viewBox="0 0 1440 260" preserveAspectRatio="none"><path id="ribPath" d="M-260 70 C 120 30, 380 210, 760 190 S 1300 40, 1700 70" fill="none" stroke="#FFF5F7" stroke-width="150"/><text class="disp" fill="#C9476E" font-size="42"><textPath id="ribText" href="#ribPath">sip the cloud with Kumo — sip the cloud with Kumo — sip the cloud with Kumo — sip the cloud with Kumo — sip the cloud with Kumo — </textPath></text></svg>
+    <div class="copy"><h2 class="disp">Discover the<br />cloud in<br />every sip.</h2><p>Velvety matcha, sweet strawberries and ice-cold milk come together in a dreamy, cloud-like latte. Light, smooth and so Kumo.</p><button class="disp" type="button">Discover</button></div>
+  </section>
+
+  <section id="s3">
+    <div class="bg"></div>
+    <div class="copy"><h2 class="disp">A blend that<br />feels different</h2><p>Ceremonial-grade matcha whipped into a soft cloud and piled over real strawberry milk. Two colours, two layers, one perfect sip.</p><button class="disp" type="button">Find a Cafe</button></div>
+    <svg class="wave" viewBox="0 0 1440 300" preserveAspectRatio="none"><path d="M-80 150 C 140 60, 330 40, 560 110 S 980 250, 1180 170 S 1420 40, 1540 80" fill="none" stroke="#FFF5F7" stroke-width="130" stroke-linecap="round"/></svg>
+  </section>
+
+  <section id="s4">
+    <div class="bg"></div>
+    <div class="copy"><h2 class="disp">Designed to<br />be seen. Not<br />just sipped.</h2><p>A clear cup that shows off every pink and green layer, made to look as good in your hand as it tastes on a slow afternoon.</p><button class="disp" type="button" id="back">Explore cup</button></div>
+  </section>
 <script>
-document.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-t]').forEach(x=>x.classList.remove('active'));b.classList.add('active');const t=b.dataset.t;document.querySelectorAll('.mcard').forEach(c=>c.style.display=(t==='all'||c.dataset.tab===t)?'':'none');}));
-document.getElementById('resBtn').onclick=e=>{e.target.textContent='Request Prepared ✓';};
-</script></body></html>
+  const poses = [
+    { x:.50, y:.47, h:.50, roll:7 },
+    { x:.73, y:.60, h:.74, roll:12 },
+    { x:.27, y:.50, h:.56, roll:-5 },
+    { x:.70, y:.55, h:.66, roll:20 }
+  ];
+  const small = [
+    { x:.60, y:.33, h:.27, roll:7 },
+    { x:.55, y:.74, h:.34, roll:12 },
+    { x:.45, y:.72, h:.31, roll:-5 },
+    { x:.55, y:.75, h:.34, roll:20 }
+  ];
+  const cup = document.getElementById("cup");
+  let spin = 0, spinSpeed = 1.4, drag = false, lastX = 0, nudge = 0;
+  const shown = { x:.5, y:.47, h:.5, roll:7 };
+  function unit(){
+    const w = document.documentElement.clientWidth, h = document.documentElement.clientHeight;
+    const u = (w < 820 || w/h < 0.8) ? Math.min(w/390, h/844) : Math.min(w/1440, h/900);
+    document.documentElement.style.setProperty("--u", u + "px");
+    return w < 820 || w/h < 0.8;
+  }
+  function ease(t){ return t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t+2, 3)/2; }
+  function targetPose(){
+    const list = unit() ? small : poses;
+    const sections = [...document.querySelectorAll("section")];
+    const y = scrollY;
+    let i = 0;
+    for (let n=0; n<sections.length-1; n++) if (y >= sections[n].offsetTop) i = n;
+    const a = sections[i], b = sections[Math.min(i+1, sections.length-1)];
+    const u = Math.min(1, Math.max(0, (y - a.offsetTop) / Math.max(1, b.offsetTop - a.offsetTop)));
+    const k = ease(Math.min(1, Math.max(0, (u - .04) / .68)));
+    const p0 = list[i], p1 = list[Math.min(i+1, list.length-1)];
+    return {
+      x: p0.x + (p1.x-p0.x)*k,
+      y: p0.y + (p1.y-p0.y)*k,
+      h: p0.h + (p1.h-p0.h)*k,
+      roll: p0.roll + (p1.roll-p0.roll)*k
+    };
+  }
+  let qty = 2;
+  document.getElementById("minus").onclick = () => { qty = Math.max(1, qty-1); document.getElementById("qty").textContent = qty; };
+  document.getElementById("plus").onclick = () => { qty = Math.min(9, qty+1); document.getElementById("qty").textContent = qty; };
+  document.querySelectorAll(".chip").forEach((chip) => chip.onclick = () => { document.querySelectorAll(".chip").forEach((c) => c.classList.remove("on")); chip.classList.add("on"); });
+  document.querySelectorAll(".thumbs button").forEach((btn) => btn.onclick = () => { document.querySelectorAll(".thumbs button").forEach((b) => b.classList.remove("on")); btn.classList.add("on"); });
+  document.getElementById("prev").onclick = () => nudge -= Math.PI/2;
+  document.getElementById("next").onclick = () => nudge += Math.PI/2;
+  document.getElementById("back").onclick = () => scrollTo({ top:0, behavior:"smooth" });
+  const handle = document.getElementById("handle");
+  handle.addEventListener("pointerdown", (e) => { drag = true; lastX = e.clientX; handle.setPointerCapture(e.pointerId); });
+  handle.addEventListener("pointermove", (e) => { if (!drag) return; const dx = e.clientX - lastX; lastX = e.clientX; spin += dx * 0.012; spinSpeed = dx * 0.4; });
+  handle.addEventListener("pointerup", () => drag = false);
+
+  const rib = document.getElementById("ribText");
+  let offset = 0, last = performance.now();
+  function frame(now){
+    const dt = Math.min(.05, (now-last)/1000); last = now;
+    spinSpeed += ((Math.PI*2/4) - spinSpeed) * (1 - Math.exp(-dt*2.2));
+    nudge += (0 - nudge) * (1 - Math.exp(-dt*6));
+    if (!drag) spin += spinSpeed * dt;
+    const t = targetPose();
+    const damp = 1 - Math.exp(-dt*7.5);
+    shown.x += (t.x - shown.x) * damp;
+    shown.y += (t.y - shown.y) * damp;
+    shown.h += (t.h - shown.h) * damp;
+    shown.roll += (t.roll - shown.roll) * damp;
+    const vw = document.documentElement.clientWidth || innerWidth;
+    const vh = document.documentElement.clientHeight || innerHeight;
+    cup.style.left = (shown.x * vw) + "px";
+    cup.style.top = (shown.y * vh) + "px";
+    cup.style.width = (shown.h * vh * 0.62) + "px";
+    const turn = Math.cos(spin + nudge);
+    cup.style.transform = `translate(-50%,-50%) rotate(${shown.roll}deg) scaleX(${0.72 + Math.abs(turn)*0.28})`;
+    offset = (offset - 70 * dt) % 280;
+    if (rib) rib.setAttribute("startOffset", offset);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  addEventListener("resize", unit); unit();
+</script>
+</body>
+</html>

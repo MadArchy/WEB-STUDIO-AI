@@ -24,6 +24,8 @@ PREVIEW_CSP = (
     "frame-ancestors http://127.0.0.1:5174 http://localhost:5174"
 )
 
+mimetypes.add_type("font/woff2", ".woff2")
+mimetypes.add_type("font/woff", ".woff")
 mimetypes.add_type("image/webp", ".webp")
 mimetypes.add_type("video/mp4", ".mp4")
 mimetypes.add_type("video/webm", ".webm")
