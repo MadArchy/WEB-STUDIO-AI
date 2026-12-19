@@ -1,60 +1,652 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><link rel="icon" href="data:,"/><title>Ghost Gallery — Boutique</title><style>
-:root{--bg:#1F1D24;--surface:#0B0F1A;--accent:#2C2933;--text:#F8FAFC;--muted:#94A3B8;--border:rgba(255,255,255,0.09);}
-*{box-sizing:border-box;margin:0;padding:0;overflow-wrap:anywhere;}
-body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.55;}
-header{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px);background:rgba(5,6,10,0.84);border-bottom:1px solid var(--border);}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px;}
-.nav{display:flex;align-items:center;justify-content:space-between;min-height:66px;gap:12px;}
-.brand{font-family:Georgia, 'Playfair Display', serif;font-weight:800;font-size:18px;letter-spacing:-0.02em;}
-.btn{background:var(--accent);color:#05060A;border:none;padding:9px 16px;border-radius:10px;font-weight:700;font-size:12px;cursor:pointer;text-decoration:none;}
-.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border);padding:8px 14px;border-radius:10px;font-size:12px;cursor:pointer;}
-.btn-ghost.active{background:var(--accent);color:#05060A;border-color:transparent;font-weight:700;}
-.eyebrow{font-family:monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);}
-h1{font-family:Georgia, 'Playfair Display', serif;font-size:clamp(2rem,4.2vw,3.6rem);line-height:1.06;letter-spacing:-0.03em;}
-.lead{color:var(--muted);font-size:15px;margin-top:12px;max-width:640px;}
-footer{border-top:1px solid var(--border);padding:26px 20px;margin-top:48px;text-align:center;font-size:12px;color:var(--muted);}
-.hero-ec{padding:48px 0 28px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;}
-.filters{display:flex;flex-wrap:wrap;gap:8px;}
-.grid-ec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:12px 0 40px;}
-.prod{background:var(--surface);border:1px solid var(--border);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;}
-.swatch{height:160px;padding:14px;display:flex;align-items:flex-end;font-family:monospace;font-size:12px;color:var(--accent);}
-.pbody{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1;}
-.pbody h3{font-family:Georgia, 'Playfair Display', serif;font-size:16px;}
-.pbody p{font-size:12px;color:var(--muted);flex:1;}
-.pfoot{display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--border);}
-@media(max-width:860px){.grid-ec{grid-template-columns:repeat(2,minmax(0,1fr));}}
-@media(max-width:540px){.grid-ec{grid-template-columns:1fr;}}
-</style></head><body>
-<header><div class="wrap nav"><span class="brand">Ghost Gallery</span><div class="filters"><button type="button" class="btn-ghost active" data-f="all">All</button><button type="button" class="btn-ghost" data-f="new">New Drop</button><button type="button" class="btn-ghost" data-f="core">Core</button></div><button type="button" class="btn" id="bagBtn">Bag (<span id="bagCnt">0</span>)</button></div></header>
-<main class="wrap"><section class="hero-ec"><div><span class="eyebrow">E-Commerce &amp; Moda · E-Commerce Lookbook</span><h1>Ghost Gallery</h1><p class="lead">Free AI website template. A bright 3D art shop where you walk down a curved gallery hall of citrus and flower prints, under the big words &quot;Citrus Season.&quot;.</p></div></section>
-<section class="grid-ec"><article class="prod" data-col="new">
-            <div class="swatch" style="background:linear-gradient(135deg,#2C29331e,#0B0F1A);"><span>01</span></div>
-            <div class="pbody"><h3>Lanterns — Haunted Hall: recreatio</h3>
-            <p>(Texto Íntegro Original)</p>
-            <div class="pfoot"><strong>$120</strong><button type="button" class="btn add-bag">+ Add</button></div></div></article><article class="prod" data-col="new">
-            <div class="swatch" style="background:linear-gradient(135deg,#2C293328,#0B0F1A);"><span>02</span></div>
-            <div class="pbody"><h3>Title</h3>
-            <p>Lanterns — Haunted Hall: recreation prompt</p>
-            <div class="pfoot"><strong>$155</strong><button type="button" class="btn add-bag">+ Add</button></div></div></article><article class="prod" data-col="new">
-            <div class="swatch" style="background:linear-gradient(135deg,#2C293332,#0B0F1A);"><span>03</span></div>
-            <div class="pbody"><h3>Colour tokens</h3>
-            <p>Self-host the latin WOFF2 subsets from Google Fonts with font-display: swap.</p>
-            <div class="pfoot"><strong>$190</strong><button type="button" class="btn add-bag">+ Add</button></div></div></article><article class="prod" data-col="core">
-            <div class="swatch" style="background:linear-gradient(135deg,#2C29333c,#0B0F1A);"><span>04</span></div>
-            <div class="pbody"><h3>Global rules</h3>
-            <p>Title:** &quot;Lanterns — Haunted Hall&quot;. Use the standard viewport meta tag.</p>
-            <div class="pfoot"><strong>$225</strong><button type="button" class="btn add-bag">+ Add</button></div></div></article><article class="prod" data-col="core">
-            <div class="swatch" style="background:linear-gradient(135deg,#2C293346,#0B0F1A);"><span>05</span></div>
-            <div class="pbody"><h3>Gallery UI and nav</h3>
-            <p>Print page, list and drawer:** use the width unit --w = 100vw / 1440, written &quot;N w&quot;.</p>
-            <div class="pfoot"><strong>$260</strong><button type="button" class="btn add-bag">+ Add</button></div></div></article><article class="prod" data-col="core">
-            <div class="swatch" style="background:linear-gradient(135deg,#2C293350,#0B0F1A);"><span>06</span></div>
-            <div class="pbody"><h3>Print page</h3>
-            <p>5. The 3D room (three.js)</p>
-            <div class="pfoot"><strong>$295</strong><button type="button" class="btn add-bag">+ Add</button></div></div></article></section></main>
-<footer>Ghost Gallery · Original E-Commerce Archetype · Zero external unlicensed media</footer>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Lanterns — Haunted Hall</title>
+<link rel="icon" href="data:," />
+<style>
+  :root { --wall:#2C2933; --ink:#F2ECE2; --ink-60:rgba(242,236,226,.6); --ink-35:rgba(242,236,226,.35); --ink-15:rgba(242,236,226,.15); --chip:#F3B562; --page:#231F29; --band:#2A2631; --mat:#B8893E; --u:min(100vw/1440,100vh/900); --w:calc(100vw/1440); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; background: var(--wall); color: var(--ink); font-family: Georgia, "Times New Roman", serif; }
+  button, a { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-decoration: none; }
+  .mono { font-family: ui-monospace, Consolas, monospace; }
+  .cond { font-family: "Arial Narrow", "Segoe UI", sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: .01em; }
+  header.nav { position: fixed; top: 0; left: 0; right: 0; height: calc(58 * var(--u)); display: flex; align-items: center; padding: 0 calc(27 * var(--u)); z-index: 30; gap: calc(22 * var(--u)); }
+  header.solid { background: var(--page); border-bottom: 1px solid var(--ink-15); }
+  .logo { font-size: max(11px, calc(21 * var(--u))); margin-right: calc(14 * var(--u)); }
+  .nav a.link { font-size: max(11px, calc(13.5 * var(--u))); opacity: .85; }
+  .right { margin-left: auto; display: flex; align-items: center; gap: calc(14 * var(--u)); }
+  .search { width: calc(159 * var(--u)); height: calc(27 * var(--u)); border: 1px solid var(--ink-35); border-radius: 99px; display: flex; align-items: center; padding: 0 8px; font-size: max(11px, calc(12 * var(--u))); color: var(--ink-60); }
+  .icon { width: max(24px, calc(26 * var(--u))); height: max(24px, calc(26 * var(--u))); border: 1px solid var(--ink-35); border-radius: 50%; position: relative; }
+  #badge { position: absolute; top: -4px; right: -4px; min-width: 16px; height: 16px; border-radius: 99px; background: var(--ink); color: #1F1D24; font-size: 10px; display: none; place-items: center; }
+  #gallery { position: fixed; inset: 0; }
+  #gl { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+  #gl.drag { cursor: grabbing; }
+  #veil { position: absolute; inset: 0; background: var(--wall); transition: opacity .9s ease-out; pointer-events: none; }
+  .gui { position: fixed; inset: 0; z-index: 20; pointer-events: none; }
+  .gui button, .gui a { pointer-events: auto; }
+  .arrows { position: absolute; left: calc(27 * var(--u)); top: calc(262 * var(--u)); display: flex; flex-direction: column; gap: calc(10 * var(--u)); }
+  .arrows button { width: max(44px, calc(50 * var(--u))); height: max(44px, calc(50 * var(--u))); border: 1.5px solid var(--ink); border-radius: 50%; }
+  .arrows button:hover { background: var(--ink); color: var(--wall); }
+  .hint { position: absolute; right: calc(27 * var(--u)); bottom: calc(229 * var(--u)); text-align: right; font-size: max(11px, calc(10 * var(--u))); letter-spacing: .12em; line-height: 1.65; text-transform: uppercase; }
+  .toggle { position: absolute; right: calc(29 * var(--u)); bottom: calc(174 * var(--u)); display: flex; border: 1px solid var(--ink-35); border-radius: 99px; padding: 2px; gap: 2px; }
+  .toggle button { height: max(24px, calc(22 * var(--u))); padding: 0 14px; border-radius: 99px; font-size: max(11px, calc(9.5 * var(--u))); letter-spacing: .12em; }
+  .toggle button.on { background: var(--ink); color: #1F1D24; }
+  .caption { position: absolute; left: calc(25 * var(--u)); bottom: calc(30 * var(--u)); }
+  .kicker { font-size: max(11px, calc(11.5 * var(--u))); letter-spacing: .14em; margin: 0 0 calc(10 * var(--u)) 3px; }
+  h1 { font-family: "Arial Narrow", sans-serif; font-weight: 700; font-size: calc(170 * var(--u)); line-height: .82; transform: scaleX(.855); transform-origin: left bottom; white-space: nowrap; }
+  .enter { display: inline-block; margin-top: 8px; font-size: max(11px, calc(11 * var(--u))); letter-spacing: .12em; border-bottom: 1px solid var(--ink); padding-bottom: 2px; min-height: 24px; }
+  #pill { position: fixed; z-index: 25; background: var(--ink); color: #1F1D24; font-size: max(11px, calc(10 * var(--u))); letter-spacing: .14em; padding: 7px 13px; border-radius: 99px; opacity: 0; pointer-events: none; transform: translate(-50%, -50%); }
+  #page, #list { position: fixed; inset: 0; background: var(--page); z-index: 15; display: none; overflow: auto; }
+  #page.open, #list.open { display: block; }
+  .pagegrid { display: grid; grid-template-columns: 712fr 638fr; padding-top: calc(96 * var(--w)); }
+  .left { position: sticky; top: calc(96 * var(--w)); padding-left: calc(184 * var(--w)); }
+  #shot { width: calc(360 * var(--w)); aspect-ratio: 3 / 4.08; background: #111 center / cover no-repeat; box-shadow: 0 0 0 calc(10 * var(--w)) var(--mat), 0 2px 16px rgba(0,0,0,.25); }
+  .meta { width: calc(360 * var(--w)); margin-top: calc(34 * var(--w)); display: flex; justify-content: space-between; font-size: max(11px, calc(11 * var(--w))); }
+  .rightcol { padding-right: calc(48 * var(--w)); }
+  .rightcol h2 { font-family: "Arial Narrow", sans-serif; font-size: calc(46 * var(--w)); line-height: 1; text-transform: uppercase; }
+  .artist { font-style: italic; font-size: calc(19 * var(--w)); margin-top: 6px; }
+  .desc { color: var(--ink-60); font-size: max(11px, calc(14.5 * var(--w))); line-height: 1.55; max-width: calc(560 * var(--w)); margin: 12px 0; }
+  .group { margin-top: calc(21 * var(--w)); }
+  .group label { display: block; font-size: max(11px, calc(10 * var(--w))); letter-spacing: .1em; margin-bottom: 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: calc(13 * var(--w)); }
+  .chips button { min-height: max(28px, calc(32 * var(--w))); padding: 0 14px; border: 1px solid var(--ink-35); font-size: max(11px, calc(10.5 * var(--w))); }
+  .chips button.on { background: var(--chip); color: #1F1D24; border-color: var(--chip); }
+  .frames button { width: calc(121 * var(--w)); height: calc(126 * var(--w)); }
+  .buy { display: flex; gap: calc(26 * var(--w)); margin-top: calc(42 * var(--w)); align-items: center; }
+  .qty { width: max(100px, calc(100 * var(--w))); height: max(44px, calc(50 * var(--w))); border: 1px solid var(--ink-35); display: flex; align-items: center; justify-content: space-around; }
+  .add { flex: 1; height: max(44px, calc(50 * var(--w))); background: var(--ink); color: #1F1D24; font-family: "Arial Narrow", sans-serif; letter-spacing: .12em; }
+  .acc button.row { width: 100%; min-height: max(32px, calc(40 * var(--w))); border-top: 1px solid var(--ink-35); display: flex; justify-content: space-between; align-items: center; text-align: left; }
+  .acc .body { display: none; color: var(--ink-60); padding: 0 0 12px; font-size: max(11px, calc(14 * var(--w))); }
+  .acc .body.open { display: block; }
+  .band { margin-top: calc(70 * var(--w)); background: var(--band); padding: calc(36 * var(--w)) 0 calc(80 * var(--w)) calc(48 * var(--w)); }
+  .band h3 { font-family: "Arial Narrow", sans-serif; font-size: calc(38 * var(--w)); margin-bottom: 20px; }
+  .cards { display: flex; gap: calc(24 * var(--w)); overflow-x: auto; }
+  .pcard { width: max(150px, calc(168 * var(--w))); flex: none; text-align: left; }
+  .pcard i { display: block; aspect-ratio: 3/4; background: center / cover; box-shadow: 0 0 0 7px var(--mat); margin-bottom: 12px; }
+  #list { padding: calc(110 * var(--w)) calc(48 * var(--w)) calc(80 * var(--w)); }
+  #list h2 { font-family: "Arial Narrow", sans-serif; font-size: max(28px, calc(38 * var(--w))); margin-bottom: 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 28px 46px; }
+  .drawer { position: fixed; top: 0; right: 0; height: 100%; width: min(88vw, calc(387 * var(--w))); background: #34303D; z-index: 40; padding: 28px; transform: translateX(101%); transition: transform .45s cubic-bezier(.1,.85,.2,1); display: flex; flex-direction: column; }
+  .drawer.open { transform: none; }
+  .drawer h2 { font-family: "Arial Narrow", sans-serif; font-size: 26px; display: flex; justify-content: space-between; }
+  #items { flex: 1; overflow: auto; margin-top: 18px; }
+  .line { display: grid; grid-template-columns: 66px 1fr auto; gap: 10px; margin-bottom: 14px; align-items: start; }
+  .line i { display: block; width: 66px; aspect-ratio: 3/4; background: center / cover; }
+  .empty { text-align: center; margin-top: 120px; letter-spacing: .08em; }
+  .foot { border-top: 1px solid var(--ink-35); padding-top: 14px; display: flex; justify-content: space-between; }
+  .check { margin-top: 12px; height: 50px; background: var(--ink); color: #1F1D24; font-family: "Arial Narrow", sans-serif; letter-spacing: .12em; }
+  @media (max-width: 819px), (orientation: portrait) and (max-width: 1100px), (orientation: landscape) and (max-height: 500px) {
+    :root { --u: 1px; --w: 1px; }
+    .nav a.link, .search, .cur { display: none; }
+    header.nav { height: 52px; padding: 0 16px; }
+    .hint { top: 62px; left: 16px; right: 16px; bottom: auto; text-align: left; }
+    .caption { left: 14px; bottom: 100px; right: 14px; }
+    h1 { font-size: min(23.5vw, 19vh); white-space: normal; transform: none; }
+    .arrows { left: 16px; top: auto; bottom: 24px; flex-direction: row; }
+    .toggle { right: 16px; bottom: 30px; }
+    .pagegrid { grid-template-columns: 1fr; padding: 64px 20px 0; }
+    .left { position: static; padding: 0; }
+    #shot, .meta { width: 100%; max-width: 420px; }
+    .rightcol { padding: 20px 0 0; }
+    .frames button { width: min(calc((100vw - 60px) / 3), 190px); height: 118px; }
+  }
+</style>
+</head>
+<body>
+<header class="nav" id="nav">
+  <button class="logo" id="logo" type="button">Lanterns</button>
+  <a class="link" href="#gallery" id="toIndex">Index</a>
+  <a class="link" href="#list" id="toShop">Shop</a>
+  <a class="link" href="#page">Info</a>
+  <a class="link" href="#list">Auctions</a>
+  <a class="link" href="#page">Help</a>
+  <div class="right">
+    <div class="search mono">Search… <span style="margin-left:auto">⌕ ⌘K</span></div>
+    <button class="icon cur" type="button" aria-label="USD">$</button>
+    <button class="icon" id="bagBtn" type="button" aria-label="Bag">▢<span id="badge">0</span></button>
+  </div>
+</header>
+<main id="gallery"><canvas id="gl" aria-label="Haunted hall gallery"></canvas><div id="veil"></div></main>
+<div class="gui" id="gui">
+  <div class="arrows"><button id="prev" type="button" aria-label="Previous">←</button><button id="next" type="button" aria-label="Next">→</button></div>
+  <div class="hint mono" id="hint">Scroll or drag to walk round<br />Click a painting to look closer</div>
+  <div class="toggle mono"><button class="on" id="gBtn" type="button">GALLERY</button><button id="lBtn" type="button">LIST</button></div>
+  <div class="caption">
+    <div class="kicker mono">YOU ARE WALKING PAST</div>
+    <h1>HAUNTED HALL</h1>
+    <button class="enter mono" id="enter" type="button">ENTER THE COLLECTION →</button>
+  </div>
+</div>
+<div id="pill" class="mono">OPEN THE PRINT</div>
+<section id="page">
+  <div class="pagegrid">
+    <div class="left"><div id="shot"></div><div class="meta mono"><span>1/1</span><button id="inRoom" type="button">View in room</button><span>♡</span></div></div>
+    <div class="rightcol">
+      <h2 id="ptitle"></h2>
+      <div class="artist" id="partist"></div>
+      <p class="desc" id="pdesc"></p>
+      <div class="mono" id="pprice"></div>
+      <p class="mono" style="color:var(--ink-60);font-size:11px;margin-top:8px">Prices include VAT. Shipping calculated at checkout.</p>
+      <div class="group"><label class="mono">Paper <span id="paperNow">Art Paper</span></label><div class="chips" data-g="paper"><button class="on" type="button">Art Paper</button><button type="button">Fine Art Paper</button><button type="button">Recycled Paper</button></div></div>
+      <div class="group"><label class="mono">Size <span id="sizeNow">A3</span></label><div class="chips" data-g="size"><button class="on" type="button">11.7 × 16.5" (A3)</button><button type="button">16.5 × 23.4" (A2)</button><button type="button">23.4 × 33.1" (A1)</button><button type="button">33.1 × 46.8" (A0)</button></div></div>
+      <div class="group"><label class="mono">Signature <span id="sigNow">Unsigned</span></label><div class="chips" data-g="sig"><button class="on" type="button">Unsigned</button><button type="button">Signed and Numbered</button></div></div>
+      <div class="group"><label class="mono">Frame <span id="frameNow">Unframed</span></label><div class="chips frames" data-g="frame"><button class="on" type="button">Unframed</button><button type="button">Classic Frame</button><button type="button">Framed Canvas</button></div></div>
+      <div class="buy"><div class="qty mono"><button id="qm" type="button">−</button><span id="qv">1</span><button id="qp" type="button">+</button></div><button class="add" id="add" type="button">ADD TO BAG</button></div>
+      <div class="acc" style="margin-top:28px">
+        <button class="row" type="button">Paper &amp; Sizes <span>+</span></button><div class="body">Art Paper is a smooth 200 gsm matte stock. Fine Art Paper is a 310 gsm cotton rag with a soft texture. Recycled Paper is 100% post-consumer fibre.</div>
+        <button class="row" type="button">Delivery Info <span>+</span></button><div class="body">Prints are made to order and ship rolled in a tube within 3–5 working days. Framed pieces ship flat within 7–10 working days.</div>
+        <button class="row" type="button">Returns Policy <span>+</span></button><div class="body">Unframed prints can be returned within 30 days in their original tube. Signed editions are final sale.</div>
+      </div>
+    </div>
+  </div>
+  <div class="band"><h3>GET THE COLLECTION</h3><div class="cards" id="band"></div></div>
+</section>
+<section id="list"><h2>HAUNTED HALL — ALL PRINTS</h2><div class="grid" id="grid"></div></section>
+<aside class="drawer" id="drawer">
+  <h2>YOUR BAG <button id="closeBag" type="button" aria-label="Close bag">×</button></h2>
+  <div id="items"><div class="empty mono">YOUR BAG IS EMPTY</div></div>
+  <div><div class="foot mono"><span>Subtotal</span><span id="sub">$ 0.00</span></div><button class="check" type="button">CHECKOUT →</button></div>
+</aside>
 <script>
-let cnt=0;
-document.querySelectorAll('.add-bag').forEach(b=>b.addEventListener('click',()=>{cnt++;document.getElementById('bagCnt').textContent=cnt;b.textContent='Added ✓';setTimeout(()=>b.textContent='+ Add',900);}));
-document.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-f]').forEach(x=>x.classList.remove('active'));b.classList.add('active');const f=b.dataset.f;document.querySelectorAll('.prod').forEach(p=>p.style.display=(f==='all'||p.dataset.col===f)?'':'none');}));
-</script></body></html>
+(function () {
+  var prints = [
+    ["Lantern Ghost", "Edmund Greyle", 2024, 60, "A little sheet ghost in a lace collar carrying a lantern, painted in soft candlelit Victorian tones. Printed on archival paper with a soft matte finish."],
+    ["Lady in Lilac", "Agatha Thorne", 2024, 65, "A gentle ghost lady in a high-necked Victorian gown, painted in soft candlelit Victorian tones. Printed on archival paper with a soft matte finish."],
+    ["The Swing", "Percy Wick", 2023, 55, "A sheet ghost on a garden swing among the roses, painted in soft candlelit Victorian tones. Printed on archival paper with a soft matte finish."],
+    ["Mirror Guest", "Hester Vane", 2024, 60, "A shy ghost peeking out of a gilded oval mirror, painted in soft candlelit Victorian tones. Printed on archival paper with a soft matte finish."],
+    ["Night Tea", "Ottoline Marsh", 2023, 55, "A ghost taking tea by candlelight, painted in soft candlelit Victorian tones. Printed on archival paper with a soft matte finish."],
+    ["The Stairs", "Silas Gloam", 2024, 60, "Lantern-lit stairs with a tiny ghost at the top, painted in soft candlelit Victorian tones. Printed on archival paper with a soft matte finish."],
+    ["Moon Visitor", "Beatrix Hollow", 2022, 55, "A ghost visitor resting by a moonlit window, painted in soft candlelit Victorian tones. Printed on archival paper with a soft matte finish."],
+    ["Candle Hour", "Ambrose Pell", 2024, 60, "A candle-lit hallway and a small ghost holding a candle, painted in soft candlelit Victorian tones. Printed on archival paper with a soft matte finish."],
+    ["Last Waltz", "Clementine Ash", 2023, 65, "Two ghosts waltzing beneath a chandelier, painted in soft candlelit Victorian tones. Printed on archival paper with a soft matte finish."]
+  ];
+  var STEP = Math.PI * 2 / 36;
+  var D = 0.14;
+  var crops = [], sheetUrl = "";
+  var canvas = document.getElementById("gl");
+  var gl = canvas.getContext("webgl", { antialias: true });
+  var current = 0, qty = 1, bag = [], focus = null, mode = "gallery";
+  var th = D, target = D, yaw = -0.30, r = 15.6, y = 1.92, pitch = -0.12;
+  var goal = null, glideT = 0, glideFrom = null;
+
+  function cropSheet(img) {
+    var c = document.createElement("canvas");
+    c.width = img.width; c.height = img.height;
+    var ctx = c.getContext("2d"); ctx.drawImage(img, 0, 0);
+    var data = ctx.getImageData(0, 0, c.width, c.height).data;
+    function bright(x, y) {
+      var i = (y * c.width + x) * 4;
+      return data[i] + data[i + 1] + data[i + 2] > 640;
+    }
+    var cols = [], rows = [];
+    var x, yy, run = 0, start = 0;
+    for (x = 0; x < c.width; x++) {
+      var white = 0;
+      for (yy = 0; yy < c.height; yy += 3) if (bright(x, yy)) white++;
+      if (white > c.height / 3 / 2) { if (!run) start = x; run++; }
+      else if (run > 2) { cols.push([start, x]); run = 0; }
+    }
+    run = 0;
+    for (yy = 0; yy < c.height; yy++) {
+      var w2 = 0;
+      for (x = 0; x < c.width; x += 3) if (bright(x, yy)) w2++;
+      if (w2 > c.width / 3 / 2) { if (!run) start = yy; run++; }
+      else if (run > 2) { rows.push([start, yy]); run = 0; }
+    }
+    var xs = [0], ys = [0];
+    cols.forEach(function (g) { xs.push(Math.round((g[0] + g[1]) / 2)); });
+    ys.push.apply(ys, rows.map(function (g) { return Math.round((g[0] + g[1]) / 2); }));
+    xs.push(c.width); ys.push(c.height);
+    if (xs.length !== 4) xs = [0, Math.round(c.width / 3), Math.round(c.width * 2 / 3), c.width];
+    if (ys.length !== 4) ys = [0, Math.round(c.height / 3), Math.round(c.height * 2 / 3), c.height];
+    for (var i = 0; i < 9; i++) {
+      var col = i % 3, row = Math.floor(i / 3);
+      var sx = xs[col] + 8, sy = ys[row] + 8;
+      var sw = xs[col + 1] - xs[col] - 16, sh = ys[row + 1] - ys[row] - 16;
+      var out = document.createElement("canvas");
+      out.width = sw; out.height = sh;
+      out.getContext("2d").drawImage(c, sx, sy, sw, sh, 0, 0, sw, sh);
+      crops.push(out.toDataURL("image/jpeg", 0.86));
+    }
+    sheetUrl = crops[0];
+  }
+
+  function shader(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; }
+  var prog = gl.createProgram();
+  gl.attachShader(prog, shader(gl.VERTEX_SHADER, "attribute vec3 p;attribute vec2 uv;uniform mat4 mvp;varying vec2 v;void main(){v=uv;gl_Position=mvp*vec4(p,1.0);}"));
+  gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, "precision mediump float;varying vec2 v;uniform sampler2D tex;uniform vec4 tint;uniform float fog;void main(){vec4 c=texture2D(tex,v)*tint;float f=clamp(1.2-(gl_FragCoord.z-0.94)*3.0,0.7,1.2);gl_FragColor=vec4(c.rgb*f,c.a);}"));
+  gl.linkProgram(prog); gl.useProgram(prog);
+  var locP = gl.getAttribLocation(prog, "p"), locUV = gl.getAttribLocation(prog, "uv");
+  var locM = gl.getUniformLocation(prog, "mvp"), locTint = gl.getUniformLocation(prog, "tint"), locFog = gl.getUniformLocation(prog, "fog");
+  gl.enableVertexAttribArray(locP); gl.enableVertexAttribArray(locUV);
+  gl.enable(gl.DEPTH_TEST);
+  gl.depthFunc(gl.LEQUAL);
+  gl.enable(gl.BLEND);
+  gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+  gl.disable(gl.CULL_FACE);
+
+  function tex(image) {
+    var t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+    return t;
+  }
+  function solid(hex) {
+    var c = document.createElement("canvas"); c.width = c.height = 4;
+    var x = c.getContext("2d"); x.fillStyle = hex; x.fillRect(0, 0, 4, 4);
+    return tex(c);
+  }
+  function gradWall(stops) {
+    var c = document.createElement("canvas"); c.width = 4; c.height = 256;
+    var x = c.getContext("2d"); var g = x.createLinearGradient(0, 0, 0, 256);
+    stops.forEach(function (s) { g.addColorStop(s[0], s[1]); });
+    x.fillStyle = g; x.fillRect(0, 0, 4, 256); return tex(c);
+  }
+  function glowTex() {
+    var c = document.createElement("canvas"); c.width = 128; c.height = 256;
+    var x = c.getContext("2d");
+    var g = x.createRadialGradient(64, 40, 4, 64, 70, 90);
+    g.addColorStop(0, "rgba(255,196,120,.95)"); g.addColorStop(.32, "rgba(255,196,120,.55)"); g.addColorStop(.7, "rgba(255,196,120,.12)"); g.addColorStop(1, "rgba(255,196,120,0)");
+    x.fillStyle = g; x.fillRect(0, 0, 128, 256);
+    return tex(c);
+  }
+  function labelTex(i) {
+    var c = document.createElement("canvas"); c.width = 640; c.height = 260;
+    var x = c.getContext("2d");
+    x.fillStyle = "#F2ECE2"; x.font = "500 52px Georgia"; x.fillText(prints[i][1], 24, 78);
+    x.font = "italic 48px Georgia"; x.fillText(prints[i][0], 24, 146);
+    x.globalAlpha = .7; x.font = "28px Consolas"; x.fillText(prints[i][2] + "  ·  PRINT", 24, 210);
+    return tex(c);
+  }
+
+  function mesh(positions, uvs, indices) {
+    var vb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(positions), gl.STATIC_DRAW);
+    var ub = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, ub); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(uvs), gl.STATIC_DRAW);
+    var ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(indices), gl.STATIC_DRAW);
+    return { vb: vb, ub: ub, ib: ib, n: indices.length };
+  }
+  function cylinder(radius, height, seg, y0) {
+    var p = [], uv = [], idx = [];
+    for (var i = 0; i <= seg; i++) {
+      var a = i / seg * Math.PI * 2;
+      var x = Math.cos(a) * radius, z = Math.sin(a) * radius;
+      p.push(x, y0, z, x, y0 + height, z);
+      uv.push(i / seg, 0, i / seg, 1);
+    }
+    for (var s = 0; s < seg; s++) {
+      var b = s * 2; idx.push(b, b + 1, b + 2, b + 1, b + 3, b + 2);
+    }
+    return mesh(p, uv, idx);
+  }
+  function disc(radius, y, seg) {
+    var p = [0, y, 0], uv = [.5, .5], idx = [];
+    for (var i = 0; i <= seg; i++) {
+      var a = i / seg * Math.PI * 2;
+      p.push(Math.cos(a) * radius, y, Math.sin(a) * radius);
+      uv.push(.5 + Math.cos(a) * .5, .5 + Math.sin(a) * .5);
+      if (i) idx.push(0, i, i + 1);
+    }
+    return mesh(p, uv, idx);
+  }
+  function quadMesh() {
+    return mesh([-0.5, -0.5, 0, 0.5, -0.5, 0, -0.5, 0.5, 0, 0.5, 0.5, 0], [0, 1, 1, 1, 0, 0, 1, 0], [0, 1, 2, 1, 3, 2]);
+  }
+  var q = quadMesh();
+  var outer, inner, floor, ceil;
+  var printTex = [], label = [], wallTex, innerTex, floorTex, ceilTex, glow, frameTex;
+
+  function mul(a, b) {
+    var o = new Float32Array(16);
+    for (var c = 0; c < 4; c++) for (var r = 0; r < 4; r++) o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3];
+    return o;
+  }
+  function persp(fovy, aspect, near, far) {
+    var f = 1 / Math.tan(fovy / 2), nf = 1 / (near - far);
+    return new Float32Array([f / aspect, 0, 0, 0, 0, f, 0, 0, 0, 0, (far + near) * nf, -1, 0, 0, 2 * far * near * nf, 0]);
+  }
+  function look(eye, at) {
+    var zx = eye[0] - at[0], zy = eye[1] - at[1], zz = eye[2] - at[2];
+    var zl = Math.hypot(zx, zy, zz); zx /= zl; zy /= zl; zz /= zl;
+    var xx = zz, xy = 0, xz = -zx; var xl = Math.hypot(xx, xy, xz) || 1; xx /= xl; xy /= xl; xz /= xl;
+    var yx = zy * xz - zz * xy, yy = zz * xx - zx * xz, yz = zx * xy - zy * xx;
+    return new Float32Array([xx, yx, zx, 0, xy, yy, zy, 0, xz, yz, zz, 0, -(xx * eye[0] + xy * eye[1] + xz * eye[2]), -(yx * eye[0] + yy * eye[1] + yz * eye[2]), -(zx * eye[0] + zy * eye[1] + zz * eye[2]), 1]);
+  }
+  function model(tx, ty, tz, yawA, sx, sy, sz) {
+    var c = Math.cos(yawA), s = Math.sin(yawA);
+    return new Float32Array([c * sx, 0, -s * sx, 0, 0, sy, 0, 0, s * sz, 0, c * sz, 0, tx, ty, tz, 1]);
+  }
+
+  var frames = [];
+  function buildPrints() {
+    frames = [];
+    var i, a;
+    for (i = 0; i < 36; i++) {
+      a = i * STEP;
+      frames.push({ i: i % 9, outer: true, a: a, r: 17.92 });
+    }
+    for (i = 0; i < 24; i++) {
+      a = (i + 0.5) * Math.PI * 2 / 24;
+      frames.push({ i: (i + 4) % 9, outer: false, a: a, r: 12.28 });
+    }
+  }
+
+  function resize() {
+    var dpr = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = Math.round(innerWidth * dpr); canvas.height = Math.round(innerHeight * dpr);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+  }
+  addEventListener("resize", resize);
+
+  function camera() {
+    var small = innerWidth < innerHeight;
+    var eye = [r * Math.cos(th), y, r * Math.sin(th)];
+    var tx = Math.sin(th), tz = -Math.cos(th);
+    var nx = Math.cos(th), nz = Math.sin(th);
+    var dir = [Math.cos(yaw) * tx + Math.sin(yaw) * nx, pitch, Math.cos(yaw) * tz + Math.sin(yaw) * nz];
+    var at = [eye[0] + dir[0], eye[1] + dir[1], eye[2] + dir[2]];
+    var fov = (small ? 70 : 56) * Math.PI / 180;
+    return { eye: eye, mvpBase: mul(persp(fov, canvas.width / canvas.height, 0.05, 80), look(eye, at)) };
+  }
+
+  function drawMesh(m, texture, mvp, tint) {
+    gl.bindBuffer(gl.ARRAY_BUFFER, m.vb); gl.vertexAttribPointer(locP, 3, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, m.ub); gl.vertexAttribPointer(locUV, 2, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.ib);
+    gl.uniformMatrix4fv(locM, false, mvp);
+    gl.uniform4fv(locTint, tint || [1, 1, 1, 1]);
+    gl.uniform1f(locFog, 0.92);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, texture);
+    gl.drawElements(gl.TRIANGLES, m.n, gl.UNSIGNED_SHORT, 0);
+  }
+  function drawQuad(texture, tx, ty, tz, yawA, sx, sy, tint) {
+    var cam = camera();
+    drawMesh(q, texture, mul(cam.mvpBase, model(tx, ty, tz, yawA, sx, sy, 1)), tint);
+  }
+
+  var last = performance.now();
+  function frame(now) {
+    var dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (goal) {
+      glideT = Math.min(1, glideT + dt / 0.95);
+      var t = glideT;
+      th = glideFrom.th + (goal.th - glideFrom.th) * (1 - Math.pow(1 - t, 4));
+      yaw = glideFrom.yaw + (goal.yaw - glideFrom.yaw) * (1 - Math.pow(1 - t, 2));
+      r = glideFrom.r + (goal.r - glideFrom.r) * (1 - Math.pow(1 - t, 3));
+      y = glideFrom.y + (goal.y - glideFrom.y) * (1 - Math.pow(1 - t, 3));
+      pitch = glideFrom.pitch + (goal.pitch - glideFrom.pitch) * (1 - Math.pow(1 - t, 3));
+      if (t >= 1) { goal = null; target = th; }
+    } else if (!focus) {
+      th += (target - th) * (1 - Math.exp(-dt / 0.36));
+      r += (15.6 - r) * 0.08; yaw += (-0.30 - yaw) * 0.08; y += (1.92 - y) * 0.08; pitch += (-0.12 - pitch) * 0.08;
+    }
+    if (!printTex.length) { requestAnimationFrame(frame); return; }
+    gl.clearColor(0.149, 0.137, 0.173, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    var cam = camera();
+    gl.disable(gl.CULL_FACE);
+    drawMesh(outer, wallTex, cam.mvpBase, [1, 1, 1, 1]);
+    drawMesh(inner, innerTex, cam.mvpBase, [1, 1, 1, 1]);
+    drawMesh(floor, floorTex, cam.mvpBase, [1, 1, 1, 1]);
+    drawMesh(ceil, ceilTex, cam.mvpBase, [1, 1, 1, 1]);
+    frames.forEach(function (f) {
+      var x = Math.cos(f.a) * f.r, z = Math.sin(f.a) * f.r;
+      var face = f.outer ? -f.a - Math.PI / 2 : Math.PI / 2 - f.a;
+      var frameIn = f.outer ? -0.05 : 0.05;
+      var printIn = f.outer ? -0.14 : 0.14;
+      var px = Math.cos(f.a) * (f.r + printIn), pz = Math.sin(f.a) * (f.r + printIn);
+      var fx = Math.cos(f.a) * (f.r + frameIn), fz = Math.sin(f.a) * (f.r + frameIn);
+      gl.depthMask(false);
+      drawQuad(glow, px, 2.35, pz, face, 2.4, 3.1, [1, 1, 1, 1]);
+      gl.depthMask(true);
+      drawQuad(frameTex, fx, 1.95, fz, face, 1.46, 1.95, [1, 1, 1, 1]);
+      drawQuad(printTex[f.i], px, 1.95, pz, face, 1.36, 1.83, [1, 1, 1, 1]);
+      drawQuad(label[f.i], px, 0.62, pz, face, 1.15, 0.48, [1, 1, 1, 1]);
+    });
+    requestAnimationFrame(frame);
+  }
+
+  function walkPose() {
+    var small = innerWidth < 820;
+    return { th: target, r: small ? 15.4 : 15.6, yaw: small ? -0.42 : -0.30, y: small ? 1.90 : 1.92, pitch: small ? -0.10 : -0.12 };
+  }
+  function focusPose(f) {
+    var small = innerWidth < 820;
+    var dist = small ? 5.2 : 4.26;
+    return { th: f.a, r: f.outer ? 18 - dist : 12.2 + dist, yaw: f.outer ? Math.PI / 2 : -Math.PI / 2, y: small ? 0.9 : 1.43, pitch: 0 };
+  }
+  function nearestCopy(angle, outer) {
+    var best = null, bd = 99;
+    frames.forEach(function (f) {
+      if (f.outer !== outer) return;
+      var d = Math.atan2(Math.sin(f.a - angle), Math.cos(f.a - angle));
+      if (Math.abs(d) < bd) { bd = Math.abs(d); best = f; }
+    });
+    return best;
+  }
+  function glideTo(pose) {
+    glideFrom = { th: th, r: r, yaw: yaw, y: y, pitch: pitch };
+    var d = Math.atan2(Math.sin(pose.th - th), Math.cos(pose.th - th));
+    goal = { th: th + d, r: pose.r, yaw: pose.yaw, y: pose.y, pitch: pose.pitch };
+    glideT = 0;
+  }
+  function pick(cx, cy) {
+    var cam = camera();
+    var best = null, bd = 1e9;
+    frames.forEach(function (f) {
+      var inward = f.outer ? -0.08 : 0.08;
+      var px = Math.cos(f.a) * (f.r + inward), pz = Math.sin(f.a) * (f.r + inward);
+      var v = [px, 1.95, pz, 1];
+      var m = cam.mvpBase;
+      var x = m[0] * v[0] + m[4] * v[1] + m[8] * v[2] + m[12];
+      var yy = m[1] * v[0] + m[5] * v[1] + m[9] * v[2] + m[13];
+      var z = m[3] * v[0] + m[7] * v[1] + m[11] * v[2] + m[15];
+      if (z <= 0.05) return;
+      var sx = (x / z * 0.5 + 0.5) * innerWidth, sy = (-yy / z * 0.5 + 0.5) * innerHeight;
+      var dist = Math.hypot(cx - sx, cy - sy);
+      var eyeDist = Math.hypot(px - cam.eye[0], pz - cam.eye[2]);
+      if (eyeDist < 9 && dist < 90 && dist < bd) { bd = dist; best = f; }
+    });
+    return best;
+  }
+
+  var down = null, dragged = false;
+  canvas.addEventListener("pointerdown", function (e) { down = { x: e.clientX, y: e.clientY, th: target }; dragged = false; canvas.classList.add("drag"); canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener("pointermove", function (e) {
+    document.getElementById("pill").style.left = e.clientX + "px";
+    document.getElementById("pill").style.top = e.clientY + "px";
+    var hit = focus && pick(e.clientX, e.clientY);
+    document.getElementById("pill").style.opacity = hit && hit.i === focus.i ? "1" : "0";
+    if (!down) return;
+    var dx = e.clientX - down.x, dy = e.clientY - down.y;
+    if (Math.hypot(dx, dy) > 6) dragged = true;
+    if (!dragged) return;
+    if (focus) { stepBack(); return; }
+    var axis = Math.abs(dx) > Math.abs(dy) ? dx : dy;
+    var k = innerWidth < 820 ? 0.0042 : 0.0022;
+    target = down.th + axis * k;
+  });
+  canvas.addEventListener("pointerup", function (e) {
+    canvas.classList.remove("drag");
+    if (!down) return;
+    if (!dragged) {
+      var hit = pick(e.clientX, e.clientY);
+      if (focus && hit && hit.i === focus.i && Math.abs(hit.a - focus.a) < 0.01) openPrint(focus.i);
+      else if (hit) { focus = hit; current = hit.i; glideTo(focusPose(hit)); document.getElementById("hint").innerHTML = "Click the painting to open it<br />Esc or click away to step back"; }
+      else if (focus) stepBack();
+    }
+    down = null;
+  });
+  addEventListener("wheel", function (e) {
+    if (mode !== "gallery") return;
+    e.preventDefault();
+    if (focus) { stepBack(); return; }
+    var dy = e.deltaY * (e.deltaMode === 1 ? 33 : 1);
+    target += -dy * 0.0016;
+  }, { passive: false });
+  function stepBack() {
+    if (!focus) return;
+    focus = null;
+    target = th + D;
+    glideTo(walkPose());
+    document.getElementById("hint").innerHTML = "Scroll or drag to walk round<br />Click a painting to look closer";
+    document.getElementById("pill").style.opacity = "0";
+  }
+  function snap(dir) {
+    if (focus) stepBack();
+    target = (Math.round((target - D) / STEP) - dir) * STEP + D;
+  }
+  document.getElementById("next").onclick = function () { snap(1); };
+  document.getElementById("prev").onclick = function () { snap(-1); };
+  addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { if (document.getElementById("drawer").classList.contains("open")) closeBag(); else if (mode !== "gallery") showGallery(); else stepBack(); }
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") snap(1);
+    if (e.key === "ArrowLeft" || e.key === "ArrowUp") snap(-1);
+  });
+
+  function cssCrop(el, i) { el.style.backgroundImage = "url(" + crops[i] + ")"; }
+  function fillCards() {
+    var grid = document.getElementById("grid");
+    grid.innerHTML = "";
+    prints.forEach(function (p, i) {
+      var b = document.createElement("button"); b.className = "pcard"; b.type = "button";
+      b.innerHTML = "<i></i><b>" + p[0] + "</b><div><i style='display:none'></i>" + p[1] + "</div><span class='mono'>$ " + p[3] + ".00</span>";
+      cssCrop(b.querySelector("i"), i);
+      b.onclick = function () { openPrint(i); };
+      grid.appendChild(b);
+    });
+  }
+  function openPrint(i) {
+    current = i; mode = "page"; qty = 1; document.getElementById("qv").textContent = "1";
+    document.getElementById("page").classList.add("open");
+    document.getElementById("list").classList.remove("open");
+    document.getElementById("gui").style.display = "none";
+    document.getElementById("nav").classList.add("solid");
+    document.getElementById("ptitle").textContent = prints[i][0];
+    document.getElementById("partist").textContent = prints[i][1];
+    document.getElementById("pdesc").textContent = prints[i][4];
+    document.getElementById("pprice").textContent = "$ " + prints[i][3] + ".00";
+    cssCrop(document.getElementById("shot"), i);
+    var band = document.getElementById("band"); band.innerHTML = "";
+    for (var k = 0; k < 4; k++) {
+      var n = (i + k) % 9;
+      var b = document.createElement("button"); b.className = "pcard"; b.type = "button";
+      b.innerHTML = "<i></i><div>" + prints[n][0] + "</div><em>" + prints[n][1] + "</em>";
+      cssCrop(b.querySelector("i"), n);
+      b.onclick = (function (idx) { return function () { openPrint(idx); document.getElementById("page").scrollTop = 0; }; })(n);
+      band.appendChild(b);
+    }
+  }
+  function showList() {
+    mode = "list";
+    document.getElementById("list").classList.add("open");
+    document.getElementById("page").classList.remove("open");
+    document.getElementById("gui").style.display = "none";
+    document.getElementById("nav").classList.add("solid");
+    document.getElementById("gBtn").classList.remove("on");
+    document.getElementById("lBtn").classList.add("on");
+  }
+  function showGallery() {
+    mode = "gallery";
+    document.getElementById("list").classList.remove("open");
+    document.getElementById("page").classList.remove("open");
+    document.getElementById("gui").style.display = "";
+    document.getElementById("nav").classList.remove("solid");
+    document.getElementById("gBtn").classList.add("on");
+    document.getElementById("lBtn").classList.remove("on");
+    var f = nearestCopy(th, true);
+    if (f) { focus = null; target = f.a; th = f.a; }
+  }
+  document.getElementById("enter").onclick = showList;
+  document.getElementById("lBtn").onclick = showList;
+  document.getElementById("gBtn").onclick = showGallery;
+  document.getElementById("toShop").onclick = function (e) { e.preventDefault(); showList(); };
+  document.getElementById("toIndex").onclick = function (e) { e.preventDefault(); showGallery(); };
+  document.getElementById("logo").onclick = showGallery;
+  document.getElementById("inRoom").onclick = showGallery;
+  document.querySelectorAll(".chips").forEach(function (g) {
+    g.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      g.querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x === b); });
+      var now = { paper: "paperNow", size: "sizeNow", sig: "sigNow", frame: "frameNow" }[g.dataset.g];
+      document.getElementById(now).textContent = b.textContent.replace(/.*\((A\d)\).*/, "$1");
+    });
+  });
+  document.getElementById("qm").onclick = function () { qty = Math.max(1, qty - 1); document.getElementById("qv").textContent = qty; };
+  document.getElementById("qp").onclick = function () { qty = Math.min(9, qty + 1); document.getElementById("qv").textContent = qty; };
+  document.querySelectorAll(".acc .row").forEach(function (b) {
+    b.onclick = function () { b.nextElementSibling.classList.toggle("open"); };
+  });
+  function renderBag() {
+    var box = document.getElementById("items");
+    var badge = document.getElementById("badge");
+    var n = bag.reduce(function (s, it) { return s + it.q; }, 0);
+    badge.style.display = n ? "grid" : "none"; badge.textContent = n;
+    var total = bag.reduce(function (s, it) { return s + it.q * prints[it.i][3]; }, 0);
+    document.getElementById("sub").textContent = "$ " + total.toFixed(2);
+    if (!bag.length) { box.innerHTML = '<div class="empty mono">YOUR BAG IS EMPTY</div>'; return; }
+    box.innerHTML = bag.map(function (it, idx) {
+      return '<div class="line"><i style="background-image:url(' + crops[it.i] + ')"></i><div><div>' + prints[it.i][0] + '</div><em>' + prints[it.i][1] + '</em><div class="mono">' + it.size + '</div></div><div class="mono">− ' + it.q + ' + <button data-x="' + idx + '" type="button">×</button></div></div>';
+    }).join("");
+  }
+  function closeBag() { document.getElementById("drawer").classList.remove("open"); }
+  document.getElementById("add").onclick = function () {
+    var size = document.getElementById("sizeNow").textContent;
+    var found = bag.filter(function (it) { return it.i === current && it.size === size; })[0];
+    if (found) found.q += qty; else bag.push({ i: current, q: qty, size: size });
+    renderBag();
+    setTimeout(function () { document.getElementById("drawer").classList.add("open"); }, 200);
+  };
+  document.getElementById("bagBtn").onclick = function () { document.getElementById("drawer").classList.add("open"); };
+  document.getElementById("closeBag").onclick = closeBag;
+  document.getElementById("items").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-x]"); if (!b) return;
+    bag.splice(+b.dataset.x, 1); renderBag();
+  });
+
+  var img = new Image();
+  img.onload = function () {
+    cropSheet(img);
+    printTex = crops.map(function (url) {
+      var im = new Image();
+      var t = gl.createTexture();
+      im.onload = function () {
+        gl.bindTexture(gl.TEXTURE_2D, t);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im);
+      };
+      im.src = url;
+      gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([40, 32, 28, 255]));
+      return t;
+    });
+    label = prints.map(function (_, i) { return labelTex(i); });
+    wallTex = gradWall([[0, "#1C1A21"], [0.2, "#2A2730"], [0.86, "#25222B"], [1, "#18161C"]]);
+    innerTex = gradWall([[0, "#1E1C23"], [0.3, "#2E2B35"], [1, "#1A181F"]]);
+    floorTex = solid("#3A342C");
+    ceilTex = solid("#211E26");
+    glow = glowTex();
+    frameTex = solid("#B8893E");
+    outer = cylinder(18, 6.2, 120, 0);
+    inner = cylinder(12.2, 6.2, 96, 0);
+    floor = disc(18, 0, 80);
+    ceil = disc(18, 6.2, 80);
+    buildPrints();
+    fillCards();
+    resize();
+    document.getElementById("veil").style.opacity = "0";
+    requestAnimationFrame(frame);
+  };
+  img.src = "assets/prints.png";
+})();
+</script>
+</body>
+</html>

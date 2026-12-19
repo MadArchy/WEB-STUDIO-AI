@@ -1,48 +1,456 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><link rel="icon" href="data:,"/><title>Helio — Restaurantes &amp; Gastronomía</title><style>
-:root{--bg:#14120B;--surface:#0B0F1A;--accent:#E6C254;--text:#F8FAFC;--muted:#94A3B8;--border:rgba(255,255,255,0.09);}
-*{box-sizing:border-box;margin:0;padding:0;overflow-wrap:anywhere;}
-body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.55;}
-header{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px);background:rgba(5,6,10,0.84);border-bottom:1px solid var(--border);}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px;}
-.nav{display:flex;align-items:center;justify-content:space-between;min-height:66px;gap:12px;}
-.brand{font-family:'Inter Tight', Inter, system-ui, sans-serif;font-weight:800;font-size:18px;letter-spacing:-0.02em;}
-.btn{background:var(--accent);color:#05060A;border:none;padding:9px 16px;border-radius:10px;font-weight:700;font-size:12px;cursor:pointer;text-decoration:none;}
-.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border);padding:8px 14px;border-radius:10px;font-size:12px;cursor:pointer;}
-.btn-ghost.active{background:var(--accent);color:#05060A;border-color:transparent;font-weight:700;}
-.eyebrow{font-family:monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);}
-h1{font-family:'Inter Tight', Inter, system-ui, sans-serif;font-size:clamp(2rem,4.2vw,3.6rem);line-height:1.06;letter-spacing:-0.03em;}
-.lead{color:var(--muted);font-size:15px;margin-top:12px;max-width:640px;}
-footer{border-top:1px solid var(--border);padding:26px 20px;margin-top:48px;text-align:center;font-size:12px;color:var(--muted);}
-.hero-h{padding:60px 0 36px;text-align:center;max-width:780px;margin:0 auto;}
-.tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-bottom:24px;}
-.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
-.mcard{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:22px;}
-.mcard h3{font-family:'Inter Tight', Inter, system-ui, sans-serif;font-size:18px;margin-top:6px;}
-.mcard p{font-size:13px;color:var(--muted);margin-top:8px;}
-.book{margin-top:36px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;}
-@media(max-width:680px){.mgrid{grid-template-columns:1fr;}}
-</style></head><body>
-<header><div class="wrap nav"><span class="brand">Helio</span><a class="btn" href="#reserve">Reserve</a></div></header>
-<main class="wrap">
-  <section class="hero-h"><span class="eyebrow">Restaurantes &amp; Gastronomía · Signature Experience</span><h1 style="margin-top:10px;">Helio</h1><p class="lead" style="margin:14px auto 0;">Free AI website template. A bold hot sauce site with a red bottle and a chili pepper flying across huge yellow &quot;Solar&quot; letters on a dark brown background.</p></section>
-  <div class="tabs"><button type="button" class="btn-ghost active" data-t="all">All Offerings</button><button type="button" class="btn-ghost" data-t="a">Signature</button><button type="button" class="btn-ghost" data-t="b">Curated</button><button type="button" class="btn-ghost" data-t="c">Private</button></div>
-  <section class="mgrid"><article class="mcard" data-tab="a">
-            <span class="eyebrow">01</span><h3>Recreate</h3>
-            <p>(Texto Íntegro Original)</p></article><article class="mcard" data-tab="a">
-            <span class="eyebrow">02</span><h3>Glass shell</h3>
-            <p>Recreate &quot;Helio &amp; Co — Solar Hot Sauce&quot; exactly</p></article><article class="mcard" data-tab="b">
-            <span class="eyebrow">03</span><h3>Sauce</h3>
-            <p>2. Assets (use these exact URLs)</p></article><article class="mcard" data-tab="b">
-            <span class="eyebrow">04</span><h3>Wax cap</h3>
-            <p>Object sheet crops, as normalised rectangles with x and y from the top-left (x, y, w, h):</p></article><article class="mcard" data-tab="c">
-            <span class="eyebrow">05</span><h3>Label</h3>
-            <p>There are two flavour states. Only the hero changes colour; sections 2–4 stay on the dark stage.</p></article><article class="mcard" data-tab="c">
-            <span class="eyebrow">06</span><h3>Shadow</h3>
-            <p>Canvas textures are drawn at devicePixelRatio, capped at 2.</p></article></section>
-  <section id="reserve" class="book"><div><strong style="font-family:'Inter Tight', Inter, system-ui, sans-serif;font-size:18px;">Plan your experience with Helio</strong><p style="font-size:13px;color:var(--muted);">Instant confirmation in preview mode.</p></div><button type="button" class="btn" id="resBtn">Request Reservation</button></section>
-</main>
-<footer>Helio · Hospitality &amp; Experience Archetype</footer>
-<script>
-document.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-t]').forEach(x=>x.classList.remove('active'));b.classList.add('active');const t=b.dataset.t;document.querySelectorAll('.mcard').forEach(c=>c.style.display=(t==='all'||c.dataset.tab===t)?'':'none');}));
-document.getElementById('resBtn').onclick=e=>{e.target.textContent='Request Prepared ✓';};
-</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Helio &amp; Co — Solar Hot Sauce</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #14120b; color: #eeede8; }
+    body { font-family: Georgia, "Times New Roman", serif; }
+    #space { height: 400vh; }
+    canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; }
+    .front { position: fixed; inset: 0; z-index: 2; pointer-events: none; }
+    .front a, .front button { pointer-events: auto; }
+    .anton { font-family: Impact, "Arial Black", sans-serif; font-weight: 400; line-height: 1; letter-spacing: .02em; }
+    #logo { position: absolute; color: #e6c254; transition: color .35s; }
+    .nav { position: absolute; display: flex; gap: 28px; }
+    .nav a { color: #626a8a; text-decoration: none; transition: color .35s; }
+    .pill { position: absolute; border: 0; border-radius: 999px; background: #e6c254; color: #14120b; cursor: pointer; transition: background .35s, color .35s; }
+    #wordHit { position: absolute; background: transparent; border: 0; cursor: pointer; }
+    .solid { position: absolute; color: #e6c254; text-align: right; }
+    #veil { position: fixed; inset: 0; background: #14120b; z-index: 5; transition: opacity .6s; pointer-events: none; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    body.flare #logo { color: #14120b; }
+    body.flare .nav a { color: #3a3420; }
+    body.flare .pill { background: #14120b; color: #e6c254; }
+  </style>
+</head>
+<body>
+  <div id="space"></div>
+  <canvas id="view"></canvas>
+  <div class="front" id="front">
+    <div id="logo" class="anton">HELIO&amp;CO</div>
+    <nav class="nav anton" id="nav">
+      <a href="#">SHOP NOW</a><a href="#">OUR STORY</a><a href="#">FIND US</a><a href="#">BLOG</a>
+    </nav>
+    <button class="pill anton" id="cart" type="button">CART</button>
+    <button class="pill anton order" id="order0" type="button">ORDER NOW</button>
+    <button id="wordHit" type="button" aria-label="Switch flavour"></button>
+    <div class="solid anton" id="slow">SLOW</div>
+    <div class="solid anton" id="burn">BURN</div>
+    <button class="pill anton" id="order1" type="button">ORDER NOW</button>
+    <div class="solid anton" id="all">ALL GOOD</div>
+    <div class="solid anton" id="heat">HEAT</div>
+    <button class="pill anton" id="order3" type="button">ORDER NOW</button>
+    <p class="sr" id="sr">SOLAR. Bright heat. Deep flavour.</p>
+  </div>
+  <div id="veil"></div>
+  <script>
+    const canvas = document.getElementById("view");
+    const ctx = canvas.getContext("2d");
+    const scene = document.createElement("canvas");
+    const sctx = scene.getContext("2d");
+    const flavors = {
+      solar: { word: "SOLAR", bg: "#14120b", wordC: "#e6c254", copy: "#eeede8", badge: "#606485", sauce: "#f06414", label: "#e6c254",
+        lines: ["Bright heat. Deep flavour. Solar is our signature hot sauce,", "crafted for people who like things a little hotter."] },
+      flare: { word: "FLARE", bg: "#e6c254", wordC: "#14120b", copy: "#14120b", badge: "#14120b", sauce: "#ffb020", label: "#14120b",
+        lines: ["Golden heat. Sharp habanero. Flare is our sunniest hot sauce,", "made for people who like their mornings a little louder."] }
+    };
+    let current = "solar", nextName = "flare", switching = false, switchT = 0, scrollSmooth = 0;
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const imgs = {};
+    function load(name, src) {
+      return new Promise((resolve) => {
+        const im = new Image();
+        im.onload = () => {
+          if (name === "objects" || name === "bottle") {
+            const c = document.createElement("canvas");
+            c.width = im.naturalWidth; c.height = im.naturalHeight;
+            const x = c.getContext("2d");
+            x.drawImage(im, 0, 0);
+            const data = x.getImageData(0, 0, c.width, c.height);
+            const px = data.data;
+            for (let i = 0; i < px.length; i += 4) {
+              const lum = px[i] + px[i + 1] + px[i + 2];
+              if (lum < 36) px[i + 3] = 0;
+              else if (lum < 70) px[i + 3] = Math.round(px[i + 3] * (lum - 36) / 34);
+            }
+            x.putImageData(data, 0, 0);
+            const keyed = new Image();
+            keyed.onload = () => { imgs[name] = keyed; resolve(); };
+            keyed.src = c.toDataURL("image/png");
+            return;
+          }
+          imgs[name] = im; resolve();
+        };
+        im.onerror = () => resolve();
+        im.src = src;
+      });
+    }
+    function mobile() { return innerWidth < 820 || innerWidth / innerHeight < 0.9; }
+    function frame() {
+      const mob = mobile();
+      const dw = mob ? 390 : 1440, dh = mob ? 844 : 900;
+      const S = Math.min(innerWidth / dw, innerHeight / dh) * (mob && innerWidth >= 700 ? 1.21 : 1);
+      return { mob, dw, dh, S, ox: (innerWidth - dw * S) / 2, oy: (innerHeight - dh * S) / 2 };
+    }
+    function resize() {
+      const dpr = Math.min(2, devicePixelRatio || 1);
+      canvas.width = Math.round(innerWidth * dpr);
+      canvas.height = Math.round(innerHeight * dpr);
+      scene.width = canvas.width; scene.height = canvas.height;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function star(c, x, y, r, fill) {
+      c.beginPath();
+      for (let i = 0; i < 44; i++) {
+        const a = -Math.PI / 2 + i * Math.PI / 22;
+        const rr = i % 2 ? r * 0.86 : r;
+        const px = x + Math.cos(a) * rr, py = y + Math.sin(a) * rr;
+        i ? c.lineTo(px, py) : c.moveTo(px, py);
+      }
+      c.closePath(); c.fillStyle = fill; c.fill();
+    }
+    function drawObjects(c, F, scroll, section) {
+      if (!imgs.objects) return;
+      const sheet = imgs.objects;
+      const cells = [[.08,.11,.36,.32],[.56,.13,.36,.30],[.14,.60,.24,.24],[.56,.63,.34,.20]];
+      const items = [
+        [0, 0, 880, 220, 205, -2.34, 1],
+        [1, 0, 697, 177, 205, .05, 1.5],
+        [1, 2, 805, 166, 44, 0, 1.5],
+        [1, 2, 888, 244, 50, 1.2, 1.5],
+        [1, 2, 1248, 588, 50, 2, 1.5],
+        [1, 2, 1025, 669, 50, .6, 1.5],
+        [1, 2, 1265, 726, 52, 2.6, 1.5],
+        [1, 1, 1084, 738, 150, .1, 1.5],
+        [2, 0, 812, 732, 160, .1, 1.5],
+        [2, 1, 1360, 664, 120, .5, 1.5],
+        [2, 2, 1208, 727, 44, .3, 1.5],
+        [3, 0, 825, 173, 180, 3.14, 1.5],
+        [3, 0, 404, 762, 290, 3.3, 1.5],
+        [3, 2, 187, 786, 32, 0, 1.5]
+      ];
+      const vh = innerHeight;
+      items.forEach((it) => {
+        if (F.mob && it[0] === 0) return;
+        const [sec, cell, x, y, w, rot, par] = it;
+        const d = scroll - sec * vh;
+        const sy = F.oy + y * F.S + sec * vh - scroll - d * (par - 1);
+        if (sy < -300 || sy > innerHeight + 300) return;
+        const [u, v, cw, ch] = cells[cell];
+        const dw = w * F.S, dh = dw * ch / cw;
+        c.save();
+        c.translate(F.ox + x * F.S, sy);
+        c.rotate(rot + (par > 1 ? d * 0.00045 : 0));
+        c.drawImage(sheet, u * sheet.width, v * sheet.height, cw * sheet.width, ch * sheet.height, -dw / 2, -dh / 2, dw, dh);
+        c.restore();
+      });
+      if (F.mob && imgs.objects) {
+        const d = scroll;
+        const sy = F.oy + 330 * F.S - d;
+        c.save();
+        c.translate(F.ox + 230 * F.S, sy);
+        c.rotate(-2.34);
+        c.drawImage(sheet, .08 * sheet.width, .11 * sheet.height, .36 * sheet.width, .32 * sheet.height, -60 * F.S, -40 * F.S, 120 * F.S, 80 * F.S);
+        c.restore();
+      }
+    }
+    function drawSection(c, F, scroll, which, flavour, wordShift, bend) {
+      const vh = innerHeight;
+      const top = which * vh - scroll;
+      const fl = flavors[flavour];
+      c.save();
+      c.beginPath(); c.rect(0, top, innerWidth, vh); c.clip();
+      if (which === 0) {
+        c.fillStyle = fl.bg; c.fillRect(0, top, innerWidth, vh);
+        c.fillStyle = fl.copy; c.font = (F.mob ? 17 : 23) * F.S + "px Georgia, serif";
+        if (F.mob) {
+          const copy = fl.lines.join(" ");
+          const maxW = 350 * F.S;
+          const words = copy.split(" ");
+          let line = "", y = top + F.oy + 650 * F.S;
+          words.forEach((word, i) => {
+            const next = line ? line + " " + word : word;
+            if (c.measureText(next).width > maxW && line) {
+              c.fillText(line, F.ox + 20 * F.S, y);
+              line = word; y += 22 * F.S;
+            } else line = next;
+            if (i === words.length - 1) c.fillText(line, F.ox + 20 * F.S, y);
+          });
+        } else {
+          c.fillText(fl.lines[0], F.ox + 55 * F.S, top + F.oy + 770 * F.S);
+          c.fillText(fl.lines[1], F.ox + 55 * F.S, top + F.oy + 803 * F.S);
+        }
+        const wordW = (F.mob ? 350 : 1209) * F.S;
+        let wordPx = Math.round(wordW / 2.15);
+        c.font = "900 " + wordPx + "px Impact, sans-serif";
+        while (wordPx > 24 && c.measureText(fl.word).width > wordW) {
+          wordPx -= 2;
+          c.font = "900 " + wordPx + "px Impact, sans-serif";
+        }
+        c.fillStyle = fl.wordC;
+        const wx = F.ox + (F.mob ? 195 : 725) * F.S + wordShift;
+        const wy = top + F.oy + (F.mob ? 470 : 453) * F.S;
+        c.save();
+        c.translate(wx, wy);
+        if (bend) c.transform(1, 0, bend, 1, 0, 0);
+        c.textAlign = "center"; c.textBaseline = "middle";
+        c.fillText(fl.word, 0, 0);
+        c.restore();
+        star(c, F.ox + (F.mob ? 300 : 137) * F.S, top + F.oy + (F.mob ? 300 : 252) * F.S, (F.mob ? 40 : 70) * F.S, fl.badge);
+        c.fillStyle = "#e6c254"; c.font = ((F.mob ? 18 : 28) * F.S) + "px Impact, sans-serif";
+        c.textAlign = "center"; c.textBaseline = "middle";
+        c.fillText("NEW", F.ox + (F.mob ? 300 : 137) * F.S, top + F.oy + (F.mob ? 300 : 258) * F.S);
+      } else {
+        c.fillStyle = "#14120b"; c.fillRect(0, top, innerWidth, vh);
+        c.strokeStyle = "#eeede8"; c.lineWidth = 1.7 * F.S; c.lineJoin = "round";
+        c.font = (F.mob ? (which === 1 ? 66 : 50) : (which === 1 ? 163 : 124)) * F.S + "px Impact, sans-serif";
+        c.textAlign = "left"; c.textBaseline = "middle";
+        const heads = which === 1 ? ["YUP, IT", "BITES", "BACK."] : which === 2 ? ["MADE IN SMALL", "BATCHES, FELT", "FOR HOURS."] : ["NOT YOUR", "AVERAGE", "DRIZZLE."];
+        const ys = F.mob ? (which === 1 ? [190, 270, 350] : [120, 180, 240]) : (which === 1 ? [222, 412, 603] : which === 2 ? [203, 354, 506] : [177, 321, 456]);
+        heads.forEach((line, i) => c.strokeText(line, F.ox + (F.mob ? 20 : 55) * F.S, top + F.oy + ys[i] * F.S));
+        c.fillStyle = "#eeede8"; c.font = (F.mob ? 15 : 23) * F.S + "px Georgia, serif"; c.textBaseline = "alphabetic";
+        const copies = which === 1 ? ["Real chillies. Black pepper. A slow build", "of heat that keeps you coming back."] : which === 2 ? ["Small batches, big flavour. We let time,", "real ingredients and patience do the work."] : null;
+        if (copies) {
+          const by = F.mob ? (which === 1 ? [730, 754] : [300, 324]) : (which === 1 ? [754, 789] : [686, 721]);
+          copies.forEach((line, i) => c.fillText(line, F.ox + (F.mob ? 20 : 55) * F.S, top + F.oy + by[i] * F.S));
+        }
+        if (which === 2 && imgs.tacos) {
+          const x = F.ox + (F.mob ? 20 : 763) * F.S;
+          const w = (F.mob ? 350 : 622) * F.S, h = (F.mob ? 300 : 555) * F.S;
+          const y = top + F.oy + (F.mob ? 610 : 453) * F.S - h / 2;
+          c.save();
+          roundRect(c, x, y, w, h, (F.mob ? 26 : 40) * F.S); c.clip();
+          c.drawImage(imgs.tacos, x, y, w, h);
+          c.restore();
+        }
+        if (which === 3) {
+          const blurbs = [["REAL INGREDIENTS", "No shortcuts. Just pure,", "bold flavour."], ["SMALL BATCHES", "Crafted in small batches", "for maximum taste."], ["LASTING HEAT", "A slow burn that", "sticks around."]];
+          blurbs.forEach((b, i) => {
+            const x = F.ox + (F.mob ? 20 : [55, 477, 825][i]) * F.S;
+            const ty = top + F.oy + (F.mob ? 600 + i * 60 : 587) * F.S;
+            c.fillStyle = "#8790b0"; c.font = "600 " + (13 * F.S) + "px \"Arial Narrow\", sans-serif";
+            c.fillText(b[0], x, ty);
+            c.fillStyle = "#eeede8"; c.font = (16 * F.S) + "px Georgia, serif";
+            c.fillText(b[1], x, ty + (F.mob ? 18 : 31) * F.S);
+            if (!F.mob) c.fillText(b[2], x, ty + 60 * F.S);
+          });
+        }
+      }
+      c.restore();
+    }
+    function roundRect(c, x, y, w, h, r) {
+      c.beginPath();
+      c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath();
+    }
+    function bottlePose(F, sc, slide) {
+      const len = (F.mob ? 330 : 864) * F.S;
+      const cx = F.ox + (F.mob ? 195 : 735) * F.S + slide;
+      const cy = F.oy + (F.mob ? 470 : 450) * F.S;
+      const tilt = -0.087 * (1 - smooth(0, .9, sc));
+      const yaw = 0.7 * smooth(2.25, 3, sc);
+      const shrink = 1 - yaw * 0.24;
+      return { len: len * shrink, cx, cy, tilt, roll: 0.55 + sc * Math.PI, yaw };
+    }
+    function smooth(a, b, x) { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }
+    function drawBottle(F, pose, flavour, hidden) {
+      if (hidden || !imgs.bottle) return;
+      const img = imgs.bottle;
+      const h = pose.len * img.height / img.width;
+      ctx.save();
+      ctx.translate(pose.cx, pose.cy);
+      ctx.rotate(pose.tilt);
+      ctx.scale(Math.max(.55, Math.cos(pose.yaw)), 1);
+      // refract scene through the bottle body
+      const bw = pose.len, bh = h;
+      const sx = Math.max(0, pose.cx - bw / 2), sy = Math.max(0, pose.cy - bh / 2);
+      ctx.drawImage(img, -bw / 2, -bh / 2, bw, bh);
+      ctx.globalCompositeOperation = "source-atop";
+      const dpr = Math.min(2, devicePixelRatio || 1);
+      const tmp = document.createElement("canvas");
+      tmp.width = Math.max(1, Math.round(bw * dpr)); tmp.height = Math.max(1, Math.round(bh * dpr));
+      const t = tmp.getContext("2d");
+      t.drawImage(canvas, sx * dpr, sy * dpr, bw * dpr, bh * dpr, 0, 0, tmp.width, tmp.height);
+      // The canvas currently holds the scene; sampling it here would include previous bottle pixels.
+      // Draw a flipped, tinted window of the scene canvas instead.
+      ctx.globalCompositeOperation = "source-over";
+      ctx.restore();
+      refract(F, pose, flavour);
+    }
+    function refract(F, pose, flavour) {
+      if (!imgs.bottle) return;
+      const img = imgs.bottle;
+      const bw = pose.len, bh = bw * img.height / img.width;
+      const off = document.createElement("canvas");
+      off.width = Math.max(2, Math.round(bw)); off.height = Math.max(2, Math.round(bh));
+      const o = off.getContext("2d");
+      o.translate(off.width / 2, off.height / 2);
+      o.rotate(pose.tilt);
+      o.scale(Math.max(.55, Math.cos(pose.yaw)), 1);
+      o.drawImage(scene, pose.cx - off.width / 2, pose.cy - off.height / 2, off.width, off.height, -off.width / 2, -off.height / 2, off.width, off.height);
+      o.setTransform(1, 0, 0, 1, 0, 0);
+      const src = o.getImageData(0, 0, off.width, off.height);
+      const bottle = document.createElement("canvas");
+      bottle.width = off.width; bottle.height = off.height;
+      const b = bottle.getContext("2d");
+      b.drawImage(img, 0, 0, off.width, off.height);
+      const mask = b.getImageData(0, 0, off.width, off.height);
+      const out = o.createImageData(off.width, off.height);
+      const sauce = flavour === "flare" ? [255, 176, 32] : [240, 100, 20];
+      for (let y = 0; y < off.height; y++) {
+        for (let x = 0; x < off.width; x++) {
+          const i = (y * off.width + x) * 4;
+          const lum = mask.data[i] + mask.data[i + 1] + mask.data[i + 2];
+          if (lum < 28 || mask.data[i + 3] < 20) continue;
+          const nx = (x / off.width - .5) * 2;
+          const sx = Math.max(0, Math.min(off.width - 1, Math.round(off.width - 1 - x + nx * 10)));
+          const sy = Math.max(0, Math.min(off.height - 1, Math.round(y + Math.sin(nx * 3) * 4)));
+          const j = (sy * off.width + sx) * 4;
+          const edge = Math.min(1, lum / 180);
+          out.data[i] = src.data[j] * .35 + sauce[0] * .65 * edge;
+          out.data[i + 1] = src.data[j + 1] * .35 + sauce[1] * .55 * edge;
+          out.data[i + 2] = src.data[j + 2] * .25 + sauce[2] * .35 * edge;
+          out.data[i + 3] = 235;
+        }
+      }
+      o.putImageData(out, 0, 0);
+      ctx.save();
+      ctx.translate(pose.cx, pose.cy);
+      ctx.drawImage(off, -off.width / 2, -off.height / 2);
+      ctx.restore();
+    }
+    function placeFront(F, scroll) {
+      const vh = innerHeight;
+      const set = (id, x, y, extra) => {
+        const el = document.getElementById(id);
+        el.style.left = (F.ox + x * F.S) + "px";
+        el.style.top = (F.oy + y * F.S) + "px";
+        if (extra) extra(el);
+      };
+      set("logo", F.mob ? 20 : 56, F.mob ? 34 : 40, (el) => { el.style.fontSize = (F.mob ? 22 : 36) * F.S + "px"; });
+      const nav = document.getElementById("nav");
+      nav.style.display = F.mob ? "none" : "flex";
+      nav.style.left = (F.ox + 470 * F.S) + "px";
+      nav.style.top = (F.oy + 48 * F.S) + "px";
+      nav.style.fontSize = (18 * F.S) + "px";
+      const cart = document.getElementById("cart");
+      cart.style.width = (F.mob ? 70 : 114) * F.S + "px";
+      cart.style.height = (F.mob ? 34 : 48) * F.S + "px";
+      cart.style.left = (F.ox + (F.mob ? 300 : 1270) * F.S) + "px";
+      cart.style.top = (F.oy + (F.mob ? 18 : 34) * F.S) + "px";
+      cart.style.fontSize = (F.mob ? 12 : 15) * F.S + "px";
+      const hit = document.getElementById("wordHit");
+      const wordW = (F.mob ? 350 : 1209) * F.S;
+      hit.style.width = wordW + "px";
+      hit.style.height = wordW * .4 + "px";
+      hit.style.left = (F.ox + (F.mob ? 195 : 725) * F.S - wordW / 2) + "px";
+      hit.style.top = (F.oy + (F.mob ? 470 : 453) * F.S - wordW * .2) + "px";
+      const placeOrder = (id, x, y, w, h, section) => {
+        const el = document.getElementById(id);
+        const top = section * vh - scroll;
+        el.style.width = w * F.S + "px"; el.style.height = h * F.S + "px";
+        el.style.left = (F.ox + x * F.S) + "px";
+        el.style.top = (top + F.oy + y * F.S) + "px";
+        el.style.fontSize = (F.mob ? 12 : 16) * F.S + "px";
+        el.style.opacity = top > -vh && top < vh ? 1 : 0;
+      };
+      placeOrder("order0", F.mob ? 20 : 1225, F.mob ? 740 : 749, F.mob ? 130 : 159, F.mob ? 42 : 52, 0);
+      placeOrder("order1", F.mob ? 20 : 760, F.mob ? 780 : 650, F.mob ? 130 : 160, F.mob ? 42 : 52, 1);
+      placeOrder("order3", F.mob ? 20 : 1226, F.mob ? 760 : 591, F.mob ? 130 : 158, F.mob ? 42 : 50, 3);
+      const solid = (id, right, y, cap, section) => {
+        const el = document.getElementById(id);
+        const top = section * vh - scroll;
+        el.style.fontSize = cap * F.S + "px";
+        el.style.right = (innerWidth - (F.ox + right * F.S)) + "px";
+        el.style.left = "auto";
+        el.style.top = (top + F.oy + y * F.S) + "px";
+        el.style.opacity = top > -vh * .7 && top < vh * .8 ? 1 : 0;
+      };
+      solid("slow", F.mob ? 370 : 1338, F.mob ? 560 : 180, F.mob ? 66 : 163, 1);
+      solid("burn", F.mob ? 370 : 1388, F.mob ? 640 : 375, F.mob ? 66 : 160, 1);
+      solid("all", F.mob ? 370 : 1384, F.mob ? 300 : 200, F.mob ? 54 : 132, 3);
+      solid("heat", F.mob ? 370 : 1280, F.mob ? 370 : 360, F.mob ? 54 : 139, 3);
+      document.getElementById("heat").style.textAlign = "left";
+      const onHero = scroll < innerHeight * 0.45;
+      const flare = document.body.classList.contains("flare") && onHero;
+      document.getElementById("logo").style.color = flare ? "#14120b" : "#e6c254";
+      document.querySelectorAll(".nav a").forEach((a) => { a.style.color = flare ? "#3a3420" : "#626a8a"; });
+      document.querySelectorAll(".pill").forEach((p) => {
+        p.style.background = flare ? "#14120b" : "#e6c254";
+        p.style.color = flare ? "#e6c254" : "#14120b";
+      });
+    }
+    let last = performance.now();
+    let autoAt = performance.now() + 4000;
+    function loop(now) {
+      const dt = Math.min(.05, (now - last) / 1000); last = now;
+      const target = scrollY;
+      scrollSmooth = reduce ? target : scrollSmooth + (target - scrollSmooth) * (1 - Math.exp(-dt * 8));
+      const F = frame();
+      const sc = scrollSmooth / innerHeight;
+      if (!reduce && sc < .25 && !switching && now > autoAt) startSwitch();
+      let slide = 0, hidden = false, flavour = current, wordShift = 0, bend = 0, wipe = 0;
+      if (switching) {
+        switchT += dt;
+        if (switchT < .43) slide = -Math.pow(switchT / .43, 3) * (innerWidth * .5 + poseLen(F));
+        else if (switchT < .90) { hidden = true; flavour = nextName; }
+        else {
+          flavour = nextName;
+          const u = Math.min(1, (switchT - .90) / .45);
+          slide = (1 - Math.pow(u, 3)) * (innerWidth * .5 + poseLen(F));
+        }
+        if (switchT > .23 && switchT < 1.07) {
+          const u = (switchT - .23) / .84;
+          wipe = u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+          wordShift = 0; bend = Math.sin(wipe * Math.PI) * .18;
+        }
+        if (switchT >= 1.35) { current = nextName; switching = false; document.body.classList.toggle("flare", current === "flare"); autoAt = now + 4000; }
+        document.body.classList.toggle("flare", switchT > .6 ? nextName === "flare" : current === "flare");
+      }
+      sctx.setTransform(Math.min(2, devicePixelRatio || 1), 0, 0, Math.min(2, devicePixelRatio || 1), 0, 0);
+      sctx.clearRect(0, 0, innerWidth, innerHeight);
+      for (let i = 0; i < 4; i++) {
+        const useNext = switching && wipe > 0 && i === 0;
+        drawSection(sctx, F, scrollSmooth, i, useNext ? nextName : (i === 0 ? current : "solar"), useNext ? (1 - wipe) * 80 : 0, useNext ? bend : 0);
+      }
+      drawObjects(sctx, F, scrollSmooth, 0);
+      ctx.setTransform(Math.min(2, devicePixelRatio || 1), 0, 0, Math.min(2, devicePixelRatio || 1), 0, 0);
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      ctx.drawImage(scene, 0, 0, innerWidth, innerHeight);
+      if (switching && wipe > 0) {
+        ctx.save();
+        ctx.beginPath();
+        const edge = innerWidth * (1.12 - wipe * 1.24);
+        ctx.rect(edge, 0, innerWidth, innerHeight);
+        ctx.clip();
+        drawSection(ctx, F, scrollSmooth, 0, nextName, -(1 - wipe) * 60, bend);
+        ctx.restore();
+      }
+      const pose = bottlePose(F, sc, slide);
+      refract(F, pose, switching && switchT >= .43 ? nextName : current);
+      placeFront(F, scrollSmooth);
+      requestAnimationFrame(loop);
+    }
+    function poseLen(F) { return (F.mob ? 330 : 864) * F.S; }
+    function startSwitch() {
+      if (switching || reduce) return;
+      switching = true; switchT = 0; nextName = current === "solar" ? "flare" : "solar";
+    }
+    document.getElementById("wordHit").onclick = startSwitch;
+    addEventListener("resize", resize);
+    resize();
+    Promise.all([
+      load("objects", "assets/objects.png"),
+      load("tacos", "assets/tacos.png"),
+      load("bottle", "assets/bottle.png"),
+      load("label", "assets/label.png")
+    ]).then(() => {
+      document.getElementById("veil").style.opacity = "0";
+      requestAnimationFrame(loop);
+    });
+  </script>
+</body>
+</html>

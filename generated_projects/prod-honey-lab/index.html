@@ -1,48 +1,263 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><link rel="icon" href="data:,"/><title>Honey Lab — Restaurantes &amp; Gastronomía</title><style>
-:root{--bg:#05060A;--surface:#0B0F1A;--accent:#F4DDD0;--text:#F8FAFC;--muted:#94A3B8;--border:rgba(255,255,255,0.09);}
-*{box-sizing:border-box;margin:0;padding:0;overflow-wrap:anywhere;}
-body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.55;}
-header{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px);background:rgba(5,6,10,0.84);border-bottom:1px solid var(--border);}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px;}
-.nav{display:flex;align-items:center;justify-content:space-between;min-height:66px;gap:12px;}
-.brand{font-family:'Inter Tight', Inter, system-ui, sans-serif;font-weight:800;font-size:18px;letter-spacing:-0.02em;}
-.btn{background:var(--accent);color:#05060A;border:none;padding:9px 16px;border-radius:10px;font-weight:700;font-size:12px;cursor:pointer;text-decoration:none;}
-.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border);padding:8px 14px;border-radius:10px;font-size:12px;cursor:pointer;}
-.btn-ghost.active{background:var(--accent);color:#05060A;border-color:transparent;font-weight:700;}
-.eyebrow{font-family:monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);}
-h1{font-family:'Inter Tight', Inter, system-ui, sans-serif;font-size:clamp(2rem,4.2vw,3.6rem);line-height:1.06;letter-spacing:-0.03em;}
-.lead{color:var(--muted);font-size:15px;margin-top:12px;max-width:640px;}
-footer{border-top:1px solid var(--border);padding:26px 20px;margin-top:48px;text-align:center;font-size:12px;color:var(--muted);}
-.hero-h{padding:60px 0 36px;text-align:center;max-width:780px;margin:0 auto;}
-.tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-bottom:24px;}
-.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
-.mcard{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:22px;}
-.mcard h3{font-family:'Inter Tight', Inter, system-ui, sans-serif;font-size:18px;margin-top:6px;}
-.mcard p{font-size:13px;color:var(--muted);margin-top:8px;}
-.book{margin-top:36px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;}
-@media(max-width:680px){.mgrid{grid-template-columns:1fr;}}
-</style></head><body>
-<header><div class="wrap nav"><span class="brand">Honey Lab</span><a class="btn" href="#reserve">Reserve</a></div></header>
-<main class="wrap">
-  <section class="hero-h"><span class="eyebrow">Restaurantes &amp; Gastronomía · Signature Experience</span><h1 style="margin-top:10px;">Honey Lab</h1><p class="lead" style="margin:14px auto 0;">Free AI website template. A warm website for a honey studio, with a slowly churning amber honey specimen on a chrome pedestal. Includes the full code.</p></section>
-  <div class="tabs"><button type="button" class="btn-ghost active" data-t="all">All Offerings</button><button type="button" class="btn-ghost" data-t="a">Signature</button><button type="button" class="btn-ghost" data-t="b">Curated</button><button type="button" class="btn-ghost" data-t="c">Private</button></div>
-  <section class="mgrid"><article class="mcard" data-tab="a">
-            <span class="eyebrow">01</span><h3>Hiveform — Nectar: full recreation p</h3>
-            <p>(Texto Íntegro Original)</p></article><article class="mcard" data-tab="a">
-            <span class="eyebrow">02</span><h3>NEC</h3>
-            <p>Hiveform — Nectar: full recreation prompt</p></article><article class="mcard" data-tab="b">
-            <span class="eyebrow">03</span><h3>TAR</h3>
-            <p>1. Assets (use these exact URLs)</p></article><article class="mcard" data-tab="b">
-            <span class="eyebrow">04</span><h3>Honey canvas</h3>
-            <p>3. Head and colour tokens</p></article><article class="mcard" data-tab="c">
-            <span class="eyebrow">05</span><h3>05 tag</h3>
-            <p>ink #3E1A0E (deep brown, every text and line)</p></article><article class="mcard" data-tab="c">
-            <span class="eyebrow">06</span><h3>Logo</h3>
-            <p>ink-soft rgba(62,26,14,.5) (faint menu items)</p></article></section>
-  <section id="reserve" class="book"><div><strong style="font-family:'Inter Tight', Inter, system-ui, sans-serif;font-size:18px;">Plan your experience with Honey Lab</strong><p style="font-size:13px;color:var(--muted);">Instant confirmation in preview mode.</p></div><button type="button" class="btn" id="resBtn">Request Reservation</button></section>
-</main>
-<footer>Honey Lab · Hospitality &amp; Experience Archetype</footer>
-<script>
-document.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-t]').forEach(x=>x.classList.remove('active'));b.classList.add('active');const t=b.dataset.t;document.querySelectorAll('.mcard').forEach(c=>c.style.display=(t==='all'||c.dataset.tab===t)?'':'none');}));
-document.getElementById('resBtn').onclick=e=>{e.target.textContent='Request Prepared ✓';};
-</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Hiveform: a floating mass of living amber honey on a chrome pedestal, held by black wire tendrils over a warm peach fog.">
+  <title>Hiveform — Nectar</title>
+  <style>
+    :root { --stage:#F4DDD0; --fog:#E8CEBD; --ink:#3E1A0E; --ink-soft:rgba(62,26,14,.5); --u: calc(100vw / 1440); --s: 1; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; background: var(--stage); color: var(--ink); overflow: hidden; }
+    body { font-family: Consolas, "Courier New", monospace; -webkit-font-smoothing: antialiased; background: var(--stage) center/cover no-repeat; background-image: url("assets/fog.png"); }
+    a { color: inherit; text-decoration: none; }
+    .display { font-family: "Arial Black", "Segoe UI", sans-serif; }
+    .markfont { font-family: "Segoe UI", system-ui, sans-serif; }
+    #stage { position: absolute; left: 50%; bottom: 0; width: 1440px; height: 900px; transform: translateX(-50%) scale(var(--s)); transform-origin: 50% 100%; }
+    #nec, #tar { position: absolute; font-family: "Arial Black", sans-serif; font-size: 182px; line-height: 1; letter-spacing: -.01em; color: var(--ink); white-space: nowrap; }
+    #nec { left: 180px; top: 191px; }
+    #tar { left: 884px; top: 407px; }
+    #spec { position: absolute; left: 0; top: 90px; width: 1440px; height: 810px; }
+    #tag { position: absolute; left: 768px; top: 500px; width: 174px; height: 110px; border-radius: 14px; background: rgba(244,221,208,.34); backdrop-filter: blur(9px) saturate(1.15); box-shadow: inset 0 0 0 1px rgba(255,240,230,.35), 0 10px 30px rgba(153,37,17,.08); display: grid; place-items: center; font-family: "Arial Black", sans-serif; font-size: 76px; letter-spacing: .02em; color: rgba(255,236,224,.62); }
+    .ui { position: absolute; inset: 0; pointer-events: none; }
+    .ui a, .ui button { pointer-events: auto; }
+    .logo { position: absolute; left: calc(40 * var(--u)); top: calc(43 * var(--u)); display: flex; align-items: center; gap: calc(10 * var(--u)); }
+    .logo i { width: max(24px, calc(34 * var(--u))); height: max(22px, calc(31 * var(--u))); border: 1.3px solid var(--ink); display: grid; place-items: center; font-style: normal; font-family: "Segoe UI", sans-serif; font-size: max(12px, calc(17 * var(--u))); }
+    .logo b { font-family: "Segoe UI", sans-serif; font-weight: 600; font-size: max(12px, calc(15.5 * var(--u))); letter-spacing: .02em; }
+    .title { position: absolute; left: 50%; top: calc(29 * var(--u)); transform: translateX(-50%); text-align: center; }
+    .title h1 { font-family: "Arial Black", sans-serif; font-size: calc(28 * var(--u)); line-height: .9; letter-spacing: .015em; }
+    .title small { display: block; margin-top: calc(14 * var(--u)); font-size: max(11px, calc(11.5 * var(--u))); letter-spacing: .32em; padding-left: .32em; }
+    .title svg { display: block; margin: calc(12 * var(--u)) auto 0; width: calc(21 * var(--u)); height: calc(21 * var(--u)); }
+    .social { position: absolute; right: calc(40 * var(--u)); top: calc(39 * var(--u)); width: max(130px, calc(155 * var(--u))); height: max(32px, calc(39 * var(--u))); display: flex; align-items: center; justify-content: space-around; padding: 0 12px; }
+    .social::before { content: ""; position: absolute; inset: 0; pointer-events: none; background:
+      linear-gradient(var(--ink),var(--ink)) left top / 7px 1.3px no-repeat,
+      linear-gradient(var(--ink),var(--ink)) left top / 1.3px 7px no-repeat,
+      linear-gradient(var(--ink),var(--ink)) right top / 7px 1.3px no-repeat,
+      linear-gradient(var(--ink),var(--ink)) right top / 1.3px 7px no-repeat,
+      linear-gradient(var(--ink),var(--ink)) left bottom / 7px 1.3px no-repeat,
+      linear-gradient(var(--ink),var(--ink)) left bottom / 1.3px 7px no-repeat,
+      linear-gradient(var(--ink),var(--ink)) right bottom / 7px 1.3px no-repeat,
+      linear-gradient(var(--ink),var(--ink)) right bottom / 1.3px 7px no-repeat; }
+    .social a { width: max(24px, calc(22 * var(--u))); height: max(24px, calc(22 * var(--u))); display: grid; place-items: center; }
+    .social svg { width: 100%; height: 100%; fill: var(--ink); }
+    .menu { position: absolute; left: calc(40 * var(--u)); top: calc(130 * var(--u)); list-style: none; }
+    .menu li { font-size: max(11px, calc(11.5 * var(--u))); letter-spacing: .2em; line-height: calc(27.8 * var(--u)); color: var(--ink-soft); }
+    .menu li.on { font-family: "Segoe UI", sans-serif; font-weight: 700; font-size: max(11px, calc(11 * var(--u))); color: var(--ink); letter-spacing: .08em; }
+    .menu li.on::after { content: ""; display: inline-block; margin-left: calc(14 * var(--u)); border-left: 6px solid var(--ink); border-top: 4.5px solid transparent; border-bottom: 4.5px solid transparent; }
+    .rail { position: absolute; top: max(calc(50% + 8 * var(--u)), calc(425 * var(--u))); transform: translateY(-50%); display: flex; flex-direction: column; gap: calc(14 * var(--u)); font-size: max(11px, calc(11 * var(--u))); letter-spacing: .1em; }
+    .rail.left { left: calc(40 * var(--u)); }
+    .rail.right { right: calc(40 * var(--u)); align-items: flex-end; }
+    .rail .dash { width: 11px; height: 1.3px; background: var(--ink); margin-left: 5px; }
+    .rail .sq { width: 20px; height: 18px; background: #A98470; opacity: .85; }
+    .rail .en { font-family: "Segoe UI", sans-serif; font-weight: 700; font-size: max(11px, calc(11 * var(--u))); letter-spacing: .06em; }
+    .bio { position: absolute; left: calc(1071 * var(--u)); top: calc(142 * var(--u)); display: flex; gap: calc(27 * var(--u)); }
+    .portrait { width: calc(99 * var(--u)); height: calc(134 * var(--u)); background: url("assets/portrait.png") center/cover no-repeat; }
+    .nametag { display: inline-block; background: #4A1D0F; color: #F6E2D6; font-family: "Segoe UI", sans-serif; font-weight: 700; font-size: max(12px, calc(14 * var(--u))); letter-spacing: .06em; padding: calc(4 * var(--u)) calc(8 * var(--u)); }
+    .role { margin: calc(12 * var(--u)) 0 calc(17 * var(--u)); font-size: max(11px, calc(11 * var(--u))); letter-spacing: .2em; color: rgba(62,26,14,.45); }
+    .bio p span { display: block; font-size: max(11px, calc(10.4 * var(--u))); line-height: max(17px, calc(16.9 * var(--u))); letter-spacing: .14em; }
+    .scroll { position: absolute; left: calc(45 * var(--u)); bottom: calc(58 * var(--u)); display: flex; align-items: center; gap: calc(17 * var(--u)); font-size: max(11px, calc(12.5 * var(--u))); letter-spacing: .24em; }
+    .watch { position: absolute; right: 0; bottom: 0; width: calc(330 * var(--u)); height: calc(153 * var(--u)); display: flex; border-top-left-radius: calc(22 * var(--u)); overflow: hidden; }
+    .watch .strip { width: calc(60 * var(--u)); background: #3E1A0E; color: #F4DDD0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+    .watch .strip b { writing-mode: vertical-rl; transform: rotate(180deg); font-size: max(11px, calc(12 * var(--u))); letter-spacing: .22em; font-weight: 400; }
+    .watch .thumb { flex: 1; background: url("assets/pour.png") center/cover no-repeat; }
+    .rv, .wd { opacity: 0; }
+    .rv { transform: translateY(10px); }
+    .title.rv { transform: translateX(-50%) translateY(10px); }
+    .rail.rv { transform: translateY(calc(-50% + 10px)); }
+    body.ready .rv, body.ready .wd { opacity: 1; transition: opacity .9s cubic-bezier(.22,.61,.36,1), transform 1s cubic-bezier(.22,.61,.36,1); }
+    body.ready .wd { transition-duration: 1.1s; }
+    body.ready .title.rv { transform: translateX(-50%); }
+    body.ready .rail.rv { transform: translateY(-50%); }
+    body.ready .rv:not(.title):not(.rail) { transform: none; }
+    @media (max-width: 1024px) {
+      :root { --u: calc(100vw / 1100); }
+      .bio { left: auto; right: calc(40 * var(--u)); }
+      .bio p { display: none; }
+      .role { margin-bottom: 0; }
+    }
+    @media (max-width: 640px) {
+      :root { --u: calc(100vw / 560); }
+      .menu, .rail, .portrait { display: none; }
+      .logo { left: calc(24 * var(--u)); top: calc(26 * var(--u)); }
+      .social { right: calc(24 * var(--u)); top: calc(22 * var(--u)); width: calc(130 * var(--u)); }
+      .bio { left: calc(24 * var(--u)); right: auto; top: calc(96 * var(--u)); }
+      .title { top: calc(250 * var(--u)); }
+      .scroll { left: calc(24 * var(--u)); bottom: calc(40 * var(--u)); }
+      .scroll span { font-size: 0; }
+      .watch { width: calc(190 * var(--u)); height: calc(96 * var(--u)); }
+      .watch .strip { width: calc(44 * var(--u)); }
+    }
+    @media (max-aspect-ratio: 1/1) {
+      #nec, #tar { font-size: 132px; }
+      #nec { left: 338px; top: 150px; }
+      #tar { left: 806px; top: 505px; }
+      #tag { left: 668px; top: 468px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .rv, .wd { transition: none !important; opacity: 1; transform: none; } .title { transform: translateX(-50%); } .rail { transform: translateY(-50%); } }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <div id="nec" class="wd display">NEC</div>
+    <div id="tar" class="wd display">TAR</div>
+    <canvas id="spec" aria-label="A floating mass of liquid amber honey on a chrome pedestal"></canvas>
+    <div id="tag" class="wd">05</div>
+  </div>
+  <div class="ui">
+    <a class="logo rv" href="#" aria-label="Hiveform home"><i>H</i><b>HIVEFORM</b></a>
+    <div class="title rv"><h1>GOLDEN<br>HOUR</h1><small>FEB 27</small><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#3E1A0E" d="M12 2.4 14.7 9l7.1.6-5.4 4.6 1.7 6.9L12 17.8 5.9 21.1l1.7-6.9L2.2 9.6 9.3 9z"/></svg></div>
+    <div class="social rv">
+      <a href="#" aria-label="X"><svg viewBox="0 0 24 24"><path d="M4 4h4.2l4 5.4L16.8 4H20l-6.2 7.2L20.4 20H16l-4.4-5.8L7 20H3.6l6.6-7.6z"/></svg></a>
+      <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M3 8.5A3.5 3.5 0 0 1 6.5 5h11A3.5 3.5 0 0 1 21 8.5v7A3.5 3.5 0 0 1 17.5 19h-11A3.5 3.5 0 0 1 3 15.5v-7zM10 9v6l5-3z"/></svg></a>
+      <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M8 3h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5zm4 4.5A4.5 4.5 0 1 0 16.5 12 4.5 4.5 0 0 0 12 7.5zm0 2A2.5 2.5 0 1 1 9.5 12 2.5 2.5 0 0 1 12 9.5zM17 6.4a1.1 1.1 0 1 0 1.1 1.1A1.1 1.1 0 0 0 17 6.4z"/></svg></a>
+    </div>
+    <ul class="menu">
+      <li class="rv">THE HIVE</li><li class="rv">STORY</li><li class="rv on">NECTAR</li><li class="rv">BOTANICS</li><li class="rv">PROCESS</li><li class="rv">SHOP</li><li class="rv">CONTACT</li>
+    </ul>
+    <div class="rail left rv"><span>001</span><i class="dash"></i><i class="sq"></i><i class="dash"></i><span>006</span></div>
+    <div class="rail right rv"><i class="dash"></i><span class="en">EN</span><i class="dash"></i></div>
+    <div class="bio">
+      <div class="portrait rv" role="img" aria-label="Portrait of M. Orlov in a beekeeper's hood"></div>
+      <div>
+        <div class="nametag rv">M. ORLOV</div>
+        <div class="role rv">BEEKEEPER-SCIENTIST</div>
+        <p>
+          <span class="rv">TENDS FORTY WILD HIVES</span><span class="rv">ON THE SUNLIT HILLSIDE.</span><span class="rv">STUDIES HOW BLOSSOMS</span><span class="rv">BECOME LIQUID SUNLIGHT.</span><span class="rv">LEAVES THE HIVE ITS OWN</span><span class="rv">HONEY FOR THE COLD.</span><span class="rv">GRADES EVERY JAR BY HAND,</span><span class="rv">FOR CLARITY AND AROMA.</span><span class="rv">KEEPS THE NECTAR ARCHIVE.</span><span class="rv">LISTENS FOR BEES.</span>
+        </p>
+      </div>
+    </div>
+    <a class="scroll rv" href="#" aria-label="Scroll down"><svg width="14" height="16" viewBox="0 0 14 16" fill="none" stroke="#3E1A0E" stroke-width="1.6"><path d="M7 1v12M2 9l5 5 5-5"/></svg><span>SCROLL DOWN</span></a>
+    <a class="watch rv" href="#" aria-label="Watch the film"><div class="strip"><span>▶</span><b>WATCH</b></div><div class="thumb"></div></a>
+  </div>
+  <video id="va" muted playsinline preload="auto" src="assets/honey.mp4" style="display:none"></video>
+  <video id="vb" muted playsinline preload="auto" src="assets/honey.mp4" style="display:none"></video>
+  <script>
+    const delays = [];
+    document.querySelectorAll(".logo").forEach(el => el.style.transitionDelay = ".10s");
+    document.getElementById("nec").style.transitionDelay = ".15s";
+    document.querySelector(".title").style.transitionDelay = ".20s";
+    document.querySelector(".social").style.transitionDelay = ".25s";
+    document.getElementById("tar").style.transitionDelay = ".30s";
+    [...document.querySelectorAll(".menu li")].forEach((el, i) => el.style.transitionDelay = (0.30 + i * 0.06) + "s");
+    document.querySelector(".portrait").style.transitionDelay = ".35s";
+    document.querySelector(".nametag").style.transitionDelay = ".40s";
+    document.querySelector(".role").style.transitionDelay = ".46s";
+    [...document.querySelectorAll(".bio p span")].forEach((el, i) => el.style.transitionDelay = (0.50 + i * 0.04) + "s");
+    document.querySelectorAll(".rail").forEach(el => el.style.transitionDelay = ".50s");
+    document.getElementById("tag").style.transitionDelay = ".55s";
+    document.querySelector(".watch").style.transitionDelay = ".60s";
+    document.querySelector(".scroll").style.transitionDelay = ".70s";
+    function layout() {
+      const W = document.documentElement.clientWidth, H = document.documentElement.clientHeight;
+      const portrait = W / H < 1;
+      document.body.classList.toggle("is-portrait", portrait);
+      const s = portrait ? Math.min(W / 800, H * 0.62 / 900) : Math.min(W / 1440, H / 900);
+      document.documentElement.style.setProperty("--s", s);
+      const c = document.getElementById("spec");
+      const dpr = Math.min(2, devicePixelRatio || 1);
+      const bw = Math.min(1920, Math.round(1440 * s * dpr));
+      c.width = bw; c.height = Math.round(bw * 9 / 16);
+    }
+    layout();
+    addEventListener("resize", layout);
+    if (window.visualViewport) visualViewport.addEventListener("resize", layout);
+    const ready = () => requestAnimationFrame(() => document.body.classList.add("ready"));
+    Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1200))]).then(ready);
+
+    const canvas = document.getElementById("spec");
+    const gl = canvas.getContext("webgl", { premultipliedAlpha: true, alpha: true, antialias: false });
+    const va = document.getElementById("va"), vb = document.getElementById("vb");
+    const still = new Image();
+    still.src = "assets/honey.png";
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let active = va, idle = vb, weight = 0, swapping = false;
+    function tex() {
+      const t = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      return t;
+    }
+    const vs = "attribute vec2 p; varying vec2 uv; void main(){ uv=vec2(p.x*.5+.5, .5-p.y*.5); gl_Position=vec4(p,0.,1.); }";
+    const fs = `precision mediump float; varying vec2 uv; uniform sampler2D a; uniform sampler2D b; uniform float w; uniform vec2 cr;
+      void main(){
+        vec2 t = vec2(uv.x, cr.x + uv.y * cr.y);
+        vec4 c = mix(texture2D(a,t), texture2D(b,t), w);
+        float mx = max(c.r, c.b);
+        float G = 1.0 - smoothstep(.07, .24, c.g - mx);
+        float R = smoothstep(.03, .10, c.r - max(c.g, c.b));
+        float luma = dot(c.rgb, vec3(.3,.59,.11));
+        float D = 1.0 - smoothstep(.18, .30, luma);
+        vec2 d = (uv - vec2(.4979,.4907)) / vec2(.1563,.2222);
+        float core = 1.0 - smoothstep(.96, 1.04, length(d));
+        float ped = smoothstep(.355,.362, uv.x) * (1.0 - smoothstep(.641,.648, uv.x)) * smoothstep(.79,.80, uv.y);
+        float z = max(core, ped);
+        float alpha = mix(G * max(R, D), G, z);
+        alpha *= smoothstep(0.0, .012, uv.x) * smoothstep(0.0, .012, 1.0-uv.x) * smoothstep(0.0, .012, uv.y);
+        c.g = min(c.g, mx + .02);
+        gl_FragColor = vec4(c.rgb * alpha, alpha);
+      }`;
+    function sh(type, src) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; }
+    const prog = gl.createProgram();
+    gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs));
+    gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs));
+    gl.linkProgram(prog); gl.useProgram(prog);
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(prog, "p");
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const ta = tex(), tb = tex();
+    gl.uniform1i(gl.getUniformLocation(prog, "a"), 0);
+    gl.uniform1i(gl.getUniformLocation(prog, "b"), 1);
+    const uw = gl.getUniformLocation(prog, "w");
+    const ucr = gl.getUniformLocation(prog, "cr");
+    function upload(t, unit, src) {
+      gl.activeTexture(gl.TEXTURE0 + unit);
+      gl.bindTexture(gl.TEXTURE_2D, t);
+      try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src); } catch (e) {}
+    }
+    function rate(v) { v.playbackRate = 0.5; }
+    [va, vb].forEach(v => { v.addEventListener("loadedmetadata", () => rate(v)); });
+    function start() {
+      if (reduce || location.hash === "#rec") return;
+      rate(va); va.play().catch(() => {});
+    }
+    va.addEventListener("canplay", start, { once: true });
+    function tick() {
+      if (!reduce && location.hash !== "#rec" && active.readyState >= 2) {
+        if (active.currentTime >= 4.88 || active.ended) {
+          if (!swapping) { swapping = true; idle.currentTime = 0; rate(idle); idle.play().catch(() => {}); }
+        }
+        if (swapping) {
+          weight = Math.min(1, idle.currentTime / 0.2);
+          if (idle.currentTime > 0.2) {
+            active.pause(); active.currentTime = 0;
+            const tmp = active; active = idle; idle = tmp;
+            swapping = false; weight = 0;
+          }
+        }
+      }
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      const useVideo = !reduce && active.readyState >= 2;
+      if (useVideo) {
+        upload(ta, 0, active);
+        if (weight > 0 && idle.readyState >= 2) upload(tb, 1, idle); else upload(tb, 1, active);
+        gl.uniform2f(ucr, 0, 1);
+      } else if (still.complete && still.naturalWidth) {
+        upload(ta, 0, still); upload(tb, 1, still);
+        gl.uniform2f(ucr, 0, 1);
+      }
+      gl.uniform1f(uw, weight);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>

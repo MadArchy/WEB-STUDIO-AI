@@ -1,36 +1,187 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><link rel="icon" href="data:,"/><title>Grilled — Studio</title><style>
-:root{--bg:#0B0B0B;--surface:#0B0F1A;--accent:#22D3EE;--text:#F8FAFC;--muted:#94A3B8;--border:rgba(255,255,255,0.09);}
-*{box-sizing:border-box;margin:0;padding:0;overflow-wrap:anywhere;}
-body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.55;}
-header{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px);background:rgba(5,6,10,0.84);border-bottom:1px solid var(--border);}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px;}
-.nav{display:flex;align-items:center;justify-content:space-between;min-height:66px;gap:12px;}
-.brand{font-family:Georgia, 'Playfair Display', serif;font-weight:800;font-size:18px;letter-spacing:-0.02em;}
-.btn{background:var(--accent);color:#05060A;border:none;padding:9px 16px;border-radius:10px;font-weight:700;font-size:12px;cursor:pointer;text-decoration:none;}
-.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border);padding:8px 14px;border-radius:10px;font-size:12px;cursor:pointer;}
-.btn-ghost.active{background:var(--accent);color:#05060A;border-color:transparent;font-weight:700;}
-.eyebrow{font-family:monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);}
-h1{font-family:Georgia, 'Playfair Display', serif;font-size:clamp(2rem,4.2vw,3.6rem);line-height:1.06;letter-spacing:-0.03em;}
-.lead{color:var(--muted);font-size:15px;margin-top:12px;max-width:640px;}
-footer{border-top:1px solid var(--border);padding:26px 20px;margin-top:48px;text-align:center;font-size:12px;color:var(--muted);}
-.mast{padding:64px 0 36px;border-bottom:1px solid var(--border);}
-.asym{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:36px 0;}
-.case{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:26px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;transition:0.25s;}
-.case.wide{grid-column:span 2;background:radial-gradient(circle at 85% 20%,#22D3EE22,transparent 55%),var(--surface);}
-.case:hover{border-color:var(--accent);transform:translateY(-3px);}
-.case h3{font-family:Georgia, 'Playfair Display', serif;font-size:21px;margin-top:8px;}
-.case p{font-size:13px;color:var(--muted);margin-top:10px;}
-@media(max-width:780px){.asym{grid-template-columns:1fr;}.case.wide{grid-column:span 1;}}
-</style></head><body>
-<header><div class="wrap nav"><span class="brand">Grilled</span><span class="eyebrow">Portafolios &amp; Creativos</span><a class="btn" href="#work">Selected Work</a></div></header>
-<main class="wrap"><section class="mast"><span class="eyebrow">EDITORIAL STUDIO ARCHETYPE</span><h1 style="margin-top:10px;max-width:840px;">Grilled</h1><p class="lead">Free AI website template. A bold, dark website for a brand designer and coder, with a stylish model portrait, a list of services, award badges and pixel-style…</p></section>
-<section id="work" class="asym"><article class="case wide">
-            <span class="eyebrow">Case 01</span><h3>Overview</h3>
-            <p>(Texto Íntegro Original)</p></article><article class="case ">
-            <span class="eyebrow">Case 02</span><h3>Core Architecture</h3>
-            <p>Recreate this exact full-viewport portfolio landing page — pixel-perfect match.</p></article><article class="case ">
-            <span class="eyebrow">Case 03</span><h3>Interactive Modules</h3>
-            <p>═══════════════════════════════════════</p></article><article class="case wide">
-            <span class="eyebrow">Case 04</span><h3>Analytics</h3>
-            <p>═══════════════════════════════════════</p></article></section></main>
-<footer>Grilled · Editorial Portfolio &amp; Architecture Archetype</footer></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adam Roberts - Design &amp; Engineering</title>
+  <style>
+    :root { --pixel: "Courier New", ui-monospace, monospace; --sans: "Segoe UI", system-ui, sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; overflow: hidden; background: #000; color: #fff; font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    .font-pixel { font-family: var(--pixel); letter-spacing: .04em; }
+    .page { position: relative; height: 100vh; width: 100%; overflow: hidden; background: #000; }
+    video, .fallback { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .fallback { background: #111 center/cover no-repeat; background-image: url("assets/portrait.png"); }
+    .wrap { position: relative; z-index: 10; height: 100%; display: flex; flex-direction: column; padding: 0 1.25rem; }
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 1.5rem 0; }
+    .logo { display: block; }
+    .links { display: none; gap: 2rem; font-size: .875rem; letter-spacing: .05em; }
+    .links a, .menu a { color: #fff; text-decoration: none; }
+    .links a:hover, .burger:hover, .close:hover { opacity: .7; }
+    .burger, .close { background: none; border: 0; color: #fff; padding: .5rem; cursor: pointer; }
+    .meta { margin-top: 1rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .meta h2 { font-size: 1.125rem; font-weight: 400; letter-spacing: .05em; line-height: 1.25; }
+    .meta h2 .font-pixel { font-size: 1.5rem; font-weight: 400; }
+    .end { text-align: right; }
+    .star { font-size: 10px; color: rgba(255,255,255,.5); margin-top: .75rem; }
+    .blurb { margin-top: .25rem; font-size: .75rem; color: rgba(255,255,255,.6); line-height: 1.6; }
+    .label { font-size: 1rem; letter-spacing: .1em; color: rgba(255,255,255,.5); text-transform: uppercase; margin: 1.25rem 0 .75rem; }
+    .what, .services { font-size: .875rem; color: rgba(255,255,255,.9); line-height: 1.6; max-width: 220px; }
+    .services { list-style: none; }
+    .spacer { flex: 1; }
+    .bottom { padding-bottom: 1rem; }
+    .row { display: grid; gap: 1rem; align-items: end; }
+    h1 { font-size: 1.875rem; letter-spacing: .05em; text-transform: uppercase; font-weight: 400; line-height: .72; }
+    h1 .font-pixel { font-size: 1.25em; display: inline-block; line-height: 1; vertical-align: baseline; }
+    .rightcol { display: flex; flex-direction: column; gap: 1rem; justify-content: flex-end; margin-top: 1rem; }
+    .reel { align-self: flex-start; display: flex; align-items: center; gap: .75rem; border: 1px solid rgba(255,255,255,.3); padding: .75rem 1.5rem; backdrop-filter: blur(8px); background: rgba(255,255,255,.05); color: #fff; font: inherit; font-size: .875rem; letter-spacing: .08em; cursor: pointer; }
+    .reel:hover { background: rgba(255,255,255,.1); }
+    .awards { display: flex; flex-wrap: wrap; gap: .5rem; align-self: flex-start; font-size: .875rem; color: rgba(255,255,255,.8); }
+    .chip { background: #0B0B0B; padding: .5rem .75rem; display: flex; align-items: center; gap: .5rem; }
+    .chip b { font-weight: 700; }
+    .chip span { color: rgba(255,255,255,.5); font-size: .75rem; }
+    .foot { margin-top: 1rem; display: grid; gap: .5rem; padding-top: 1rem; font-size: .75rem; color: rgba(255,255,255,.6); }
+    .foot a { color: #ef4444; text-decoration: none; }
+    .foot a:hover { color: #f87171; }
+    .menu { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.95); backdrop-filter: blur(12px); display: flex; flex-direction: column; opacity: 0; pointer-events: none; transition: opacity .5s cubic-bezier(.16,1,.3,1); }
+    .menu.open { opacity: 1; pointer-events: auto; }
+    .menu header { display: flex; align-items: center; justify-content: space-between; padding: 1.5rem; }
+    .menu .navlinks { display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 1; gap: 2rem; }
+    .menu a { font-size: 1.5rem; letter-spacing: .15em; opacity: 0; transform: translateY(1rem); transition: opacity .5s cubic-bezier(.16,1,.3,1), transform .5s cubic-bezier(.16,1,.3,1); }
+    .menu.open a { opacity: 1; transform: none; }
+    @media (max-width: 639px) {
+      .meta { gap: .7rem; margin-top: .4rem; }
+      .label { margin: .6rem 0 .35rem; }
+      .blurb { line-height: 1.35; }
+      h1 { font-size: 1.55rem; }
+      .rightcol { margin-top: .6rem; gap: .6rem; }
+      .bottom { padding-bottom: .4rem; }
+      .foot { margin-top: .5rem; padding-top: .5rem; }
+    }
+    @media (min-width: 640px) {
+      .wrap { padding: 0 1.5rem; }
+      h1 { font-size: 2.25rem; }
+      .meta { gap: 1.5rem; }
+    }
+    @media (min-width: 768px) {
+      .wrap { padding: 0 2.5rem; }
+      .links { display: flex; }
+      .burger { display: none; }
+      h1 { font-size: 3rem; }
+      .meta h2 { font-size: 1.25rem; }
+      .meta h2 .font-pixel { font-size: 1.875rem; }
+    }
+    @media (min-width: 1024px) {
+      .wrap { padding: 0 3.5rem; }
+      video, .fallback { transform: scale(1.2); }
+      .meta { grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+      .end { text-align: left; }
+      .label { margin-top: 0; }
+      .row { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+      h1 { font-size: 3.75rem; }
+      .rightcol { margin-top: 0; }
+      .awards { align-self: flex-end; }
+      .foot { grid-template-columns: 1fr 1fr; }
+      .foot .right { text-align: right; }
+    }
+    @media (min-width: 1280px) { h1 { font-size: 4.25rem; } }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="fallback" id="fallback"></div>
+    <video id="bg" muted loop playsinline autoplay preload="auto" poster="assets/portrait.png">
+      <source src="assets/portrait.mp4" type="video/mp4">
+    </video>
+    <div class="wrap">
+      <nav>
+        <a class="logo" href="#" aria-label="Grilled Pixels">
+          <svg width="28" height="28" viewBox="0 0 256 256" fill="none" aria-hidden="true"><path d="M 160 88 L 194 34 L 216 0 L 256 0 L 256 40 L 221.5 93.5 L 200 128 L 256 128 L 256 256 L 96 256 L 96 168 L 64.246 220 L 40 256 L 0 256 L 0 216 L 34 162 L 56 128 L 0 128 L 0 0 L 160 0 Z" fill="white"/></svg>
+        </a>
+        <div class="links">
+          <a href="#">ABOUT</a><a href="#">PROCESS</a><a href="#">PROJECTS</a><a href="#">CATALOG</a><a href="#">D.O.T</a><a href="#">TALK</a>
+        </div>
+        <button class="burger" id="open" aria-label="Open menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </nav>
+      <div class="meta">
+        <div>
+          <h2>ADAM<br><span class="font-pixel">ROBERTS</span></h2>
+          <div class="star">*</div>
+          <p class="blurb font-pixel">Grilled Pixels is my<br>personal brand - I came up<br>with it in 2004 based on<br>"cooking up ideas"</p>
+        </div>
+        <div class="end">
+          <h2>DESIGN &amp;<br><span class="font-pixel">ENGINEERING</span></h2>
+        </div>
+        <div>
+          <div class="label font-pixel">What I Do</div>
+          <p class="what">I create the top 1% of experiences for brands and digital products</p>
+        </div>
+        <div class="end">
+          <div class="label font-pixel">Services</div>
+          <ul class="services">
+            <li>Branding</li>
+            <li>Creative Direction &amp; Strategy</li>
+            <li>UX/UI Design</li>
+            <li>Web Development (React/Nextjs)</li>
+            <li>3D, WebGL / Photography</li>
+            <li>Video &amp; Animation</li>
+          </ul>
+        </div>
+      </div>
+      <div class="spacer"></div>
+      <div class="bottom">
+        <div class="row">
+          <h1>I BRING THE<br><span class="font-pixel">UNEXPECTED</span> TO<br>BRAND &amp; DIGITAL<br><span class="font-pixel">EXPERIENCES</span></h1>
+          <div class="rightcol">
+            <button class="reel" type="button" id="reel">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+              PLAY SHOWREEL
+            </button>
+            <div class="awards">
+              <div class="chip"><b>FWA</b><span>x1</span></div>
+              <div class="chip"><b style="font-size:1.15rem">W.</b><span>x7</span></div>
+              <div class="chip"><b style="font-size:.7rem">CSSDesignAwards</b><span>x22</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="foot">
+          <div>Open to freelance, contract or full-time. <a href="#">Schedule a call</a></div>
+          <div class="right">5 full cases • 82 archive fragments • 22 catalog items</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="menu" id="menu" aria-hidden="true">
+    <header>
+      <svg width="28" height="28" viewBox="0 0 256 256" fill="none" aria-hidden="true"><path d="M 160 88 L 194 34 L 216 0 L 256 0 L 256 40 L 221.5 93.5 L 200 128 L 256 128 L 256 256 L 96 256 L 96 168 L 64.246 220 L 40 256 L 0 256 L 0 216 L 34 162 L 56 128 L 0 128 L 0 0 L 160 0 Z" fill="white"/></svg>
+      <button class="close" id="close" aria-label="Close menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </header>
+    <nav class="navlinks" id="mlinks">
+      <a href="#">ABOUT</a><a href="#">PROCESS</a><a href="#">PROJECTS</a><a href="#">CATALOG</a><a href="#">D.O.T</a><a href="#">TALK</a>
+    </nav>
+  </div>
+  <script>
+    const menu = document.getElementById("menu");
+    const links = [...document.querySelectorAll("#mlinks a")];
+    function setMenu(open) {
+      menu.classList.toggle("open", open);
+      menu.setAttribute("aria-hidden", open ? "false" : "true");
+      links.forEach((a, i) => { a.style.transitionDelay = open ? (100 + i * 60) + "ms" : "0ms"; });
+    }
+    document.getElementById("open").onclick = () => setMenu(true);
+    document.getElementById("close").onclick = () => setMenu(false);
+    links.forEach((a) => a.addEventListener("click", () => setMenu(false)));
+    const video = document.getElementById("bg");
+    video.addEventListener("error", () => { video.style.display = "none"; });
+    video.play().catch(() => {});
+    document.getElementById("reel").onclick = () => {
+      if (video.paused) video.play().catch(() => {});
+      else video.currentTime = 0;
+    };
+  </script>
+</body>
+</html>
