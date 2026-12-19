@@ -1,0 +1,123 @@
+{
+  "schema_version": "1.0",
+  "project_slug": "prod-halven",
+  "source_prompt_id": "01-sites__13-halven-superbike-showroom",
+  "generated_at": "2026-12-19T12:49:52.784834+00:00",
+  "total_assets": 4,
+  "total_bytes": 121478,
+  "before_after": {
+    "before_poster": "assets/posters/before-snapshot.webp",
+    "after_poster": "assets/posters/after-snapshot.webp",
+    "after_mobile_poster": "assets/posters/after-mobile.webp",
+    "after_ok": true,
+    "after_console_errors": [],
+    "after_viewports": {
+      "desktop": {
+        "width": 1440,
+        "height": 900,
+        "overflow_x": false,
+        "scroll_height": 900,
+        "interactive_elements": 16,
+        "title": "HalvenMotos | Ride Out"
+      },
+      "tablet": {
+        "width": 768,
+        "height": 1024,
+        "overflow_x": false,
+        "scroll_height": 1024,
+        "interactive_elements": 16,
+        "title": "HalvenMotos | Ride Out"
+      },
+      "mobile": {
+        "width": 390,
+        "height": 844,
+        "overflow_x": false,
+        "scroll_height": 844,
+        "interactive_elements": 16,
+        "title": "HalvenMotos | Ride Out"
+      }
+    }
+  },
+  "assets": [
+    {
+      "id": "prod-halven-copper",
+      "source_prompt_id": "01-sites__13-halven-superbike-showroom",
+      "project_slug": "prod-halven",
+      "asset_type": "product_photo",
+      "generation_prompt": "HalvenMotos superbike side profile, copper satin paint, transparent background",
+      "engine_used": "python_pillow_draw",
+      "model_used": "ola3_bike_silhouette_v1",
+      "resolution": "1600x900",
+      "duration_sec": 0.0,
+      "size_bytes": 29988,
+      "format": "WEBP",
+      "local_path": "assets/images/halven-copper.webp",
+      "provenance_and_rights": "Original generado localmente para Web Studio AI (uso comercial interno autorizado, 0 activos de terceros)",
+      "integration_status": "integrated",
+      "quality_status": "pending_human_review",
+      "created_at": "2026-12-19T12:43:11.301715+00:00",
+      "updated_at": "2026-12-19T12:43:11.301715+00:00",
+      "hardware_metrics": {}
+    },
+    {
+      "id": "prod-halven-magenta",
+      "source_prompt_id": "01-sites__13-halven-superbike-showroom",
+      "project_slug": "prod-halven",
+      "asset_type": "product_photo",
+      "generation_prompt": "HalvenMotos superbike side profile, magenta satin paint, transparent background",
+      "engine_used": "python_pillow_draw",
+      "model_used": "ola3_bike_silhouette_v1",
+      "resolution": "1600x900",
+      "duration_sec": 0.0,
+      "size_bytes": 30208,
+      "format": "WEBP",
+      "local_path": "assets/images/halven-magenta.webp",
+      "provenance_and_rights": "Original generado localmente para Web Studio AI (uso comercial interno autorizado, 0 activos de terceros)",
+      "integration_status": "integrated",
+      "quality_status": "pending_human_review",
+      "created_at": "2026-12-19T12:43:06.393348+00:00",
+      "updated_at": "2026-12-19T12:43:06.393348+00:00",
+      "hardware_metrics": {}
+    },
+    {
+      "id": "prod-halven-sapphire",
+      "source_prompt_id": "01-sites__13-halven-superbike-showroom",
+      "project_slug": "prod-halven",
+      "asset_type": "product_photo",
+      "generation_prompt": "HalvenMotos superbike side profile, sapphire satin paint, transparent background",
+      "engine_used": "python_pillow_draw",
+      "model_used": "ola3_bike_silhouette_v1",
+      "resolution": "1600x900",
+      "duration_sec": 0.0,
+      "size_bytes": 30598,
+      "format": "WEBP",
+      "local_path": "assets/images/halven-sapphire.webp",
+      "provenance_and_rights": "Original generado localmente para Web Studio AI (uso comercial interno autorizado, 0 activos de terceros)",
+      "integration_status": "integrated",
+      "quality_status": "pending_human_review",
+      "created_at": "2026-12-19T12:43:08.850677+00:00",
+      "updated_at": "2026-12-19T12:43:08.850677+00:00",
+      "hardware_metrics": {}
+    },
+    {
+      "id": "prod-halven-violet",
+      "source_prompt_id": "01-sites__13-halven-superbike-showroom",
+      "project_slug": "prod-halven",
+      "asset_type": "product_photo",
+      "generation_prompt": "HalvenMotos superbike side profile, violet satin paint, transparent background",
+      "engine_used": "python_pillow_draw",
+      "model_used": "ola3_bike_silhouette_v1",
+      "resolution": "1600x900",
+      "duration_sec": 0.0,
+      "size_bytes": 30684,
+      "format": "WEBP",
+      "local_path": "assets/images/halven-violet.webp",
+      "provenance_and_rights": "Original generado localmente para Web Studio AI (uso comercial interno autorizado, 0 activos de terceros)",
+      "integration_status": "integrated",
+      "quality_status": "pending_human_review",
+      "created_at": "2026-12-19T12:43:13.731730+00:00",
+      "updated_at": "2026-12-19T12:43:13.731730+00:00",
+      "hardware_metrics": {}
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "prod-craftwork",
+  "name": "Craftwork",
+  "project_type": "production_batch_06",
+  "industry": "Portafolios & Creativos",
+  "source_prompt_id": "01-sites__242-craftwork-atelier-unit",
+  "references": [
+    {
+      "prompt_id": "01-sites__242-craftwork-atelier-unit",
+      "name": "Craftwork",
+      "category": "Portafolios & Creativos",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__242-craftwork-atelier-unit",
+    "archetype": "portfolio_studio"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-craftwork/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:45:43.663015+00:00"
+}

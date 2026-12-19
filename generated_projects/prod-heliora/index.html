@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Life of the Sun</title>
+<meta name="description" content="Scroll across ten billion years and watch the Sun be born, swell and fade." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%23ff9a2e'/%3E%3C/svg%3E" />
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;color:#fff;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;overscroll-behavior:none;touch-action:none;user-select:none;-webkit-user-select:none}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
+.ui{position:fixed;left:0;right:0;top:63.2%;display:grid;justify-items:center;padding:0 20px;pointer-events:none}
+.cap{position:relative;width:100%;height:54px}
+.line{position:absolute;inset:0;text-align:center;transition:opacity .2s linear,filter .2s linear}
+.line.off{opacity:0;filter:blur(5px)}
+.line h1{font-weight:600;font-size:clamp(16px,2.05vh,21px);letter-spacing:-.012em;line-height:1.25}
+.line p{margin-top:6px;font-size:clamp(12.5px,1.55vh,15px);line-height:1.3;color:rgba(255,255,255,.5)}
+.line p b{font-weight:500;color:#fff;margin-right:7px}
+#track{position:relative;width:min(47vh,84vw);height:64px;margin-top:clamp(14px,3.2vh,30px);pointer-events:auto;cursor:pointer;outline:none}
+#track::before{content:"";position:absolute;inset:-8px -30px}
+#track:focus-visible{outline:1px solid rgba(255,255,255,.35);outline-offset:8px;border-radius:4px}
+#ticks{position:absolute;left:0;right:0;top:0;height:44px;display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none}
+#ticks i{display:block;width:1.5px;height:44px;background:#fff;transform-origin:50% 100%;will-change:transform}
+.ends{position:absolute;left:0;right:0;top:54px;display:flex;justify-content:space-between;font-size:12.5px;color:rgba(255,255,255,.42);pointer-events:none}
+.ends span.on{color:#fff;font-weight:500}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div class="ui">
+  <div class="cap" id="cap" aria-live="polite"></div>
+  <div id="track" role="slider" tabindex="0" aria-label="Time" aria-valuemin="0" aria-valuemax="9">
+    <div id="ticks"></div>
+    <div class="ends"><span id="e0">Nebula</span><span id="e1">White dwarf</span></div>
+  </div>
+</div>
+<script>
+(() => {
+  const STAGES = [
+    {t: '4.6 billion years ago', b: 'Solar nebula', c: 'A cold cloud falls inward'},
+    {t: '4.57 billion years ago', b: 'Protostar', c: 'Gravity heats a young core'},
+    {t: '4.5 billion years ago', b: 'Ignition', c: 'Hydrogen begins to burn'},
+    {t: 'Today', b: 'The Sun', c: 'Halfway through its life'},
+    {t: '1 billion years from now', b: 'Brighter Sun', c: 'The oceans boil away'},
+    {t: '5 billion years from now', b: 'Subgiant', c: 'The core runs out of fuel'},
+    {t: '7.6 billion years from now', b: 'Red giant', c: 'The Sun swallows Mercury'},
+    {t: '7.7 billion years from now', b: 'Helium flash', c: 'The core reignites'},
+    {t: '7.8 billion years from now', b: 'Planetary nebula', c: 'The outer layers drift away'},
+    {t: '8 billion years from now', b: 'White dwarf', c: 'An ember the size of Earth'}
+  ];
+  const LOOK = [
+    {c0: [.05,.01,.1],    c1: [.62,.12,.42], c2: [1.9,.85,.5],  glow: [.8,.25,.6],  gI: .22, freq: 2.6, warp: 1.9, cells: 0,   gas: 1,   shell: 0, boil: 1},
+    {c0: [.015,.004,0],   c1: [.62,.05,.01], c2: [3,1.1,.15],   glow: [1.3,.2,.04], gI: .28, freq: 3.1, warp: 1.2, cells: 1,   gas: 0,   shell: 0, boil: .7},
+    {c0: [.5,.05,0],      c1: [1.7,.48,.03], c2: [3.2,2,.55],   glow: [1.6,.5,.06], gI: .85, freq: 4.6, warp: 1.6, cells: .3,  gas: 0,   shell: 0, boil: 1.5},
+    {c0: [1,.26,.01],     c1: [2.3,1,.12],   c2: [3.6,2.9,1.3], glow: [1.8,.68,.1], gI: 1,   freq: 3.4, warp: 1.1, cells: 0,   gas: 0,   shell: 0, boil: 1.1},
+    {c0: [1.5,.72,.2],    c1: [3,2.1,.8],    c2: [4.6,4.3,3.4], glow: [1.9,1.2,.5], gI: 1.2, freq: 3.8, warp: 1.1, cells: 0,   gas: 0,   shell: 0, boil: 1.3},
+    {c0: [.6,.1,.005],    c1: [1.8,.5,.03],  c2: [3,1.5,.25],   glow: [1.7,.42,.05],gI: .9,  freq: 3,   warp: 1.6, cells: .15, gas: 0,   shell: 0, boil: 1.2},
+    {c0: [.22,.008,.003], c1: [1.25,.1,.015],c2: [3,.95,.1],    glow: [1.8,.16,.03],gI: .85, freq: 2,   warp: 2.1, cells: .35, gas: 0,   shell: 0, boil: 1.4},
+    {c0: [1.6,.8,.3],     c1: [4,3,1.4],     c2: [8,7,5.5],     glow: [2.4,1.6,.8], gI: 1.7, freq: 3.2, warp: 2,   cells: 0,   gas: 0,   shell: 0, boil: 3},
+    {c0: [.02,.09,.12],   c1: [.1,.7,.72],   c2: [1.8,.42,.16], glow: [.3,.7,.8],   gI: .3,  freq: 3.4, warp: 1.5, cells: 0,   gas: .75, shell: 1, boil: .9},
+    {c0: [.8,1,1.5],      c1: [1.7,2.1,3],   c2: [3.6,4.2,5.4], glow: [.8,1.2,2.1], gI: .9,  freq: 2.6, warp: .8,  cells: 0,   gas: 0,   shell: 0, boil: .5}
+  ];
+  const LAST = STAGES.length - 1, PER = 4, N = LAST * PER + 1, START = 3;
+  const clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const canvas = document.getElementById('gl');
+  const cap = document.getElementById('cap');
+  const track = document.getElementById('track');
+  const ticksEl = document.getElementById('ticks');
+  const e0 = document.getElementById('e0');
+  const e1 = document.getElementById('e1');
+
+  const tickNodes = [];
+  const tickH = new Float32Array(N);
+  for (let j = 0; j < N; j++) {
+    const el = document.createElement('i');
+    ticksEl.appendChild(el);
+    tickNodes.push(el);
+    tickH[j] = j % PER ? .17 : .28;
+  }
+
+  let curLine = null;
+  function setCaption(i) {
+    const s = STAGES[i];
+    const div = document.createElement('div');
+    div.className = 'line off';
+    const h1 = document.createElement('h1');
+    h1.textContent = s.t;
+    const p = document.createElement('p');
+    const b = document.createElement('b');
+    b.textContent = s.b;
+    p.appendChild(b);
+    p.appendChild(document.createTextNode(s.c));
+    div.appendChild(h1);
+    div.appendChild(p);
+    cap.appendChild(div);
+    void div.offsetWidth;
+    div.classList.remove('off');
+    if (curLine) {
+      const old = curLine;
+      old.classList.add('off');
+      setTimeout(() => old.remove(), 240);
+    }
+    curLine = div;
+    track.setAttribute('aria-valuenow', String(i));
+    track.setAttribute('aria-valuetext', `${s.t} — ${s.b}: ${s.c}`);
+    e0.classList.toggle('on', i === 0);
+    e1.classList.toggle('on', i === LAST);
+  }
+  setCaption(START);
+
+  // WebGL 1 setup (verbatim shader from prompt)
+  const gl = canvas.getContext('webgl', {antialias: false, alpha: false, powerPreference: 'high-performance'});
+  let u = null;
+  let ctx2d = null;
+  const NUM_KEYS = ['gI','freq','warp','cells','gas','shell','boil'];
+  const VEC_KEYS = ['c0','c1','c2','glow'];
+
+  if (gl) {
+    const vsSrc = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+    const fsSrc = `precision highp float;
+      uniform vec2 res;
+      uniform float sc, rad, cy, fade, t, evo, rot, blur, starX, freq, warp, cells, gas, shell, gI, flick;
+      uniform vec3 c0, c1, c2, glow;
+      float h(vec3 p){ p = fract(p*.3183099 + .1); p *= 17.; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
+      float n3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f*f*(3.-2.*f);
+        return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x), mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x), f.y),
+                   mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x), mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x), f.y), f.z); }
+      float fbm(vec3 p){ float a=.5, s=0.; for(int i=0;i<5;i++){ s+=a*n3(p); p=p*2.03+vec3(1.7,9.2,3.1); a*=.5; } return s; }
+      vec3 stars(vec2 uv){
+        vec2 q = (uv + vec2(starX, 0.))*34., id = floor(q), f = fract(q)-.5;
+        float r = fract(sin(dot(id,vec2(127.1,311.7)))*43758.5453);
+        vec2 o = vec2(fract(r*17.3),fract(r*91.7))-.5;
+        float tw = .55+.45*sin(t*(.7+r*1.8)+r*40.);
+        vec2 g = f-o*.7; g.x *= 1./(1.+blur*7.);
+        return vec3(smoothstep(.975,1.,r)*smoothstep(.06,.0,length(g))*tw*.55);
+      }
+      void main(){
+        vec2 uv = (gl_FragCoord.xy - .5*res)/res.y, p = (uv - vec2(0., cy))/sc;
+        float d = length(p), e = max(d-rad, 0.);
+        vec3 col = stars(uv);
+        vec2 dir = p/max(d,1e-4);
+        float rays = .72 + .56*fbm(vec3(dir*2.4, evo*.5));
+        float hal = exp(-e/(rad*.11))*smoothstep(rad*.6, rad*.12, e);
+        col += glow*gI*.7*hal*rays*flick;
+        float py = (p.y + rad + .065)/.0135, px = p.x/(rad*1.02);
+        float pool = max(0., 1.-px*px) * exp(-py*py);
+        col += glow*min(gI,1.)*.1*pool*pool;
+        if(d < rad + .02){
+          float k = min(d/rad, 1.);
+          vec3 nrm = vec3(p/rad, sqrt(max(1.-k*k, 0.)));
+          float cr = cos(rot), sr = sin(rot);
+          vec3 n = vec3(nrm.x*cr + nrm.z*sr, nrm.y, -nrm.x*sr + nrm.z*cr);
+          float sq = 1./(1.+blur*3.2);
+          vec3 q = vec3(n.x*sq, n.y, n.z*sq);
+          float w1 = fbm(q*freq + vec3(0.,0.,evo*.28)), w2 = fbm(q*freq*.9 + 7. - vec3(evo*.22,0.,0.));
+          float v = fbm(q*freq*1.7 + warp*2.2*vec3(w1, w2, w1-w2));
+          float vein = 1.-abs(2.*fbm(q*freq*1.5 + warp*1.3*vec3(w2, w1, 0.))-1.);
+          vein = pow(vein, 9.);
+          float s = smoothstep(.24,.76,v);
+          s = mix(s, clamp(vein*1.25 + s*.14,0.,1.), cells);
+          vec3 c = mix(c0, c1, smoothstep(.0,.55,s));
+          c = mix(c, c2, smoothstep(.5,1.,s));
+          float mu = nrm.z;
+          if(shell > .001){
+            vec3 sh = c0 + c1*smoothstep(.95,.3,k)*(.25+v*1.2);
+            float fil = smoothstep(.5,.82,k)*smoothstep(1.,.8,k)*pow(v+.32,3.)*3.2;
+            sh += c2*fil + vec3(3.5,4.,5.)*exp(-k*k/.012);
+            c = mix(c, sh, shell);
+          } else {
+            c *= mix(mix(.34, .8, gas), 1., pow(mu,.5));
+          }
+          c += glow*pow(1.-mu,2.6)*.42*min(gI,1.)*(1.-gas);
+          float edge = smoothstep(1., .985, k);
+          float soft = smoothstep(1., .58, k + (fbm(q*3.4 + evo*.1)-.5)*.62) * smoothstep(1., .9, k);
+          float a = mix(edge, soft, gas);
+          col = mix(col, c, a);
+        }
+        col = 1. - exp(-col*1.15);
+        gl_FragColor = vec4(pow(col, vec3(.4545))*fade, 1.);
+      }`;
+    const sh = (type, src) => {
+      const s = gl.createShader(type);
+      gl.shaderSource(s, src);
+      gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+      return s;
+    };
+    const prog = gl.createProgram();
+    gl.attachShader(prog, sh(gl.VERTEX_SHADER, vsSrc));
+    gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fsSrc));
+    gl.linkProgram(prog);
+    gl.useProgram(prog);
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(prog, 'a');
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    u = {};
+    ['res','sc','rad','cy','fade','t','evo','rot','blur','starX',...NUM_KEYS,'flick',...VEC_KEYS].forEach(k => {
+      u[k] = gl.getUniformLocation(prog, k);
+    });
+    gl.uniform1f(u.rad, .17);
+    gl.uniform1f(u.cy, .13);
+  } else {
+    ctx2d = canvas.getContext('2d');
+  }
+
+  let W = 0, H = 0, sc = 1;
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    W = Math.round(innerWidth * dpr);
+    H = Math.round(innerHeight * dpr);
+    canvas.width = W;
+    canvas.height = H;
+    sc = Math.min(1, (innerWidth / Math.max(1, innerHeight)) * 1.5);
+    if (gl) {
+      gl.viewport(0, 0, W, H);
+      gl.uniform2f(u.res, W, H);
+      gl.uniform1f(u.sc, sc);
+    }
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  let x = START / LAST;
+  let stage = START, omega = reduced ? 0 : 14;
+  let rot = 0, evo = 0, starX = 0, lastInput = -1e9, hover = -1, dragX = null;
+  const cur = JSON.parse(JSON.stringify(LOOK[START]));
+
+  function moveTo(nx, now) {
+    nx = clamp(nx, 0, 1);
+    omega += (nx - x) * 150;
+    x = nx;
+    lastInput = now;
+  }
+  const pxOf = (e) => {
+    const r = track.getBoundingClientRect();
+    return clamp((e.clientX - r.left) / Math.max(1, r.width), 0, 1);
+  };
+
+  window.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    moveTo(x + d * (e.deltaMode === 1 ? .012 : .00075), performance.now());
+  }, {passive: false});
+
+  track.addEventListener('pointermove', (e) => {
+    hover = pxOf(e);
+    if (e.pointerType === 'mouse' && dragX === null) moveTo(hover, performance.now());
+  });
+  track.addEventListener('pointerleave', () => { hover = -1; });
+
+  let onTrackDrag = false;
+  window.addEventListener('pointerdown', (e) => {
+    dragX = e.clientX;
+    onTrackDrag = !!e.target.closest('#track');
+    if (onTrackDrag) moveTo(pxOf(e), performance.now());
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (dragX === null) return;
+    if (onTrackDrag) {
+      moveTo(pxOf(e), performance.now());
+    } else {
+      const dx = e.clientX - dragX;
+      moveTo(x + dx / Math.min(innerWidth, 900), performance.now());
+    }
+    dragX = e.clientX;
+  });
+  window.addEventListener('pointerup', () => { dragX = null; onTrackDrag = false; });
+  window.addEventListener('pointercancel', () => { dragX = null; onTrackDrag = false; });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+      e.preventDefault();
+      moveTo(Math.min(LAST, Math.round(x * LAST) + 1) / LAST, performance.now());
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      moveTo(Math.max(0, Math.round(x * LAST) - 1) / LAST, performance.now());
+    }
+  });
+
+  const t0 = performance.now();
+  let prev = t0;
+  let nextAuto = t0 + 5000;
+
+  function draw2dFallback(fade) {
+    if (!ctx2d) return;
+    ctx2d.fillStyle = '#000';
+    ctx2d.fillRect(0, 0, W, H);
+    const cx = W * 0.5, cyPx = H * (0.5 - 0.13);
+    const r = H * 0.17 * sc;
+    const toCss = (v, a = 1) => `rgba(${Math.round(clamp(v[0]/2)*255)},${Math.round(clamp(v[1]/2)*255)},${Math.round(clamp(v[2]/2)*255)},${a})`;
+    const halo = ctx2d.createRadialGradient(cx, cyPx, r * 0.85, cx, cyPx, r * 1.48);
+    halo.addColorStop(0, toCss(cur.glow, 0.55 * fade * cur.gI));
+    halo.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx2d.fillStyle = halo;
+    ctx2d.beginPath(); ctx2d.arc(cx, cyPx, r * 1.48, 0, Math.PI * 2); ctx2d.fill();
+    const ball = ctx2d.createRadialGradient(cx - r * 0.2, cyPx - r * 0.2, r * 0.1, cx, cyPx, r);
+    ball.addColorStop(0, toCss(cur.c2, fade));
+    ball.addColorStop(0.55, toCss(cur.c1, fade));
+    ball.addColorStop(1, toCss(cur.c0, fade));
+    ctx2d.fillStyle = ball;
+    ctx2d.beginPath(); ctx2d.arc(cx, cyPx, r, 0, Math.PI * 2); ctx2d.fill();
+  }
+
+  function frame(now) {
+    const dt = Math.min(.05, Math.max(0, (now - prev) / 1000));
+    prev = now;
+    const f = (r) => 1 - Math.exp(-dt * r);
+    const time = (now - t0) / 1000;
+
+    if (!reduced && now - lastInput > 5000 && now > nextAuto) {
+      const i = Math.round(x * LAST);
+      x = ((i + 1) % (LAST + 1)) / LAST;
+      omega += 9;
+      nextAuto = now + 2600;
+    }
+
+    const i = Math.round(x * LAST);
+    if (i !== stage) {
+      omega += omega >= 0 ? 7 : -7;
+      stage = i;
+      setCaption(i);
+    }
+
+    const tgt = LOOK[stage];
+    const kEase = f(reduced ? 60 : 13);
+    for (const k of NUM_KEYS) cur[k] += (tgt[k] - cur[k]) * kEase;
+    for (const k of VEC_KEYS) {
+      cur[k][0] += (tgt[k][0] - cur[k][0]) * kEase;
+      cur[k][1] += (tgt[k][1] - cur[k][1]) * kEase;
+      cur[k][2] += (tgt[k][2] - cur[k][2]) * kEase;
+    }
+
+    omega *= Math.exp(-dt * 3.6);
+    const spin = reduced ? 0 : .22 + omega;
+    const blur = Math.min(1.4, Math.abs(omega) * .1);
+    rot += spin * dt;
+    evo += dt * cur.boil * (1 + Math.abs(omega) * .1);
+    starX += omega * dt * .012;
+    const fade = Math.min(1, (now - t0) / 500);
+
+    if (gl) {
+      gl.uniform1f(u.freq, cur.freq);
+      gl.uniform1f(u.warp, cur.warp);
+      gl.uniform1f(u.cells, cur.cells);
+      gl.uniform1f(u.gas, cur.gas);
+      gl.uniform1f(u.shell, cur.shell);
+      gl.uniform1f(u.gI, cur.gI);
+      gl.uniform3fv(u.c0, cur.c0);
+      gl.uniform3fv(u.c1, cur.c1);
+      gl.uniform3fv(u.c2, cur.c2);
+      gl.uniform3fv(u.glow, cur.glow);
+      gl.uniform1f(u.t, time);
+      gl.uniform1f(u.evo, evo);
+      gl.uniform1f(u.rot, rot);
+      gl.uniform1f(u.blur, blur);
+      gl.uniform1f(u.starX, starX);
+      gl.uniform1f(u.flick, 1 + .1 * Math.sin(time * 2.1) + .06 * Math.sin(time * 5.3));
+      gl.uniform1f(u.fade, fade);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    } else {
+      draw2dFallback(fade);
+    }
+
+    const active = x * (N - 1);
+    const bellAt = (hover >= 0 ? hover : x) * (N - 1);
+    const kTick = f(22);
+    for (let j = 0; j < N; j++) {
+      const q = j - bellAt;
+      const bell = Math.exp(-q * q / 5.5);
+      const on = Math.exp(-(j - active) * (j - active) / .22);
+      const goal = Math.max((j % PER ? .17 : .28) + bell * .55, on);
+      tickH[j] += (goal - tickH[j]) * kTick;
+      tickNodes[j].style.transform = `scaleY(${tickH[j].toFixed(4)})`;
+      tickNodes[j].style.opacity = (.3 + bell * .35 + on * .6).toFixed(3);
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

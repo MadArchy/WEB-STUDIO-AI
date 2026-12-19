@@ -1,0 +1,26 @@
+{
+  "slug": "prod-securify",
+  "name": "Securify",
+  "project_type": "production_batch_09",
+  "industry": "SaaS & Tecnología",
+  "source_prompt_id": "01-sites__72-securify-securify-hero",
+  "references": [
+    {
+      "prompt_id": "01-sites__72-securify-securify-hero",
+      "name": "Securify",
+      "category": "SaaS & Tecnología",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__72-securify-securify-hero",
+    "archetype": "saas_bento_product"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-securify/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:47:36.390690+00:00"
+}

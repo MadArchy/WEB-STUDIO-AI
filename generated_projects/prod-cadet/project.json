@@ -1,0 +1,26 @@
+{
+  "slug": "prod-cadet",
+  "name": "Cadet",
+  "project_type": "production_batch_08",
+  "industry": "3D & Experiencias Interactivas",
+  "source_prompt_id": "01-sites__125-cadet-lumora-skyranger",
+  "references": [
+    {
+      "prompt_id": "01-sites__125-cadet-lumora-skyranger",
+      "name": "Cadet",
+      "category": "3D & Experiencias Interactivas",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__125-cadet-lumora-skyranger",
+    "archetype": "interactive_3d_stage"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-cadet/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:46:58.724421+00:00"
+}

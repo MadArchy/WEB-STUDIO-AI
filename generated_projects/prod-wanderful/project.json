@@ -1,0 +1,26 @@
+{
+  "slug": "prod-wanderful",
+  "name": "Wanderful",
+  "project_type": "production_batch_09",
+  "industry": "Viajes & Hospitalidad",
+  "source_prompt_id": "01-sites__243-wanderful-wanderful-hero",
+  "references": [
+    {
+      "prompt_id": "01-sites__243-wanderful-wanderful-hero",
+      "name": "Wanderful",
+      "category": "Viajes & Hospitalidad",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__243-wanderful-wanderful-hero",
+    "archetype": "hospitality_menu"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-wanderful/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:47:36.211924+00:00"
+}

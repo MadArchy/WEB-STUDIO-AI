@@ -1,0 +1,26 @@
+{
+  "slug": "prod-ovra",
+  "name": "Ovra",
+  "project_type": "production_batch_05",
+  "industry": "E-Commerce & Moda",
+  "source_prompt_id": "01-sites__47-ovra-sportswear-store",
+  "references": [
+    {
+      "prompt_id": "01-sites__47-ovra-sportswear-store",
+      "name": "Ovra",
+      "category": "E-Commerce & Moda",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__47-ovra-sportswear-store",
+    "archetype": "ecommerce_lookbook"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-ovra/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:45:05.690883+00:00"
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "prod-orrel",
+  "name": "Orrel",
+  "project_type": "production_batch",
+  "industry": "Secciones UI",
+  "source_prompt_id": "03-sections__04-orrel-paper-cupboard",
+  "references": [
+    {
+      "prompt_id": "03-sections__04-orrel-paper-cupboard",
+      "name": "Orrel",
+      "category": "Secciones UI",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "03-sections__04-orrel-paper-cupboard",
+    "resource_type": "Componente UI"
+  },
+  "engine_used": "programmatic_composition",
+  "preview_url": "/previews/prod-orrel/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T15:42:58.317633+00:00"
+}

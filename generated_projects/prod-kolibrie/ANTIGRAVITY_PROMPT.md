@@ -1,0 +1,1 @@
+Build an original Landing page for 'Kolibrie' (Agencias & Estudios) using palette #141110 / #FAF3E4 and modules: Kolibrie Studio: recreation prompt, Shared type styles, Cropping one photo out of a sheet, Background video, Cursor card, Content.

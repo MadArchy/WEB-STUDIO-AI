@@ -1,0 +1,1 @@
+Build an original Componente UI for 'Slotbag' (Secciones UI) using palette #16161A / #CFD0CF and modules: Bag Slots: Glass Slot-Machine Bag Reveal Story, Font, Variables, Reset and base, Her clip, White bag cut-out.

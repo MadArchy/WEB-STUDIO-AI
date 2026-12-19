@@ -1,0 +1,1 @@
+Build an original Landing page for 'Halo' (Finanzas & Fintech) using palette #05060A / #F5F5F5 and modules: Overview, Core Architecture, Interactive Modules, Analytics.

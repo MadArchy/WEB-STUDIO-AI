@@ -1,0 +1,26 @@
+{
+  "slug": "prod-casebook",
+  "name": "Casebook",
+  "project_type": "production_batch",
+  "industry": "3D & Experiencias Interactivas",
+  "source_prompt_id": "01-sites__18-casebook-casebook",
+  "references": [
+    {
+      "prompt_id": "01-sites__18-casebook-casebook",
+      "name": "Casebook",
+      "category": "3D & Experiencias Interactivas",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__18-casebook-casebook",
+    "resource_type": "Sitio completo"
+  },
+  "engine_used": "programmatic_composition",
+  "preview_url": "/previews/prod-casebook/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:31:54.903641+00:00"
+}

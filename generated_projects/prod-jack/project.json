@@ -1,0 +1,26 @@
+{
+  "slug": "prod-jack",
+  "name": "Jack",
+  "project_type": "production_batch_06",
+  "industry": "Portafolios & Creativos",
+  "source_prompt_id": "01-sites__84-jack-3d-jack-portfolio-hero",
+  "references": [
+    {
+      "prompt_id": "01-sites__84-jack-3d-jack-portfolio-hero",
+      "name": "Jack",
+      "category": "Portafolios & Creativos",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__84-jack-3d-jack-portfolio-hero",
+    "archetype": "portfolio_studio"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-jack/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:45:43.426420+00:00"
+}

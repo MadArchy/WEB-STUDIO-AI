@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>OMBRY, night portraits</title>
+<meta name="description" content="OMBRY is a photographer's portfolio of night portraits in the rain, hung as prints on a ring you can turn, tilt and open." />
+<meta name="theme-color" content="#fcf7fc" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%234a1448'/%3E%3Crect x='9' y='9' width='14' height='14' fill='none' stroke='%23fcf7fc' stroke-width='3'/%3E%3C/svg%3E" />
+<style>
+:root { --page: #fcf7fc; --ink: #4a1448; --muted: #8a6689; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; background: var(--page); color: var(--ink); }
+body {
+  font-family: "Segoe UI", Arial, sans-serif; font-size: 13.4px; line-height: 16px; font-weight: 700;
+  text-transform: uppercase; -webkit-font-smoothing: antialiased; user-select: none;
+}
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-transform: uppercase; }
+button:focus-visible { outline: 2px solid var(--muted); outline-offset: 3px; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+#rail {
+  position: fixed; left: 8%; right: 8%; height: 10px; z-index: 1; pointer-events: none;
+  background-image: radial-gradient(circle, #dccedc 1.6px, transparent 1.8px);
+  background-size: 16px 10px; background-repeat: repeat-x; background-position: center;
+}
+body.dark #rail { background-image: radial-gradient(circle, #714670 1.6px, transparent 1.8px); }
+canvas.grabbing { cursor: grabbing; }
+canvas:focus { outline: none; }
+#nums { position: fixed; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+#nums span { position: absolute; font-variant-numeric: tabular-nums; transform: translate(-50%, -100%); }
+h1 {
+  position: fixed; left: 55px; top: 22px; z-index: 3;
+  font-family: Georgia, serif; font-weight: 700; font-size: 25px; line-height: 30px; white-space: nowrap;
+}
+#controls { position: fixed; right: 56px; top: 18.5px; z-index: 3; display: flex; gap: 36px; }
+#controls button { height: 24px; }
+#caption {
+  position: fixed; right: 54px; bottom: 33px; z-index: 3; display: flex; gap: 22px; pointer-events: none;
+  font-variant-numeric: tabular-nums;
+}
+#caption .count { word-spacing: 4px; }
+#caption .title { max-width: 34vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#project:not([hidden]) ~ #caption { visibility: hidden; }
+#project {
+  position: fixed; inset: 0; z-index: 2; letter-spacing: .03em; pointer-events: none;
+}
+#project[hidden] { display: none; }
+#project .block { position: absolute; left: 56%; }
+#projNo { top: 27%; color: var(--muted); }
+#projTitle { top: calc(27% + 22px); }
+#facts { top: 43%; display: grid; grid-template-columns: 148px auto; column-gap: 24px; row-gap: 2px; }
+#facts dt { color: var(--muted); }
+#note { top: 64%; max-width: 340px; text-transform: none; font-weight: 500; line-height: 18px; letter-spacing: 0; }
+#back { left: 56%; bottom: 28px; height: 24px; pointer-events: auto; }
+#thumbs { position: fixed; z-index: 2; display: flex; gap: 12px; }
+#thumbs[hidden] { display: none; }
+#thumbs button { width: 72px; height: 54px; background-size: cover; background-position: center; opacity: .55; }
+#thumbs button.on { opacity: 1; }
+#fallback { display: none; position: fixed; inset: 0; place-items: center; padding: 24px; text-transform: none; text-align: center; }
+#file { position: fixed; width: 1px; height: 1px; clip: rect(0 0 0 0); }
+body.dark { --page: #4a1448; --ink: #fcf7fc; --muted: #a78aa6; }
+@media (max-width: 860px), (max-height: 520px) {
+  body { font-size: 11.5px; line-height: 15px; }
+  h1 { left: 20px; top: 10px; font-size: 20px; }
+  #controls { right: 20px; top: 13px; gap: 18px; }
+  #caption { right: 20px; bottom: 14px; gap: 12px; }
+}
+@media (max-aspect-ratio: 21/20) {
+  h1 { left: 24px; top: 18px; }
+  #controls { right: 24px; top: 21px; gap: 24px; }
+  #caption { right: 24px; bottom: 24px; gap: 16px; }
+  #project .block, #back { left: 24px; right: 24px; }
+  #facts { grid-template-columns: 92px auto; }
+}
+@media (max-width: 860px) {
+  #projNo { top: auto; bottom: 196px; }
+  #projTitle { top: auto; bottom: 174px; }
+  #facts { top: auto; bottom: 108px; }
+  #note { top: auto; bottom: 52px; max-width: none; }
+  #back { bottom: 18px; }
+}
+</style>
+</head>
+<body>
+<canvas id="cv" tabindex="0" aria-label="A ring of photographs. Left and right arrows turn it, up and down tilt it, Enter opens the front print."></canvas>
+<div id="rail" aria-hidden="true"></div>
+<div id="nums" aria-hidden="true"></div>
+<section id="project" hidden>
+  <div class="block" id="projNo">NO 03 / 14</div>
+  <div class="block" id="projTitle">GLASS RAIN</div>
+  <dl class="block" id="facts"></dl>
+  <div class="block" id="note"></div>
+  <button type="button" id="back">RETURN TO PRINTS</button>
+</section>
+<div id="thumbs" hidden></div>
+<h1>OMBRY</h1>
+<div id="controls">
+  <button type="button" id="theme">DARK</button>
+  <button type="button" id="front">FRONT VIEW</button>
+  <button type="button" id="load">LOAD PHOTOS</button>
+</div>
+<div id="caption"><span class="count" id="count">03 / 14</span><span class="title" id="capTitle">GLASS RAIN</span></div>
+<input id="file" type="file" accept="image/*" multiple tabindex="-1" />
+<p id="fallback">These prints need WebGL2. Please open the page in a current browser.</p>
+<script>
+(() => {
+  const PRINTS = [
+    { title: "Wool night", w: 197, h: 378, gap: 96, story: "D", src: "assets/images/ombry-01.webp" },
+    { title: "Clear rain", w: 293, h: 438, gap: 62, story: "A", src: "assets/images/ombry-02.webp" },
+    { title: "Glass rain", w: 222, h: 333, gap: 16, story: "B", src: "assets/images/ombry-03.webp" },
+    { title: "Lamp light", w: 216, h: 374, gap: 30, story: "A", src: "assets/images/ombry-04.webp", border: true },
+    { title: "Lilac knot", w: 233, h: 370, gap: 74, story: "D", src: "assets/images/ombry-05.webp" },
+    { title: "Walks home", w: 217, h: 404, gap: 48, story: "D", src: "assets/images/ombry-06.webp" },
+    { title: "Wet stones", w: 384, h: 400, gap: 48, story: "F", src: "assets/images/ombry-07.webp" },
+    { title: "Back seats", w: 336, h: 360, gap: 48, story: "B", src: "assets/images/ombry-08.webp" },
+    { title: "Lilac hood", w: 376, h: 432, gap: 48, story: "A", src: "assets/images/ombry-09.webp" },
+    { title: "Stone step", w: 344, h: 384, gap: 48, story: "D", src: "assets/images/ombry-10.webp" },
+    { title: "Night tram", w: 392, h: 416, gap: 48, story: "C", src: "assets/images/ombry-11.webp", border: true },
+    { title: "Shared sky", w: 328, h: 372, gap: 48, story: "E", src: "assets/images/ombry-12.webp" },
+    { title: "River rail", w: 368, h: 420, gap: 48, story: "E", src: "assets/images/ombry-13.webp" },
+    { title: "Warm doors", w: 373, h: 392, gap: 48, story: "B", src: "assets/images/ombry-14.webp" },
+  ];
+  const STORIES = {
+    A: ["Street rain", "Nocturnal", "Shot after midnight, in steady rain", "with one street lamp to light the face,", "and the wet road as a reflector."],
+    B: ["Window rain", "Tailored", "Seen from the dry side of a window,", "where every drop bends the city lights,", "and the face is left half found."],
+    C: ["Quiet hours", "Profiles", "An hour between the last two trams,", "spent waiting for a person to turn away", "just far enough from the lights."],
+    D: ["Night coats", "Wet street", "Long wool, high collars, cold hands", "photographed slowly on a long walk home", "as the shop signs went out late."],
+    E: ["River night", "Cine stills", "Made along the river after a storm,", "on fast film pushed two stops for grain", "then printed softly on warm rag."],
+    F: ["Empty roads", "Wet street", "The city after everyone has gone in", "with only the things they have left out", "lying in the light of the lamps."],
+  };
+
+  const canvas = document.getElementById("cv");
+  const gl = canvas.getContext("webgl2", { antialias: true, alpha: false });
+  if (!gl) {
+    document.getElementById("fallback").style.display = "grid";
+    canvas.style.display = "none";
+    return;
+  }
+
+  const vs = `#version 300 es
+  in vec2 a; uniform vec2 uRes; uniform vec2 uP0; uniform vec2 uP1; uniform vec2 uP2; uniform vec2 uP3; uniform float uShade;
+  out vec2 vUv; out float vShade;
+  void main(){
+    vec2 top = mix(uP0, uP1, a.x);
+    vec2 bot = mix(uP3, uP2, a.x);
+    vec2 p = mix(top, bot, a.y);
+    vec2 clip = vec2(p.x / uRes.x * 2.0 - 1.0, 1.0 - p.y / uRes.y * 2.0);
+    gl_Position = vec4(clip, 0.0, 1.0);
+    vUv = vec2(a.x, a.y);
+    vShade = uShade;
+  }`;
+  const fs = `#version 300 es
+  precision highp float;
+  in vec2 vUv; in float vShade;
+  uniform sampler2D uTex; uniform float uReady; uniform vec3 uPaper; uniform float uBorder;
+  out vec4 o;
+  void main(){
+    vec3 photo = texture(uTex, vUv).rgb;
+    vec3 col = mix(uPaper, photo, uReady);
+    if (uBorder > 0.5) {
+      float m = 0.062;
+      if (vUv.x < m || vUv.x > 1.0 - m || vUv.y < m || vUv.y > 1.0 - m * 1.55) col = vec3(0.961, 0.949, 0.965);
+    }
+    o = vec4(col * vShade, 1.0);
+  }`;
+  function compile(type, src) {
+    const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+    return s;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, compile(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0,0, 1,0, 0,1, 0,1, 1,0, 1,1]), gl.STATIC_DRAW);
+  const locA = gl.getAttribLocation(prog, "a");
+  gl.enableVertexAttribArray(locA);
+  gl.vertexAttribPointer(locA, 2, gl.FLOAT, false, 0, 0);
+  const U = {
+    res: gl.getUniformLocation(prog, "uRes"),
+    p0: gl.getUniformLocation(prog, "uP0"),
+    p1: gl.getUniformLocation(prog, "uP1"),
+    p2: gl.getUniformLocation(prog, "uP2"),
+    p3: gl.getUniformLocation(prog, "uP3"),
+    shade: gl.getUniformLocation(prog, "uShade"),
+    tex: gl.getUniformLocation(prog, "uTex"),
+    ready: gl.getUniformLocation(prog, "uReady"),
+    paper: gl.getUniformLocation(prog, "uPaper"),
+    border: gl.getUniformLocation(prog, "uBorder"),
+  };
+
+  const textures = PRINTS.map(() => {
+    const t = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([51, 23, 47, 255]));
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    return { t, ready: 0 };
+  });
+  PRINTS.forEach((p, i) => {
+    const img = new Image();
+    img.onload = () => {
+      gl.bindTexture(gl.TEXTURE_2D, textures[i].t);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+      gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      textures[i].ready = 1;
+    };
+    img.src = p.src;
+  });
+
+  const nums = document.getElementById("nums");
+  PRINTS.forEach((_, i) => {
+    const s = document.createElement("span");
+    s.textContent = String(i + 1).padStart(2, "0");
+    nums.appendChild(s);
+  });
+  const numEls = [...nums.children];
+
+  let W = 1, H = 1, dpr = 1, S = 1, R = 700;
+  let position = 2; // print 03
+  let goal = 2, target = 2;
+  let pitch = 0, pitchGoal = 0;
+  let open = -1, openP = 0;
+  let dark = false;
+  let drag = null;
+  let lastPos = 2, sway = 0, flare = 0;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function centers() {
+    const c = [];
+    let x = 0;
+    PRINTS.forEach((p) => {
+      c.push(x + p.w * S / 2);
+      x += (p.w + p.gap) * S;
+    });
+    const circ = Math.max(x, 2 * Math.PI * 420 * S);
+    return { c, circ, R: circ / (2 * Math.PI) };
+  }
+  function layout() {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    const tall = W / H <= 1.05;
+    const short = !tall && (H <= 520 || W <= 860);
+    if (tall) S = Math.min(0.30 * H / 504, (W - 36) / 560);
+    else S = Math.min(W / 1180, Math.min(0.56 * H, Math.max(560, 0.315 * W)) / 504);
+    R = centers().R;
+  }
+
+  function railPoint(pxFromFront, k) {
+    if (Math.abs(k) < 1e-6) return { x: pxFromFront, z: R, nx: 0, nz: 1 };
+    const a = k * pxFromFront;
+    return { x: Math.sin(a) / k, z: R - 2 * Math.sin(a / 2) ** 2 / k, nx: Math.sin(a), nz: Math.cos(a) };
+  }
+
+  function camera() {
+    const D = (H / 2) / Math.tan(Math.PI / 12);
+    const near = W < H ? D : D * 0.35;
+    const dist = Math.max(R + near, (2 * R * Math.abs(Math.sin(pitch)) + 504 * S * Math.cos(pitch)) / (0.92 * 2 * Math.tan(Math.PI / 12)));
+    return { D, dist, eyeY: Math.sin(pitch) * dist, eyeZ: R + Math.cos(pitch) * dist };
+  }
+  function projectPoint(x, y, z) {
+    const cam = camera();
+    const dz = Math.max(40, cam.eyeZ - z);
+    const f = cam.D / dz;
+    const steep = 1 - Math.cos(pitch);
+    const rail = H * 0.46 + steep * H * 0.08;
+    return { x: W / 2 + x * f, y: rail - (y + cam.eyeY * 0.22) * f, f, depth: z };
+  }
+  function openBox(p) {
+    if (W <= 860) {
+      const zoom = Math.min((W - 48) / (p.w * S), 0.46 * H / (p.h * S));
+      const w = p.w * S * zoom, h = p.h * S * zoom;
+      return { x: (W - w) / 2, y: 108, w, h };
+    }
+    const zoom = Math.max(1, Math.min(0.72 * H / (p.h * S), 0.42 * W / (p.w * S)));
+    const w = p.w * S * zoom, h = p.h * S * zoom;
+    return { x: W * 0.27 - w / 2, y: H / 2 - h / 2, w, h };
+  }
+  function placePrint(printIndex, flat) {
+    const { c, circ } = centers();
+    const i0 = Math.floor(position);
+    const f = position - i0;
+    const cPos = c[modIndex(i0)] * (1 - f) + (c[modIndex(i0 + 1)] + (modIndex(i0 + 1) === 0 ? circ : 0)) * f;
+    let d = c[printIndex] - cPos;
+    d = ((d + circ / 2) % circ + circ) % circ - circ / 2;
+    const k = (1 - flat) / R;
+    const pt = railPoint(d, k);
+    const p = PRINTS[printIndex];
+    const ang = d / Math.max(1, R);
+    const half = p.w * S * 0.5;
+    const height = p.h * S;
+    const rx = Math.cos(ang), rz = -Math.sin(ang);
+    const hem = Math.min(18, Math.abs(sway) * 0.15 + flare * 0.2);
+    const corners = [
+      projectPoint(pt.x - rx * half, 0, pt.z - rz * half),
+      projectPoint(pt.x + rx * half, 0, pt.z + rz * half),
+      projectPoint(pt.x + rx * half + sway, -height + hem, pt.z + rz * half + flare),
+      projectPoint(pt.x - rx * half + sway, -height + hem, pt.z - rz * half + flare),
+    ];
+    const sx = (corners[0].x + corners[1].x) / 2;
+    const top = Math.min(corners[0].y, corners[1].y);
+    return { sx, top, scale: corners[0].f, facing: pt.nz, depth: pt.z, angle: ang, corners, w: p.w * S * corners[0].f, h: height * corners[0].f };
+  }
+  function modIndex(n) {
+    const m = PRINTS.length;
+    return ((Math.round(n) % m) + m) % m;
+  }
+  function modPos(n) {
+    const m = PRINTS.length;
+    return ((n % m) + m) % m;
+  }
+
+  const themeBtn = document.getElementById("theme");
+  const project = document.getElementById("project");
+  const thumbs = document.getElementById("thumbs");
+  const countEl = document.getElementById("count");
+  const titleEl = document.getElementById("capTitle");
+
+  function pageColor() { return dark ? [0.290, 0.078, 0.282] : [0.988, 0.969, 0.988]; }
+
+  function draw() {
+    const flat = openP * openP;
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    const pc = pageColor();
+    gl.clearColor(pc[0], pc[1], pc[2], 1);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.useProgram(prog);
+    gl.uniform2f(U.res, W, H);
+    gl.uniform3fv(U.paper, pc);
+
+    const order = PRINTS.map((_, i) => i).sort((a, b) => placePrint(a, flat).depth - placePrint(b, flat).depth);
+
+    order.forEach((i) => {
+      const pr = placePrint(i, flat);
+      const p = PRINTS[i];
+      let c0 = pr.corners[0], c1 = pr.corners[1], c2 = pr.corners[2], c3 = pr.corners[3];
+      let shade = 0.62 + 0.38 * Math.max(0, pr.facing);
+      if (open >= 0 && i === open) {
+        const box = openBox(p);
+        const x = box.x, y = box.y, w = box.w, h = box.h;
+        c0 = { x, y }; c1 = { x: x + w, y }; c2 = { x: x + w, y: y + h }; c3 = { x, y: y + h };
+        shade = 1;
+      } else if (open >= 0) {
+        const roll = openP;
+        c2 = { x: c2.x, y: c0.y + (c2.y - c0.y) * (1 - roll) };
+        c3 = { x: c3.x, y: c0.y + (c3.y - c0.y) * (1 - roll) };
+        if (roll > 0.98) return;
+      }
+      if (pr.facing < -0.05 && open < 0) shade *= 0.42;
+      gl.bindTexture(gl.TEXTURE_2D, textures[i].t);
+      gl.uniform1i(U.tex, 0);
+      gl.uniform1f(U.ready, textures[i].ready);
+      gl.uniform1f(U.shade, shade);
+      gl.uniform1f(U.border, p.border ? 1 : 0);
+      gl.uniform2f(U.p0, c0.x, c0.y);
+      gl.uniform2f(U.p1, c1.x, c1.y);
+      gl.uniform2f(U.p2, c2.x, c2.y);
+      gl.uniform2f(U.p3, c3.x, c3.y);
+      gl.drawArrays(gl.TRIANGLES, 0, 6);
+
+      const el = numEls[i];
+      const front = Math.abs(modPos(position) - i) < 0.5 || (i === 0 && modPos(position) > 13.5);
+      el.style.left = (c0.x + 8) + "px";
+      el.style.top = (c0.y - 8) + "px";
+      el.style.color = front ? "var(--ink)" : "var(--muted)";
+      el.style.opacity = String(Math.max(0.12, pr.facing) * (open >= 0 && i !== open ? 1 - openP : 1));
+      if (c0.y < 36 || c0.y > H - 40 || c0.x < 8 || c0.x > W - 8) el.style.opacity = "0";
+    });
+
+    // marker
+    // drawn in DOM? keep canvas-only hollow square via a tiny overlay using CSS on caption area — draw with 2d not available.
+    // Use a fixed marker element created once.
+    const front = placePrint(modIndex(position), flat);
+    let railY = front.top - 14;
+    if (open >= 0 && openP > 0.02) {
+      const p = PRINTS[open];
+      const box = openBox(p);
+      railY = railY + (box.y - 18 - railY) * openP;
+      thumbs.style.top = Math.min(H - 72, box.y + box.h + 14) + "px";
+      thumbs.style.left = Math.max(12, box.x) + "px";
+    }
+    document.getElementById("rail").style.top = railY + "px";
+    marker.style.left = (W / 2 - 8) + "px";
+    marker.style.top = (railY - 18) + "px";
+    marker.style.opacity = open >= 0 ? String(1 - openP) : "1";
+
+    const shown = open >= 0 && openP > 0.98 ? open : modIndex(position);
+    countEl.textContent = String(shown + 1).padStart(2, "0") + " / 14";
+    titleEl.textContent = PRINTS[shown].title.toUpperCase();
+  }
+
+  const marker = document.createElement("div");
+  marker.setAttribute("aria-hidden", "true");
+  marker.style.cssText = "position:fixed;width:16px;height:16px;border:3px solid var(--ink);z-index:2;pointer-events:none;background:transparent;box-shadow:inset 0 0 0 3px var(--page)";
+  document.body.appendChild(marker);
+
+  let last = performance.now();
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    if (!drag) {
+      goal += (target - goal) * (1 - Math.exp(-5 * dt));
+      position += (goal - position) * (1 - Math.exp(-(reduce ? 40 : 8) * dt));
+    }
+    pitch += (pitchGoal - pitch) * (1 - Math.exp(-5 * dt));
+    if (open >= 0) openP = Math.min(1, openP + dt / (reduce ? 0.01 : 2.4));
+    else openP = Math.max(0, openP - dt / (reduce ? 0.01 : 2.8));
+    const vel = (position - lastPos) / Math.max(dt, 0.001);
+    lastPos = position;
+    sway += ((-vel * 0.045) - sway) * (1 - Math.exp(-8 * dt));
+    flare += ((Math.min(28, Math.abs(vel) * 0.02)) - flare) * (1 - Math.exp(-6 * dt));
+    // wrap position visually but keep continuous
+    draw();
+    requestAnimationFrame(frame);
+  }
+
+  function snap() {
+    target = Math.round(target);
+  }
+  let snapTimer = 0;
+  canvas.addEventListener("wheel", (e) => {
+    if (e.ctrlKey) return;
+    e.preventDefault();
+    if (open >= 0) { closeProject(); return; }
+    const dy = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    const unit = e.deltaMode === 1 ? 33 : (e.deltaMode === 2 ? H : 1);
+    const { c, circ } = centers();
+    const dist = Math.abs(c[1] - c[0]) || 180;
+    target += (dy * unit) / dist;
+    clearTimeout(snapTimer);
+    snapTimer = setTimeout(snap, 160);
+  }, { passive: false });
+
+  canvas.addEventListener("pointerdown", (e) => {
+    canvas.setPointerCapture(e.pointerId);
+    canvas.classList.add("grabbing");
+    drag = { x: e.clientX, y: e.clientY, pos: target, pitch: pitchGoal, moved: 0 };
+  });
+  canvas.addEventListener("pointermove", (e) => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    drag.moved = Math.hypot(dx, dy);
+    if (drag.moved < 6) return;
+    const { c } = centers();
+    const dist = Math.abs((c[1] || 200) - (c[0] || 0)) || 180;
+    target = drag.pos - dx / dist;
+    goal = target; position = target;
+    pitchGoal = Math.max(-78 * Math.PI / 180, Math.min(84 * Math.PI / 180, drag.pitch + dy * 0.28 * Math.PI / 180));
+  });
+  canvas.addEventListener("pointerup", (e) => {
+    canvas.classList.remove("grabbing");
+    if (!drag) return;
+    const wasClick = drag.moved < 6;
+    drag = null;
+    if (wasClick) {
+      if (open >= 0) return;
+      // open front-most print under pointer, else front print if near center
+      const flat = 0;
+      let hit = -1;
+      PRINTS.forEach((_, i) => {
+        const pr = placePrint(i, flat);
+        if (pr.facing < 0.15) return;
+        const xs = pr.corners.map((c) => c.x), ys = pr.corners.map((c) => c.y);
+        if (e.clientX >= Math.min(...xs) && e.clientX <= Math.max(...xs) && e.clientY >= Math.min(...ys) && e.clientY <= Math.max(...ys)) hit = i;
+      });
+      if (hit >= 0) openPrint(hit);
+    } else snap();
+  });
+
+  function openPrint(i) {
+    open = i;
+    target = i;
+    // choose shorter turn
+    const cur = modPos(position);
+    let d = i - cur;
+    if (d > 7) d -= 14;
+    if (d < -7) d += 14;
+    target = position + d;
+    pitchGoal = 0;
+    fillProject(i);
+    project.hidden = false;
+    thumbs.hidden = false;
+  }
+  function closeProject() {
+    open = -1;
+    project.hidden = true;
+    thumbs.hidden = true;
+    pitchGoal = 0;
+    canvas.focus();
+  }
+  function fillProject(i) {
+    const p = PRINTS[i];
+    const st = STORIES[p.story];
+    document.getElementById("projNo").textContent = "NO " + String(i + 1).padStart(2, "0") + " / 14";
+    document.getElementById("projTitle").textContent = p.title.toUpperCase();
+    document.getElementById("facts").innerHTML =
+      `<dt>SERIES</dt><dd>${st[0].toUpperCase()}</dd>` +
+      `<dt>MOOD</dt><dd>${st[1].toUpperCase()}</dd>` +
+      `<dt>SHOT</dt><dd>${2026 - (i % 3)}</dd>` +
+      `<dt>WORK</dt><dd>PORTRAITS AND LIGHTING</dd>`;
+    document.getElementById("note").innerHTML = st.slice(2).map((l) => `<div>${l}</div>`).join("");
+    thumbs.innerHTML = "";
+    for (let k = 0; k < 4; k++) {
+      const idx = (i + k) % 14;
+      const b = document.createElement("button");
+      b.type = "button";
+      b.style.backgroundImage = `url(${PRINTS[idx].src})`;
+      b.className = k === 0 ? "on" : "";
+      b.setAttribute("aria-label", PRINTS[idx].title);
+      b.addEventListener("click", () => openPrint(idx));
+      thumbs.appendChild(b);
+    }
+    const pr = placePrint(i, 1);
+    thumbs.style.left = Math.max(12, W * 0.27 - PRINTS[i].w * S) + "px";
+    thumbs.style.top = Math.min(H - 80, H / 2 + PRINTS[i].h * S * 0.4) + "px";
+  }
+
+  document.getElementById("back").addEventListener("click", closeProject);
+  document.getElementById("front").addEventListener("click", () => { pitchGoal = 0; });
+  themeBtn.addEventListener("click", () => {
+    const next = !dark;
+    const box = themeBtn.getBoundingClientRect();
+    const drop = document.createElement("div");
+    drop.style.cssText = "position:fixed;inset:0;z-index:8;pointer-events:none;background:" + (next ? "#4a1448" : "#fcf7fc") + ";clip-path:circle(0px at " + (box.left + box.width / 2) + "px " + (box.top + box.height / 2) + "px);transition:clip-path .85s cubic-bezier(.2,.8,.2,1)";
+    document.body.appendChild(drop);
+    requestAnimationFrame(() => { drop.style.clipPath = "circle(160vmax at " + (box.left + box.width / 2) + "px " + (box.top + box.height / 2) + "px)"; });
+    setTimeout(() => {
+      dark = next;
+      document.body.classList.toggle("dark", dark);
+      themeBtn.textContent = dark ? "LIGHT" : "DARK";
+      document.querySelector('meta[name="theme-color"]').setAttribute("content", dark ? "#4a1448" : "#fcf7fc");
+      marker.style.borderColor = "var(--ink)";
+      marker.style.boxShadow = "inset 0 0 0 3px var(--page)";
+      drop.remove();
+    }, 860);
+  });
+  const file = document.getElementById("file");
+  document.getElementById("load").addEventListener("click", () => file.click());
+  function ingest(files) {
+    const list = [...files].filter((f) => f.type.startsWith("image/")).slice(0, 24);
+    if (!list.length) return;
+    let left = list.length;
+    list.forEach((f, i) => {
+      const url = URL.createObjectURL(f);
+      const img = new Image();
+      img.onload = () => {
+        if (i < PRINTS.length) {
+          PRINTS[i].title = f.name.replace(/\.[^.]+$/, "");
+          PRINTS[i].src = url;
+          gl.bindTexture(gl.TEXTURE_2D, textures[i].t);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+          textures[i].ready = 1;
+        }
+        left--;
+        if (!left) { position = 0; target = 0; goal = 0; }
+      };
+      img.src = url;
+    });
+  }
+  file.addEventListener("change", () => ingest(file.files));
+  addEventListener("dragover", (e) => e.preventDefault());
+  addEventListener("drop", (e) => { e.preventDefault(); ingest(e.dataTransfer.files); });
+
+  addEventListener("keydown", (e) => {
+    if (e.target && e.target.closest && e.target.closest("button")) return;
+    if (e.key === "ArrowRight") { if (open >= 0) closeProject(); else { target = Math.round(position) + 1; } }
+    if (e.key === "ArrowLeft") { if (open >= 0) closeProject(); else { target = Math.round(position) - 1; } }
+    if (e.key === "ArrowUp") pitchGoal = Math.min(84 * Math.PI / 180, pitchGoal + 12 * Math.PI / 180);
+    if (e.key === "ArrowDown") pitchGoal = Math.max(-78 * Math.PI / 180, pitchGoal - 12 * Math.PI / 180);
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (open >= 0) closeProject(); else openPrint(modIndex(position)); }
+    if (e.key === "Escape") closeProject();
+  });
+  addEventListener("resize", layout);
+  canvas.addEventListener("webglcontextlost", (e) => e.preventDefault());
+  layout();
+  canvas.focus();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

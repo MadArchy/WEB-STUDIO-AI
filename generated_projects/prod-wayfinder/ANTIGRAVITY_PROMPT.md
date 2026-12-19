@@ -1,0 +1,1 @@
+Build an original Componente UI for 'Wayfinder' (Secciones UI) using palette #EBEEE7 / #2B3A30 and modules: Overview, Core Architecture, Interactive Modules, Analytics.

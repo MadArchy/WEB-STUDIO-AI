@@ -1,0 +1,26 @@
+{
+  "slug": "prod-nadia",
+  "name": "Nadia",
+  "project_type": "production_batch_05",
+  "industry": "Portafolios & Creativos",
+  "source_prompt_id": "01-sites__102-nadia-container-portfolio",
+  "references": [
+    {
+      "prompt_id": "01-sites__102-nadia-container-portfolio",
+      "name": "Nadia",
+      "category": "Portafolios & Creativos",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__102-nadia-container-portfolio",
+    "archetype": "portfolio_studio"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-nadia/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:45:06.046330+00:00"
+}

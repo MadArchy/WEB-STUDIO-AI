@@ -1,0 +1,1 @@
+Build an original Componente UI for 'Trendcast' (Secciones UI) using palette #151515 / #5F93CF and modules: Trend Carousel: Square Swipeable Design-Trends Post, Cover, Slides 2–6, End card, Changing slides, On arrival.

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chaverse — A Taste of Stillness in Every Cup</title>
+
+
+<style>
+    :root {
+      --red: #7a1c1a;
+      --gold: #e0b860;
+      --gold-line: #b8924a;
+      --cream: #f7f2e9;
+      --paper: #f3e3d6;
+      --ink: #2a1210;
+      --muted: #6e5a52;
+      --serif: 'Cormorant Garamond', 'Noto Serif JP', Georgia, serif;
+      --sans: 'Jost', system-ui, sans-serif;
+      --jp: 'Noto Serif JP', serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: #140b09; color: var(--cream); }
+    body { font-family: var(--sans); overflow-x: hidden; background: #140b09; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+    /* Minimal Top Bar */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 40;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.25rem 2.5rem;
+      background: linear-gradient(180deg, rgba(20,11,9,0.75) 0%, transparent 100%);
+    }
+    .nav-logo { font-family: var(--serif); font-size: 1.45rem; letter-spacing: 0.28em; color: var(--cream); }
+    .nav-links { display: flex; gap: 2rem; font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase; }
+    .nav-links a { opacity: 0.82; transition: opacity 0.25s, color 0.25s; }
+    .nav-links a:hover { opacity: 1; color: var(--gold); }
+
+    /* Hero: Lacquer Red & Gold Sun Matcha Stage */
+    .hero {
+      position: relative; min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: space-between; align-items: center;
+      text-align: center; padding: 6.5rem 2rem 2.5rem; overflow: hidden;
+      background: var(--red);
+    }
+    .hero-media { position: absolute; inset: 0; z-index: 0; }
+    .hero-media video { width: 100%; height: 100%; object-fit: cover; }
+    .hero-scrim {
+      position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(180deg, rgba(20,11,9,0.52) 0%, rgba(20,11,9,0.08) 45%, rgba(20,11,9,0.72) 100%);
+    }
+    .hero-top { position: relative; z-index: 3; }
+    .jp-sub { font-family: var(--jp); font-weight: 300; letter-spacing: 0.45em; color: var(--gold); font-size: 0.95rem; }
+    .hero-wordmark {
+      font-family: var(--serif); font-weight: 300;
+      font-size: clamp(3rem, 9vw, 7.8rem); letter-spacing: 0.34em;
+      color: var(--cream); margin-top: 0.65rem; padding-left: 0.34em;
+      text-shadow: 0 18px 48px rgba(20,11,9,0.6);
+    }
+    .hero-tag {
+      font-family: var(--serif); font-style: italic; font-size: clamp(1.15rem, 2vw, 1.55rem);
+      color: rgba(247,242,233,0.9); margin-top: 0.4rem;
+    }
+    .hero-foot {
+      position: relative; z-index: 3;
+      display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; justify-content: center;
+    }
+    .gold-btn {
+      border: 1px solid var(--gold); color: var(--cream);
+      padding: 0.8rem 1.8rem; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase;
+      background: rgba(20,11,9,0.45); backdrop-filter: blur(8px);
+      transition: background 0.25s, color 0.25s;
+    }
+    .gold-btn:hover { background: var(--gold); color: var(--ink); }
+
+    /* Section 2: Interactive 6-Tea Ritual Slider */
+    .slider-sec {
+      position: relative; min-height: 92vh; padding: 5.5rem 2.5rem;
+      display: flex; align-items: center; transition: background 0.6s ease, color 0.6s ease;
+      overflow: hidden;
+    }
+    .ink-sweep {
+      position: absolute; inset: 0; z-index: 20; pointer-events: none;
+      background: linear-gradient(90deg, transparent 0%, rgba(18,12,10,0.92) 45%, rgba(18,12,10,0.92) 55%, transparent 100%);
+      transform: translateX(-110%);
+    }
+    .ink-sweep.run { animation: sweep 0.65s cubic-bezier(.4,0,.2,1); }
+    @keyframes sweep {
+      0% { transform: translateX(-110%); }
+      100% { transform: translateX(110%); }
+    }
+    .kanji-bg {
+      position: absolute; right: 4%; top: 50%; transform: translateY(-50%);
+      font-family: var(--jp); font-size: clamp(12rem, 26vw, 24rem); font-weight: 500;
+      opacity: 0.14; pointer-events: none; line-height: 1;
+    }
+    .slider-wrap {
+      position: relative; z-index: 5; max-width: 1180px; width: 100%; margin: 0 auto;
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 3.5rem; align-items: center;
+    }
+    .sl-kicker { font-size: 0.78rem; letter-spacing: 0.24em; text-transform: uppercase; opacity: 0.78; }
+    .sl-title { font-family: var(--serif); font-size: clamp(2.8rem, 5.4vw, 5rem); font-weight: 400; line-height: 1.02; margin: 0.6rem 0; }
+    .sl-tagline { font-family: var(--serif); font-style: italic; font-size: 1.35rem; opacity: 0.85; margin-bottom: 1.4rem; }
+    .sl-desc { font-weight: 300; line-height: 1.7; max-width: 34rem; opacity: 0.86; }
+    .ing-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.6rem; }
+    .ing-pill {
+      padding: 0.42rem 0.9rem; border: 1px solid currentColor; border-radius: 999px;
+      font-size: 0.76rem; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.85;
+    }
+    .sl-controls { display: flex; align-items: center; gap: 0.75rem; margin-top: 2.2rem; flex-wrap: wrap; }
+    .sl-arrow {
+      width: 44px; height: 44px; border-radius: 50%; border: 1px solid currentColor;
+      display: grid; place-items: center; font-size: 1.1rem; transition: background 0.2s;
+    }
+    .sl-arrow:hover { background: rgba(224,184,96,0.22); }
+    .sl-dots { display: flex; gap: 0.5rem; margin-left: 0.5rem; flex-wrap: wrap; }
+    .sl-dot {
+      padding: 0.35rem 0.7rem; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+      border: 1px solid rgba(255,255,255,0.25); opacity: 0.65; transition: opacity 0.2s, border-color 0.2s;
+    }
+    .sl-dot.active { opacity: 1; border-color: var(--gold); }
+
+    .bowl-showcase {
+      position: relative; display: grid; place-items: center;
+    }
+    .gold-ring {
+      width: 320px; height: 320px; border-radius: 50%;
+      border: 1px solid rgba(224,184,96,0.45);
+      display: grid; place-items: center;
+      box-shadow: 0 0 60px rgba(224,184,96,0.16);
+    }
+    .bowl-disc {
+      width: 240px; height: 240px; border-radius: 50%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 1.5rem;
+      border: 2px solid var(--gold);
+      box-shadow: inset 0 0 40px rgba(0,0,0,0.45), 0 24px 48px rgba(0,0,0,0.32);
+      transition: background 0.5s ease;
+    }
+    .bowl-jp { font-family: var(--jp); font-size: 2.4rem; color: var(--cream); }
+    .bowl-temp { font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-top: 0.5rem; }
+
+    /* Section 3: Washi Paper Menu */
+    .menu {
+      background: var(--paper); color: var(--ink); padding: 6.5rem 2.5rem;
+    }
+    .menu-wrap { max-width: 1180px; margin: 0 auto; }
+    .menu-head { text-align: center; margin-bottom: 3.5rem; }
+    .menu-head h2 {
+      font-family: var(--serif); font-size: clamp(2.6rem, 5vw, 4.4rem); font-weight: 400; line-height: 1.02;
+    }
+    .menu-head h2 span { color: #a8823c; display: block; }
+    .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; }
+    .tea-card {
+      background: rgba(255,255,255,0.45); border: 1px solid rgba(42,18,16,0.12);
+      padding: 1.8rem; transition: transform 0.25s, border-color 0.25s;
+    }
+    .tea-card:hover { transform: translateY(-4px); border-color: var(--gold-line); }
+    .tc-top { display: flex; justify-content: space-between; align-items: baseline; }
+    .tc-top h3 { font-family: var(--serif); font-size: 1.65rem; font-weight: 500; }
+    .tc-price { font-size: 0.92rem; color: #a8823c; font-weight: 500; }
+    .tc-origin { font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin: 0.35rem 0 0.9rem; }
+    .tc-note { font-weight: 300; font-size: 0.95rem; line-height: 1.6; color: #4a3530; }
+
+    @media (max-width: 900px) {
+      .nav { padding: 1rem 1.25rem; }
+      .nav-links { display: none; }
+      .slider-wrap, .menu-grid { grid-template-columns: 1fr; }
+      .gold-ring { width: 250px; height: 250px; }
+      .bowl-disc { width: 190px; height: 190px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <a href="#top" class="nav-logo">CHAVERSE</a>
+    <nav class="nav-links">
+      <a href="#teas">Rituals</a>
+      <a href="#menu">Six Teas</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero-media">
+      <video autoplay muted loop playsinline poster="assets/hero-poster.jpg">
+        <source src="assets/hero.mp4" type="video/mp4" />
+      </video>
+    </div>
+    <div class="hero-scrim"></div>
+
+    <div class="hero-top">
+      <div class="jp-sub">静寂の一服 · KYOTO CEREMONIAL HOUSE</div>
+      <h1 class="hero-wordmark">CHAVERSE</h1>
+      <p class="hero-tag">A taste of stillness in every cup.</p>
+    </div>
+
+    <div class="hero-foot">
+      <a href="#teas" class="gold-btn">Enter the Six Rituals</a>
+      <a href="#menu" class="gold-btn">View Tea Menu</a>
+    </div>
+  </section>
+
+  <section class="slider-sec" id="teas" style="background:#231412;color:#f7f2e9;">
+    <div class="ink-sweep" id="inkSweep"></div>
+    <div class="kanji-bg" id="kanjiBg">茶</div>
+    <div class="slider-wrap">
+      <div>
+        <div class="sl-kicker" id="slCounter">01 / 06 · KYOTO PREFECTURE</div>
+        <h2 class="sl-title" id="slTitle">Uji Matcha</h2>
+        <p class="sl-tagline" id="slTag">Stone-milled first harvest shade-grown tencha.</p>
+        <p class="sl-desc" id="slDesc">Whisked by hand with bamboo chasen to an emerald micro-foam — sweet umami, deep velvet body and serene lingering finish.</p>
+        <div class="ing-row" id="slIngs">
+          <span class="ing-pill">Tencha Leaf</span>
+          <span class="ing-pill">Bamboo Chasen</span>
+          <span class="ing-pill">Wagashi Nerikiri</span>
+        </div>
+        <div class="sl-controls">
+          <button type="button" class="sl-arrow" id="prevTea" aria-label="Previous tea">←</button>
+          <button type="button" class="sl-arrow" id="nextTea" aria-label="Next tea">→</button>
+          <div class="sl-dots" id="teaDots"></div>
+        </div>
+      </div>
+
+      <div class="bowl-showcase">
+        <div class="gold-ring">
+          <div class="bowl-disc" id="bowlDisc" style="background:radial-gradient(circle at 40% 35%, #5da14f, #274a22 72%, #132112);">
+            <div class="bowl-jp" id="bowlJp">抹茶</div>
+            <div class="bowl-temp" id="bowlTemp">78°C · 45 SEC WHISK</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu" id="menu">
+    <div class="menu-wrap">
+      <div class="menu-head">
+        <h2>SIX TEAS.<span>SIX RITUALS.</span></h2>
+      </div>
+      <div class="menu-grid">
+        <article class="tea-card"><div class="tc-top"><h3>Uji Matcha</h3><span class="tc-price">$14</span></div><div class="tc-origin">Uji · Ceremonial Grade</div><p class="tc-note">Emerald micro-foam, toasted nori sweetness and hand-carved seasonal nerikiri.</p></article>
+        <article class="tea-card"><div class="tc-top"><h3>Kyoto Hojicha</h3><span class="tc-price">$11</span></div><div class="tc-origin">Kyoto · Charcoal Roasted</div><p class="tc-note">Warm roasted stems with caramel, cedarwood aroma and crisp monaka wafer.</p></article>
+        <article class="tea-card"><div class="tc-top"><h3>Shizuoka Sencha</h3><span class="tc-price">$12</span></div><div class="tc-origin">Shizuoka · First Flush</div><p class="tc-note">Luminous spring infusion steamed in mountain mist with bright yuzu zest.</p></article>
+        <article class="tea-card"><div class="tc-top"><h3>Tokyo Genmaicha</h3><span class="tc-price">$11</span></div><div class="tc-origin">Kanto · Popped Brown Rice</div><p class="tc-note">Nutty roasted mochi rice blended with brisk green leaf and sesame senbei.</p></article>
+        <article class="tea-card"><div class="tc-top"><h3>Nara Sakura-yu</h3><span class="tc-price">$13</span></div><div class="tc-origin">Mount Yoshino · Blossom</div><p class="tc-note">Whole salt-pickled cherry blossoms unfurling gently in clear spring water.</p></article>
+        <article class="tea-card"><div class="tc-top"><h3>Kagoshima Kuro</h3><span class="tc-price">$16</span></div><div class="tc-origin">Kagoshima · Smoked Reserve</div><p class="tc-note">Deep volcanic-soil dark tea served in black raku kintsugi with gold leaf.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const teas = [
+      { id: 'Uji Matcha', counter: '01 / 06 · UJI, KYOTO', tag: 'Stone-milled first harvest shade-grown tencha.', desc: 'Whisked by hand with bamboo chasen to an emerald micro-foam — sweet umami, deep velvet body and serene lingering finish.', ings: ['Tencha Leaf', 'Bamboo Chasen', 'Wagashi Nerikiri'], bg: '#231412', color: '#f7f2e9', kanji: '茶', jp: '抹茶', temp: '78°C · 45 SEC WHISK', disc: 'radial-gradient(circle at 40% 35%, #5da14f, #274a22 72%, #132112)' },
+      { id: 'Kyoto Hojicha', counter: '02 / 06 · KYOTO ROASTERY', tag: 'Slow charcoal-roasted green tea stems.', desc: 'Amber liquor with warm notes of toasted cacao, autumn cedar and a calm, low-caffeine evening warmth.', ings: ['Hoji Stems', 'Bamboo Chashaku', 'Sweet Monaka'], bg: '#311a10', color: '#f7f2e9', kanji: '焙', jp: '焙茶', temp: '90°C · 35 SEC STEEP', disc: 'radial-gradient(circle at 40% 35%, #c57c3b, #613414 72%, #2b1507)' },
+      { id: 'Shizuoka Sencha', counter: '03 / 06 · MOUNT FUJI FOOTHILLS', tag: 'Luminous steamed spring leaves.', desc: 'Crisp marine clarity and sweet grassy vitality poured from a hand-thrown Tokoname clay kyusu.', ings: ['Sencha Leaves', 'Fresh Yuzu', 'Clay Kyusu'], bg: '#16212e', color: '#f7f2e9', kanji: '煎', jp: '煎茶', temp: '72°C · 60 SEC STEEP', disc: 'radial-gradient(circle at 40% 35%, #9bbf6e, #486b35 72%, #1e3018)' },
+      { id: 'Tokyo Genmaicha', counter: '04 / 06 · KANTO ARTISAN', tag: 'Toasted mochi brown rice & sencha.', desc: 'Golden comforting infusion pairing nutty popped rice aroma with clean green astringency.', ings: ['Popped Genmai', 'Sesame Senbei', 'Tea Sprig'], bg: '#332512', color: '#f7f2e9', kanji: '玄', jp: '玄米', temp: '82°C · 40 SEC STEEP', disc: 'radial-gradient(circle at 40% 35%, #d6b15c, #7a5c1d 72%, #33250a)' },
+      { id: 'Nara Sakura-yu', counter: '05 / 06 · MOUNT YOSHINO', tag: 'Unfurling salted cherry blossoms.', desc: 'Delicate floral blush served for quiet celebration, perfumed with spring petals and soft mineral sweetness.', ings: ['Salted Sakura', 'Blossom Branch', 'Sakura Mochi'], bg: '#452028', color: '#f7f2e9', kanji: '桜', jp: '桜湯', temp: '85°C · 90 SEC BLOOM', disc: 'radial-gradient(circle at 40% 35%, #e8a4b0, #8a4352 72%, #3b1820)' },
+      { id: 'Kagoshima Kuro', counter: '06 / 06 · VOLCANIC RESERVE', tag: 'Rare smoked black tea with kintsugi gold.', desc: 'Rich dark-fired leaves steeped slow, revealing dried plum, warm smoke and mineral depth.', ings: ['Kuro Leaves', 'Kuromame Bean', '24k Gold Leaf'], bg: '#161414', color: '#f7f2e9', kanji: '黒', jp: '黒茶', temp: '95°C · 75 SEC STEEP', disc: 'radial-gradient(circle at 40% 35%, #665242, #261c17 72%, #0e0b0a)' }
+    ];
+    let cur = 0;
+    const dotsEl = document.getElementById('teaDots');
+    teas.forEach((t, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sl-dot' + (i === 0 ? ' active' : '');
+      b.textContent = String(i + 1).padStart(2, '0');
+      b.addEventListener('click', () => goTea(i));
+      dotsEl.appendChild(b);
+    });
+    function goTea(next) {
+      cur = (next + teas.length) % teas.length;
+      const sweep = document.getElementById('inkSweep');
+      sweep.classList.remove('run'); void sweep.offsetWidth; sweep.classList.add('run');
+      setTimeout(() => {
+        const t = teas[cur];
+        const sec = document.getElementById('teas');
+        sec.style.background = t.bg; sec.style.color = t.color;
+        document.getElementById('kanjiBg').textContent = t.kanji;
+        document.getElementById('slCounter').textContent = t.counter;
+        document.getElementById('slTitle').textContent = t.id;
+        document.getElementById('slTag').textContent = t.tag;
+        document.getElementById('slDesc').textContent = t.desc;
+        document.getElementById('slIngs').innerHTML = t.ings.map((x) => `<span class="ing-pill">${x}</span>`).join('');
+        document.getElementById('bowlJp').textContent = t.jp;
+        document.getElementById('bowlTemp').textContent = t.temp;
+        document.getElementById('bowlDisc').style.background = t.disc;
+        dotsEl.querySelectorAll('.sl-dot').forEach((d, idx) => d.classList.toggle('active', idx === cur));
+      }, 220);
+    }
+    document.getElementById('nextTea').addEventListener('click', () => goTea(cur + 1));
+    document.getElementById('prevTea').addEventListener('click', () => goTea(cur - 1));
+  </script>
+</body>
+</html>

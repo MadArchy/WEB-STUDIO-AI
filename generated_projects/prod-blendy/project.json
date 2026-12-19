@@ -1,0 +1,26 @@
+{
+  "slug": "prod-blendy",
+  "name": "Blendy",
+  "project_type": "production_batch_05",
+  "industry": "Restaurantes & Gastronomía",
+  "source_prompt_id": "01-sites__06-blendy-smoothie-slider",
+  "references": [
+    {
+      "prompt_id": "01-sites__06-blendy-smoothie-slider",
+      "name": "Blendy",
+      "category": "Restaurantes & Gastronomía",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__06-blendy-smoothie-slider",
+    "archetype": "hospitality_menu"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-blendy/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:45:05.463318+00:00"
+}

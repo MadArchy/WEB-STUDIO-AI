@@ -1,0 +1,26 @@
+{
+  "slug": "prod-viktor",
+  "name": "Viktor",
+  "project_type": "production_batch_08",
+  "industry": "Portafolios & Creativos",
+  "source_prompt_id": "01-sites__237-viktor-creative-portfolio",
+  "references": [
+    {
+      "prompt_id": "01-sites__237-viktor-creative-portfolio",
+      "name": "Viktor",
+      "category": "Portafolios & Creativos",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__237-viktor-creative-portfolio",
+    "archetype": "portfolio_studio"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-viktor/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:46:58.899703+00:00"
+}

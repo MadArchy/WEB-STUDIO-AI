@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="data:," />
+<title>Keylight — SaaS &amp; Tecnología</title>
+<style>
+  :root { --bg:#030712; --surface:#0B0F1A; --accent:#4A4D54; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:Inter,system-ui,sans-serif; background:var(--bg); color:#fff; overflow-x:hidden; }
+  header { position:sticky; top:0; z-index:20; backdrop-filter:blur(16px); background:rgba(5,6,10,0.82); border-bottom:1px solid rgba(255,255,255,0.08); }
+  .nav { max-width:1200px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .brand { font-weight:800; letter-spacing:-0.02em; font-size:17px; }
+  .links { display:flex; gap:18px; font-size:13px; color:#cbd5e1; }
+  .links a { color:inherit; text-decoration:none; }
+  .cta { background:var(--accent); color:#05060A; padding:9px 16px; border-radius:10px; font-weight:700; font-size:12px; text-decoration:none; }
+  .hero { max-width:1200px; margin:0 auto; padding:64px 20px 44px; display:grid; grid-template-columns:1.2fr 0.8fr; gap:28px; align-items:center; }
+  .eyebrow { font-family:monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.14em; color:var(--accent); }
+  h1 { margin-top:12px; font-size:clamp(2.2rem,4.5vw,4rem); line-height:1.03; letter-spacing:-0.03em; }
+  .lead { margin-top:16px; color:#94a3b8; font-size:15px; line-height:1.65; }
+  .pills { margin-top:20px; display:flex; flex-wrap:wrap; gap:8px; }
+  .pill { font-family:monospace; font-size:11px; padding:5px 10px; border-radius:99px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); color:#cbd5e1; }
+  .stage { border-radius:24px; border:1px solid rgba(255,255,255,0.1); background:#0B0F1A; padding:16px; }
+  canvas { width:100%; height:260px; display:block; border-radius:16px; }
+  .section { max-width:1200px; margin:0 auto; padding:32px 20px 64px; }
+  .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-top:20px; }
+  .card { background:rgba(11,15,26,0.85); border:1px solid rgba(255,255,255,0.08); border-radius:18px; padding:22px; }
+  .num { font-family:monospace; font-size:11px; color:var(--accent); }
+  .card h3 { margin-top:10px; font-size:16px; }
+  .card p { margin-top:8px; font-size:13px; color:#94a3b8; line-height:1.55; }
+  footer { border-top:1px solid rgba(255,255,255,0.08); padding:24px 20px; text-align:center; font-size:12px; color:#64748b; }
+  @media (max-width:900px) { .hero { grid-template-columns:1fr; } .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .links { display:none; } }
+  @media (max-width:560px) { .grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <span class="brand">Keylight</span>
+    <nav class="links"><a href="#features">Architecture</a><a href="#features">Capabilities</a><a href="#contact">Contact</a></nav>
+    <a class="cta" href="#contact">Start Now</a>
+  </div>
+</header>
+<section class="hero">
+  <div>
+    <span class="eyebrow">SaaS &amp; Tecnología · Landing page</span>
+    <h1>Keylight</h1>
+    <p class="lead">Free AI website template. A calm, trustworthy sign-in page for a login safety app, with a glowing gold keyhole and reviews on deep blue beside a clean white…</p>
+    <div class="pills"><span class="pill">Vanilla HTML/CSS/JS</span></div>
+  </div>
+  <div class="stage">
+    <canvas id="heroCanvas" width="480" height="260"></canvas>
+  </div>
+</section>
+<section class="section" id="features">
+  <h2 style="font-size:22px;font-weight:800;">Core Modules &amp; Experience</h2>
+  <div class="grid"><article class="card">
+        <span class="num">01</span>
+        <h3>Prompt: Recreate the Keylight sign-in page e</h3>
+        <p>(Texto Íntegro Original)</p>
+        </article><article class="card">
+        <span class="num">02</span>
+        <h3>What it is</h3>
+        <p>Prompt: Recreate the Keylight sign-in page exactly</p>
+        </article><article class="card">
+        <span class="num">03</span>
+        <h3>Split screen</h3>
+        <p>Copy everything below the line into your AI coding tool.</p>
+        </article><article class="card">
+        <span class="num">04</span>
+        <h3>Scaling</h3>
+        <p>Left:** a brand panel about 41% wide on a 1470√ó900 design frame. It holds:</p>
+        </article><article class="card">
+        <span class="num">05</span>
+        <h3>Entrance</h3>
+        <p>a still of a keyhole cut into a dark navy wall, with warm orange light pouring through it into blue haze</p>
+        </article><article class="card">
+        <span class="num">06</span>
+        <h3>Reduced motion</h3>
+        <p>the headline &quot;Unlock calmly. Grow without worry.&quot; and a grey paragraph</p>
+        </article></div>
+</section>
+<footer id="contact">Keylight · Generated locally by Web Studio AI Phase 02 (Zero external unlicensed media)</footer>
+<script>
+  const c = document.getElementById('heroCanvas');
+  const ctx = c.getContext('2d');
+  const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#22D3EE';
+  let t = 0;
+  function render() {
+    t += 0.025;
+    ctx.fillStyle = '#06080F';
+    ctx.fillRect(0, 0, c.width, c.height);
+    for (let i = 0; i < 5; i++) {
+      const r = 34 + i * 24 + Math.sin(t + i) * 6;
+      ctx.strokeStyle = accent;
+      ctx.globalAlpha = 0.14 + (5 - i) * 0.08;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.arc(c.width / 2 + Math.cos(t * 0.7 + i) * 18, c.height / 2 + Math.sin(t * 0.5 + i) * 12, r, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(render);
+  }
+  render();
+</script>
+</body>
+</html>

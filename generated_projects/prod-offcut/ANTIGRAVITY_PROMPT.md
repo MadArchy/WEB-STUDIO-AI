@@ -1,0 +1,1 @@
+Build an original Landing page for 'Offcut' (E-Commerce & Moda) using palette #0B0B0C / #F1EFEC and modules: HERO PROMPT —, Inter, Instrument Serif, UnifrakturMaguntia, About, Logo.

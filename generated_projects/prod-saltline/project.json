@@ -1,0 +1,26 @@
+{
+  "slug": "prod-saltline",
+  "name": "Saltline",
+  "project_type": "production_batch",
+  "industry": "Inmobiliaria & Arquitectura",
+  "source_prompt_id": "01-sites__15-saltline-cliff-house-build",
+  "references": [
+    {
+      "prompt_id": "01-sites__15-saltline-cliff-house-build",
+      "name": "Saltline",
+      "category": "Inmobiliaria & Arquitectura",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__15-saltline-cliff-house-build",
+    "resource_type": "Landing page"
+  },
+  "engine_used": "programmatic_composition",
+  "preview_url": "/previews/prod-saltline/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:33:18.606874+00:00"
+}

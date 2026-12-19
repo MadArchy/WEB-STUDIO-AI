@@ -1,0 +1,26 @@
+{
+  "slug": "prod-tarrow",
+  "name": "Tarrow",
+  "project_type": "production_batch",
+  "industry": "E-Commerce & Moda",
+  "source_prompt_id": "01-sites__161-tarrow-workwear-store",
+  "references": [
+    {
+      "prompt_id": "01-sites__161-tarrow-workwear-store",
+      "name": "Tarrow",
+      "category": "E-Commerce & Moda",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__161-tarrow-workwear-store",
+    "resource_type": "Sitio completo"
+  },
+  "engine_used": "programmatic_composition",
+  "preview_url": "/previews/prod-tarrow/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:32:27.267986+00:00"
+}

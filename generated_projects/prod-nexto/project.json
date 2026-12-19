@@ -1,0 +1,26 @@
+{
+  "slug": "prod-nexto",
+  "name": "Nexto",
+  "project_type": "production_batch_08",
+  "industry": "Agencias & Estudios",
+  "source_prompt_id": "01-sites__262-nexto-404",
+  "references": [
+    {
+      "prompt_id": "01-sites__262-nexto-404",
+      "name": "Nexto",
+      "category": "Agencias & Estudios",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__262-nexto-404",
+    "archetype": "portfolio_studio"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-nexto/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:46:58.870705+00:00"
+}

@@ -1,0 +1,1 @@
+Build an original Landing page for 'Hal' (IA & Automatización) using palette #0B1D3A / #1D2F4F and modules: Prompt: Halden, What it is, Hero, Statement, Dark split, Media: every asset URL.

@@ -1,0 +1,26 @@
+{
+  "slug": "prod-saltwake",
+  "name": "Saltwake",
+  "project_type": "production_batch_06",
+  "industry": "Viajes & Hospitalidad",
+  "source_prompt_id": "01-sites__187-saltwake-saltwake-pirate-hero",
+  "references": [
+    {
+      "prompt_id": "01-sites__187-saltwake-saltwake-pirate-hero",
+      "name": "Saltwake",
+      "category": "Viajes & Hospitalidad",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__187-saltwake-saltwake-pirate-hero",
+    "archetype": "hospitality_menu"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-saltwake/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:45:43.123531+00:00"
+}

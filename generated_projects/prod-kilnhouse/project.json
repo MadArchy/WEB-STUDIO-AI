@@ -1,0 +1,26 @@
+{
+  "slug": "prod-kilnhouse",
+  "name": "Kilnhouse",
+  "project_type": "production_batch_05",
+  "industry": "E-Commerce & Moda",
+  "source_prompt_id": "01-sites__25-kilnhouse-ceramics-shop",
+  "references": [
+    {
+      "prompt_id": "01-sites__25-kilnhouse-ceramics-shop",
+      "name": "Kilnhouse",
+      "category": "E-Commerce & Moda",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__25-kilnhouse-ceramics-shop",
+    "archetype": "ecommerce_lookbook"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-kilnhouse/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:45:05.724977+00:00"
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "prod-gradia",
+  "name": "Gradia",
+  "project_type": "production_batch_04",
+  "industry": "SaaS & Tecnología",
+  "source_prompt_id": "01-sites__316-gradia-intelligent-performance",
+  "references": [
+    {
+      "prompt_id": "01-sites__316-gradia-intelligent-performance",
+      "name": "Gradia",
+      "category": "SaaS & Tecnología",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__316-gradia-intelligent-performance",
+    "archetype": "saas_bento_product"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-gradia/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:44:27.685118+00:00"
+}

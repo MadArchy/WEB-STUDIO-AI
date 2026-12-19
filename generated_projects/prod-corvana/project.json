@@ -1,0 +1,26 @@
+{
+  "slug": "prod-corvana",
+  "name": "Corvana",
+  "project_type": "production_batch_08",
+  "industry": "IA & Automatización",
+  "source_prompt_id": "01-sites__214-corvana-corvana-ai",
+  "references": [
+    {
+      "prompt_id": "01-sites__214-corvana-corvana-ai",
+      "name": "Corvana",
+      "category": "IA & Automatización",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__214-corvana-corvana-ai",
+    "archetype": "saas_bento_product"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-corvana/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:46:58.856531+00:00"
+}

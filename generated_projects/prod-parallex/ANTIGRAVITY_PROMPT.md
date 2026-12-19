@@ -1,0 +1,1 @@
+Build an original Landing page for 'Parallex' (Portafolios & Creativos) using palette #000000 / #3A5462 and modules: Overview, Core Architecture, Interactive Modules, Analytics.

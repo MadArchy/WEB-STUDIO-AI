@@ -1,0 +1,26 @@
+{
+  "slug": "prod-asterisk",
+  "name": "Asterisk",
+  "project_type": "production_batch_08",
+  "industry": "Agencias & Estudios",
+  "source_prompt_id": "01-sites__287-asterisk-creative-studio",
+  "references": [
+    {
+      "prompt_id": "01-sites__287-asterisk-creative-studio",
+      "name": "Asterisk",
+      "category": "Agencias & Estudios",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__287-asterisk-creative-studio",
+    "archetype": "portfolio_studio"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-asterisk/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:46:58.967017+00:00"
+}

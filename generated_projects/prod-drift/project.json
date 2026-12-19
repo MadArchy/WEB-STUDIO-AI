@@ -1,0 +1,26 @@
+{
+  "slug": "prod-drift",
+  "name": "Drift",
+  "project_type": "production_batch",
+  "industry": "SaaS & Tecnología",
+  "source_prompt_id": "01-sites__75-drift-adhd-planner",
+  "references": [
+    {
+      "prompt_id": "01-sites__75-drift-adhd-planner",
+      "name": "Drift",
+      "category": "SaaS & Tecnología",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__75-drift-adhd-planner",
+    "resource_type": "Aplicación"
+  },
+  "engine_used": "programmatic_composition",
+  "preview_url": "/previews/prod-drift/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T15:42:32.757320+00:00"
+}

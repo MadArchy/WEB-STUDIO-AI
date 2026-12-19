@@ -1,0 +1,26 @@
+{
+  "slug": "prod-digitwist",
+  "name": "Digitwist",
+  "project_type": "production_batch_08",
+  "industry": "SaaS & Tecnología",
+  "source_prompt_id": "01-sites__245-digitwist-digitwist-hero",
+  "references": [
+    {
+      "prompt_id": "01-sites__245-digitwist-digitwist-hero",
+      "name": "Digitwist",
+      "category": "SaaS & Tecnología",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__245-digitwist-digitwist-hero",
+    "archetype": "saas_bento_product"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-digitwist/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:46:58.934018+00:00"
+}

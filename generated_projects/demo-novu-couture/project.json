@@ -1,0 +1,39 @@
+{
+  "slug": "demo-novu-couture",
+  "name": "Novu® Studio — Digital Fashion",
+  "project_type": "catalog_demo",
+  "industry": "E-Commerce & Moda",
+  "source_prompt_id": "01-sites__17-novu-fox-couture",
+  "references": [
+    {
+      "prompt_id": "01-sites__17-novu-fox-couture",
+      "name": "Novu® Studio — Digital Fashion",
+      "traits": [
+        "cover",
+        "colors",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "slug": "demo-novu-couture",
+    "source_prompt_id": "01-sites__17-novu-fox-couture",
+    "name": "Novu® Studio — Digital Fashion",
+    "industry": "E-Commerce & Moda",
+    "tagline": "Sculpted streetwear for the new silhouette.",
+    "description": "Casa editorial de moda contemporánea con lookbook interactivo, selección de colecciones limitadas y checkout sin fricción.",
+    "services": [
+      "Colección Cápsula 01",
+      "Sastrería Avant-Garde",
+      "Envíos Internacionales D2C"
+    ],
+    "accent": "#FB923C",
+    "bg": "#0A0908",
+    "surface": "#161412",
+    "theme_variant": "hex"
+  },
+  "engine_used": "antigravity_local",
+  "preview_url": "/previews/demo-novu-couture/index.html",
+  "thumbnail_url": "/thumbnails/demo-novu-couture.png",
+  "updated_at": "2026-12-18T15:26:31.109270+00:00"
+}

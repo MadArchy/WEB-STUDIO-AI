@@ -1,0 +1,26 @@
+{
+  "slug": "prod-sparkform",
+  "name": "Sparkform",
+  "project_type": "production_batch_07",
+  "industry": "Agencias & Estudios",
+  "source_prompt_id": "01-sites__314-sparkform-sparkform",
+  "references": [
+    {
+      "prompt_id": "01-sites__314-sparkform-sparkform",
+      "name": "Sparkform",
+      "category": "Agencias & Estudios",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__314-sparkform-sparkform",
+    "archetype": "portfolio_studio"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-sparkform/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:46:21.769701+00:00"
+}

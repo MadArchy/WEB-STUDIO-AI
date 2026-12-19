@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Kinetix Mobility Lab diseña estaciones modulares de carga rápida, gestión predictiva de baterías y software SCADA para operadores de transporte sostenible." />
+  <link rel="icon" href="data:," />
+  <title>Kinetix Mobility Lab — Infraestructura inteligente y telemetría para flotas eléctricas urbanas</title>
+  <style>
+/* Module 01: Unified Design System (Colors from Tarrow, Typography from Tarrow) */
+:root {
+  --bg: #060913;
+  --surface: #0D1424;
+  --accent: #10B981;
+  --text: #F8FAFC;
+  --muted: #B8C5D9;
+  --border: rgba(255,255,255,0.10);
+  --font-display: Inter,system-ui,sans-serif;
+  --font-sans: Inter, system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; overflow-wrap: anywhere; }
+html { scroll-behavior: smooth; background: var(--bg); color: var(--text); font-family: var(--font-sans); }
+body { line-height: 1.6; overflow-x: hidden; background: radial-gradient(circle at 15% 0%, #10B9811A, transparent 42%), var(--bg); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.skip-link { position: absolute; left: -9999px; top: 8px; background: var(--accent); color: #05060A; padding: 10px 16px; border-radius: 10px; font-weight: 700; z-index: 100; }
+.skip-link:focus { left: 16px; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 22px; }
+.eyebrow { display: inline-block; font-family: monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+.section { padding: 76px 0; }
+.section-head { max-width: 720px; margin-bottom: 32px; }
+.section-head h2 { font-family: var(--font-display); font-size: clamp(1.7rem, 3vw, 2.45rem); line-height: 1.12; margin-top: 8px; }
+.section-head p { color: var(--muted); margin-top: 10px; font-size: 15px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 20px; border-radius: 12px; font-size: 13px; font-weight: 700; text-decoration: none; cursor: pointer; border: 1px solid var(--border); background: rgba(127,127,127,0.08); color: var(--text); transition: transform 0.25s ease, border-color 0.25s ease; }
+.btn:hover { transform: translateY(-2px); border-color: var(--accent); }
+.btn-primary { background: var(--accent); color: #05060A; border-color: transparent; }
+.site-header { position: sticky; top: 0; z-index: 50; background: rgba(5,8,15,0.86); backdrop-filter: blur(18px); border-bottom: 1px solid var(--border); }
+.nav-row { display: flex; align-items: center; justify-content: space-between; min-height: 72px; gap: 14px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-family: var(--font-display); font-weight: 800; font-size: 17px; }
+.brand img { height: 34px; width: 34px; object-fit: contain; border-radius: 8px; }
+.brand-dot { width: 12px; height: 12px; border-radius: 99px; background: var(--accent); display: inline-block; }
+.nav-links { display: flex; gap: 20px; list-style: none; }
+.nav-links a { color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 600; }
+.nav-links a:hover { color: var(--text); }
+.menu-btn { display: none; background: transparent; border: 1px solid var(--border); color: var(--text); padding: 8px 12px; border-radius: 10px; cursor: pointer; font-size: 13px; }
+.mobile-nav { display: none; padding: 14px 22px 18px; border-top: 1px solid var(--border); background: rgba(5,8,15,0.86); }
+.mobile-nav.open { display: flex; flex-direction: column; gap: 10px; }
+.mobile-nav a { color: var(--text); text-decoration: none; font-size: 14px; }
+.hero { padding: 68px 0 54px; }
+.hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 32px; align-items: center; }
+.hero h1 { font-family: var(--font-display); font-size: clamp(2.1rem, 4.3vw, 3.6rem); line-height: 1.06; letter-spacing: -0.03em; margin-top: 12px; }
+.hero-lead { color: var(--muted); font-size: 16px; margin-top: 16px; max-width: 600px; }
+.hero-cta { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px; }
+.stage { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 16px; }
+canvas { width: 100%; height: 300px; display: block; border-radius: 16px; background: #050812; }
+.stage-ctrl { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; font-family: monospace; font-size: 11px; color: var(--muted); gap: 8px; flex-wrap: wrap; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; transition: transform 0.3s ease, border-color 0.3s ease; }
+.card:hover { transform: translateY(-4px); border-color: var(--accent); }
+.card h3 { font-family: var(--font-display); font-size: 18px; }
+.card p { font-size: 14px; color: var(--muted); }
+.swatch-bar { height: 96px; border-radius: 12px; background: linear-gradient(135deg, #10B98133, var(--bg)); border: 1px solid var(--border); margin-bottom: 10px; }
+.filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.fbtn { background: transparent; border: 1px solid var(--border); color: var(--muted); padding: 7px 14px; border-radius: 99px; font-size: 12px; font-weight: 600; cursor: pointer; }
+.fbtn.active { background: var(--accent); color: #05060A; border-color: transparent; }
+.form-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 28px; align-items: start; }
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+.field label { font-size: 12px; font-weight: 600; }
+.field input, .field textarea { width: 100%; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 14px; }
+.notice { margin-top: 14px; padding: 12px 14px; border-radius: 12px; border: 1px solid #10B98155; background: #10B98114; font-size: 13px; }
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.55s ease, transform 0.55s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+.site-footer { border-top: 1px solid var(--border); padding: 36px 0; margin-top: 32px; font-size: 13px; color: var(--muted); }
+.foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; align-items: center; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+@media (max-width: 920px) { .hero-grid, .form-grid { grid-template-columns: 1fr; } .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .nav-links, .nav-cta { display: none; } .menu-btn { display: inline-flex; } }
+@media (max-width: 580px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } .section { padding: 52px 0; } canvas { height: 220px; } }
+
+  </style>
+</head>
+<body>
+<!-- Module 02: Navigation (Origin: Ostrel) -->
+<a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+<header class="site-header">
+  <div class="wrap nav-row">
+    <a class="brand" href="#hero"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwNjA5MTMiLz48cGF0aCBkPSJNMTggNDZMMzIgMTZsMTQgMzBNMjQgMzZoMTYiIHN0cm9rZT0iIzEwQjk4MSIgc3Ryb2tlLXdpZHRoPSI0IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=" alt="Logo Kinetix Mobility Lab" /><span>Kinetix Mobility Lab</span></a>
+    <nav aria-label="Navegación principal">
+      <ul class="nav-links">
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#galeria">Catálogo</a></li>
+        <li><a href="#referencias">ADN Visual</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary nav-cta" href="#contacto">Agendar Demostración Técnica</a>
+    <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileNav">Menú</button>
+  </div>
+  <nav id="mobileNav" class="mobile-nav" aria-label="Menú móvil">
+    <a href="#servicios">Servicios</a>
+    <a href="#galeria">Catálogo</a>
+    <a href="#referencias">ADN Visual</a>
+    <a href="#contacto">Agendar Demostración Técnica</a>
+  </nav>
+</header>
+<main id="main-content">
+<!-- Module 03: Hero (Origin: Vela) -->
+<section id="hero" class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Movilidad Eléctrica &amp; Telemetría</span>
+      <h1>Infraestructura inteligente y telemetría para flotas eléctricas urbanas</h1>
+      <p class="hero-lead">Kinetix Mobility Lab diseña estaciones modulares de carga rápida, gestión predictiva de baterías y software SCADA para operadores de transporte sostenible.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#contacto">Agendar Demostración Técnica</a>
+        <a class="btn" href="#servicios">Explorar Soluciones</a>
+      </div>
+    </div>
+    <div class="stage">
+      <canvas id="composerCanvas" width="500" height="300" data-motion="orbital" aria-label="Escenario visual interactivo de Kinetix Mobility Lab"></canvas>
+      <div class="stage-ctrl">
+        <span>MOTOR VISUAL: ORBITAL</span>
+        <button type="button" class="fbtn" id="toggleMotionBtn">Cambiar Modo</button>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Module 05-06: Catalog & Gallery (Origin: Trylook) -->
+<section id="galeria" class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">CATÁLOGO Y GALERÍA</span>
+      <h2>Líneas de producto y soluciones destacadas</h2>
+    </div>
+    <div class="filter-row" role="group" aria-label="Filtrar catálogo">
+      <button type="button" class="fbtn active" data-g="all">Todos (3)</button>
+      <button type="button" class="fbtn" data-g="core">Línea Base</button>
+      <button type="button" class="fbtn" data-g="pro">Avanzada</button>
+    </div>
+    <div class="grid-3">
+      <article class="card reveal g-item" data-group="core">
+        <div class="swatch-bar" aria-hidden="true"></div>
+        <h3>Kinetix ChargeHub 180kW</h3>
+        <p>Componente modular integrado para operaciones de Kinetix Mobility Lab.</p>
+      </article>
+      <article class="card reveal g-item" data-group="pro">
+        <div class="swatch-bar" aria-hidden="true"></div>
+        <h3>Kinetix FleetOS Telemetry</h3>
+        <p>Componente modular integrado para operaciones de Kinetix Mobility Lab.</p>
+      </article>
+      <article class="card reveal g-item" data-group="core">
+        <div class="swatch-bar" aria-hidden="true"></div>
+        <h3>Módulo BESS Urbano 500kWh</h3>
+        <p>Componente modular integrado para operaciones de Kinetix Mobility Lab.</p>
+      </article>
+    </div>
+  </div>
+</section>
+<!-- Module 04: Services (Origin: Trylook) -->
+<section id="servicios" class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">SERVICIOS Y CAPACIDADES</span>
+      <h2>Arquitectura de soluciones de Kinetix Mobility Lab</h2>
+    </div>
+    <div class="grid-3">
+      <article class="card reveal">
+        <div>
+          <span class="eyebrow">01</span>
+          <h3 style="margin-top:6px;">Estaciones de Carga Rápida DC</h3>
+          <p style="margin-top:8px;">Solución especializada de Kinetix Mobility Lab orientada a resultados medibles en Movilidad Eléctrica &amp; Telemetría.</p>
+        </div>
+      </article>
+      <article class="card reveal">
+        <div>
+          <span class="eyebrow">02</span>
+          <h3 style="margin-top:6px;">Telemetría Predictiva de Baterías</h3>
+          <p style="margin-top:8px;">Solución especializada de Kinetix Mobility Lab orientada a resultados medibles en Movilidad Eléctrica &amp; Telemetría.</p>
+        </div>
+      </article>
+      <article class="card reveal">
+        <div>
+          <span class="eyebrow">03</span>
+          <h3 style="margin-top:6px;">Optimización de Rutas y Demanda Energética</h3>
+          <p style="margin-top:8px;">Solución especializada de Kinetix Mobility Lab orientada a resultados medibles en Movilidad Eléctrica &amp; Telemetría.</p>
+        </div>
+      </article>
+      <article class="card reveal">
+        <div>
+          <span class="eyebrow">04</span>
+          <h3 style="margin-top:6px;">Mantenimiento Conectado 24/7</h3>
+          <p style="margin-top:8px;">Solución especializada de Kinetix Mobility Lab orientada a resultados medibles en Movilidad Eléctrica &amp; Telemetría.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+<!-- Module 06b: Visual DNA Traceability -->
+<section id="referencias" class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">COMPOSICIÓN MODULAR · 5 REFERENCIAS</span>
+      <h2>Componentes trazables integrados en este proyecto</h2>
+    </div>
+    <div class="grid-3">
+      <article class="card reveal">
+        <span class="eyebrow">NAVBAR · extracted_from_code</span>
+        <h3>Ostrel</h3>
+        <p>Barra de navegación sticky con backdrop-filter</p>
+      </article>
+      <article class="card reveal">
+        <span class="eyebrow">HERO · extracted_from_code</span>
+        <h3>Vela</h3>
+        <p>Portada ejecutable detectada (&#x27;Vela&#x27;)</p>
+      </article>
+      <article class="card reveal">
+        <span class="eyebrow">TYPOGRAPHY · extracted_from_code</span>
+        <h3>Tarrow</h3>
+        <p>Fuentes extraídas: Inter,system-ui,sans-serif, Georgia, &#x27;Playfair Display&#x27;, serif</p>
+      </article>
+      <article class="card reveal">
+        <span class="eyebrow">COLORS · extracted_from_code</span>
+        <h3>Tarrow</h3>
+        <p>Tema Claro: bg=#E4E1E2, surface=#FFFFFF, accent=#CAC2B6</p>
+      </article>
+      <article class="card reveal">
+        <span class="eyebrow">LAYOUT · extracted_from_code</span>
+        <h3>Ostrel</h3>
+        <p>Arquitectura CSS Grid responsive multi-breakpoint</p>
+      </article>
+      <article class="card reveal">
+        <span class="eyebrow">SERVICES · extracted_from_code</span>
+        <h3>Trylook</h3>
+        <p>Bloque de servicios / capacidades estructurado</p>
+      </article>
+    </div>
+  </div>
+</section>
+<!-- Module 08: Contact Form (Origin: Medusa) -->
+<section id="contacto" class="section">
+  <div class="wrap form-grid">
+    <div class="reveal">
+      <span class="eyebrow">CONTACTO COMERCIAL</span>
+      <h2 style="font-family:var(--font-display);font-size:clamp(1.7rem,3vw,2.4rem);margin-top:8px;">Converse con el equipo de Kinetix Mobility Lab</h2>
+      <p style="color:var(--muted);margin-top:12px;">Correo: ingenieria@kinetix-mobility.example</p>
+      <div class="notice" role="note">Datos señalados como pendientes en la ingesta (no inventados): Teléfono / WhatsApp oficial de operaciones.</div>
+    </div>
+    <form id="leadForm" class="card reveal" novalidate>
+      <div class="field"><label for="lName">Nombre completo *</label><input id="lName" type="text" required placeholder="Su nombre" /></div>
+      <div class="field"><label for="lEmail">Correo corporativo *</label><input id="lEmail" type="email" required placeholder="nombre@empresa.com" /></div>
+      <div class="field"><label for="lMsg">Mensaje *</label><textarea id="lMsg" rows="3" required placeholder="Cuéntenos sobre su proyecto..."></textarea></div>
+      <button type="submit" class="btn btn-primary">Agendar Demostración Técnica</button>
+      <div id="leadStatus" role="status" aria-live="polite" style="font-size:13px;color:var(--accent);min-height:20px;"></div>
+    </form>
+  </div>
+</section>
+</main>
+<!-- Module 09: Footer (Origin: Medusa) -->
+<footer class="site-footer">
+  <div class="wrap foot-row">
+    <span>© 2026 Kinetix Mobility Lab. Todos los derechos reservados.</span>
+    <span>Ensamblado modularmente con Design Composer · Cero dependencias externas</span>
+  </div>
+</footer>
+<script>
+/* Module 07: Animations (Level: cinematic) */
+(function () {
+  const reduced = false || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const els = document.querySelectorAll('.reveal');
+  if (reduced || !('IntersectionObserver' in window)) {
+    els.forEach(e => e.classList.add('visible'));
+  } else {
+    const io = new IntersectionObserver(entries => entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('visible'); io.unobserve(en.target); } }), { threshold: 0.1 });
+    els.forEach(e => io.observe(e));
+  }
+  const c = document.getElementById('composerCanvas');
+  if (!c) return;
+  const ctx = c.getContext('2d');
+  const acc = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#22D3EE';
+  const modes = ['orbital', 'wave', 'grid3d', 'particles'];
+  let mIdx = Math.max(0, modes.indexOf(c.dataset.motion || 'orbital'));
+  let t = 0;
+  document.getElementById('toggleMotionBtn')?.addEventListener('click', () => { mIdx = (mIdx + 1) % modes.length; });
+  function draw() {
+    const w = c.width, h = c.height, m = modes[mIdx];
+    ctx.fillStyle = '#050812'; ctx.fillRect(0, 0, w, h);
+    if (m === 'wave') {
+      for (let l = 0; l < 4; l++) { ctx.beginPath(); for (let x = 0; x <= w; x += 12) { const y = h/2 + Math.sin(x*0.02 + t + l*0.8)*(22+l*10); x===0?ctx.moveTo(x,y):ctx.lineTo(x,y); } ctx.strokeStyle = acc; ctx.globalAlpha = 0.25 + l*0.16; ctx.lineWidth = 2; ctx.stroke(); }
+    } else if (m === 'grid3d') {
+      ctx.strokeStyle = acc; ctx.globalAlpha = 0.26; ctx.lineWidth = 1;
+      for (let i = -6; i <= 6; i++) { ctx.beginPath(); ctx.moveTo(w/2 + i*18, 16); ctx.lineTo(w/2 + i*58, h); ctx.stroke(); }
+      for (let j = 0; j < 7; j++) { const y = 26 + ((j*38 + t*22) % (h-26)); ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(w,y); ctx.stroke(); }
+    } else if (m === 'particles') {
+      for (let i = 0; i < 24; i++) { const x = Math.abs((i*57 + Math.sin(t+i)*26) % w), y = Math.abs((i*39 + Math.cos(t+i)*24) % h); ctx.fillStyle = acc; ctx.globalAlpha = 0.45; ctx.beginPath(); ctx.arc(x, y, 3+(i%3), 0, Math.PI*2); ctx.fill(); }
+    } else {
+      for (let i = 0; i < 5; i++) { const r = 34 + i*24 + Math.sin(t+i)*5; ctx.strokeStyle = acc; ctx.globalAlpha = 0.16 + (5-i)*0.09; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(w/2 + Math.cos(t*0.6+i)*16, h/2 + Math.sin(t*0.5+i)*12, r, 0, Math.PI*2); ctx.stroke(); }
+    }
+    ctx.globalAlpha = 1;
+    if (!reduced) { t += 0.024; requestAnimationFrame(draw); }
+  }
+  draw();
+})();
+/* Module 10: Interactive Filters, Mobile Drawer & Lead Form */
+(function () {
+  const mb = document.getElementById('menuBtn'), mn = document.getElementById('mobileNav');
+  mb?.addEventListener('click', () => { const o = mn.classList.toggle('open'); mb.setAttribute('aria-expanded', String(o)); });
+  document.querySelectorAll('[data-g]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-g]').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    const g = b.dataset.g;
+    document.querySelectorAll('.g-item').forEach(el => el.style.display = (g === 'all' || el.dataset.group === g) ? '' : 'none');
+  }));
+  const f = document.getElementById('leadForm'), st = document.getElementById('leadStatus');
+  f?.addEventListener('submit', e => {
+    e.preventDefault();
+    const n = f.querySelector('#lName').value.trim(), em = f.querySelector('#lEmail').value.trim(), ms = f.querySelector('#lMsg').value.trim();
+    if (n.length < 2 || !em.includes('@') || ms.length < 6) { st.textContent = 'Complete nombre, correo válido y mensaje.'; return; }
+    st.textContent = `Solicitud preparada para ${n}. Validación local completada.`;
+    f.reset();
+  });
+})();
+</script>
+</body>
+</html>

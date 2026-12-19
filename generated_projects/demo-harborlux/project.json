@@ -1,0 +1,39 @@
+{
+  "slug": "demo-harborlux",
+  "name": "Harborlux — Skyline Residences",
+  "project_type": "catalog_demo",
+  "industry": "Inmobiliaria & Arquitectura",
+  "source_prompt_id": "01-sites__31-harborlux-penthouse-rain",
+  "references": [
+    {
+      "prompt_id": "01-sites__31-harborlux-penthouse-rain",
+      "name": "Harborlux — Skyline Residences",
+      "traits": [
+        "cover",
+        "colors",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "slug": "demo-harborlux",
+    "source_prompt_id": "01-sites__31-harborlux-penthouse-rain",
+    "name": "Harborlux — Skyline Residences",
+    "industry": "Inmobiliaria & Arquitectura",
+    "tagline": "Claim your summit above the harbour.",
+    "description": "Residencias privadas de alta gama con recorridos arquitectónicos nocturnos, tipologías panorámicas y visitas privadas.",
+    "services": [
+      "Penthouses Dúplex",
+      "Sky Amenities & Spa",
+      "Asesoría Privada para Inversionistas"
+    ],
+    "accent": "#38BDF8",
+    "bg": "#05070D",
+    "surface": "#0C111E",
+    "theme_variant": "rain"
+  },
+  "engine_used": "antigravity_local",
+  "preview_url": "/previews/demo-harborlux/index.html",
+  "thumbnail_url": "/thumbnails/demo-harborlux.png",
+  "updated_at": "2026-12-18T15:26:31.115271+00:00"
+}

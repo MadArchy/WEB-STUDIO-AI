@@ -1,0 +1,26 @@
+{
+  "slug": "prod-rustring",
+  "name": "Rustring",
+  "project_type": "production_batch",
+  "industry": "Agencias & Estudios",
+  "source_prompt_id": "01-sites__201-rustring-mk-consulting-hero",
+  "references": [
+    {
+      "prompt_id": "01-sites__201-rustring-mk-consulting-hero",
+      "name": "Rustring",
+      "category": "Agencias & Estudios",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__201-rustring-mk-consulting-hero",
+    "resource_type": "Aplicación"
+  },
+  "engine_used": "programmatic_composition",
+  "preview_url": "/previews/prod-rustring/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:31:08.224430+00:00"
+}

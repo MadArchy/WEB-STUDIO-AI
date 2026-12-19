@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "project_slug": "prod-rime",
+  "source_prompt_id": "02-dashboards-apps__06-rime-parka-3d-dashboard",
+  "generated_at": "2026-12-18T19:51:26.589039+00:00",
+  "total_assets": 2,
+  "total_bytes": 232442,
+  "before_after": {
+    "before_poster": "assets/hero-poster.jpg",
+    "after_poster": "assets/posters/after-snapshot.webp",
+    "after_mobile_poster": "assets/posters/after-mobile.webp",
+    "after_ok": true,
+    "after_console_errors": [],
+    "after_viewports": {
+      "desktop": {
+        "width": 1440,
+        "height": 900,
+        "overflow_x": false,
+        "scroll_height": 900,
+        "interactive_elements": 20,
+        "title": "N07 â€” Rime Alpine Apparel Dashboard"
+      },
+      "tablet": {
+        "width": 768,
+        "height": 1024,
+        "overflow_x": false,
+        "scroll_height": 1408,
+        "interactive_elements": 20,
+        "title": "N07 â€” Rime Alpine Apparel Dashboard"
+      },
+      "mobile": {
+        "width": 390,
+        "height": 844,
+        "overflow_x": false,
+        "scroll_height": 1534,
+        "interactive_elements": 20,
+        "title": "N07 â€” Rime Alpine Apparel Dashboard"
+      }
+    }
+  },
+  "assets": [
+    {
+      "id": "prod-rime-stage-poster",
+      "source_prompt_id": "02-dashboards-apps__06-rime-parka-3d-dashboard",
+      "project_slug": "prod-rime",
+      "asset_type": "poster",
+      "generation_prompt": "Póster HD local para Rime",
+      "engine_used": "local_cinematic_poster",
+      "model_used": "stage_poster_jpg",
+      "resolution": "1280x720",
+      "duration_sec": 0.0,
+      "size_bytes": 47571,
+      "format": "JPG",
+      "local_path": "assets/hero-poster.jpg",
+      "provenance_and_rights": "Original generado localmente para Web Studio AI (uso comercial interno autorizado, 0 activos de terceros)",
+      "integration_status": "integrated",
+      "quality_status": "pending_human_review",
+      "created_at": "2026-12-18T19:51:23.160850+00:00",
+      "updated_at": "2026-12-18T19:51:23.160850+00:00",
+      "hardware_metrics": {}
+    },
+    {
+      "id": "prod-rime-stage-video",
+      "source_prompt_id": "02-dashboards-apps__06-rime-parka-3d-dashboard",
+      "project_slug": "prod-rime",
+      "asset_type": "video",
+      "generation_prompt": "Video cinematográfico HD local para Rime",
+      "engine_used": "ffmpeg_hd_cinematic",
+      "model_used": "stage_cinematic_mp4",
+      "resolution": "1280x720",
+      "duration_sec": 4.0,
+      "size_bytes": 184871,
+      "format": "MP4",
+      "local_path": "assets/hero.mp4",
+      "provenance_and_rights": "Original generado localmente para Web Studio AI (uso comercial interno autorizado, 0 activos de terceros)",
+      "integration_status": "integrated",
+      "quality_status": "pending_human_review",
+      "created_at": "2026-12-18T19:51:23.154850+00:00",
+      "updated_at": "2026-12-18T19:51:23.154850+00:00",
+      "hardware_metrics": {}
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+Build an original Dashboard for 'Rime' (Dashboards & Apps) using palette #1B4361 / #2F5A7B and modules: N07: outdoor-store dashboard with a live 3D parka, Top bar, Left column, Right column, Michroma 400, Lexend.

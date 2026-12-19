@@ -1,0 +1,1 @@
+Build an original Dashboard for 'Vitaforge' (Dashboards & Apps) using palette #1A1A1E / #8A9AAA and modules: Header Badge, Title Section, Selection Grid, Voice Button, Slide-to-Confirm Button.

@@ -1,0 +1,26 @@
+{
+  "slug": "prod-alpine-tower-ride",
+  "name": "Alpine Tower Ride",
+  "project_type": "production_batch",
+  "industry": "Inmobiliaria & Arquitectura",
+  "source_prompt_id": "01-sites__83-alpine-tower-ride-alpine-tower-ride",
+  "references": [
+    {
+      "prompt_id": "01-sites__83-alpine-tower-ride-alpine-tower-ride",
+      "name": "Alpine Tower Ride",
+      "category": "Inmobiliaria & Arquitectura",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__83-alpine-tower-ride-alpine-tower-ride",
+    "resource_type": "Landing page"
+  },
+  "engine_used": "programmatic_composition",
+  "preview_url": "/previews/prod-alpine-tower-ride/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:33:15.607320+00:00"
+}

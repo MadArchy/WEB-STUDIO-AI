@@ -1,0 +1,26 @@
+{
+  "slug": "prod-iris",
+  "name": "Iris",
+  "project_type": "production_batch",
+  "industry": "Dashboards & Apps",
+  "source_prompt_id": "02-dashboards-apps__07-iris-iris-assistant",
+  "references": [
+    {
+      "prompt_id": "02-dashboards-apps__07-iris-iris-assistant",
+      "name": "Iris",
+      "category": "Dashboards & Apps",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "02-dashboards-apps__07-iris-iris-assistant",
+    "resource_type": "Dashboard"
+  },
+  "engine_used": "programmatic_composition",
+  "preview_url": "/previews/prod-iris/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:31:01.699851+00:00"
+}

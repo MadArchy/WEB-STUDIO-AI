@@ -1,0 +1,26 @@
+{
+  "slug": "prod-tinytrails",
+  "name": "TinyTrails",
+  "project_type": "production_batch_08",
+  "industry": "Websites & Landing Pages",
+  "source_prompt_id": "01-sites__304-tinytrails-fun-404-page",
+  "references": [
+    {
+      "prompt_id": "01-sites__304-tinytrails-fun-404-page",
+      "name": "TinyTrails",
+      "category": "Websites & Landing Pages",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__304-tinytrails-fun-404-page",
+    "archetype": "saas_bento_product"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-tinytrails/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:46:58.660422+00:00"
+}

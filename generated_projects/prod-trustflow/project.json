@@ -1,0 +1,26 @@
+{
+  "slug": "prod-trustflow",
+  "name": "TrustFlow",
+  "project_type": "production_batch_08",
+  "industry": "Finanzas & Fintech",
+  "source_prompt_id": "01-sites__123-trustflow-trustflow",
+  "references": [
+    {
+      "prompt_id": "01-sites__123-trustflow-trustflow",
+      "name": "TrustFlow",
+      "category": "Finanzas & Fintech",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__123-trustflow-trustflow",
+    "archetype": "saas_bento_product"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-trustflow/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:46:58.602801+00:00"
+}

@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><link rel="icon" href="data:,"/><title>CozyPaws — Studio</title><style>
+:root{--bg:#EFFDF0;--surface:#FFFFFF;--accent:#1A3D1A;--text:#0F172A;--muted:#475569;--border:rgba(15,23,42,0.12);}
+*{box-sizing:border-box;margin:0;padding:0;overflow-wrap:anywhere;}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.55;}
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px);background:rgba(255,255,255,0.88);border-bottom:1px solid var(--border);}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px;}
+.nav{display:flex;align-items:center;justify-content:space-between;min-height:66px;gap:12px;}
+.brand{font-family:Georgia, 'Playfair Display', serif;font-weight:800;font-size:18px;letter-spacing:-0.02em;}
+.btn{background:var(--accent);color:#FFFFFF;border:none;padding:9px 16px;border-radius:10px;font-weight:700;font-size:12px;cursor:pointer;text-decoration:none;}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border);padding:8px 14px;border-radius:10px;font-size:12px;cursor:pointer;}
+.btn-ghost.active{background:var(--accent);color:#FFFFFF;border-color:transparent;font-weight:700;}
+.eyebrow{font-family:monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);}
+h1{font-family:Georgia, 'Playfair Display', serif;font-size:clamp(2rem,4.2vw,3.6rem);line-height:1.06;letter-spacing:-0.03em;}
+.lead{color:var(--muted);font-size:15px;margin-top:12px;max-width:640px;}
+footer{border-top:1px solid var(--border);padding:26px 20px;margin-top:48px;text-align:center;font-size:12px;color:var(--muted);}
+.mast{padding:64px 0 36px;border-bottom:1px solid var(--border);}
+.asym{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:36px 0;}
+.case{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:26px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;transition:0.25s;}
+.case.wide{grid-column:span 2;background:radial-gradient(circle at 85% 20%,#1A3D1A22,transparent 55%),var(--surface);}
+.case:hover{border-color:var(--accent);transform:translateY(-3px);}
+.case h3{font-family:Georgia, 'Playfair Display', serif;font-size:21px;margin-top:8px;}
+.case p{font-size:13px;color:var(--muted);margin-top:10px;}
+@media(max-width:780px){.asym{grid-template-columns:1fr;}.case.wide{grid-column:span 1;}}
+</style></head><body>
+<header><div class="wrap nav"><span class="brand">CozyPaws</span><span class="eyebrow">Websites &amp; Landing Pages</span><a class="btn" href="#work">Selected Work</a></div></header>
+<main class="wrap"><section class="mast"><span class="eyebrow">EDITORIAL STUDIO ARCHETYPE</span><h1 style="margin-top:10px;max-width:840px;">CozyPaws</h1><p class="lead">Free AI website template. A friendly website for a pet shop, with a cozy cat house for sale, product videos and a count of happy pets and their owners.</p></section>
+<section id="work" class="asym"><article class="case wide">
+            <span class="eyebrow">Case 01</span><h3>Prompt to Recreate CozyPaws Hero Section</h3>
+            <p>(Texto Íntegro Original)</p></article><article class="case ">
+            <span class="eyebrow">Case 02</span><h3>Fonts</h3>
+            <p>Prompt to Recreate CozyPaws Hero Section</p></article><article class="case ">
+            <span class="eyebrow">Case 03</span><h3>Inter</h3>
+            <p>Inter** (weights: 400, 500, 600) — body/UI text</p></article><article class="case wide">
+            <span class="eyebrow">Case 04</span><h3>DM Serif Display</h3>
+            <p>DM Serif Display** (weight: 400) — hero heading only</p></article></section></main>
+<footer>CozyPaws · Editorial Portfolio &amp; Architecture Archetype</footer></body></html>

@@ -1,0 +1,26 @@
+{
+  "slug": "prod-taskly",
+  "name": "Taskly",
+  "project_type": "production_batch_09",
+  "industry": "Websites & Landing Pages",
+  "source_prompt_id": "01-sites__308-taskly-taskly-hero",
+  "references": [
+    {
+      "prompt_id": "01-sites__308-taskly-taskly-hero",
+      "name": "Taskly",
+      "category": "Websites & Landing Pages",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__308-taskly-taskly-hero",
+    "archetype": "ui_component_showcase"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-taskly/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:47:36.662815+00:00"
+}

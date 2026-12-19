@@ -1,0 +1,26 @@
+{
+  "slug": "prod-stormbeam",
+  "name": "Stormbeam",
+  "project_type": "production_batch_04",
+  "industry": "SaaS & Tecnología",
+  "source_prompt_id": "01-sites__124-stormbeam-quantum-core",
+  "references": [
+    {
+      "prompt_id": "01-sites__124-stormbeam-quantum-core",
+      "name": "Stormbeam",
+      "category": "SaaS & Tecnología",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__124-stormbeam-quantum-core",
+    "archetype": "saas_bento_product"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-stormbeam/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:44:27.634562+00:00"
+}

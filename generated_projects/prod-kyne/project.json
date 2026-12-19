@@ -1,0 +1,26 @@
+{
+  "slug": "prod-kyne",
+  "name": "Kyne",
+  "project_type": "production_batch_06",
+  "industry": "E-Commerce & Moda",
+  "source_prompt_id": "01-sites__61-kyne-eyewear-launch",
+  "references": [
+    {
+      "prompt_id": "01-sites__61-kyne-eyewear-launch",
+      "name": "Kyne",
+      "category": "E-Commerce & Moda",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__61-kyne-eyewear-launch",
+    "archetype": "ecommerce_lookbook"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-kyne/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:45:43.709609+00:00"
+}

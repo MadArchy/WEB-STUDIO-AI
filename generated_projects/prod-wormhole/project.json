@@ -1,0 +1,26 @@
+{
+  "slug": "prod-wormhole",
+  "name": "Wormhole",
+  "project_type": "production_batch_07",
+  "industry": "Websites & Landing Pages",
+  "source_prompt_id": "01-sites__244-wormhole-portal-hero",
+  "references": [
+    {
+      "prompt_id": "01-sites__244-wormhole-portal-hero",
+      "name": "Wormhole",
+      "category": "Websites & Landing Pages",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__244-wormhole-portal-hero",
+    "archetype": "saas_bento_product"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-wormhole/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:46:21.782701+00:00"
+}

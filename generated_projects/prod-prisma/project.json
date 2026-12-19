@@ -1,0 +1,26 @@
+{
+  "slug": "prod-prisma",
+  "name": "Prisma",
+  "project_type": "production_batch_07",
+  "industry": "Agencias & Estudios",
+  "source_prompt_id": "01-sites__54-prisma-prisma-landing",
+  "references": [
+    {
+      "prompt_id": "01-sites__54-prisma-prisma-landing",
+      "name": "Prisma",
+      "category": "Agencias & Estudios",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__54-prisma-prisma-landing",
+    "archetype": "portfolio_studio"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-prisma/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:46:21.334896+00:00"
+}

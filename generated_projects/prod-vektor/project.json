@@ -1,0 +1,26 @@
+{
+  "slug": "prod-vektor",
+  "name": "Vektor",
+  "project_type": "production_batch_06",
+  "industry": "Portafolios & Creativos",
+  "source_prompt_id": "01-sites__164-vektor-experiments-gallery",
+  "references": [
+    {
+      "prompt_id": "01-sites__164-vektor-experiments-gallery",
+      "name": "Vektor",
+      "category": "Portafolios & Creativos",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__164-vektor-experiments-gallery",
+    "archetype": "portfolio_studio"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-vektor/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:45:43.472417+00:00"
+}

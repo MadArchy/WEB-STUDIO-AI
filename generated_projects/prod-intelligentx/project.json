@@ -1,0 +1,26 @@
+{
+  "slug": "prod-intelligentx",
+  "name": "IntelligentX",
+  "project_type": "production_batch_09",
+  "industry": "Salud & Bienestar",
+  "source_prompt_id": "01-sites__268-intelligentx-intelligentx",
+  "references": [
+    {
+      "prompt_id": "01-sites__268-intelligentx-intelligentx",
+      "name": "IntelligentX",
+      "category": "Salud & Bienestar",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__268-intelligentx-intelligentx",
+    "archetype": "hospitality_menu"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-intelligentx/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:47:36.238498+00:00"
+}

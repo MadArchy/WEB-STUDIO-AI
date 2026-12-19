@@ -1,0 +1,26 @@
+{
+  "slug": "prod-letterbloom",
+  "name": "Letterbloom",
+  "project_type": "production_batch_04",
+  "industry": "Portafolios & Creativos",
+  "source_prompt_id": "01-sites__100-letterbloom-poppy-type",
+  "references": [
+    {
+      "prompt_id": "01-sites__100-letterbloom-poppy-type",
+      "name": "Letterbloom",
+      "category": "Portafolios & Creativos",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__100-letterbloom-poppy-type",
+    "archetype": "portfolio_studio"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-letterbloom/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:44:27.796193+00:00"
+}

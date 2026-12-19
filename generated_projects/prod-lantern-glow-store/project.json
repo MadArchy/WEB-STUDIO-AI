@@ -1,0 +1,26 @@
+{
+  "slug": "prod-lantern-glow-store",
+  "name": "Lantern Glow Store",
+  "project_type": "production_batch_05",
+  "industry": "E-Commerce & Moda",
+  "source_prompt_id": "01-sites__130-lantern-glow-store-lantern-glow-store",
+  "references": [
+    {
+      "prompt_id": "01-sites__130-lantern-glow-store-lantern-glow-store",
+      "name": "Lantern Glow Store",
+      "category": "E-Commerce & Moda",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__130-lantern-glow-store-lantern-glow-store",
+    "archetype": "ecommerce_lookbook"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-lantern-glow-store/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:45:05.740040+00:00"
+}

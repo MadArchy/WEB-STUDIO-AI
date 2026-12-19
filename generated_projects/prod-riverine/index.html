@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><link rel="icon" href="data:,"/><title>Riverine — SaaS Platform</title><style>
+:root{--bg:#03080B;--surface:#0B0F1A;--accent:#F5FAF6;--text:#F8FAFC;--muted:#94A3B8;--border:rgba(255,255,255,0.09);}
+*{box-sizing:border-box;margin:0;padding:0;overflow-wrap:anywhere;}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.55;}
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px);background:rgba(5,6,10,0.84);border-bottom:1px solid var(--border);}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px;}
+.nav{display:flex;align-items:center;justify-content:space-between;min-height:66px;gap:12px;}
+.brand{font-family:Georgia, 'Playfair Display', serif;font-weight:800;font-size:18px;letter-spacing:-0.02em;}
+.btn{background:var(--accent);color:#05060A;border:none;padding:9px 16px;border-radius:10px;font-weight:700;font-size:12px;cursor:pointer;text-decoration:none;}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border);padding:8px 14px;border-radius:10px;font-size:12px;cursor:pointer;}
+.btn-ghost.active{background:var(--accent);color:#05060A;border-color:transparent;font-weight:700;}
+.eyebrow{font-family:monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);}
+h1{font-family:Georgia, 'Playfair Display', serif;font-size:clamp(2rem,4.2vw,3.6rem);line-height:1.06;letter-spacing:-0.03em;}
+.lead{color:var(--muted);font-size:15px;margin-top:12px;max-width:640px;}
+footer{border-top:1px solid var(--border);padding:26px 20px;margin-top:48px;text-align:center;font-size:12px;color:var(--muted);}
+.hero-s{padding:54px 0 30px;display:grid;grid-template-columns:1.2fr 0.8fr;gap:24px;align-items:center;}
+.pcard{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:24px;}
+.price{font-family:Georgia, 'Playfair Display', serif;font-size:38px;font-weight:800;margin:10px 0;color:var(--accent);}
+.bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:24px 0 40px;}
+.bcard{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:22px;}
+.bcard.span2{grid-column:span 2;background:radial-gradient(circle at 80% 20%,#F5FAF622,transparent 55%),var(--surface);}
+.bcard h3{font-family:Georgia, 'Playfair Display', serif;font-size:17px;margin-top:6px;}
+.bcard p{font-size:13px;color:var(--muted);margin-top:8px;}
+@media(max-width:860px){.hero-s{grid-template-columns:1fr;}.bento{grid-template-columns:repeat(2,minmax(0,1fr));}.bcard.span2{grid-column:span 2;}}
+@media(max-width:560px){.bento{grid-template-columns:1fr;}.bcard.span2{grid-column:span 1;}}
+</style></head><body>
+<header><div class="wrap nav"><span class="brand">Riverine</span><div style="display:flex;gap:8px;"><button type="button" class="btn-ghost active" id="mBtn">Monthly</button><button type="button" class="btn-ghost" id="yBtn">Annual -20%</button></div></div></header>
+<main class="wrap"><section class="hero-s"><div><span class="eyebrow">SaaS &amp; Tecnología · SaaS Bento</span><h1 style="margin-top:10px;">Riverine</h1><p class="lead">Free AI website template. A calm, cinematic website for a nature-loving AI brand, with an aerial view of a winding river delta at sunset in teal, turquoise…</p></div>
+<div class="pcard"><span class="eyebrow">PRO TIER</span><div class="price" id="pVal">$49<span style="font-size:14px;color:var(--muted);">/mo</span></div><p style="font-size:13px;color:var(--muted);">Full interactive modules, API telemetry and SLA.</p><button type="button" class="btn" style="margin-top:14px;width:100%;" id="startBtn">Start Workspace</button></div></section>
+<section class="bento"><article class="bcard span2"><span class="eyebrow">01</span><h3>Overview</h3><p>(Texto Íntegro Original)</p></article><article class="bcard "><span class="eyebrow">02</span><h3>Core Architecture</h3><p>font-display: block. Keep the @font-face rules and the fallback stacks exactly; do not substitute other typefa</p></article><article class="bcard "><span class="eyebrow">03</span><h3>Interactive Modules</h3><p>All layout is measured from a 1280×960 reference through one unit:</p></article><article class="bcard "><span class="eyebrow">04</span><h3>Analytics</h3><p>u: max(0.62px, min(100vw/1280, 100dvh/960)).</p></article><article class="bcard "><span class="eyebrow">05</span><h3>Overview</h3><p>Desktop composition, positions in --u:</p></article></section></main>
+<footer>Riverine · SaaS Bento Archetype · Zero external unlicensed media</footer>
+<script>
+document.getElementById('mBtn').onclick=e=>{e.target.classList.add('active');document.getElementById('yBtn').classList.remove('active');document.getElementById('pVal').innerHTML='$49<span style="font-size:14px;color:var(--muted);">/mo</span>';};
+document.getElementById('yBtn').onclick=e=>{e.target.classList.add('active');document.getElementById('mBtn').classList.remove('active');document.getElementById('pVal').innerHTML='$39<span style="font-size:14px;color:var(--muted);">/mo</span>';};
+document.getElementById('startBtn').onclick=e=>{e.target.textContent='Workspace Ready ✓';};
+</script></body></html>

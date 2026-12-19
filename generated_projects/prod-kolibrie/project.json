@@ -1,0 +1,26 @@
+{
+  "slug": "prod-kolibrie",
+  "name": "Kolibrie",
+  "project_type": "production_batch",
+  "industry": "Agencias & Estudios",
+  "source_prompt_id": "01-sites__99-kolibrie-video-studio",
+  "references": [
+    {
+      "prompt_id": "01-sites__99-kolibrie-video-studio",
+      "name": "Kolibrie",
+      "category": "Agencias & Estudios",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__99-kolibrie-video-studio",
+    "resource_type": "Landing page"
+  },
+  "engine_used": "programmatic_composition",
+  "preview_url": "/previews/prod-kolibrie/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T15:42:48.240162+00:00"
+}

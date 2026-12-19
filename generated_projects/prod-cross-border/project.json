@@ -1,0 +1,26 @@
+{
+  "slug": "prod-cross-border",
+  "name": "Cross-Border",
+  "project_type": "production_batch",
+  "industry": "Dashboards & Apps",
+  "source_prompt_id": "02-dashboards-apps__12-cross-border-cross-border",
+  "references": [
+    {
+      "prompt_id": "02-dashboards-apps__12-cross-border-cross-border",
+      "name": "Cross-Border",
+      "category": "Dashboards & Apps",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "02-dashboards-apps__12-cross-border-cross-border",
+    "resource_type": "Dashboard"
+  },
+  "engine_used": "ai_ollama",
+  "preview_url": "/previews/prod-cross-border/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:30:41.257311+00:00"
+}

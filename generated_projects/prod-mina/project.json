@@ -1,0 +1,26 @@
+{
+  "slug": "prod-mina",
+  "name": "Mina",
+  "project_type": "production_batch",
+  "industry": "Portafolios & Creativos",
+  "source_prompt_id": "01-sites__08-mina-living-portrait-hero",
+  "references": [
+    {
+      "prompt_id": "01-sites__08-mina-living-portrait-hero",
+      "name": "Mina",
+      "category": "Portafolios & Creativos",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__08-mina-living-portrait-hero",
+    "resource_type": "Landing page"
+  },
+  "engine_used": "programmatic_composition",
+  "preview_url": "/previews/prod-mina/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:32:37.531054+00:00"
+}

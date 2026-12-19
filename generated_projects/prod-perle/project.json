@@ -1,0 +1,26 @@
+{
+  "slug": "prod-perle",
+  "name": "Perle",
+  "project_type": "production_batch_04",
+  "industry": "E-Commerce & Moda",
+  "source_prompt_id": "01-sites__112-perle-dress-rail",
+  "references": [
+    {
+      "prompt_id": "01-sites__112-perle-dress-rail",
+      "name": "Perle",
+      "category": "E-Commerce & Moda",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__112-perle-dress-rail",
+    "archetype": "ecommerce_lookbook"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-perle/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:44:28.235155+00:00"
+}

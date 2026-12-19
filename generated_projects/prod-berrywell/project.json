@@ -1,0 +1,26 @@
+{
+  "slug": "prod-berrywell",
+  "name": "Berrywell",
+  "project_type": "production_batch_05",
+  "industry": "Restaurantes & Gastronomía",
+  "source_prompt_id": "01-sites__156-berrywell-smoothie-bowls",
+  "references": [
+    {
+      "prompt_id": "01-sites__156-berrywell-smoothie-bowls",
+      "name": "Berrywell",
+      "category": "Restaurantes & Gastronomía",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__156-berrywell-smoothie-bowls",
+    "archetype": "hospitality_menu"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-berrywell/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:45:05.709981+00:00"
+}

@@ -1,0 +1,39 @@
+{
+  "slug": "demo-solvane",
+  "name": "Solvane — Cellular Longevity Lab",
+  "project_type": "catalog_demo",
+  "industry": "Salud & Bienestar",
+  "source_prompt_id": "01-sites__114-solvane-dna-helix",
+  "references": [
+    {
+      "prompt_id": "01-sites__114-solvane-dna-helix",
+      "name": "Solvane — Cellular Longevity Lab",
+      "traits": [
+        "cover",
+        "colors",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "slug": "demo-solvane",
+    "source_prompt_id": "01-sites__114-solvane-dna-helix",
+    "name": "Solvane — Cellular Longevity Lab",
+    "industry": "Salud & Bienestar",
+    "tagline": "Cell science that renews every body.",
+    "description": "Clínica de medicina preventiva y biotecnología celular enfocada en biomarcadores avanzados, diagnósticos y protocolos personalizados.",
+    "services": [
+      "Panel de Biomarcadores",
+      "Protocolos de Longevidad",
+      "Seguimiento Clínico Digital"
+    ],
+    "accent": "#34D399",
+    "bg": "#060908",
+    "surface": "#0D1512",
+    "theme_variant": "helix"
+  },
+  "engine_used": "antigravity_local",
+  "preview_url": "/previews/demo-solvane/index.html",
+  "thumbnail_url": "/thumbnails/demo-solvane.png",
+  "updated_at": "2026-12-18T15:26:31.127169+00:00"
+}

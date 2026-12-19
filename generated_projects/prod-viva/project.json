@@ -1,0 +1,26 @@
+{
+  "slug": "prod-viva",
+  "name": "Viva",
+  "project_type": "production_batch_06",
+  "industry": "Viajes & Hospitalidad",
+  "source_prompt_id": "01-sites__157-viva-havana-nights-v2",
+  "references": [
+    {
+      "prompt_id": "01-sites__157-viva-havana-nights-v2",
+      "name": "Viva",
+      "category": "Viajes & Hospitalidad",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__157-viva-havana-nights-v2",
+    "archetype": "hospitality_menu"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-viva/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:45:43.487416+00:00"
+}

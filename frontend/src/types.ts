@@ -190,3 +190,104 @@ export const REFERENCE_TRAITS: { id: string; label: string }[] = [
   { id: 'gallery', label: 'Galería' },
   { id: 'overall_style', label: 'Estilo general' },
 ];
+
+// Visual Asset Engine 1.0
+export interface VisualSpec {
+  prompt_id?: string;
+  name?: string;
+  category?: string;
+  resource_type?: string;
+  visual_style?: string[];
+  palette?: string[];
+  lighting_type?: string;
+  materials?: string[];
+  perspective?: string;
+  composition?: string;
+  framing?: string;
+  depth?: string;
+  camera_movement?: string;
+  realism_level?: string;
+  cinematic_traits?: string[];
+  proportions?: string;
+  scroll_behavior?: string;
+  required_assets?: string[];
+  original_rights_policy?: string;
+  priority_tier?: string;
+}
+
+export interface VisualAssetItem {
+  id: string;
+  source_prompt_id: string;
+  project_slug: string;
+  asset_type: string;
+  generation_prompt: string;
+  engine_used: string;
+  model_used: string;
+  resolution: string;
+  duration_sec: number;
+  size_bytes: number;
+  format: string;
+  local_path: string;
+  preview_url?: string;
+  provenance_and_rights: string;
+  integration_status: string;
+  quality_status: 'technically_integrated' | 'pending_human_review' | 'visually_approved' | string;
+  hardware_metrics?: Record<string, unknown>;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface VisualProjectBundle {
+  prompt_id: string;
+  project_slug: string | null;
+  priority_tier: string;
+  quality_status: string;
+  specification: VisualSpec;
+  required_assets: string[];
+  assets: VisualAssetItem[];
+  before_after: {
+    before_poster?: string;
+    after_poster?: string;
+    after_mobile_poster?: string;
+    before_ok?: boolean;
+    after_ok?: boolean;
+    [key: string]: unknown;
+  };
+  updated_at?: string;
+}
+
+export interface MediaAdapterStatus {
+  id: string;
+  name: string;
+  category: string;
+  modalities: string[];
+  status:
+    | 'operational_local'
+    | 'operational_session'
+    | 'operational_procedural'
+    | 'external_configured'
+    | 'connector_only_unavailable'
+    | string;
+  verified_working: boolean;
+  details: string;
+  limitations: string[];
+}
+
+export interface VisualProductionJob {
+  id: string;
+  project_slug: string;
+  prompt_id: string;
+  batch_label: string;
+  status: 'queued' | 'running' | 'completed' | 'error' | 'paused' | string;
+  engine_used: string;
+  model_used: string;
+  artistic_prompt: string;
+  files_produced: string[];
+  duration_ms: number;
+  hardware: Record<string, unknown>;
+  error_message: string | null;
+  quality_status: string;
+  provenance_and_rights: string;
+  created_at: string;
+  updated_at: string;
+}

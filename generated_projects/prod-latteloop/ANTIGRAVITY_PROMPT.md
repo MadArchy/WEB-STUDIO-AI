@@ -1,0 +1,1 @@
+Build an original Dashboard for 'Latteloop' (Dashboards & Apps) using palette #180A06 / #070402 and modules: Overview, Core Architecture, Interactive Modules, Analytics.

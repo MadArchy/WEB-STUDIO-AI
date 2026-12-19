@@ -1,0 +1,26 @@
+{
+  "slug": "prod-distill",
+  "name": "Distill",
+  "project_type": "production_batch",
+  "industry": "IA & Automatización",
+  "source_prompt_id": "01-sites__89-distill-distill-comparison",
+  "references": [
+    {
+      "prompt_id": "01-sites__89-distill-distill-comparison",
+      "name": "Distill",
+      "category": "IA & Automatización",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__89-distill-distill-comparison",
+    "resource_type": "Landing page"
+  },
+  "engine_used": "programmatic_composition",
+  "preview_url": "/previews/prod-distill/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T15:42:40.702890+00:00"
+}

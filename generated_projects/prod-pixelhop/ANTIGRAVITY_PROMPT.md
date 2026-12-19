@@ -1,0 +1,1 @@
+Build an original Sitio completo for 'Pixelhop' (3D & Experiencias Interactivas) using palette #06070C / #E8EBF7 and modules: Glyph Animals — recreation brief, Moth, Rabbit, Sea turtle, Squid, Owl.

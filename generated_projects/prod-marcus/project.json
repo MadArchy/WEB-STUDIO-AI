@@ -1,0 +1,26 @@
+{
+  "slug": "prod-marcus",
+  "name": "Marcus",
+  "project_type": "production_batch_07",
+  "industry": "Portafolios & Creativos",
+  "source_prompt_id": "01-sites__226-marcus-personal-showcase",
+  "references": [
+    {
+      "prompt_id": "01-sites__226-marcus-personal-showcase",
+      "name": "Marcus",
+      "category": "Portafolios & Creativos",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__226-marcus-personal-showcase",
+    "archetype": "portfolio_studio"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-marcus/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:46:21.652602+00:00"
+}

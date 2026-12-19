@@ -1,0 +1,1 @@
+Build an original Dashboard for 'Gridpulse' (Dashboards & Apps) using palette #0A0E1C / #1A0000 and modules: Recreate This Page Exactly — Lewis Hamilton / Silverstone F1, Tech stack, Overall layout, PhoneMockup component, Phone navigation, Screen 1 — Lewis Hamilton hero.

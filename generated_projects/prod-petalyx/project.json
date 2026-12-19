@@ -1,0 +1,26 @@
+{
+  "slug": "prod-petalyx",
+  "name": "Petalyx",
+  "project_type": "production_batch_05",
+  "industry": "Agencias & Estudios",
+  "source_prompt_id": "01-sites__141-petalyx-petalyx",
+  "references": [
+    {
+      "prompt_id": "01-sites__141-petalyx-petalyx",
+      "name": "Petalyx",
+      "category": "Agencias & Estudios",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__141-petalyx-petalyx",
+    "archetype": "portfolio_studio"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-petalyx/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:45:05.249154+00:00"
+}

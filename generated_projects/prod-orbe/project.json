@@ -1,0 +1,26 @@
+{
+  "slug": "prod-orbe",
+  "name": "Orbe",
+  "project_type": "production_batch",
+  "industry": "E-Commerce & Moda",
+  "source_prompt_id": "01-sites__179-orbe-future-fashion",
+  "references": [
+    {
+      "prompt_id": "01-sites__179-orbe-future-fashion",
+      "name": "Orbe",
+      "category": "E-Commerce & Moda",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__179-orbe-future-fashion",
+    "resource_type": "Sitio completo"
+  },
+  "engine_used": "programmatic_composition",
+  "preview_url": "/previews/prod-orbe/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:32:24.296959+00:00"
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "prod-skybridge",
+  "name": "Skybridge",
+  "project_type": "production_batch_07",
+  "industry": "Websites & Landing Pages",
+  "source_prompt_id": "01-sites__255-skybridge-skybridge-404",
+  "references": [
+    {
+      "prompt_id": "01-sites__255-skybridge-skybridge-404",
+      "name": "Skybridge",
+      "category": "Websites & Landing Pages",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__255-skybridge-skybridge-404",
+    "archetype": "saas_bento_product"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-skybridge/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:46:21.615044+00:00"
+}

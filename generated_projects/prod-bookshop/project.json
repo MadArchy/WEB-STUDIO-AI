@@ -1,0 +1,26 @@
+{
+  "slug": "prod-bookshop",
+  "name": "Bookshop",
+  "project_type": "production_batch_07",
+  "industry": "Portafolios & Creativos",
+  "source_prompt_id": "01-sites__188-bookshop-folio-books-hero",
+  "references": [
+    {
+      "prompt_id": "01-sites__188-bookshop-folio-books-hero",
+      "name": "Bookshop",
+      "category": "Portafolios & Creativos",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__188-bookshop-folio-books-hero",
+    "archetype": "portfolio_studio"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-bookshop/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:46:20.996651+00:00"
+}

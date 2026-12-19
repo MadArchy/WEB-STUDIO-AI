@@ -1,0 +1,1 @@
+Build an original Landing page for 'Krung' (Viajes & Hospitalidad) using palette #F7D9C6 / #1D1A1C and modules: Krung Travel —, Page background, Text colours, Accents, Fonts, Easing.

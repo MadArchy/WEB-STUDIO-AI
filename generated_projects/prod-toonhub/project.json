@@ -1,0 +1,26 @@
+{
+  "slug": "prod-toonhub",
+  "name": "ToonHub",
+  "project_type": "production_batch_08",
+  "industry": "3D & Experiencias Interactivas",
+  "source_prompt_id": "01-sites__108-toonhub-3d-collectible-hero",
+  "references": [
+    {
+      "prompt_id": "01-sites__108-toonhub-3d-collectible-hero",
+      "name": "ToonHub",
+      "category": "3D & Experiencias Interactivas",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__108-toonhub-3d-collectible-hero",
+    "archetype": "interactive_3d_stage"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-toonhub/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:46:59.066017+00:00"
+}

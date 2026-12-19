@@ -1,0 +1,26 @@
+{
+  "slug": "prod-halden",
+  "name": "Halden",
+  "project_type": "production_batch_05",
+  "industry": "Viajes & Hospitalidad",
+  "source_prompt_id": "01-sites__280-halden-atlas-nav",
+  "references": [
+    {
+      "prompt_id": "01-sites__280-halden-atlas-nav",
+      "name": "Halden",
+      "category": "Viajes & Hospitalidad",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__280-halden-atlas-nav",
+    "archetype": "hospitality_menu"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-halden/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:45:05.962811+00:00"
+}

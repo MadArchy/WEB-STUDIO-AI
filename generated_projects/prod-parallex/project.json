@@ -1,0 +1,26 @@
+{
+  "slug": "prod-parallex",
+  "name": "Parallex",
+  "project_type": "production_batch",
+  "industry": "Portafolios & Creativos",
+  "source_prompt_id": "01-sites__241-parallex-parallex",
+  "references": [
+    {
+      "prompt_id": "01-sites__241-parallex-parallex",
+      "name": "Parallex",
+      "category": "Portafolios & Creativos",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__241-parallex-parallex",
+    "resource_type": "Landing page"
+  },
+  "engine_used": "programmatic_composition",
+  "preview_url": "/previews/prod-parallex/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:32:40.501956+00:00"
+}

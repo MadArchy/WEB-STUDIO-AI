@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0",
+  "project_slug": "prod-halokit",
+  "source_prompt_id": "01-sites__50-halokit-halo-prism",
+  "generated_at": "2026-12-18T20:42:16.037346+00:00",
+  "total_assets": 3,
+  "total_bytes": 49740,
+  "before_after": {
+    "before_poster": "assets/posters/before-snapshot.webp",
+    "after_poster": "assets/posters/after-snapshot.webp",
+    "after_mobile_poster": "assets/posters/after-mobile.webp",
+    "after_ok": true,
+    "after_console_errors": [],
+    "after_viewports": {
+      "desktop": {
+        "width": 1440,
+        "height": 900,
+        "overflow_x": false,
+        "scroll_height": 900,
+        "interactive_elements": 20,
+        "title": "halo â€” The P3 palette kit"
+      },
+      "tablet": {
+        "width": 768,
+        "height": 1024,
+        "overflow_x": false,
+        "scroll_height": 1024,
+        "interactive_elements": 20,
+        "title": "halo â€” The P3 palette kit"
+      },
+      "mobile": {
+        "width": 390,
+        "height": 844,
+        "overflow_x": false,
+        "scroll_height": 844,
+        "interactive_elements": 20,
+        "title": "halo â€” The P3 palette kit"
+      }
+    }
+  },
+  "assets": [
+    {
+      "id": "prod-halokit-hero-img",
+      "source_prompt_id": "01-sites__50-halokit-halo-prism",
+      "project_slug": "prod-halokit",
+      "asset_type": "background",
+      "generation_prompt": "Interactive WebGL2 3D optical triangular crystal prism (GLB mesh) splitting light into real-time spectral tokens",
+      "engine_used": "session_image_gen+pillow_webp",
+      "model_used": "session_image_gen_v1",
+      "resolution": "1280x720",
+      "duration_sec": 0.0,
+      "size_bytes": 30376,
+      "format": "WEBP",
+      "local_path": "assets/images/halokit-optical-prism.webp",
+      "provenance_and_rights": "Original generado localmente para Web Studio AI (uso comercial interno autorizado, 0 activos de terceros)",
+      "integration_status": "integrated",
+      "quality_status": "pending_human_review",
+      "created_at": "2026-12-18T19:42:34.131067+00:00",
+      "updated_at": "2026-12-18T19:42:34.131067+00:00",
+      "hardware_metrics": {
+        "duration_ms": 184
+      }
+    },
+    {
+      "id": "prod-halokit-hero-mob",
+      "source_prompt_id": "01-sites__50-halokit-halo-prism",
+      "project_slug": "prod-halokit",
+      "asset_type": "image",
+      "generation_prompt": "Mobile 4:5 editorial crop — Interactive WebGL2 3D optical triangular crystal prism (GLB mesh) splitting light into real-time spectral tokens",
+      "engine_used": "pillow_webp",
+      "model_used": "webp_method6",
+      "resolution": "576x720",
+      "duration_sec": 0.0,
+      "size_bytes": 17724,
+      "format": "WEBP",
+      "local_path": "assets/images/halokit-optical-prism-mobile.webp",
+      "provenance_and_rights": "Original generado localmente para Web Studio AI (uso comercial interno autorizado, 0 activos de terceros)",
+      "integration_status": "integrated",
+      "quality_status": "pending_human_review",
+      "created_at": "2026-12-18T19:42:34.136066+00:00",
+      "updated_at": "2026-12-18T19:42:34.136066+00:00",
+      "hardware_metrics": {}
+    },
+    {
+      "id": "prod-halokit-glb-model",
+      "source_prompt_id": "01-sites__50-halokit-halo-prism",
+      "project_slug": "prod-halokit",
+      "asset_type": "model_3d",
+      "generation_prompt": "Binary glTF 2.0 PBR 3D mesh for prod-halokit",
+      "engine_used": "python_numpy_gltf2",
+      "model_used": "procedural_pbr_glb_v2",
+      "resolution": "24v/8t",
+      "duration_sec": 0.0,
+      "size_bytes": 1640,
+      "format": "GLB",
+      "local_path": "assets/models/halokit-optical-prism.glb",
+      "provenance_and_rights": "Original generado localmente para Web Studio AI (uso comercial interno autorizado, 0 activos de terceros)",
+      "integration_status": "integrated",
+      "quality_status": "pending_human_review",
+      "created_at": "2026-12-18T19:42:34.143068+00:00",
+      "updated_at": "2026-12-18T19:42:34.143068+00:00",
+      "hardware_metrics": {}
+    }
+  ]
+}

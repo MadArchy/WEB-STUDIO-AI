@@ -1,0 +1,70 @@
+{
+  "prompt_id": "01-sites__155-aeris-infinity-zoom",
+  "project_slug": "prod-aeris",
+  "name": "Aeris",
+  "category": "Inmobiliaria & Arquitectura",
+  "resource_type": "Sitio completo",
+  "visual_style": [
+    "Dark Luxury",
+    "3D Interactive",
+    "Futuristic / AI",
+    "Clean Light"
+  ],
+  "palette": [
+    "#0D1420",
+    "#121418",
+    "#9AA1AD",
+    "#6B7280",
+    "#8B93A1"
+  ],
+  "lighting_type": "natural_golden_directional",
+  "materials": [
+    "frosted_smoked_glass",
+    "artisanal_stoneware_plaster",
+    "architectural_concrete_oak_linen",
+    "brushed_anodized_metal"
+  ],
+  "perspective": "3d_perspective_spatial",
+  "composition": "full_bleed_hero_overlay",
+  "framing": {
+    "desktop": "16:9 wide with clean typographic safe-zone",
+    "mobile": "4:5 / 9:16 subject-centered crop"
+  },
+  "depth_layers": 3,
+  "camera_movement": "scroll_linked_parallax_glide",
+  "realism_level": "photorealistic_editorial",
+  "cinematic_traits": [
+    "looping_ambient_or_scrub_video",
+    "high_dynamic_rim_lighting",
+    "scroll_driven_narrative"
+  ],
+  "aspect_ratios": [
+    "16:9",
+    "4:3",
+    "9:16"
+  ],
+  "scroll_behavior": "smooth_stagger_reveal",
+  "required_assets": [
+    "photography",
+    "background",
+    "texture",
+    "model_3d",
+    "video",
+    "poster",
+    "cinematic_sequence",
+    "animation",
+    "interactive_effect"
+  ],
+  "technologies_detected": [
+    "Three.js / WebGL",
+    "HTML5 Canvas"
+  ],
+  "visual_components": [
+    "Hero",
+    "Layout"
+  ],
+  "external_media_mentions_detected": 99,
+  "original_rights_policy": "Prompts originales privados en solo lectura. Todos los activos generados son 100% originales sin hotlinks externos.",
+  "priority_tier": "P1_specialized_media",
+  "fidelity_rebuild": "v3_prompt_faithful"
+}

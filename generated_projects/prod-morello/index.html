@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><link rel="icon" href="data:,"/><title>Morello — Restaurantes &amp; Gastronomía</title><style>
+:root{--bg:#00B140;--surface:#0B0F1A;--accent:#2A0F0D;--text:#F8FAFC;--muted:#94A3B8;--border:rgba(255,255,255,0.09);}
+*{box-sizing:border-box;margin:0;padding:0;overflow-wrap:anywhere;}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.55;}
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px);background:rgba(5,6,10,0.84);border-bottom:1px solid var(--border);}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px;}
+.nav{display:flex;align-items:center;justify-content:space-between;min-height:66px;gap:12px;}
+.brand{font-family:'Inter Tight', Inter, system-ui, sans-serif;font-weight:800;font-size:18px;letter-spacing:-0.02em;}
+.btn{background:var(--accent);color:#05060A;border:none;padding:9px 16px;border-radius:10px;font-weight:700;font-size:12px;cursor:pointer;text-decoration:none;}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border);padding:8px 14px;border-radius:10px;font-size:12px;cursor:pointer;}
+.btn-ghost.active{background:var(--accent);color:#05060A;border-color:transparent;font-weight:700;}
+.eyebrow{font-family:monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);}
+h1{font-family:'Inter Tight', Inter, system-ui, sans-serif;font-size:clamp(2rem,4.2vw,3.6rem);line-height:1.06;letter-spacing:-0.03em;}
+.lead{color:var(--muted);font-size:15px;margin-top:12px;max-width:640px;}
+footer{border-top:1px solid var(--border);padding:26px 20px;margin-top:48px;text-align:center;font-size:12px;color:var(--muted);}
+.hero-h{padding:60px 0 36px;text-align:center;max-width:780px;margin:0 auto;}
+.tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-bottom:24px;}
+.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
+.mcard{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:22px;}
+.mcard h3{font-family:'Inter Tight', Inter, system-ui, sans-serif;font-size:18px;margin-top:6px;}
+.mcard p{font-size:13px;color:var(--muted);margin-top:8px;}
+.book{margin-top:36px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;}
+@media(max-width:680px){.mgrid{grid-template-columns:1fr;}}
+</style></head><body>
+<header><div class="wrap nav"><span class="brand">Morello</span><a class="btn" href="#reserve">Reserve</a></div></header>
+<main class="wrap">
+  <section class="hero-h"><span class="eyebrow">Restaurantes &amp; Gastronomía · Signature Experience</span><h1 style="margin-top:10px;">Morello</h1><p class="lead" style="margin:14px auto 0;">Free AI website template. A clean, cream chocolate site with a hollow chocolate shell floating in the middle beside the elegant words &quot;Break the Ordinary.&quot;.</p></section>
+  <div class="tabs"><button type="button" class="btn-ghost active" data-t="all">All Offerings</button><button type="button" class="btn-ghost" data-t="a">Signature</button><button type="button" class="btn-ghost" data-t="b">Curated</button><button type="button" class="btn-ghost" data-t="c">Private</button></div>
+  <section class="mgrid"><article class="mcard" data-tab="a">
+            <span class="eyebrow">01</span><h3>Morello House — Cherry Chocolate Scr</h3>
+            <p>(Texto Íntegro Original)</p></article><article class="mcard" data-tab="a">
+            <span class="eyebrow">02</span><h3>Lenis 1</h3>
+            <p>Morello House — Cherry Chocolate Scroll Story: exact recreation brief</p></article><article class="mcard" data-tab="b">
+            <span class="eyebrow">03</span><h3>mp4box 0</h3>
+            <p>1. The solid bar breaks open into a hollow shell (load intro).</p></article><article class="mcard" data-tab="b">
+            <span class="eyebrow">04</span><h3>URL</h3>
+            <p>2. Kirsch cherries and dark syrup pour in.</p></article><article class="mcard" data-tab="c">
+            <span class="eyebrow">05</span><h3>Format</h3>
+            <p>3. Chocolate curls fall on top.</p></article><article class="mcard" data-tab="c">
+            <span class="eyebrow">06</span><h3>Content</h3>
+            <p>4. A chocolate lid drops on and seals it.</p></article></section>
+  <section id="reserve" class="book"><div><strong style="font-family:'Inter Tight', Inter, system-ui, sans-serif;font-size:18px;">Plan your experience with Morello</strong><p style="font-size:13px;color:var(--muted);">Instant confirmation in preview mode.</p></div><button type="button" class="btn" id="resBtn">Request Reservation</button></section>
+</main>
+<footer>Morello · Hospitality &amp; Experience Archetype</footer>
+<script>
+document.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-t]').forEach(x=>x.classList.remove('active'));b.classList.add('active');const t=b.dataset.t;document.querySelectorAll('.mcard').forEach(c=>c.style.display=(t==='all'||c.dataset.tab===t)?'':'none');}));
+document.getElementById('resBtn').onclick=e=>{e.target.textContent='Request Prepared ✓';};
+</script></body></html>

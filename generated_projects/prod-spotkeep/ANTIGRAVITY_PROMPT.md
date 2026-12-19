@@ -1,0 +1,1 @@
+Build an original Dashboard for 'Spotkeep' (Dashboards & Apps) using palette #02040C / #F4F4F4 and modules: Fonts, ITC Garamond Std Narrow, Google Fonts, Screen 1, Screen 2, Layers icon.

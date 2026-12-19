@@ -1,0 +1,26 @@
+{
+  "slug": "prod-dentique",
+  "name": "Dentique",
+  "project_type": "production_batch",
+  "industry": "Salud & Bienestar",
+  "source_prompt_id": "01-sites__60-dentique-health-portal",
+  "references": [
+    {
+      "prompt_id": "01-sites__60-dentique-health-portal",
+      "name": "Dentique",
+      "category": "Salud & Bienestar",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__60-dentique-health-portal",
+    "resource_type": "Landing page"
+  },
+  "engine_used": "programmatic_composition",
+  "preview_url": "/previews/prod-dentique/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:33:02.481586+00:00"
+}

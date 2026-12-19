@@ -1,0 +1,1 @@
+Build an original Componente UI for 'Limebloom' (Secciones UI) using palette #000000 / #BDE84F and modules: Tech Stack, Constants, Animation Helper, Product Data, Video URL, Component.

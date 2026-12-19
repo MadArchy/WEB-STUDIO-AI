@@ -1,0 +1,1 @@
+Build an original Hero section for 'Gripwell' (Salud & Bienestar) using palette #F0F0EE / #0F766E and modules: Overview, Core Architecture, Interactive Modules, Analytics.

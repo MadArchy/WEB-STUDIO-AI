@@ -1,0 +1,26 @@
+{
+  "slug": "prod-vitaforge",
+  "name": "Vitaforge",
+  "project_type": "production_batch",
+  "industry": "Dashboards & Apps",
+  "source_prompt_id": "02-dashboards-apps__14-vitaforge-wellness-companion",
+  "references": [
+    {
+      "prompt_id": "02-dashboards-apps__14-vitaforge-wellness-companion",
+      "name": "Vitaforge",
+      "category": "Dashboards & Apps",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "02-dashboards-apps__14-vitaforge-wellness-companion",
+    "resource_type": "Dashboard"
+  },
+  "engine_used": "ai_ollama",
+  "preview_url": "/previews/prod-vitaforge/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:30:58.451826+00:00"
+}

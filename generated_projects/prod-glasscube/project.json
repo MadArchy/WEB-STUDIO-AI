@@ -1,0 +1,26 @@
+{
+  "slug": "prod-glasscube",
+  "name": "Glasscube",
+  "project_type": "production_batch_06",
+  "industry": "3D & Experiencias Interactivas",
+  "source_prompt_id": "01-sites__48-glasscube-design-world",
+  "references": [
+    {
+      "prompt_id": "01-sites__48-glasscube-design-world",
+      "name": "Glasscube",
+      "category": "3D & Experiencias Interactivas",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__48-glasscube-design-world",
+    "archetype": "interactive_3d_stage"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-glasscube/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:45:43.143532+00:00"
+}

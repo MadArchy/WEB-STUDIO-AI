@@ -22,8 +22,8 @@ import {
   Wand2,
 } from 'lucide-react';
 import { api } from '../api';
-import { previewPageUrl } from '../previewUrl';
-import type { ProjectItem, ProjectVersion } from '../types';
+import { previewAssetUrl, previewPageUrl } from '../previewUrl';
+import type { ProjectItem, ProjectVersion, VisualAssetItem } from '../types';
 
 interface Props {
   projects: ProjectItem[];
@@ -138,6 +138,22 @@ export function DesignComposerView({ projects, onProjectBuilt, onOpenInEditor }:
   const [iframeKey, setIframeKey] = useState(0);
   const [busy, setBusy] = useState(false);
   const [statusMsg, setStatusMsg] = useState('');
+
+  // Own reusable visual assets from Visual Asset Engine 1.0
+  const [reusableAssets, setReusableAssets] = useState<VisualAssetItem[]>([]);
+  const [selectedAssetId, setSelectedAssetId] = useState<string>('');
+
+  useEffect(() => {
+    api
+      .listReusableVisualAssets(80)
+      .then((res) => {
+        const media = (res.items || []).filter((a) =>
+          ['background', 'image', 'product_photo', 'video', 'model_3d'].includes(a.asset_type)
+        );
+        setReusableAssets(media);
+      })
+      .catch(() => setReusableAssets([]));
+  }, []);
 
   // Filter executable catalog resources
   const catalogProjects = projects.filter(
@@ -285,6 +301,7 @@ export function DesignComposerView({ projects, onProjectBuilt, onOpenInEditor }:
           heading_font: headingFont,
           animation_level: animLevel,
           section_order: sectionOrder,
+          reusable_asset_id: selectedAssetId || undefined,
         },
       });
       setBuiltSlug(res.project.slug);
@@ -654,6 +671,76 @@ export function DesignComposerView({ projects, onProjectBuilt, onOpenInEditor }:
                 className="rounded-xl border border-white/10 bg-black/40 px-3 py-2 font-mono text-xs text-slate-200"
               />
             </div>
+
+            {reusableAssets.length > 0 && (
+              <div className="rounded-xl border border-cyan-400/20 bg-cyan-500/[0.04] p-3.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="flex items-center gap-1.5 text-xs font-semibold text-cyan-200">
+                    <Sparkles className="h-3.5 w-3.5" />
+                    Reutilizar Activo Propio (Imágenes, Videos y Modelos 3D GLB · {reusableAssets.length} disponibles)
+                  </p>
+                  {selectedAssetId && (
+                    <button
+                      type="button"
+                      onClick={() => setSelectedAssetId('')}
+                      className="text-[11px] text-slate-400 hover:text-white"
+                    >
+                      Usar canvas procedural
+                    </button>
+                  )}
+                </div>
+                <div className="mt-2.5 grid grid-cols-2 gap-2 sm:grid-cols-3">
+                  {reusableAssets.slice(0, 12).map((asset) => {
+                    const active = selectedAssetId === asset.id;
+                    const isVid = asset.asset_type === 'video' || asset.format === 'MP4';
+                    const is3D = asset.asset_type === 'model_3d' || asset.format === 'GLB';
+                    const url = previewAssetUrl(asset.project_slug, asset.local_path);
+                    return (
+                      <button
+                        key={asset.id}
+                        type="button"
+                        onClick={() => setSelectedAssetId(active ? '' : asset.id)}
+                        className={`overflow-hidden rounded-lg border text-left transition ${
+                          active
+                            ? 'border-cyan-400 ring-1 ring-cyan-400/50'
+                            : 'border-white/10 hover:border-white/30'
+                        }`}
+                      >
+                        {is3D ? (
+                          <div className="flex h-16 w-full flex-col items-center justify-center bg-violet-950/60 text-violet-200">
+                            <Layers className="h-4 w-4" />
+                            <span className="mt-0.5 font-mono text-[9px]">3D GLB PBR</span>
+                          </div>
+                        ) : isVid ? (
+                          <video
+                            src={url}
+                            muted
+                            playsInline
+                            preload="metadata"
+                            className="h-16 w-full object-cover"
+                          />
+                        ) : (
+                          <img
+                            src={url}
+                            alt={asset.generation_prompt}
+                            className="h-16 w-full object-cover"
+                            loading="lazy"
+                          />
+                        )}
+                        <div className="bg-black/60 px-2 py-1">
+                          <p className="truncate font-mono text-[10px] text-slate-200">
+                            {asset.project_slug}
+                          </p>
+                          <p className="truncate text-[10px] text-slate-400">
+                            {asset.asset_type} · {asset.format}
+                          </p>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
           </div>
         </div>
 

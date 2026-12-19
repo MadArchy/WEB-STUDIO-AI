@@ -1,0 +1,26 @@
+{
+  "slug": "prod-consentinel",
+  "name": "ConSentinel",
+  "project_type": "production_batch",
+  "industry": "Agencias & Estudios",
+  "source_prompt_id": "01-sites__291-consentinel-nival-cyberspace",
+  "references": [
+    {
+      "prompt_id": "01-sites__291-consentinel-nival-cyberspace",
+      "name": "ConSentinel",
+      "category": "Agencias & Estudios",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__291-consentinel-nival-cyberspace",
+    "resource_type": "Landing page"
+  },
+  "engine_used": "programmatic_composition",
+  "preview_url": "/previews/prod-consentinel/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:32:46.450785+00:00"
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "prod-savarra",
+  "name": "Savarra",
+  "project_type": "production_batch",
+  "industry": "Viajes & Hospitalidad",
+  "source_prompt_id": "01-sites__35-savarra-safari-lodge",
+  "references": [
+    {
+      "prompt_id": "01-sites__35-savarra-safari-lodge",
+      "name": "Savarra",
+      "category": "Viajes & Hospitalidad",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__35-savarra-safari-lodge",
+    "resource_type": "Landing page"
+  },
+  "engine_used": "programmatic_composition",
+  "preview_url": "/previews/prod-savarra/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:32:56.619537+00:00"
+}

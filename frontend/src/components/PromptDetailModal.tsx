@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { previewPageUrl } from '../previewUrl';
 import type { PromptItem } from '../types';
+import { VisualAssetPanel } from './VisualAssetPanel';
 
 interface Props {
   prompt: PromptItem;
@@ -34,6 +35,8 @@ export function PromptDetailModal({
   onClose,
 }: Props) {
   const [viewport, setViewport] = useState<'desktop' | 'mobile'>('desktop');
+  const [activeTab, setActiveTab] = useState<'overview' | 'visual'>('overview');
+  const [previewKey, setPreviewKey] = useState(0);
   const hasPreview = prompt.generation_status === 'generated' && !!prompt.preview_slug;
 
   return (
@@ -111,7 +114,42 @@ export function PromptDetailModal({
           </div>
         </div>
 
+        {/* Section Tabs */}
+        <div className="flex items-center gap-2 border-b border-white/10 bg-black/20 px-5 py-2.5">
+          <button
+            type="button"
+            onClick={() => setActiveTab('overview')}
+            className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+              activeTab === 'overview'
+                ? 'bg-cyan-400/20 text-cyan-200 ring-1 ring-cyan-400/30'
+                : 'text-slate-400 hover:bg-white/5 hover:text-white'
+            }`}
+          >
+            Vista previa y Ficha Técnica
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('visual')}
+            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+              activeTab === 'visual'
+                ? 'bg-cyan-400/20 text-cyan-200 ring-1 ring-cyan-400/30'
+                : 'text-slate-400 hover:bg-white/5 hover:text-white'
+            }`}
+          >
+            <Sparkles className="h-3.5 w-3.5" /> Motor Visual · Activos y Antes/Después
+          </button>
+        </div>
+
         {/* Body */}
+        {activeTab === 'visual' ? (
+          <div className="flex-1 overflow-y-auto p-5">
+            <VisualAssetPanel
+              promptId={prompt.id}
+              previewSlug={prompt.preview_slug}
+              onPreviewMutated={() => setPreviewKey((k) => k + 1)}
+            />
+          </div>
+        ) : (
         <div className="grid flex-1 grid-cols-1 gap-5 overflow-y-auto p-5 lg:grid-cols-12">
           {/* Left: Interactive Preview or Visual Spec Sheet */}
           <div className="flex flex-col gap-3 lg:col-span-7">
@@ -158,7 +196,7 @@ export function PromptDetailModal({
                 <div className="flex min-h-[430px] items-center justify-center rounded-xl border border-white/10 bg-[#040508] p-2">
                   <iframe
                     title={`Vista previa ${prompt.name}`}
-                    src={previewPageUrl(prompt.preview_slug)}
+                    src={previewPageUrl(prompt.preview_slug, previewKey)}
                     sandbox="allow-scripts"
                     referrerPolicy="no-referrer"
                     className={`h-[430px] rounded-lg border border-white/10 bg-black transition-all duration-300 ${
@@ -288,6 +326,7 @@ export function PromptDetailModal({
             </div>
           </div>
         </div>
+        )}
       </div>
     </div>
   );

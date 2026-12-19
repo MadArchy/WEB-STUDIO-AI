@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="data:," />
+<title>Nightward — Autonomous Cloud Defense Platform</title>
+
+
+<style>
+  :root { --bg:#04070F; --surface:#0A1020; --cyan:#22D3EE; --indigo:#6366F1; --text:#F8FAFC; --muted:#94A3B8; --border:rgba(34,211,238,0.18); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; background:var(--bg); color:var(--text); font-family:'Inter',system-ui,sans-serif; }
+  body { overflow-x:hidden; }
+  .wrap { max-width:1220px; margin:0 auto; padding:0 24px; }
+  header { position:fixed; inset:0 0 auto 0; z-index:40; background:rgba(4,7,15,0.78); backdrop-filter:blur(18px); border-bottom:1px solid var(--border); }
+  .nav { height:72px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+  .brand { font-family:'Space Grotesk',sans-serif; font-size:20px; font-weight:700; letter-spacing:0.06em; color:#fff; text-decoration:none; display:flex; align-items:center; gap:10px; }
+  .pulse { width:10px; height:10px; border-radius:50%; background:var(--cyan); box-shadow:0 0 14px var(--cyan); }
+  .btn { padding:10px 20px; border-radius:10px; font-size:13px; font-weight:600; text-decoration:none; cursor:pointer; border:1px solid var(--border); background:rgba(34,211,238,0.08); color:#fff; }
+  .btn-c { background:var(--cyan); color:#04070F; border:none; font-weight:700; }
+  .hero { position:relative; min-height:96vh; display:flex; align-items:center; padding:110px 0 70px; overflow:hidden; }
+  .hero video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:brightness(0.55) contrast(1.15); }
+  .hero::after { content:''; position:absolute; inset:0; background:radial-gradient(circle at 75% 30%, rgba(34,211,238,0.16), transparent 50%), linear-gradient(180deg,rgba(4,7,15,0.45),rgba(4,7,15,0.96)); }
+  .hero-grid { position:relative; z-index:2; display:grid; grid-template-columns:1.15fr 0.85fr; gap:36px; align-items:center; }
+  .mono { font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:var(--cyan); }
+  h1 { font-family:'Space Grotesk',sans-serif; font-size:clamp(2.6rem,5.4vw,4.8rem); line-height:1.02; margin-top:12px; letter-spacing:-0.03em; }
+  .lead { margin-top:16px; color:var(--muted); font-size:16px; line-height:1.65; max-width:560px; }
+  .telemetry { background:rgba(10,16,32,0.82); backdrop-filter:blur(20px); border:1px solid var(--border); border-radius:20px; padding:24px; }
+  .tf-row { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; }
+  .tf-btn { background:transparent; border:1px solid rgba(255,255,255,0.12); color:var(--muted); padding:5px 10px; border-radius:8px; font-family:'JetBrains Mono',monospace; font-size:11px; cursor:pointer; }
+  .tf-btn.active { background:var(--cyan); color:#04070F; font-weight:700; border-color:transparent; }
+  .kpis { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .kpi { background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:14px; padding:14px; }
+  .kpi strong { display:block; font-family:'Space Grotesk',sans-serif; font-size:26px; color:var(--cyan); margin-top:4px; }
+  section { padding:88px 0; }
+  .bento { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; margin-top:28px; }
+  .bcard { background:var(--surface); border:1px solid var(--border); border-radius:20px; overflow:hidden; display:flex; flex-direction:column; }
+  .bcard img { width:100%; height:200px; object-fit:cover; display:block; }
+  .bcard div { padding:22px; }
+  .bcard h3 { font-family:'Space Grotesk',sans-serif; font-size:19px; margin-bottom:8px; }
+  .bcard p { font-size:13px; color:var(--muted); line-height:1.6; }
+  footer { border-top:1px solid var(--border); padding:32px 0; text-align:center; font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--muted); }
+  @media(max-width:920px) { .hero-grid,.bento { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><span class="pulse"></span>NIGHTWARD</a>
+    <a class="btn btn-c" href="#architecture">Deploy Sensor</a>
+  </div>
+</header>
+<section id="top" class="hero">
+  <video autoplay muted loop playsinline poster="assets/hero-poster.jpg">
+    <source src="assets/hero.mp4" type="video/mp4" />
+  </video>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="mono">ZERO-TRUST AUTONOMOUS DEFENSE · V4.2</span>
+      <h1>Neutralize lateral threats in 14 milliseconds.</h1>
+      <p class="lead">Continuous kernel-level telemetry, behavioral anomaly isolation, and encrypted mesh containment for mission-critical cloud infrastructure.</p>
+      <div style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap;">
+        <a class="btn btn-c" href="#architecture">Inspect Architecture</a>
+        <a class="btn" href="#top">Live Telemetry</a>
+      </div>
+    </div>
+    <div class="telemetry">
+      <div class="tf-row">
+        <span class="mono">LIVE TELEMETRY</span>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="tf-btn active" data-tf="24h">24H</button>
+          <button type="button" class="tf-btn" data-tf="7d">7D</button>
+          <button type="button" class="tf-btn" data-tf="30d">30D</button>
+        </div>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><span class="mono">EVENTS ANALYZED</span><strong id="k1">18.4M</strong></div>
+        <div class="kpi"><span class="mono">MEAN ISOLATION</span><strong id="k2">14 ms</strong></div>
+        <div class="kpi"><span class="mono">BLOCKED ANOMALIES</span><strong id="k3">1,294</strong></div>
+        <div class="kpi"><span class="mono">MESH UPTIME</span><strong id="k4">99.99%</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="architecture">
+  <div class="wrap">
+    <span class="mono">DEFENSE STACK</span>
+    <h2 style="font-family:'Space Grotesk',sans-serif;font-size:clamp(2rem,3.6vw,3rem);margin-top:8px;">Autonomous Security Fabric</h2>
+    <div class="bento">
+      <article class="bcard"><img src="assets/gallery-1.jpg" alt="Kernel eBPF Telemetry" /><div><h3>eBPF Kernel Sensors</h3><p>Sub-millisecond syscall inspection with less than 0.8% CPU overhead across Kubernetes clusters.</p></div></article>
+      <article class="bcard"><img src="assets/gallery-2.jpg" alt="Automated Containment" /><div><h3>Instant Micro-Segmentation</h3><p>Isolates compromised workloads automatically before credential exfiltration can execute.</p></div></article>
+      <article class="bcard"><img src="assets/hero-poster.jpg" alt="Encrypted Audit Trail" /><div><h3>Immutable Forensic Replay</h3><p>Full cryptographic timeline reconstruction for SOC2, ISO 27001, and incident response teams.</p></div></article>
+    </div>
+  </div>
+</section>
+<footer>NIGHTWARD SECURITY · Original Media &amp; Design by Web Studio AI</footer>
+<script>
+  const data = { '24h':['18.4M','14 ms','1,294','99.99%'], '7d':['124.2M','13 ms','8,912','99.99%'], '30d':['548.0M','14 ms','34,108','99.98%'] };
+  document.querySelectorAll('.tf-btn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.tf-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    const v = data[b.dataset.tf];
+    ['k1','k2','k3','k4'].forEach((id, i) => document.getElementById(id).textContent = v[i]);
+  }));
+</script>
+</body>
+</html>

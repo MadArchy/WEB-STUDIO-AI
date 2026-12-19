@@ -1,0 +1,1 @@
+Construir sitio web ejecutable para Nightward — Cloud Defense SaaS (SaaS & Tecnología). Titular: 'Calm defence for high-velocity teams.'. Paleta: fondo #05060A, acento #22D3EE. Servicios: Detección en Tiempo Real, Cumplimiento SOC2 / ISO, Respuesta Automatizada 24/7. Sin dependencias ni medios sin licencia.

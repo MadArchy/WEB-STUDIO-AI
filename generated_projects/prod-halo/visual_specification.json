@@ -1,0 +1,66 @@
+{
+  "prompt_id": "01-sites__80-halo-halo-usd-landing",
+  "project_slug": "prod-halo",
+  "name": "Halo",
+  "category": "Finanzas & Fintech",
+  "resource_type": "Landing page",
+  "visual_style": [
+    "Liquid Glass",
+    "Dark Luxury",
+    "Editorial",
+    "Minimalist",
+    "Clean Light"
+  ],
+  "palette": [
+    "#F5F5F5",
+    "#2B2644"
+  ],
+  "lighting_type": "balanced_studio_contrast",
+  "materials": [
+    "matte_digital_surface"
+  ],
+  "perspective": "wide_cinematic_2d",
+  "composition": "full_bleed_hero_overlay",
+  "framing": {
+    "desktop": "16:9 wide with clean typographic safe-zone",
+    "mobile": "4:5 / 9:16 subject-centered crop"
+  },
+  "depth_layers": 2,
+  "camera_movement": "slow_cinematic_dolly",
+  "realism_level": "photorealistic_editorial",
+  "cinematic_traits": [
+    "looping_ambient_or_scrub_video"
+  ],
+  "aspect_ratios": [
+    "16:9",
+    "4:3",
+    "9:16"
+  ],
+  "scroll_behavior": "single_viewport_interactive",
+  "required_assets": [
+    "photography",
+    "background",
+    "video",
+    "poster",
+    "cinematic_sequence",
+    "product_photo",
+    "icon",
+    "animation",
+    "interactive_effect"
+  ],
+  "technologies_detected": [
+    "React",
+    "TypeScript",
+    "Tailwind CSS",
+    "Vite",
+    "Lucide Icons"
+  ],
+  "visual_components": [
+    "Navbar",
+    "Hero",
+    "Carousel / Slider"
+  ],
+  "external_media_mentions_detected": 7,
+  "original_rights_policy": "Prompts originales privados en solo lectura. Todos los activos generados son 100% originales sin hotlinks externos.",
+  "priority_tier": "P2_high_visual_impact"
+}

@@ -36,6 +36,13 @@ from ai_editor import (
     list_project_versions,
     restore_project_version,
 )
+from ai_providers import (
+    enhance_project_with_external_ai,
+    generate_image_with_external_ai,
+    list_providers,
+    save_provider_config,
+    test_provider_connection,
+)
 from db import THUMBNAILS_DIR, get_conn, init_db
 from design_composer import (
     analyze_compatibility,
@@ -62,6 +69,24 @@ from production import (
     schedule_job,
 )
 from recommender import ensure_embeddings_indexed, recommend_designs
+from content_safety import ContentRejected
+from visual_engine import (
+    analyze_all_prompts,
+    get_project_visual_bundle,
+    list_reusable_assets,
+    probe_hardware,
+    regenerate_visual_asset,
+    replace_image_asset,
+    update_asset_quality_status,
+    update_visual_specification,
+)
+from media_adapters import probe_all_adapters
+from visual_queue import (
+    enqueue_next_pending_batch,
+    list_visual_jobs,
+    retry_visual_job,
+    set_visual_queue_paused,
+)
 
 ALLOWED_ORIGINS = [
     "http://127.0.0.1:5174",
@@ -857,3 +882,212 @@ def api_composer_visual_update(slug: str, req: VisualEditorUpdateRequest):
         return apply_visual_editor_update(slug, req.model_dump(exclude_none=True))
     except ValueError as exc:
         raise HTTPException(status_code=404, detail=str(exc))
+
+
+# ==================== STAGE 02: EXTERNAL AI PROVIDERS (BYOK) ====================
+
+class SaveProviderRequest(BaseModel):
+    provider_id: str = Field(..., min_length=2, max_length=40)
+    api_key: Optional[str] = None
+    clear_key: bool = False
+    code_model: Optional[str] = None
+    image_model: Optional[str] = None
+    base_url: Optional[str] = None
+    enabled: Optional[bool] = None
+
+
+class ExternalEnhanceRequest(BaseModel):
+    provider_id: str = Field(..., min_length=2, max_length=40)
+    instruction: str = Field(..., min_length=5, max_length=2000)
+    model_override: Optional[str] = None
+
+
+class ExternalImageRequest(BaseModel):
+    provider_id: str = Field(..., min_length=2, max_length=40)
+    prompt: str = Field(..., min_length=8, max_length=1200)
+    filename: str = Field(default="ai-editorial.png", max_length=80)
+
+
+@app.get("/api/providers")
+def api_list_providers():
+    return {"items": list_providers()}
+
+
+@app.post("/api/providers/save")
+def api_save_provider(req: SaveProviderRequest):
+    try:
+        item = save_provider_config(
+            req.provider_id,
+            api_key=req.api_key,
+            clear_key=req.clear_key,
+            code_model=req.code_model,
+            image_model=req.image_model,
+            base_url=req.base_url,
+            enabled=req.enabled,
+        )
+        return {"provider": item}
+    except ValueError as exc:
+        raise HTTPException(status_code=404, detail=str(exc))
+
+
+@app.post("/api/providers/{provider_id}/test")
+def api_test_provider(provider_id: str):
+    try:
+        return test_provider_connection(provider_id)
+    except ValueError as exc:
+        raise HTTPException(status_code=404, detail=str(exc))
+
+
+@app.post("/api/projects/{slug}/enhance-external")
+def api_enhance_external(slug: str, req: ExternalEnhanceRequest):
+    try:
+        safe_slug = validate_slug(slug)
+        return enhance_project_with_external_ai(
+            slug=safe_slug,
+            provider_id=req.provider_id,
+            instruction=req.instruction,
+            model_override=req.model_override,
+        )
+    except PathRejected as exc:
+        raise HTTPException(status_code=400, detail="Identificador de proyecto rechazado") from exc
+    except (ValueError, RuntimeError) as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+
+
+@app.post("/api/projects/{slug}/generate-image")
+def api_generate_image_external(slug: str, req: ExternalImageRequest):
+    try:
+        safe_slug = validate_slug(slug)
+        return generate_image_with_external_ai(
+            slug=safe_slug,
+            provider_id=req.provider_id,
+            prompt=req.prompt,
+            filename=req.filename,
+        )
+    except PathRejected as exc:
+        raise HTTPException(status_code=400, detail="Identificador de proyecto rechazado") from exc
+    except (ValueError, RuntimeError) as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+
+
+# ==================== VISUAL ASSET ENGINE 1.0 ====================
+
+class VisualSpecUpdateRequest(BaseModel):
+    lighting_type: Optional[str] = None
+    materials: Optional[List[str]] = None
+    perspective: Optional[str] = None
+    composition: Optional[str] = None
+    camera_movement: Optional[str] = None
+    realism_level: Optional[str] = None
+    scroll_behavior: Optional[str] = None
+    palette: Optional[List[str]] = None
+    cinematic_traits: Optional[List[str]] = None
+    required_assets: Optional[List[str]] = None
+
+
+class ReplaceImageAssetRequest(BaseModel):
+    filename: str = Field(..., min_length=3, max_length=120)
+    content_base64: str = Field(..., min_length=16)
+
+
+class AssetQualityUpdateRequest(BaseModel):
+    quality_status: str = Field(..., min_length=3, max_length=40)
+
+
+@app.get("/api/visual/hardware")
+def api_visual_hardware():
+    return probe_hardware()
+
+
+@app.post("/api/visual/analyze")
+def api_visual_analyze():
+    return analyze_all_prompts()
+
+
+@app.get("/api/visual/assets")
+def api_visual_reusable_assets(limit: int = Query(default=80, ge=1, le=200)):
+    return list_reusable_assets(limit=limit)
+
+
+@app.get("/api/visual/project/{slug_or_prompt_id}")
+def api_visual_project_bundle(slug_or_prompt_id: str):
+    try:
+        return get_project_visual_bundle(slug_or_prompt_id)
+    except ValueError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+
+@app.put("/api/visual/project/{slug_or_prompt_id}/spec")
+def api_visual_update_spec(slug_or_prompt_id: str, req: VisualSpecUpdateRequest):
+    try:
+        return update_visual_specification(slug_or_prompt_id, req.model_dump(exclude_none=True))
+    except ValueError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+
+@app.post("/api/visual/assets/{asset_id}/regenerate")
+def api_visual_regenerate_asset(asset_id: str):
+    try:
+        return {"asset": regenerate_visual_asset(asset_id)}
+    except ValueError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except RuntimeError as exc:
+        raise HTTPException(status_code=500, detail=str(exc)) from exc
+
+
+@app.post("/api/visual/assets/{asset_id}/replace")
+def api_visual_replace_asset(asset_id: str, req: ReplaceImageAssetRequest):
+    try:
+        return {"asset": replace_image_asset(asset_id, req.filename, req.content_base64)}
+    except (ContentRejected, PathRejected) as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+
+@app.put("/api/visual/assets/{asset_id}/quality")
+def api_visual_update_quality(asset_id: str, req: AssetQualityUpdateRequest):
+    try:
+        return {"asset": update_asset_quality_status(asset_id, req.quality_status)}
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+# ==================== VISUAL ASSET ENGINE 2.0: ADAPTERS & PRODUCTION QUEUE ====================
+
+class EnqueueVisualBatchRequest(BaseModel):
+    limit: int = Field(default=5, ge=1, le=20)
+    batch_label: str = Field(default="progressive_queue", min_length=2, max_length=60)
+
+
+@app.get("/api/visual/adapters")
+def api_visual_adapters():
+    return probe_all_adapters()
+
+
+@app.get("/api/visual/queue")
+def api_visual_queue_list(limit: int = Query(default=80, ge=1, le=300)):
+    return list_visual_jobs(limit=limit)
+
+
+@app.post("/api/visual/queue/pause")
+def api_visual_queue_pause():
+    return set_visual_queue_paused(True)
+
+
+@app.post("/api/visual/queue/resume")
+def api_visual_queue_resume():
+    return set_visual_queue_paused(False)
+
+
+@app.post("/api/visual/queue/enqueue-next")
+def api_visual_queue_enqueue_next(req: EnqueueVisualBatchRequest):
+    return enqueue_next_pending_batch(limit=req.limit, batch_label=req.batch_label)
+
+
+@app.post("/api/visual/queue/{job_id}/retry")
+def api_visual_queue_retry(job_id: str):
+    try:
+        return {"job": retry_visual_job(job_id)}
+    except ValueError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc

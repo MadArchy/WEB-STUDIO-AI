@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Maison Levain</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F4E9CF'/%3E%3Ccircle cx='16' cy='18' r='8' fill='%235A3418'/%3E%3C/svg%3E" />
+<style>
+  :root { --u: clamp(.86px, min(100vw/1440, 100vh/800), 1.35px); --cream:#FBF4E2; --butter:#F1D58A; --paper:#F4E9CF; --cocoa:#5A3418; --ink:#2A1C12; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { height:100%; overflow:hidden; background:var(--paper); color:var(--ink); }
+  body { font-family:"Segoe UI", Arial, sans-serif; }
+  .d { font-family:"Arial Narrow", Impact, sans-serif; font-weight:900; text-transform:uppercase; line-height:.9; }
+  canvas { position:fixed; inset:0; width:100%; height:100%; touch-action:none; cursor:grab; }
+  .shade { position:fixed; inset:0; pointer-events:none; opacity:0; transition:opacity .5s; background:radial-gradient(52% 88% at 0 72%, rgba(38,20,8,.74), rgba(38,20,8,.4) 45%, transparent), linear-gradient(rgba(38,20,8,.5), transparent 24%), linear-gradient(transparent 80%, rgba(38,20,8,.36)); }
+  body.walk .shade { opacity:1; }
+  body.walk .logo, body.walk h1, body.walk .copy { color:var(--cream); text-shadow:0 2px 22px rgba(30,16,6,.55); }
+  .logo { position:fixed; left:calc(40 * var(--u)); top:calc(26 * var(--u)); font-size:calc(34 * var(--u)); color:var(--cocoa); background:none; border:0; cursor:pointer; z-index:5; }
+  .tabs { position:fixed; left:50%; top:calc(22 * var(--u)); transform:translateX(-50%); display:flex; padding:4px; background:rgba(251,244,226,.95); border-radius:99px; z-index:5; }
+  .tabs button, .chip, .boxbtn, .add { border:0; cursor:pointer; font:inherit; }
+  .tabs button { height:calc(44 * var(--u)); padding:0 calc(22 * var(--u)); border-radius:99px; background:transparent; color:var(--cocoa); font-weight:800; }
+  .tabs button.on, .chip.on { background:var(--cocoa); color:var(--cream); }
+  .boxbtn { position:fixed; right:calc(40 * var(--u)); top:calc(22 * var(--u)); height:calc(44 * var(--u)); padding:0 16px; border-radius:99px; background:var(--cocoa); color:var(--cream); z-index:5; display:flex; align-items:center; gap:8px; }
+  .boxbtn b { width:28px; height:28px; border-radius:50%; background:var(--butter); color:var(--cocoa); display:grid; place-items:center; }
+  h1 { position:fixed; left:calc(40 * var(--u)); top:calc(96 * var(--u)); width:calc(330 * var(--u)); font-size:calc(74 * var(--u)); color:var(--cocoa); z-index:5; }
+  .copy { position:fixed; left:calc(40 * var(--u)); top:calc(252 * var(--u)); max-width:calc(275 * var(--u)); font-size:calc(17.5 * var(--u)); line-height:1.32; z-index:5; }
+  .switches { position:fixed; left:calc(40 * var(--u)); bottom:calc(104 * var(--u)); width:calc(228 * var(--u)); padding:8px 16px; background:rgba(251,244,226,.95); border-radius:calc(16 * var(--u)); z-index:5; }
+  .switches button { width:100%; height:42px; display:flex; align-items:center; justify-content:space-between; border:0; border-top:1px solid rgba(90,52,24,.22); background:none; color:var(--ink); font-weight:600; cursor:pointer; }
+  .switches button:first-child { border-top:0; }
+  .track { width:40px; height:23px; border-radius:99px; background:rgba(90,52,24,.22); position:relative; }
+  .track i { position:absolute; top:3px; left:3px; width:17px; height:17px; border-radius:50%; background:var(--cream); transition:transform .35s; }
+  .switches button[aria-checked="true"] .track { background:var(--cocoa); }
+  .switches button[aria-checked="true"] .track i { transform:translateX(17px); }
+  .chips { position:fixed; left:50%; bottom:calc(28 * var(--u)); transform:translateX(-50%); display:flex; gap:6px; padding:5px; background:rgba(251,244,226,.95); border-radius:99px; z-index:5; }
+  .chip { height:40px; padding:0 20px; border-radius:99px; background:transparent; color:var(--cocoa); font-weight:800; }
+  .hint { position:fixed; left:50%; bottom:calc(92 * var(--u)); transform:translateX(-50%); background:rgba(42,28,18,.72); color:var(--cream); border-radius:99px; padding:8px 14px; z-index:5; display:none; }
+  body.walk .hint { display:block; }
+  .pin { position:fixed; z-index:4; transform:translate(-50%, -50%); border:0; cursor:pointer; }
+  .tag { background:var(--cream); color:var(--cocoa); border-radius:99px; height:32px; padding:0 14px; box-shadow:0 3px 14px rgba(60,34,14,.22); }
+  .dot { width:44px; height:44px; background:none; display:grid; place-items:center; }
+  .dot i { width:26px; height:26px; border-radius:50%; background:var(--cream); box-shadow:0 2px 12px rgba(30,16,6,.45); display:grid; place-items:center; }
+  .dot i::after { content:""; width:9px; height:9px; border-radius:50%; background:var(--cocoa); }
+  .card { position:fixed; z-index:8; width:268px; padding:18px 20px; background:rgba(251,244,226,.97); border-radius:16px; box-shadow:0 10px 34px rgba(30,16,6,.28); display:none; }
+  .card.on { display:block; }
+  .card h2 { font-size:31px; color:var(--cocoa); }
+  .card p { margin-top:8px; font-size:15.5px; line-height:1.32; }
+  .card .row { display:flex; justify-content:space-between; align-items:center; margin-top:12px; }
+  .add { background:var(--cocoa); color:var(--cream); border-radius:99px; padding:8px 12px; }
+  .panel { position:fixed; right:calc(40 * var(--u)); top:78px; width:340px; padding:22px 24px 24px; background:var(--cream); border-radius:16px; box-shadow:0 14px 44px rgba(30,16,6,.28); z-index:12; display:none; }
+  .panel.on { display:block; }
+  .loader { position:fixed; inset:0; z-index:30; background:var(--paper); display:grid; place-items:center; transition:clip-path .7s cubic-bezier(.7,0,.2,1); }
+  .loader.gone { clip-path:inset(0 0 100% 0); }
+  .loader span { font-size:clamp(44px, 9vw, 130px); color:var(--cocoa); }
+  .minimap { position:fixed; right:calc(40 * var(--u)); top:calc(84 * var(--u)); width:calc(248 * var(--u)); aspect-ratio:3/2; border:0; border-radius:16px; overflow:hidden; background:var(--paper); display:none; z-index:6; padding:0; cursor:pointer; box-shadow:0 8px 28px rgba(30,16,6,.22); }
+  body.walk .minimap { display:block; }
+  .minimap img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .minimap svg { position:absolute; inset:0; width:100%; height:100%; }
+  @media (max-width:820px) {
+    :root { --u: clamp(.9px, 100vw/400, 1.3px); }
+    .logo { font-size:24px; left:16px; top:18px; }
+    .boxbtn { right:12px; top:10px; height:40px; }
+    .tabs { left:12px; top:60px; transform:none; max-width:calc(100% - 156px); }
+    .tabs button { height:42px; padding:0 12px; font-size:13px; }
+    h1 { left:16px; top:118px; font-size:46px; width:min(230px, 62vw); padding:4px 8px; background:rgba(244,233,207,.88); }
+    body.walk h1 { background:transparent; padding:0; }
+    .copy { left:16px; top:220px; max-width:min(230px, 68vw); font-size:15px; padding:6px 8px; background:rgba(244,233,207,.9); }
+    body.walk .copy { background:rgba(30,16,6,.42); }
+    .chips { left:12px; right:12px; bottom:calc(12px + env(safe-area-inset-bottom)); transform:none; width:auto; overflow:auto; justify-content:flex-start; background:transparent; padding:0; gap:8px; }
+    .chip { flex:0 0 auto; height:44px; background:var(--cream); }
+    .chip.on { background:var(--cocoa); }
+    .switches { left:12px; right:12px; bottom:calc(64px + env(safe-area-inset-bottom)); transform:none; width:auto; display:flex; gap:8px; overflow:auto; padding:0; background:transparent; }
+    .switches button { flex:0 0 auto; width:auto; height:44px; gap:10px; border-top:0; padding:0 12px; white-space:nowrap; background:var(--cream); border-radius:99px; }
+    .hint { display:none !important; }
+    .pin.tag { font-size:12px; height:28px; padding:0 10px; }
+    .minimap { right:12px; top:60px; width:132px; border-radius:12px; }
+    .panel { left:12px; right:12px; width:auto; }
+    .card { left:50% !important; transform:translateX(-50%); }
+  }
+</style>
+</head>
+<body>
+<canvas id="view"></canvas>
+<div class="shade"></div>
+<button class="logo d" id="logo" type="button">Maison Levain</button>
+<div class="tabs"><button type="button" data-go="1">3D view</button><button type="button" data-go="2">Walk</button><button type="button" data-go="0">Plan</button></div>
+<button class="boxbtn" id="boxbtn" type="button">Your box <b id="count">0</b></button>
+<h1 class="d" id="title">The bakery</h1>
+<p class="copy" id="blurb">Roof off, ovens on. Flip a switch, or pick a room and walk in.</p>
+<div class="switches" id="switches"></div>
+<div class="chips" id="chips"></div>
+<div class="hint" id="hint">WASD to walk. Drag to look around.</div>
+<button class="minimap" id="minimap" type="button" aria-label="Open the plan">
+  <img src="assets/images/bakery-plan.jpg" alt="" />
+  <svg viewBox="0 0 300 200" aria-hidden="true"><g id="here"><path d="M0 0 L-26 -46 A53 53 0 0 1 26 -46Z" fill="rgba(251,244,226,.78)"></path><circle r="8.5" fill="#5A3418" stroke="#FBF4E2" stroke-width="3.5"></circle></g></svg>
+</button>
+<div class="card" id="card"><h2 class="d" id="cardTitle"></h2><p id="cardText"></p><div class="row"><strong id="cardPrice"></strong><button class="add" id="add" type="button">Add to box</button></div></div>
+<aside class="panel" id="panel"></aside>
+<div class="loader" id="loader"><span class="d">Maison Levain</span></div>
+<script>
+(() => {
+  const places = [
+    { name: "The plan", text: "One door, four rooms. Pick a room and walk in.", img: "assets/images/bakery-plan.jpg", switches: [] },
+    { name: "The bakery", text: "Roof off, ovens on. Flip a switch, or pick a room and walk in.", img: "assets/images/bakery-model.jpg", dark: "assets/images/bakery-model-dark.jpg", switches: ["Lights", "Ovens", "Street lamps", "Fresh bread", "Front door"] },
+    { name: "Front door", text: "Ovens on at five, door open at seven. Closed on Mondays.", img: "assets/images/bakery-door.jpg", closed: "assets/images/bakery-door-closed.jpg", switches: ["Lights", "Street lamps", "Front door"] },
+    { name: "Counter", text: "Warm at seven, gone by noon. Tap a dot to fill your box.", img: "assets/images/bakery-counter.jpg", empty: "assets/images/bakery-counter-empty.jpg", switches: ["Lights", "Fresh bread"] },
+    { name: "Window seat", text: "Grab it early. Stay until the last croissant is gone.", img: "assets/images/bakery-window.jpg", switches: ["Lights"] },
+    { name: "Dough room", text: "Three days of patience on one oak table.", img: "assets/images/bakery-dough.jpg", switches: ["Lights", "Ovens"] },
+    { name: "Ovens", text: "Three decks of stone. On at five, every morning.", img: "assets/images/bakery-ovens.jpg", switches: ["Lights", "Ovens", "Fresh bread"] }
+  ];
+  const rooms = ["Front door", "Counter", "Window seat", "Dough room", "Ovens"];
+  const pins = {
+    0: [["Front door", 0.17, 0.80, 2], ["Counter", 0.28, 0.40, 3], ["Window seat", 0.40, 0.70, 4], ["Dough room", 0.58, 0.48, 5], ["Ovens", 0.84, 0.42, 6]],
+    1: [["Front door", 0.41, 0.80, 2], ["Counter", 0.59, 0.49, 3], ["Window seat", 0.32, 0.45, 4], ["Dough room", 0.42, 0.29, 5], ["Ovens", 0.69, 0.27, 6]],
+    2: [["Counter", 0.46, 0.62, 3], ["Open at seven", 0.78, 0.56, 0, "Tuesday to Sunday, 7:00 to 18:00. The lamp goes off when the door opens."]],
+    3: [["Country loaf", 0.40, 0.31, 0, "Naturally leavened, with a dark crust and an open crumb.", "€6.50"], ["Croissant", 0.62, 0.45, 0, "Buttery, flaky and richly layered. Our signature.", "€3.20"], ["Canelé", 0.72, 0.58, 0, "A caramelized shell and a soft, custardy centre.", "€3.00"], ["Baguette", 0.70, 0.36, 0, "Crisp crust, creamy crumb, best before lunch.", "€2.80"], ["Café crème", 0.86, 0.45, 0, "Rich espresso with steamed milk and light foam.", "€3.80"]],
+    4: [["Coffee and croissant", 0.49, 0.65, 0, "One café crème, one warm croissant, one hour of nothing.", "€6.50"], ["Dough room", 0.82, 0.50, 5]],
+    5: [["72 hours", 0.52, 0.64, 0, "A long, cool rise gives the dough its flavour and its light texture."], ["Ovens", 0.51, 0.30, 6]],
+    6: [["212 °C", 0.50, 0.57, 0, "Hot stone below, steam for the first ten minutes, then a dry, dark finish."], ["Baguette", 0.18, 0.46, 0, "Straight off the rack, still crackling.", "€2.80"], ["Croissant", 0.82, 0.59, 0, "From the six o’clock tray. Mind the steam.", "€3.20"]]
+  };
+  const clips = ["", "assets/videos/bakery-walk-in.mp4", "assets/videos/bakery-to-counter.mp4", "assets/videos/bakery-to-window.mp4", "assets/videos/bakery-to-dough.mp4", "assets/videos/bakery-to-ovens.mp4"];
+  const canvas = document.getElementById("view");
+  const ctx = canvas.getContext("2d");
+  const images = {};
+  const state = { Lights: true, Ovens: true, "Street lamps": true, "Fresh bread": true, "Front door": true };
+  let place = 1, look = 0, box = [], film = null, filmUntil = 0;
+  function load(src) {
+    if (!src || images[src]) return;
+    const img = new Image();
+    img.onload = () => { images[src] = img; };
+    img.src = src;
+  }
+  places.forEach((p) => { load(p.img); load(p.dark); load(p.closed); load(p.empty); });
+  function resize() {
+    canvas.width = innerWidth * Math.min(devicePixelRatio || 1, 1.5);
+    canvas.height = innerHeight * Math.min(devicePixelRatio || 1, 1.5);
+  }
+  resize(); addEventListener("resize", resize);
+  function currentImage() {
+    const p = places[place];
+    if (!state["Front door"] && p.closed && images[p.closed]) return images[p.closed];
+    if (!state["Fresh bread"] && p.empty && images[p.empty]) return images[p.empty];
+    if (!state.Lights && p.dark && images[p.dark]) return images[p.dark];
+    return images[p.img];
+  }
+  function draw() {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.fillStyle = "#F4E9CF";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    const img = film && performance.now() < filmUntil ? null : currentImage();
+    const src = film && performance.now() < filmUntil ? film : img;
+    if (!src) return;
+    const sw = src.videoWidth || src.width, sh = src.videoHeight || src.height;
+    if (!sw) return;
+    const scale = Math.max(canvas.width / sw, canvas.height / sh);
+    const dw = sw * scale, dh = sh * scale;
+    const x = (canvas.width - dw) / 2 + look * dw * 0.08;
+    const y = (canvas.height - dh) / 2;
+    ctx.drawImage(src, x, y, dw, dh);
+    if (!state.Lights && !(places[place].dark && images[places[place].dark])) {
+      ctx.fillStyle = "rgba(20, 28, 48, .38)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }
+    if (!state.Ovens) {
+      ctx.fillStyle = "rgba(20, 12, 8, .18)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }
+  }
+  function loop() {
+    if (film && performance.now() >= filmUntil) film = null;
+    draw();
+    placePins();
+    placeMinimap();
+    requestAnimationFrame(loop);
+  }
+  const chips = document.getElementById("chips");
+  rooms.forEach((name, i) => {
+    const b = document.createElement("button");
+    b.className = "chip";
+    b.type = "button";
+    b.textContent = name;
+    b.onclick = () => go(i + 2);
+    chips.appendChild(b);
+  });
+  document.querySelectorAll(".tabs button").forEach((b) => b.onclick = () => go(Number(b.dataset.go)));
+  document.getElementById("logo").onclick = () => go(1);
+  const route = { 2: [0.17, 0.82, 0], 3: [0.28, 0.48, -20], 4: [0.40, 0.68, 10], 5: [0.63, 0.50, 90], 6: [0.84, 0.50, 90] };
+  function placeMinimap() {
+    const spot = route[place];
+    const here = document.getElementById("here");
+    if (!spot || !here) return;
+    const x = spot[0] * 300;
+    const y = spot[1] * 200;
+    here.setAttribute("transform", `translate(${x} ${y}) rotate(${spot[2] + look * 110})`);
+  }
+  document.getElementById("minimap").onclick = () => go(0);
+  function renderSwitches() {
+    const host = document.getElementById("switches");
+    host.innerHTML = "";
+    places[place].switches.forEach((name) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("role", "switch");
+      b.setAttribute("aria-checked", state[name] ? "true" : "false");
+      b.innerHTML = `<span>${name}</span><span class="track"><i></i></span>`;
+      b.onclick = () => { state[name] = !state[name]; renderSwitches(); };
+      host.appendChild(b);
+    });
+  }
+  function go(next) {
+    const from = place;
+    place = next;
+    look = 0;
+    document.body.classList.toggle("walk", place >= 2);
+    document.getElementById("title").textContent = places[place].name;
+    document.getElementById("blurb").textContent = places[place].text;
+    document.querySelectorAll(".tabs button").forEach((b) => b.classList.toggle("on", Number(b.dataset.go) === (place >= 2 ? 2 : place)));
+    [...chips.children].forEach((b, i) => b.classList.toggle("on", place === i + 2));
+    renderSwitches();
+    closeCard();
+    const clip = place > from ? clips[place - 1] : "";
+    if (clip && place === from + 1) {
+      const v = document.createElement("video");
+      v.muted = true; v.playsInline = true; v.src = clip;
+      v.play().then(() => { film = v; filmUntil = performance.now() + 4200; }).catch(() => {});
+    }
+  }
+  function placePins() {
+    document.querySelectorAll(".pin").forEach((n) => n.remove());
+    if (film) return;
+    const src = currentImage();
+    const sw = src && (src.videoWidth || src.width), sh = src && (src.videoHeight || src.height);
+    const scale = sw ? Math.max(innerWidth / sw, innerHeight / sh) : 1;
+    const dw = sw ? sw * scale : innerWidth, dh = sh ? sh * scale : innerHeight;
+    const ox = (innerWidth - dw) / 2 + look * dw * 0.08;
+    const oy = (innerHeight - dh) / 2;
+    (pins[place] || []).forEach((pin) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "pin " + (pin[3] ? "tag" : "dot");
+      b.style.left = (ox + pin[1] * dw) + "px";
+      b.style.top = (oy + pin[2] * dh) + "px";
+      if (pin[3]) b.textContent = pin[0];
+      else b.innerHTML = "<i></i>";
+      b.onclick = (e) => {
+        e.stopPropagation();
+        if (pin[3]) go(pin[3]);
+        else openCard(pin, b);
+      };
+      document.body.appendChild(b);
+    });
+  }
+  const card = document.getElementById("card");
+  let active = null;
+  function openCard(pin, btn) {
+    active = pin;
+    card.classList.add("on");
+    document.getElementById("cardTitle").textContent = pin[0];
+    document.getElementById("cardText").textContent = pin[4] || "";
+    document.getElementById("cardPrice").textContent = pin[5] || "";
+    const add = document.getElementById("add");
+    add.style.display = pin[5] ? "inline-flex" : "none";
+    add.disabled = !state["Fresh bread"];
+    add.textContent = state["Fresh bread"] ? "Add to box" : "Back at seven";
+    const r = btn.getBoundingClientRect();
+    card.style.left = Math.min(innerWidth - 290, r.left + 24) + "px";
+    card.style.top = Math.max(80, r.top - 20) + "px";
+  }
+  function closeCard() { card.classList.remove("on"); active = null; }
+  document.getElementById("add").onclick = () => {
+    if (!active || !active[5] || !state["Fresh bread"]) return;
+    box.push({ name: active[0], price: active[5] });
+    document.getElementById("count").textContent = String(box.length);
+    document.getElementById("add").textContent = "Added";
+  };
+  canvas.addEventListener("click", closeCard);
+  let drag = null;
+  canvas.addEventListener("pointerdown", (e) => { drag = e.clientX; canvas.style.cursor = "grabbing"; });
+  addEventListener("pointerup", () => { drag = null; canvas.style.cursor = "grab"; });
+  addEventListener("pointermove", (e) => { if (drag != null) { look = Math.max(-1, Math.min(1, look + (e.clientX - drag) / innerWidth)); drag = e.clientX; } });
+  addEventListener("keydown", (e) => {
+    if (e.key === "Escape") { closeCard(); go(1); }
+    if ((e.key === "w" || e.key === "W" || e.key === "ArrowUp") && place < 6) go(place + 1);
+    if ((e.key === "s" || e.key === "S" || e.key === "ArrowDown") && place > 0) go(place - 1);
+    if (e.key === "a" || e.key === "A") look = Math.max(-1, look - 0.12);
+    if (e.key === "d" || e.key === "D") look = Math.min(1, look + 0.12);
+  });
+  addEventListener("wheel", (e) => {
+    if (e.deltaY > 12 && place < 6) go(place + 1);
+    if (e.deltaY < -12 && place > 0) go(place - 1);
+  }, { passive: true });
+  const panel = document.getElementById("panel");
+  document.getElementById("boxbtn").onclick = () => {
+    panel.classList.toggle("on");
+    if (!box.length) panel.innerHTML = `<h2 class="d">Still empty.</h2><p>Walk to the counter and tap a dot on anything that looks good.</p><button class="add" id="toCounter" type="button">Go to the counter</button>`;
+    else panel.innerHTML = `<h2 class="d">Your box</h2>${box.map((item) => `<p>${item.name} · ${item.price}</p>`).join("")}<button class="add" id="aside" type="button">Set aside for 7:00</button>`;
+    const goBtn = document.getElementById("toCounter");
+    if (goBtn) goBtn.onclick = () => { panel.classList.remove("on"); go(3); };
+    const aside = document.getElementById("aside");
+    if (aside) aside.onclick = () => { box = []; document.getElementById("count").textContent = "0"; panel.innerHTML = `<h2 class="d">See you at seven.</h2><p>Your box is set aside on the counter until 10:00. This is a demo, so nothing was ordered.</p>`; };
+  };
+  go(1);
+  loop();
+  setTimeout(() => document.getElementById("loader").classList.add("gone"), 700);
+})();
+</script>
+</body>
+</html>

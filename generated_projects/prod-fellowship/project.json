@@ -1,0 +1,26 @@
+{
+  "slug": "prod-fellowship",
+  "name": "Fellowship",
+  "project_type": "production_batch",
+  "industry": "Dashboards & Apps",
+  "source_prompt_id": "02-dashboards-apps__09-fellowship-church-community",
+  "references": [
+    {
+      "prompt_id": "02-dashboards-apps__09-fellowship-church-community",
+      "name": "Fellowship",
+      "category": "Dashboards & Apps",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "02-dashboards-apps__09-fellowship-church-community",
+    "resource_type": "Dashboard"
+  },
+  "engine_used": "programmatic_composition",
+  "preview_url": "/previews/prod-fellowship/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:30:44.184876+00:00"
+}

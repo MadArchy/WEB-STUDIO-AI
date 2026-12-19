@@ -1,0 +1,1 @@
+Build an original Componente UI for 'Spotlight' (Secciones UI) using palette #1F3F8F / #FFFAF4 and modules: Main Character Mode: Interactive Life-Sim Social Post, Font, CSS variables, Reset and base, Idle loop video, Scene still and poster.

@@ -1,0 +1,1 @@
+Build an original Landing page for 'Stratum' (Inmobiliaria & Arquitectura) using palette #15131B / #E8D1CB and modules: Prompt: recreate the Stratum hero page exactly, VISION, EXPRESSION, CRAFTSMANSHIP, REFINEMENT, BALANCE.

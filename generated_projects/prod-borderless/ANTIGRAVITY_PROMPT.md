@@ -1,0 +1,1 @@
+Build an original Componente UI for 'Borderless' (Secciones UI) using palette #FF8E53 / #8AFF8A and modules: Layout, Left column — Animated Gradient CTA card, Animated Gradient CSS, Right column — FAQ accordion, Footer, Logo column.

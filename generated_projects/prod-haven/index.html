@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HAVEN — Spatial Smart-Home Dashboard</title>
+  <style>
+    :root {
+      --grad: linear-gradient(135deg, #e3fbb0 0%, #8ef0d6 45%, #3cc4b4 100%);
+      --m1: #e3fbb0;
+      --m2: #7ee8d0;
+      --m3: #3cc4b4;
+      --win-glass: rgba(86, 90, 82, 0.38);
+      --card-bg: rgba(255, 255, 255, 0.085);
+      --card-bd: rgba(255, 255, 255, 0.16);
+      --muted: rgba(255, 255, 255, 0.65);
+      --out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease: cubic-bezier(0.65, 0, 0.35, 1);
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      font-size: min(calc(100vw / 144), calc(100vh / 81));
+      height: 100%;
+    }
+    body {
+      height: 100%;
+      overflow: hidden;
+      background: #171612;
+      color: #fff;
+      font-family: 'Manrope', Inter, system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+
+    /* Background living room video + live brightness dimming layer */
+    #room {
+      position: fixed;
+      inset: -3%;
+      z-index: 0;
+      overflow: hidden;
+      filter: blur(18px);
+      transform: scale(1.06);
+      transition: filter 1.25s var(--out);
+      will-change: transform, filter;
+    }
+    body.ready #room { filter: blur(0px); }
+    #room video, #room img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .room-sun {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(40% 50% at 18% 30%, rgba(255, 236, 190, 0.42), transparent 70%);
+      mix-blend-mode: soft-light;
+      transition: opacity 0.9s ease;
+      pointer-events: none;
+    }
+    .room-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 45%, transparent 45%, rgba(16, 15, 11, 0.42) 100%);
+      pointer-events: none;
+    }
+    .room-dim {
+      position: absolute;
+      inset: 0;
+      background: #1b1a14;
+      opacity: 0.08;
+      transition: opacity 0.95s ease;
+      pointer-events: none;
+    }
+
+    /* Spatial 3D stage */
+    #stage {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      perspective: 1600px;
+      pointer-events: none;
+    }
+    #uiLayer {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .glass {
+      background: var(--win-glass);
+      backdrop-filter: blur(28px) saturate(1.35);
+      -webkit-backdrop-filter: blur(28px) saturate(1.35);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 3rem 8rem -3rem rgba(24, 22, 16, 0.55);
+    }
+
+    /* Top Tab Bar with spring-sliding indicator pill */
+    .tab-bar {
+      position: absolute;
+      top: 3.2rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(-4rem);
+      opacity: 0;
+      height: 6rem;
+      padding: 0.6rem;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      pointer-events: auto;
+      transition: transform 0.9s var(--out) 0.35s, opacity 0.8s ease 0.35s;
+    }
+    body.ready .tab-bar { transform: translateX(-50%) translateY(0); opacity: 1; }
+    .tab-indicator {
+      position: absolute;
+      top: 0.6rem;
+      height: 4.8rem;
+      border-radius: 999px;
+      background: #ffffff;
+      box-shadow: 0 0.6rem 1.8rem rgba(0, 0, 0, 0.18);
+      transition: left 0.68s var(--spring), width 0.68s var(--spring);
+      z-index: 0;
+    }
+    .tab-btn {
+      position: relative;
+      z-index: 1;
+      height: 4.8rem;
+      padding: 0 1.85rem;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.85rem;
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.88);
+      white-space: nowrap;
+      transition: color 0.32s ease;
+    }
+    .tab-btn.active { color: #1b1d19; }
+    .tab-plus {
+      position: relative;
+      z-index: 1;
+      width: 4.8rem;
+      height: 4.8rem;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.1);
+      transition: transform 0.38s var(--spring), background 0.25s ease;
+    }
+    .tab-plus:hover { transform: rotate(90deg); background: rgba(255, 255, 255, 0.22); }
+
+    /* Left Icon Rail */
+    .icon-rail {
+      position: absolute;
+      left: 11.4rem;
+      top: 25.5rem;
+      width: 6.4rem;
+      padding: 0.8rem;
+      border-radius: 999px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      pointer-events: auto;
+      opacity: 0;
+      transform: translateX(-3.6rem);
+      transition: transform 0.9s var(--out) 0.45s, opacity 0.8s ease 0.45s;
+    }
+    body.ready .icon-rail { opacity: 1; transform: translateX(0); }
+    .rail-btn {
+      position: relative;
+      width: 4.8rem;
+      height: 4.8rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, 0.82);
+      transition: transform 0.32s var(--spring), background 0.25s ease, color 0.25s ease;
+    }
+    .rail-btn.active { background: #ffffff; color: #1b1d19; }
+    .rail-btn:hover { transform: scale(1.09); }
+    .rail-tip {
+      position: absolute;
+      left: calc(100% + 1.2rem);
+      top: 50%;
+      transform: translateY(-50%) translateX(-0.6rem);
+      opacity: 0;
+      pointer-events: none;
+      padding: 0.55rem 1.2rem;
+      border-radius: 999px;
+      background: rgba(28, 30, 26, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(14px);
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: #fff;
+      white-space: nowrap;
+      transition: opacity 0.22s ease, transform 0.28s var(--out);
+    }
+    .rail-btn:hover .rail-tip { opacity: 1; transform: translateY(-50%) translateX(0); }
+
+    /* Main Spatial Glass Window */
+    .haven-win {
+      position: absolute;
+      left: 20.4rem;
+      top: 11.2rem;
+      width: 111.8rem;
+      height: 63.4rem;
+      border-radius: 4.2rem;
+      pointer-events: auto;
+      opacity: 0;
+      transform: translateZ(-240px) translateY(6rem) scale(0.9);
+      transition: transform 1.35s var(--out), opacity 1.1s ease;
+      overflow: hidden;
+    }
+    body.ready .haven-win { opacity: 1; transform: translateZ(0) translateY(0) scale(1); }
+
+    .card {
+      position: absolute;
+      border-radius: 2.8rem;
+      background: var(--card-bg);
+      border: 1px solid var(--card-bd);
+      overflow: hidden;
+      transition: transform 0.45s var(--out), opacity 0.45s ease, background 0.4s ease;
+    }
+    .haven-win.switching .card { transform: translateY(0.7rem) scale(0.985); opacity: 0.88; }
+
+    /* 6.1 Live Camera Tile */
+    .cam-card {
+      left: 2.2rem;
+      top: 1.8rem;
+      width: 53.6rem;
+      height: 27rem;
+      cursor: pointer;
+      z-index: 4;
+      transition: left 0.78s var(--ease), top 0.78s var(--ease), width 0.78s var(--ease), height 0.78s var(--ease), border-radius 0.78s var(--ease);
+    }
+    .cam-card.expanded {
+      left: 1.4rem;
+      top: 1.4rem;
+      width: 109rem;
+      height: 60.6rem;
+      border-radius: 3.2rem;
+      z-index: 25;
+    }
+    .cam-media {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.28);
+      transform-origin: 62% 45%;
+      filter: contrast(1.06);
+    }
+    .cam-media.still-ken { animation: kenBurns 18s ease-in-out infinite alternate; }
+    @keyframes kenBurns {
+      from { transform: scale(1.06) translate(0, 0); }
+      to { transform: scale(1.18) translate(-2%, -1.5%); }
+    }
+    .cam-scanlines {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(0deg, rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 1px, transparent 1px, transparent 3px);
+      mix-blend-mode: overlay;
+      pointer-events: none;
+    }
+    .cam-grad {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(16,18,15,0.48) 0%, transparent 34%, transparent 62%, rgba(16,18,15,0.68) 100%);
+      pointer-events: none;
+    }
+    .cam-curtain {
+      position: absolute;
+      inset: 0;
+      background: #141612;
+      clip-path: inset(0 0 100% 0);
+      transition: clip-path 0.34s var(--ease);
+      z-index: 5;
+      pointer-events: none;
+    }
+    .cam-curtain.down { clip-path: inset(0 0 0 0); }
+    .cam-top {
+      position: absolute;
+      top: 1.6rem;
+      left: 1.8rem;
+      right: 1.8rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 3;
+    }
+    .live-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.55rem 1.2rem;
+      border-radius: 999px;
+      background: rgba(20, 22, 18, 0.58);
+      backdrop-filter: blur(12px);
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+    .live-dot {
+      width: 0.8rem;
+      height: 0.8rem;
+      border-radius: 50%;
+      background: var(--m2);
+      box-shadow: 0 0 0.8rem var(--m2);
+      animation: pulseDot 1.6s ease-in-out infinite;
+    }
+    @keyframes pulseDot { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.75); } }
+    .rec-clock {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 1.2rem;
+      padding: 0.5rem 1.1rem;
+      border-radius: 999px;
+      background: rgba(20, 22, 18, 0.52);
+      color: rgba(255, 255, 255, 0.88);
+    }
+    .cam-bottom {
+      position: absolute;
+      left: 1.9rem;
+      bottom: 1.7rem;
+      right: 1.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      z-index: 3;
+    }
+    .cam-title { font-size: 1.8rem; font-weight: 600; }
+    .cam-sub { font-size: 1.25rem; color: var(--muted); }
+    .cam-expand-hint { font-size: 1.15rem; color: rgba(255,255,255,0.72); background: rgba(0,0,0,0.35); padding: 0.4rem 0.9rem; border-radius: 999px; }
+
+    /* 6.2 Thermostat Dial */
+    .dial-card {
+      left: 57.8rem;
+      top: 1.8rem;
+      width: 51.8rem;
+      height: 40.2rem;
+      padding: 2.2rem 2.6rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .dial-head {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    .dial-title { font-size: 2.45rem; font-weight: 600; letter-spacing: -0.02em; }
+    .status-chip {
+      margin-top: 0.55rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.42rem 1.1rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      font-size: 1.22rem;
+      font-weight: 600;
+    }
+    .status-dot { width: 0.75rem; height: 0.75rem; border-radius: 50%; background: #fb923c; box-shadow: 0 0 0.8rem #fb923c; }
+    .gear-btn {
+      width: 4rem;
+      height: 4rem;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.5s var(--out);
+    }
+    .gear-btn:hover { transform: rotate(120deg); }
+
+    .dial-wrap {
+      position: relative;
+      width: 26rem;
+      height: 24.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+      cursor: grab;
+    }
+    .dial-wrap:active { cursor: grabbing; }
+    .dial-wrap #dialSvg { width: 22.8rem; height: 22.8rem; overflow: visible; }
+    .dial-power {
+      position: absolute;
+      width: 6.4rem;
+      height: 6.4rem;
+      border-radius: 50%;
+      background: rgba(24, 28, 25, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 2.4rem rgba(126, 232, 208, 0.38);
+      transition: box-shadow 0.35s ease, transform 0.25s var(--spring), opacity 0.3s ease;
+    }
+    .dial-power svg { width: 2.5rem; height: 2.5rem; display: block; }
+    .dial-power.off { box-shadow: none; opacity: 0.6; }
+    .dial-power:hover { transform: scale(1.06); }
+    .dial-readout {
+      text-align: center;
+      margin-top: -1.4rem;
+    }
+    .dial-val { font-size: 4.3rem; font-weight: 700; line-height: 1; letter-spacing: -0.03em; }
+    .dial-lbl { font-size: 1.25rem; color: var(--muted); margin-top: 0.35rem; }
+
+    /* 6.3 Scene Pill */
+    .scene-card {
+      left: 2.2rem;
+      top: 30.6rem;
+      width: 26.2rem;
+      height: 7rem;
+      border-radius: 999px;
+      padding: 0 1.2rem 0 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+    .scene-left { display: flex; align-items: center; gap: 1.15rem; position: relative; z-index: 2; }
+    .scene-sun-badge {
+      width: 5rem;
+      height: 5rem;
+      border-radius: 50%;
+      background: var(--grad);
+      color: #18231d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .scene-sun-badge.spin svg { animation: spinSun 2.4s var(--out); }
+    @keyframes spinSun { from { transform: rotate(0deg); } to { transform: rotate(720deg); } }
+    .scene-name { font-size: 1.5rem; font-weight: 600; }
+    .scene-sub { font-size: 1.15rem; color: var(--muted); }
+    .scene-play {
+      position: relative;
+      z-index: 2;
+      width: 4.2rem;
+      height: 4.2rem;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s var(--spring), background 0.25s ease;
+    }
+    .scene-card:hover .scene-play { transform: scale(1.08); background: rgba(255,255,255,0.26); }
+    .scene-ripple {
+      position: absolute;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      background: rgba(227, 251, 176, 0.55);
+      transform: translate(-50%, -50%) scale(0);
+      pointer-events: none;
+      animation: rippleOut 0.85s var(--out) forwards;
+    }
+    @keyframes rippleOut { to { transform: translate(-50%, -50%) scale(18); opacity: 0; } }
+
+    /* 6.4 Robot Vacuum Card */
+    .vac-card {
+      left: 2.2rem;
+      top: 39.4rem;
+      width: 26.2rem;
+      height: 22.2rem;
+      padding: 1.9rem 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .vac-top { display: flex; justify-content: space-between; align-items: center; }
+    .vac-icons { display: flex; gap: 0.7rem; }
+    .round-ico {
+      width: 4.2rem;
+      height: 4.2rem;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .round-ico.spinning svg { animation: vacSpin 1.8s linear infinite; }
+    @keyframes vacSpin { to { transform: rotate(360deg); } }
+    .vac-status { font-size: 1.25rem; font-weight: 600; color: var(--m2); }
+    .vac-prog-track {
+      width: 100%;
+      height: 0.5rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      margin: 0.8rem 0;
+    }
+    .vac-prog-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--grad);
+      transition: width 0.4s linear;
+    }
+    .vac-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; }
+    .card-h { font-size: 1.7rem; font-weight: 600; }
+    .card-p { font-size: 1.2rem; color: var(--muted); margin-top: 0.25rem; }
+
+    /* Toggle switch */
+    .toggle {
+      width: 5.2rem;
+      height: 2.9rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      padding: 0.35rem;
+      display: flex;
+      align-items: center;
+      transition: background 0.3s ease;
+      flex: 0 0 auto;
+    }
+    .toggle.on { background: var(--m3); }
+    .toggle-knob {
+      width: 2.2rem;
+      height: 2.2rem;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform 0.35s var(--spring);
+    }
+    .toggle.on .toggle-knob { transform: translateX(2.3rem); }
+
+    /* 6.5 Ceiling Lights (Mint-Gradient Card) */
+    .lights-card {
+      left: 30.2rem;
+      top: 30.6rem;
+      width: 25.6rem;
+      height: 22.4rem;
+      padding: 1.9rem 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--grad);
+      color: #13312b;
+      border-color: rgba(255, 255, 255, 0.42);
+    }
+    .lights-card.off {
+      background: var(--card-bg);
+      color: #ffffff;
+      border-color: var(--card-bd);
+    }
+    .lights-card .card-p { color: rgba(19, 49, 43, 0.72); }
+    .lights-card.off .card-p { color: var(--muted); }
+    .bulb-badge {
+      width: 4.8rem;
+      height: 4.8rem;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.36);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 2.6rem rgba(255, 252, 200, 0.85);
+      transition: box-shadow 0.4s ease, background 0.3s ease;
+    }
+    .lights-card.off .bulb-badge { background: rgba(255,255,255,0.12); box-shadow: none; }
+    .lights-state { font-size: 1.35rem; font-weight: 700; }
+
+    /* 6.6 Brightness Pill Slider */
+    .bright-card {
+      left: 30.2rem;
+      top: 54.8rem;
+      width: 25.6rem;
+      height: 7rem;
+      border-radius: 999px;
+      touch-action: none;
+      cursor: ew-resize;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+    }
+    .bright-card.disabled { filter: grayscale(1); opacity: 0.5; pointer-events: none; }
+    .bright-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 72%;
+      background: var(--grad);
+      border-radius: 999px;
+      transition: width 0.14s linear;
+    }
+    .bright-sun, .bright-pct {
+      position: relative;
+      z-index: 2;
+      color: #14322b;
+      font-weight: 700;
+      font-size: 1.55rem;
+      display: inline-flex;
+      align-items: center;
+    }
+    .bright-sun svg { transition: transform 0.15s linear; }
+
+    /* 6.7 Music Player */
+    .music-card {
+      left: 57.8rem;
+      top: 43.6rem;
+      width: 51.8rem;
+      height: 18.2rem;
+      padding: 1.6rem 2rem;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+    .album-box {
+      position: relative;
+      width: 15rem;
+      height: 15rem;
+      border-radius: 2rem;
+      overflow: hidden;
+      flex: 0 0 15rem;
+      background: #232b27;
+    }
+    .album-box canvas { width: 100%; height: 100%; display: block; }
+    .album-wipe {
+      position: absolute;
+      inset: 0;
+      background: #171c19;
+      clip-path: inset(0 100% 0 0);
+      transition: clip-path 0.3s var(--ease);
+    }
+    .album-wipe.go { clip-path: inset(0 0 0 0); }
+    .music-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+      padding: 0.3rem 0;
+    }
+    .music-top { display: flex; justify-content: space-between; align-items: center; }
+    .now-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.4rem 1.05rem 0.4rem 0.5rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+    .eq-bars { display: inline-flex; align-items: flex-end; gap: 0.22rem; height: 1.1rem; }
+    .eq-bars i {
+      display: block;
+      width: 0.24rem;
+      background: var(--m2);
+      border-radius: 2px;
+      animation: eqBounce 0.8s ease-in-out infinite alternate;
+    }
+    .eq-bars i:nth-child(2) { animation-delay: 0.22s; }
+    .eq-bars i:nth-child(3) { animation-delay: 0.45s; }
+    .eq-bars.paused i { animation-play-state: paused; height: 0.35rem !important; }
+    @keyframes eqBounce { from { height: 0.3rem; } to { height: 1.1rem; } }
+    .music-time { font-family: ui-monospace, Consolas, monospace; font-size: 1.15rem; color: var(--muted); }
+    .track-title { font-size: 2.1rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .track-artist { font-size: 1.25rem; color: var(--muted); }
+    .seek-bar {
+      width: 100%;
+      height: 0.55rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .seek-fill { height: 100%; width: 35%; background: var(--grad); border-radius: 999px; }
+    .music-ctrl { display: flex; align-items: center; gap: 1.2rem; }
+    .m-btn {
+      width: 3.4rem;
+      height: 3.4rem;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.1);
+      transition: transform 0.2s var(--spring), background 0.2s ease;
+    }
+    .m-btn.play { width: 4rem; height: 4rem; background: #fff; color: #161c18; }
+    .m-btn:hover { transform: scale(1.08); }
+
+    /* Toast pill */
+    #toast {
+      position: fixed;
+      left: 50%;
+      bottom: 2.6rem;
+      z-index: 40;
+      transform: translateX(-50%) translateY(4rem);
+      opacity: 0;
+      pointer-events: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.9rem 1.8rem 0.9rem 1rem;
+      border-radius: 999px;
+      background: rgba(26, 29, 25, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(20px);
+      font-size: 1.35rem;
+      font-weight: 500;
+      transition: transform 0.65s var(--out), opacity 0.55s ease;
+    }
+    #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+    .toast-check {
+      width: 2.4rem;
+      height: 2.4rem;
+      border-radius: 50%;
+      background: var(--grad);
+      color: #14322b;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+    }
+
+    /* Responsive <= 900px: clean scrollable 2-column grid, 0 overflow */
+    @media (max-width: 900px) {
+      html { font-size: 10px; }
+      body { overflow-y: auto; overflow-x: hidden; }
+      #stage { position: relative; inset: auto; perspective: none; pointer-events: auto; padding: 14px 12px 32px; }
+      #uiLayer { position: relative; transform: none !important; }
+      .icon-rail { display: none; }
+      .tab-bar {
+        position: relative;
+        top: auto;
+        left: auto;
+        transform: none !important;
+        opacity: 1 !important;
+        width: 100%;
+        height: auto;
+        overflow-x: auto;
+        margin-bottom: 14px;
+      }
+      .tab-indicator { display: none; }
+      .tab-btn.active { background: #fff; color: #1b1d19; }
+      .haven-win {
+        position: relative;
+        left: auto;
+        top: auto;
+        width: 100%;
+        height: auto;
+        transform: none !important;
+        opacity: 1 !important;
+        border-radius: 26px;
+        padding: 14px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .card { position: relative !important; left: auto !important; top: auto !important; width: 100% !important; border-radius: 20px; }
+      .cam-card { grid-column: span 2; height: 210px !important; }
+      .dial-card { grid-column: span 2; height: auto !important; padding: 18px; gap: 8px; }
+      .scene-card { grid-column: span 2; height: 64px !important; }
+      .bright-card { grid-column: span 2; height: 58px !important; }
+      .vac-card, .lights-card { height: 190px !important; padding: 16px; }
+      .music-card { grid-column: span 2; height: auto !important; padding: 14px; gap: 14px; }
+      .album-box { width: 92px; height: 92px; flex: 0 0 92px; }
+      #toast { font-size: 13px; bottom: 16px; padding: 8px 14px; }
+    }
+    @media (max-width: 480px) {
+      .vac-card, .lights-card { grid-column: span 2; height: 165px !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Full-bleed sunlit living room background -->
+  <div id="room">
+    <video id="bgVideo" autoplay loop muted playsinline poster="assets/posters/haven-living-room-poster.webp">
+      <source src="assets/videos/haven-living-room.webm" type="video/webm" />
+      <source src="assets/videos/haven-living-room.mp4" type="video/mp4" />
+    </video>
+    <div class="room-sun" id="roomSun"></div>
+    <div class="room-vignette"></div>
+    <div class="room-dim" id="roomDim"></div>
+  </div>
+
+  <!-- Spatial floating UI -->
+  <div id="stage">
+    <div id="uiLayer">
+      <!-- Top glass pill tab bar -->
+      <nav class="tab-bar glass" id="tabBar" aria-label="Rooms">
+        <div class="tab-indicator" id="tabIndicator"></div>
+        <button type="button" class="tab-btn" data-room="favorites">♡ Favorites</button>
+        <button type="button" class="tab-btn active" data-room="living">🛋 Living room</button>
+        <button type="button" class="tab-btn" data-room="kitchen">🍴 Kitchen</button>
+        <button type="button" class="tab-btn" data-room="bathroom">🛁 Bathroom</button>
+        <button type="button" class="tab-btn" data-room="bedroom">🛏 Bedroom</button>
+        <button type="button" class="tab-plus" id="addRoomBtn" aria-label="Add room">+</button>
+      </nav>
+
+      <!-- Left icon rail -->
+      <aside class="icon-rail glass" aria-label="Quick views">
+        <button type="button" class="rail-btn" data-rail="Home">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m3 10 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
+          <span class="rail-tip">Home</span>
+        </button>
+        <button type="button" class="rail-btn active" data-rail="Lighting">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z"/></svg>
+          <span class="rail-tip">Lighting</span>
+        </button>
+        <button type="button" class="rail-btn" data-rail="Climate">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 14.76V3.5a2 2 0 0 0-4 0v11.26a4.5 4.5 0 1 0 4 0Z"/></svg>
+          <span class="rail-tip">Climate</span>
+        </button>
+        <button type="button" class="rail-btn" data-rail="Security">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+          <span class="rail-tip">Security</span>
+        </button>
+        <button type="button" class="rail-btn" data-rail="Settings">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+          <span class="rail-tip">Settings</span>
+        </button>
+      </aside>
+
+      <!-- Main floating frosted-glass window -->
+      <main class="haven-win glass" id="havenWin">
+        <!-- 6.1 Live camera tile -->
+        <section class="card cam-card" id="camCard" aria-label="Live camera feed">
+          <video class="cam-media" id="camVideo" autoplay loop muted playsinline poster="assets/posters/haven-living-room-poster.webp">
+            <source src="assets/videos/haven-living-room.webm" type="video/webm" />
+            <source src="assets/videos/haven-living-room.mp4" type="video/mp4" />
+          </video>
+          <img class="cam-media still-ken" id="camImg" src="assets/images/haven-kitchen.webp" alt="Room camera" style="display:none" />
+          <div class="cam-scanlines"></div>
+          <div class="cam-grad"></div>
+          <div class="cam-curtain" id="camCurtain"></div>
+          <div class="cam-top">
+            <span class="live-chip"><i class="live-dot"></i> Live</span>
+            <span class="rec-clock" id="recClock">REC · 09:41:07</span>
+          </div>
+          <div class="cam-bottom">
+            <div>
+              <div class="cam-title" id="camRoomTitle">Living room</div>
+              <div class="cam-sub">Live camera · 1080p spatial</div>
+            </div>
+            <span class="cam-expand-hint" id="camExpandHint">Click to expand</span>
+          </div>
+        </section>
+
+        <!-- 6.2 Thermostat Dial (270 deg SVG + 31 ticks + radial pointer drag) -->
+        <section class="card dial-card" aria-label="Climate dial">
+          <div class="dial-head">
+            <div>
+              <div class="dial-title" id="dialHeader">Thermostat · 22°</div>
+              <div class="status-chip"><i class="status-dot" id="statusDot"></i><span id="statusLabel">Heating</span></div>
+            </div>
+            <button type="button" class="gear-btn" id="gearBtn" aria-label="Climate settings">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"/></svg>
+            </button>
+          </div>
+
+          <div class="dial-wrap" id="dialWrap">
+            <svg viewBox="0 0 260 260" id="dialSvg">
+              <defs>
+                <linearGradient id="mintArc" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#e3fbb0" />
+                  <stop offset="50%" stop-color="#7ee8d0" />
+                  <stop offset="100%" stop-color="#3cc4b4" />
+                </linearGradient>
+                <filter id="arcGlow" x="-25%" y="-25%" width="150%" height="150%">
+                  <feGaussianBlur stdDeviation="5" result="b" />
+                  <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+                </filter>
+              </defs>
+              <g id="dialTicks"></g>
+              <path id="dialTrack" fill="none" stroke="rgba(40,42,38,0.52)" stroke-width="22" stroke-linecap="round" />
+              <path id="dialGlowArc" fill="none" stroke="url(#mintArc)" stroke-width="22" stroke-linecap="round" filter="url(#arcGlow)" opacity="0.55" />
+              <path id="dialValArc" fill="none" stroke="url(#mintArc)" stroke-width="22" stroke-linecap="round" />
+              <circle id="dialKnob" cx="130" cy="26" r="11" fill="#ffffff" stroke="rgba(20,40,35,0.35)" stroke-width="2" />
+            </svg>
+            <button type="button" class="dial-power" id="dialPower" aria-label="Toggle thermostat power">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7ee8d0" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/></svg>
+            </button>
+          </div>
+
+          <div class="dial-readout">
+            <div class="dial-val" id="dialVal">22°</div>
+            <div class="dial-lbl" id="dialSub">Target temperature</div>
+          </div>
+        </section>
+
+        <!-- 6.3 Morning Scene Pill -->
+        <section class="card scene-card" id="sceneCard" role="button" tabindex="0">
+          <div class="scene-left">
+            <div class="scene-sun-badge" id="sceneSun">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            </div>
+            <div>
+              <div class="scene-name" id="sceneName">Morning</div>
+              <div class="scene-sub">Scene</div>
+            </div>
+          </div>
+          <span class="scene-play" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          </span>
+        </section>
+
+        <!-- 6.4 Robot Vacuum / Appliance Card -->
+        <section class="card vac-card">
+          <div class="vac-top">
+            <div class="vac-icons">
+              <div class="round-ico" id="vacIcon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 4v2"/></svg>
+              </div>
+              <div class="round-ico">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m3 10 9-7 9 7v10H3Z"/></svg>
+              </div>
+            </div>
+            <span class="vac-status" id="vacStatus">Docked</span>
+          </div>
+          <div class="vac-prog-track"><div class="vac-prog-fill" id="vacProgFill"></div></div>
+          <div class="vac-foot">
+            <div>
+              <div class="card-h" id="vacTitle">Robot vacuum</div>
+              <div class="card-p" id="vacSub">Docked · 94% charged</div>
+            </div>
+            <button type="button" class="toggle" id="vacToggle" aria-label="Toggle appliance"><span class="toggle-knob"></span></button>
+          </div>
+        </section>
+
+        <!-- 6.5 Ceiling Lights (Mint-Gradient Card) -->
+        <section class="card lights-card" id="lightsCard">
+          <div class="vac-top">
+            <div class="bulb-badge" id="bulbBadge">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z"/></svg>
+            </div>
+            <span class="lights-state" id="lightsState">On</span>
+          </div>
+          <div class="vac-foot">
+            <div>
+              <div class="card-h" id="lightsTitle">Ceiling lights</div>
+              <div class="card-p" id="lightsSub">On · 72%</div>
+            </div>
+            <button type="button" class="toggle on" id="lightsToggle" aria-label="Toggle lights"><span class="toggle-knob"></span></button>
+          </div>
+        </section>
+
+        <!-- 6.6 Brightness Pill Slider (Dims the real room behind the glass!) -->
+        <section class="card bright-card" id="brightCard" aria-label="Room brightness slider">
+          <div class="bright-fill" id="brightFill"></div>
+          <span class="bright-sun" id="brightSun">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </span>
+          <span class="bright-pct" id="brightPct">72%</span>
+        </section>
+
+        <!-- 6.7 Music Player -->
+        <section class="card music-card" aria-label="Music player">
+          <div class="album-box">
+            <canvas id="albumCv" width="300" height="300"></canvas>
+            <div class="album-wipe" id="albumWipe"></div>
+          </div>
+          <div class="music-info">
+            <div class="music-top">
+              <span class="now-chip">
+                <span class="eq-bars" id="eqBars"><i></i><i></i><i></i></span>
+                <span>Now Playing</span>
+              </span>
+              <span class="music-time" id="musicTime">1:12 / 3:24</span>
+            </div>
+            <div>
+              <div class="track-title" id="trackTitle">Slow Bloom</div>
+              <div class="track-artist" id="trackArtist">Nami</div>
+            </div>
+            <div class="seek-bar" id="seekBar"><div class="seek-fill" id="seekFill"></div></div>
+            <div class="music-ctrl">
+              <button type="button" class="m-btn" id="prevBtn" aria-label="Previous track">⏮</button>
+              <button type="button" class="m-btn play" id="playBtn" aria-label="Play or pause">❚❚</button>
+              <button type="button" class="m-btn" id="nextBtn" aria-label="Next track">⏭</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" role="status" aria-live="polite">
+    <span class="toast-check">✓</span>
+    <span id="toastMsg">Ready</span>
+  </div>
+
+  <script>
+    (function () {
+      const ROOMS = {
+        favorites: { label: 'Living room', dialName: 'Thermostat', min: 16, max: 30, val: 22, scene: 'Morning', appName: 'Robot vacuum', appIdle: 'Docked', appActive: 'Cleaning', lights: 'Ceiling lights', feedType: 'video' },
+        living:    { label: 'Living room', dialName: 'Thermostat', min: 16, max: 30, val: 22, scene: 'Morning', appName: 'Robot vacuum', appIdle: 'Docked', appActive: 'Cleaning', lights: 'Ceiling lights', feedType: 'video' },
+        kitchen:   { label: 'Kitchen',     dialName: 'Oven',       min: 50, max: 250, val: 180, scene: 'Breakfast', appName: 'Dishwasher', appIdle: 'Idle', appActive: 'Washing', lights: 'Pendant lights', feedType: 'img', img: 'assets/images/haven-kitchen.webp' },
+        bathroom:  { label: 'Bathroom',    dialName: 'Floor heat', min: 18, max: 34, val: 26, scene: 'Spa', appName: 'Towel warmer', appIdle: 'Off', appActive: 'Warming', lights: 'Mirror light', feedType: 'img', img: 'assets/images/haven-living-room.webp' },
+        bedroom:   { label: 'Bedroom',     dialName: 'Thermostat', min: 16, max: 28, val: 19, scene: 'Wind down', appName: 'Air purifier', appIdle: 'Standby', appActive: 'Purifying', lights: 'Bedside lamps', feedType: 'img', img: 'assets/images/haven-bedroom.webp' },
+      };
+
+      const TRACKS = [
+        { title: 'Slow Bloom', artist: 'Nami', dur: 204, colors: ['#1b3b36', '#7ee8d0', '#e3fbb0'] },
+        { title: 'Sea Glass', artist: 'Oda Marin', dur: 238, colors: ['#1e3346', '#67d8e8', '#d7f7e6'] },
+        { title: 'Fern Light', artist: 'Juniper', dur: 192, colors: ['#283624', '#a8e890', '#f0f7c4'] },
+      ];
+
+      let activeRoom = 'living';
+      let dialOn = true;
+      let currentTemp = 16; // Sweeps 16 -> 22 on intro
+      let targetTemp = 22;
+      let lightsOn = true;
+      let brightness = 20; // Sweeps 20 -> 72 on intro
+      let vacRunning = false;
+      let vacPct = 0;
+      let trackIdx = 0;
+      let trackSec = 72;
+      let playing = true;
+
+      // Toast helper
+      const toastEl = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMsg');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastMsg.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+      }
+
+      // 1. Live REC clock
+      const recClock = document.getElementById('recClock');
+      function tickClock() {
+        const d = new Date();
+        const pad = (n) => String(n).padStart(2, '0');
+        recClock.textContent = `REC · ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+      }
+      tickClock();
+      setInterval(tickClock, 1000);
+
+      // 2. Spatial 3D Mouse Parallax (lerp 0.05)
+      const roomEl = document.getElementById('room');
+      const uiLayer = document.getElementById('uiLayer');
+      let mx = 0, my = 0, sx = 0, sy = 0;
+      window.addEventListener('pointermove', (e) => {
+        mx = (e.clientX / window.innerWidth) * 2 - 1;
+        my = (e.clientY / window.innerHeight) * 2 - 1;
+      });
+      function parallaxLoop() {
+        if (window.innerWidth > 900) {
+          sx += (mx - sx) * 0.05;
+          sy += (my - sy) * 0.05;
+          roomEl.style.transform = `scale(1.04) translate(${(sx * 18).toFixed(2)}px, ${(sy * 12).toFixed(2)}px)`;
+          uiLayer.style.transform = `rotateY(${(sx * 4).toFixed(2)}deg) rotateX(${(-sy * 3).toFixed(2)}deg) translate(${(-sx * 14).toFixed(2)}px, ${(-sy * 10).toFixed(2)}px)`;
+        }
+        requestAnimationFrame(parallaxLoop);
+      }
+      requestAnimationFrame(parallaxLoop);
+
+      // 3. Spring-sliding Tab Bar Indicator
+      const tabBar = document.getElementById('tabBar');
+      const tabInd = document.getElementById('tabIndicator');
+      const tabBtns = Array.from(tabBar.querySelectorAll('.tab-btn'));
+      function positionTabIndicator() {
+        const act = tabBar.querySelector('.tab-btn.active');
+        if (!act) return;
+        tabInd.style.left = act.offsetLeft + 'px';
+        tabInd.style.width = act.offsetWidth + 'px';
+      }
+      window.addEventListener('resize', positionTabIndicator);
+
+      // 4. SVG 270° Thermostat Dial (-135° to +135°) with 31 tick marks & radial drag
+      const CX = 130, CY = 130, R = 104;
+      function polar(deg, r) {
+        const rad = (deg - 90) * Math.PI / 180;
+        return [CX + r * Math.cos(rad), CY + r * Math.sin(rad)];
+      }
+      function arcPath(startDeg, endDeg) {
+        const [x1, y1] = polar(startDeg, R);
+        const [x2, y2] = polar(endDeg, R);
+        const large = (endDeg - startDeg) > 180 ? 1 : 0;
+        return `M ${x1.toFixed(2)} ${y1.toFixed(2)} A ${R} ${R} 0 ${large} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`;
+      }
+      document.getElementById('dialTrack').setAttribute('d', arcPath(-135, 135));
+
+      const ticksGroup = document.getElementById('dialTicks');
+      const tickEls = [];
+      for (let i = 0; i < 31; i++) {
+        const deg = -135 + (i / 30) * 270;
+        const longTick = i % 5 === 0;
+        const [x1, y1] = polar(deg, 76);
+        const [x2, y2] = polar(deg, longTick ? 87 : 83);
+        const ln = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        ln.setAttribute('x1', x1.toFixed(1));
+        ln.setAttribute('y1', y1.toFixed(1));
+        ln.setAttribute('x2', x2.toFixed(1));
+        ln.setAttribute('y2', y2.toFixed(1));
+        ln.setAttribute('stroke-width', longTick ? '2.2' : '1.4');
+        ln.setAttribute('stroke-linecap', 'round');
+        ticksGroup.appendChild(ln);
+        tickEls.push(ln);
+      }
+
+      function renderDial(val) {
+        const rm = ROOMS[activeRoom];
+        const frac = Math.max(0.01, Math.min(1, (val - rm.min) / (rm.max - rm.min)));
+        const endDeg = -135 + frac * 270;
+        const d = arcPath(-135, endDeg);
+        const valArc = document.getElementById('dialValArc');
+        const glowArc = document.getElementById('dialGlowArc');
+        const knob = document.getElementById('dialKnob');
+        valArc.setAttribute('d', d);
+        glowArc.setAttribute('d', d);
+        valArc.style.opacity = dialOn ? '1' : '0.2';
+        glowArc.style.opacity = dialOn ? '0.55' : '0';
+        const [kx, ky] = polar(endDeg, R);
+        knob.setAttribute('cx', kx.toFixed(1));
+        knob.setAttribute('cy', ky.toFixed(1));
+        knob.style.opacity = dialOn ? '1' : '0.35';
+
+        const lit = Math.round(frac * 30);
+        tickEls.forEach((ln, i) => {
+          ln.setAttribute('stroke', dialOn && i <= lit ? 'rgba(255,255,255,0.92)' : 'rgba(255,255,255,0.2)');
+        });
+
+        const disp = Math.round(val);
+        document.getElementById('dialVal').textContent = disp + '°';
+        document.getElementById('dialHeader').textContent = `${rm.dialName} · ${disp}°`;
+
+        const dot = document.getElementById('statusDot');
+        const lbl = document.getElementById('statusLabel');
+        if (!dialOn) {
+          lbl.textContent = 'Off';
+          dot.style.background = '#94a3b8';
+          dot.style.boxShadow = 'none';
+        } else if (activeRoom === 'kitchen') {
+          lbl.textContent = 'Preheating';
+          dot.style.background = '#fb923c';
+          dot.style.boxShadow = '0 0 0.8rem #fb923c';
+        } else if (disp >= 22) {
+          lbl.textContent = 'Heating';
+          dot.style.background = '#fb923c';
+          dot.style.boxShadow = '0 0 0.8rem #fb923c';
+        } else {
+          lbl.textContent = 'Cooling';
+          dot.style.background = '#7ee8d0';
+          dot.style.boxShadow = '0 0 0.8rem #7ee8d0';
+        }
+      }
+
+      function animateDialTo(goal) {
+        const start = currentTemp;
+        const t0 = performance.now();
+        function step(now) {
+          const p = Math.min(1, (now - t0) / 700);
+          const e = 1 - Math.pow(1 - p, 3);
+          currentTemp = start + (goal - start) * e;
+          renderDial(currentTemp);
+          if (p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+
+      // Radial pointer drag on thermostat
+      const dialWrap = document.getElementById('dialWrap');
+      let draggingDial = false;
+      function setDialFromEvent(e) {
+        const rect = dialWrap.getBoundingClientRect();
+        const dx = e.clientX - (rect.left + rect.width / 2);
+        const dy = e.clientY - (rect.top + rect.height / 2);
+        let deg = Math.atan2(dy, dx) * 180 / Math.PI + 90;
+        if (deg > 180) deg -= 360;
+        deg = Math.max(-135, Math.min(135, deg));
+        const rm = ROOMS[activeRoom];
+        const frac = (deg + 135) / 270;
+        targetTemp = Math.round(rm.min + frac * (rm.max - rm.min));
+        rm.val = targetTemp;
+        currentTemp = targetTemp;
+        if (!dialOn) {
+          dialOn = true;
+          document.getElementById('dialPower').classList.remove('off');
+        }
+        renderDial(currentTemp);
+      }
+      dialWrap.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('#dialPower')) return;
+        draggingDial = true;
+        dialWrap.setPointerCapture(e.pointerId);
+        setDialFromEvent(e);
+      });
+      dialWrap.addEventListener('pointermove', (e) => { if (draggingDial) setDialFromEvent(e); });
+      dialWrap.addEventListener('pointerup', () => {
+        if (!draggingDial) return;
+        draggingDial = false;
+        showToast(`${ROOMS[activeRoom].dialName} set to ${Math.round(currentTemp)}°`);
+      });
+
+      document.getElementById('dialPower').addEventListener('click', (e) => {
+        e.stopPropagation();
+        dialOn = !dialOn;
+        e.currentTarget.classList.toggle('off', !dialOn);
+        renderDial(currentTemp);
+        showToast(dialOn ? `${ROOMS[activeRoom].dialName} turned on` : `${ROOMS[activeRoom].dialName} turned off`);
+      });
+
+      // 5. Brightness Slider (REALLY dims/brightens the living room behind the glass!)
+      const roomDim = document.getElementById('roomDim');
+      const roomSun = document.getElementById('roomSun');
+      const brightFill = document.getElementById('brightFill');
+      const brightPct = document.getElementById('brightPct');
+      const brightSunSvg = document.querySelector('#brightSun svg');
+      const lightsCard = document.getElementById('lightsCard');
+      const lightsToggle = document.getElementById('lightsToggle');
+      const brightCard = document.getElementById('brightCard');
+
+      function applyBrightness(val) {
+        brightness = Math.max(1, Math.min(100, Math.round(val)));
+        const visualW = Math.max(18, brightness);
+        brightFill.style.width = visualW + '%';
+        brightPct.textContent = brightness + '%';
+        brightSunSvg.style.transform = `rotate(${brightness * 3.6}deg)`;
+        document.getElementById('lightsSub').textContent = lightsOn ? `On · ${brightness}%` : 'Off';
+        document.getElementById('lightsState').textContent = lightsOn ? 'On' : 'Off';
+        // Real room dimming behind glass
+        const dimOpacity = lightsOn ? ((100 - brightness) / 100) * 0.34 : 0.44;
+        roomDim.style.opacity = dimOpacity.toFixed(3);
+        roomSun.style.opacity = lightsOn ? (brightness / 100).toFixed(2) : '0.05';
+        const glowPx = lightsOn ? (0.8 + (brightness / 100) * 2.4).toFixed(1) : '0';
+        document.getElementById('bulbBadge').style.boxShadow = lightsOn
+          ? `0 0 ${glowPx}rem rgba(255, 252, 200, 0.9)`
+          : 'none';
+      }
+
+      let draggingBright = false;
+      function setBrightFromEvent(e) {
+        const rect = brightCard.getBoundingClientRect();
+        const frac = Math.max(0.01, Math.min(1, (e.clientX - rect.left) / rect.width));
+        applyBrightness(frac * 100);
+      }
+      brightCard.addEventListener('pointerdown', (e) => {
+        draggingBright = true;
+        brightCard.setPointerCapture(e.pointerId);
+        setBrightFromEvent(e);
+      });
+      brightCard.addEventListener('pointermove', (e) => { if (draggingBright) setBrightFromEvent(e); });
+      brightCard.addEventListener('pointerup', () => {
+        if (!draggingBright) return;
+        draggingBright = false;
+        showToast(`${ROOMS[activeRoom].lights} · ${brightness}%`);
+      });
+
+      lightsToggle.addEventListener('click', () => {
+        lightsOn = !lightsOn;
+        lightsToggle.classList.toggle('on', lightsOn);
+        lightsCard.classList.toggle('off', !lightsOn);
+        brightCard.classList.toggle('disabled', !lightsOn);
+        applyBrightness(brightness);
+        showToast(lightsOn ? `${ROOMS[activeRoom].lights} on` : `${ROOMS[activeRoom].lights} off`);
+      });
+
+      // 6. Camera Expand + Room Switching with clip-path curtain
+      const camCard = document.getElementById('camCard');
+      const camCurtain = document.getElementById('camCurtain');
+      const camVideo = document.getElementById('camVideo');
+      const camImg = document.getElementById('camImg');
+      camCard.addEventListener('click', () => {
+        const exp = camCard.classList.toggle('expanded');
+        document.getElementById('camExpandHint').textContent = exp ? 'Click to dock' : 'Click to expand';
+      });
+
+      const havenWin = document.getElementById('havenWin');
+      function switchRoom(key) {
+        if (key === activeRoom) return;
+        activeRoom = key;
+        const rm = ROOMS[key];
+        tabBtns.forEach((b) => b.classList.toggle('active', b.dataset.room === key));
+        positionTabIndicator();
+
+        havenWin.classList.add('switching');
+        camCurtain.classList.add('down');
+        setTimeout(() => {
+          document.getElementById('camRoomTitle').textContent = rm.label;
+          if (rm.feedType === 'video') {
+            camVideo.style.display = 'block';
+            camImg.style.display = 'none';
+          } else {
+            camVideo.style.display = 'none';
+            camImg.src = rm.img;
+            camImg.style.display = 'block';
+          }
+          document.getElementById('sceneName').textContent = rm.scene;
+          document.getElementById('vacTitle').textContent = rm.appName;
+          document.getElementById('vacStatus').textContent = vacRunning ? rm.appActive : rm.appIdle;
+          document.getElementById('vacSub').textContent = vacRunning ? `${rm.appActive} · ${vacPct}% done` : `${rm.appIdle} · ready`;
+          document.getElementById('lightsTitle').textContent = rm.lights;
+          applyBrightness(brightness);
+          animateDialTo(rm.val);
+          camCurtain.classList.remove('down');
+          havenWin.classList.remove('switching');
+          showToast(`Switched to ${rm.label}`);
+        }, 320);
+      }
+      tabBtns.forEach((b) => b.addEventListener('click', () => switchRoom(b.dataset.room)));
+      document.getElementById('addRoomBtn').addEventListener('click', () => showToast('All 4 smart zones synced'));
+
+      // Rail buttons
+      document.querySelectorAll('.rail-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.rail-btn').forEach((x) => x.classList.remove('active'));
+          btn.classList.add('active');
+          showToast(`Spatial view · ${btn.dataset.rail}`);
+        });
+      });
+
+      // 7. Morning Scene Pill (lime ripple + 2.4s sun spin + 86% lights + 22° + play music)
+      const sceneCard = document.getElementById('sceneCard');
+      const sceneSun = document.getElementById('sceneSun');
+      sceneCard.addEventListener('click', (e) => {
+        const rect = sceneCard.getBoundingClientRect();
+        const rip = document.createElement('span');
+        rip.className = 'scene-ripple';
+        rip.style.left = (e.clientX ? e.clientX - rect.left : rect.width / 2) + 'px';
+        rip.style.top = (e.clientY ? e.clientY - rect.top : rect.height / 2) + 'px';
+        sceneCard.appendChild(rip);
+        setTimeout(() => rip.remove(), 900);
+
+        sceneSun.classList.remove('spin');
+        void sceneSun.offsetWidth;
+        sceneSun.classList.add('spin');
+
+        lightsOn = true;
+        lightsToggle.classList.add('on');
+        lightsCard.classList.remove('off');
+        brightCard.classList.remove('disabled');
+        // Ease brightness to 86%
+        const bStart = brightness;
+        const bt0 = performance.now();
+        function bStep(now) {
+          const p = Math.min(1, (now - bt0) / 800);
+          applyBrightness(bStart + (86 - bStart) * (1 - Math.pow(1 - p, 3)));
+          if (p < 1) requestAnimationFrame(bStep);
+        }
+        requestAnimationFrame(bStep);
+
+        dialOn = true;
+        document.getElementById('dialPower').classList.remove('off');
+        const target = activeRoom === 'kitchen' ? 180 : 22;
+        animateDialTo(target);
+
+        playing = true;
+        document.getElementById('playBtn').textContent = '❚❚';
+        document.getElementById('eqBars').classList.remove('paused');
+        showToast(`${ROOMS[activeRoom].scene} scene · lights 86%, ${target}°, music on`);
+      });
+
+      // 8. Robot Vacuum 2%/s automated cycle
+      const vacToggle = document.getElementById('vacToggle');
+      const vacIcon = document.getElementById('vacIcon');
+      const vacFill = document.getElementById('vacProgFill');
+      setInterval(() => {
+        if (!vacRunning) return;
+        vacPct = Math.min(100, vacPct + 2);
+        const rm = ROOMS[activeRoom];
+        vacFill.style.width = vacPct + '%';
+        document.getElementById('vacStatus').textContent = vacPct + '%';
+        document.getElementById('vacSub').textContent = `${rm.appActive} · ${vacPct}% done`;
+        if (vacPct >= 100) {
+          vacRunning = false;
+          vacToggle.classList.remove('on');
+          vacIcon.classList.remove('spinning');
+          document.getElementById('vacStatus').textContent = rm.appIdle;
+          document.getElementById('vacSub').textContent = `${rm.appIdle} · 100% complete`;
+          showToast(`${rm.appName} finished & docked`);
+        }
+      }, 1000);
+      vacToggle.addEventListener('click', () => {
+        vacRunning = !vacRunning;
+        vacToggle.classList.toggle('on', vacRunning);
+        vacIcon.classList.toggle('spinning', vacRunning);
+        const rm = ROOMS[activeRoom];
+        if (vacRunning) {
+          if (vacPct >= 100) vacPct = 0;
+          document.getElementById('vacStatus').textContent = vacPct + '%';
+          document.getElementById('vacSub').textContent = `${rm.appActive} · ${vacPct}% done`;
+          showToast(`${rm.appName} started`);
+        } else {
+          document.getElementById('vacStatus').textContent = rm.appIdle;
+          document.getElementById('vacSub').textContent = `${rm.appIdle} · paused at ${vacPct}%`;
+        }
+      });
+
+      // 9. Music Player with procedural Scandinavian album covers + clip-path wipe
+      const albumCv = document.getElementById('albumCv');
+      const albumCtx = albumCv.getContext('2d');
+      const albumWipe = document.getElementById('albumWipe');
+      function drawAlbum(idx) {
+        const t = TRACKS[idx];
+        const g = albumCtx.createLinearGradient(0, 0, 300, 300);
+        g.addColorStop(0, t.colors[0]);
+        g.addColorStop(0.58, t.colors[1]);
+        g.addColorStop(1, t.colors[2]);
+        albumCtx.fillStyle = g;
+        albumCtx.fillRect(0, 0, 300, 300);
+        albumCtx.fillStyle = 'rgba(255,255,255,0.22)';
+        albumCtx.beginPath();
+        albumCtx.arc(150 + idx * 14, 130, 74, 0, Math.PI * 2);
+        albumCtx.fill();
+        albumCtx.strokeStyle = 'rgba(255,255,255,0.45)';
+        albumCtx.lineWidth = 3;
+        albumCtx.beginPath();
+        albumCtx.arc(150, 150, 108, 0.2 + idx, 3.8 + idx);
+        albumCtx.stroke();
+      }
+      function fmtTime(s) {
+        const m = Math.floor(s / 60);
+        const sec = Math.floor(s % 60);
+        return `${m}:${String(sec).padStart(2, '0')}`;
+      }
+      function renderTrack(withWipe) {
+        const t = TRACKS[trackIdx];
+        if (withWipe) {
+          albumWipe.classList.add('go');
+          setTimeout(() => {
+            drawAlbum(trackIdx);
+            document.getElementById('trackTitle').textContent = t.title;
+            document.getElementById('trackArtist').textContent = t.artist;
+            albumWipe.classList.remove('go');
+          }, 260);
+        } else {
+          drawAlbum(trackIdx);
+          document.getElementById('trackTitle').textContent = t.title;
+          document.getElementById('trackArtist').textContent = t.artist;
+        }
+        document.getElementById('musicTime').textContent = `${fmtTime(trackSec)} / ${fmtTime(t.dur)}`;
+        document.getElementById('seekFill').style.width = ((trackSec / t.dur) * 100).toFixed(1) + '%';
+      }
+      renderTrack(false);
+
+      setInterval(() => {
+        if (!playing) return;
+        const t = TRACKS[trackIdx];
+        trackSec += 1;
+        if (trackSec >= t.dur) {
+          trackIdx = (trackIdx + 1) % TRACKS.length;
+          trackSec = 0;
+          renderTrack(true);
+        } else {
+          document.getElementById('musicTime').textContent = `${fmtTime(trackSec)} / ${fmtTime(t.dur)}`;
+          document.getElementById('seekFill').style.width = ((trackSec / t.dur) * 100).toFixed(1) + '%';
+        }
+      }, 1000);
+
+      document.getElementById('playBtn').addEventListener('click', (e) => {
+        playing = !playing;
+        e.currentTarget.textContent = playing ? '❚❚' : '▶';
+        document.getElementById('eqBars').classList.toggle('paused', !playing);
+      });
+      document.getElementById('nextBtn').addEventListener('click', () => {
+        trackIdx = (trackIdx + 1) % TRACKS.length;
+        trackSec = 0;
+        renderTrack(true);
+      });
+      document.getElementById('prevBtn').addEventListener('click', () => {
+        if (trackSec > 5) {
+          trackSec = 0;
+          renderTrack(false);
+        } else {
+          trackIdx = (trackIdx - 1 + TRACKS.length) % TRACKS.length;
+          trackSec = 0;
+          renderTrack(true);
+        }
+      });
+      document.getElementById('seekBar').addEventListener('click', (e) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        const frac = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        trackSec = Math.round(frac * TRACKS[trackIdx].dur);
+        renderTrack(false);
+      });
+
+      // 10. Choreographed Intro (1.4s): unblur room, fly window forward, sweep dial 16->22 & brightness 20->72
+      renderDial(16);
+      applyBrightness(20);
+      requestAnimationFrame(() => {
+        document.body.classList.add('ready');
+        positionTabIndicator();
+        setTimeout(() => {
+          animateDialTo(22);
+          const bt0 = performance.now();
+          function introBright(now) {
+            const p = Math.min(1, (now - bt0) / 950);
+            applyBrightness(20 + 52 * (1 - Math.pow(1 - p, 3)));
+            if (p < 1) requestAnimationFrame(introBright);
+          }
+          requestAnimationFrame(introBright);
+        }, 380);
+      });
+    })();
+  </script>
+</body>
+</html>

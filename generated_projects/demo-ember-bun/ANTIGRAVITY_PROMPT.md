@@ -1,0 +1,1 @@
+Construir sitio web ejecutable para Ember & Bun — Smash Burger Kitchen (Restaurantes & Gastronomía). Titular: 'Burgers, stacked one layer at a time.'. Paleta: fondo #080605, acento #F59E0B. Servicios: Double Smash Clásica, Truffle & Smoked Cheddar, Pedidos Express a Mesa y Domicilio. Sin dependencias ni medios sin licencia.

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="data:," />
+<title>Orbis — Finanzas &amp; Fintech</title>
+<style>
+  :root { --bg:#010828; --surface:#0B0F1A; --accent:#EFF4FF; --text:#F8FAFC; --muted:#94A3B8; --border:rgba(255,255,255,0.09); }
+  * { box-sizing:border-box; margin:0; padding:0; overflow-wrap:anywhere; }
+  body { font-family:Inter,system-ui,sans-serif; background:var(--bg); color:var(--text); overflow-x:hidden; }
+  header { position:sticky; top:0; z-index:20; backdrop-filter:blur(16px); background:rgba(5,6,10,0.82); border-bottom:1px solid var(--border); }
+  .nav { max-width:1200px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .brand { font-family:'Inter Tight', Inter, system-ui, sans-serif; font-weight:800; letter-spacing:-0.02em; font-size:18px; }
+  .links { display:flex; gap:18px; font-size:13px; color:var(--muted); }
+  .links a { color:inherit; text-decoration:none; }
+  .cta { background:var(--accent); color:#05060A; padding:9px 16px; border-radius:10px; font-weight:700; font-size:12px; text-decoration:none; }
+  .hero { max-width:1200px; margin:0 auto; padding:64px 20px 44px; display:grid; grid-template-columns:1.18fr 0.82fr; gap:28px; align-items:center; }
+  .hero-copy {  }
+  .eyebrow { font-family:monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.14em; color:var(--accent); }
+  h1 { font-family:'Inter Tight', Inter, system-ui, sans-serif; margin-top:12px; font-size:clamp(2.2rem,4.5vw,4rem); line-height:1.05; letter-spacing:-0.03em; }
+  .lead { margin-top:16px; color:var(--muted); font-size:15px; line-height:1.65; }
+  .pills { margin-top:20px; display:flex; flex-wrap:wrap; gap:8px;  }
+  .pill { font-family:monospace; font-size:11px; padding:5px 10px; border-radius:99px; background:rgba(127,127,127,0.08); border:1px solid var(--border); color:var(--muted); }
+  .stage { border-radius:24px; border:1px solid var(--border); background:var(--surface); padding:16px; }
+  canvas { width:100%; height:260px; display:block; border-radius:16px; }
+  .section { max-width:1200px; margin:0 auto; padding:32px 20px 64px; }
+  .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-top:20px; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:22px; transition:transform 0.25s ease, border-color 0.25s ease; }
+  .card:hover { transform:translateY(-3px); border-color:var(--accent); }
+  .num { font-family:monospace; font-size:11px; color:var(--accent); }
+  .card h3 { font-family:'Inter Tight', Inter, system-ui, sans-serif; margin-top:10px; font-size:17px; }
+  .card p { margin-top:8px; font-size:13px; color:var(--muted); line-height:1.55; }
+  footer { border-top:1px solid var(--border); padding:24px 20px; text-align:center; font-size:12px; color:var(--muted); }
+  @media (max-width:900px) { .hero { grid-template-columns:1fr; } .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .links { display:none; } }
+  @media (max-width:560px) { .grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <span class="brand">Orbis</span>
+    <nav class="links"><a href="#features">Architecture</a><a href="#features">Capabilities</a><a href="#contact">Contact</a></nav>
+    <a class="cta" href="#contact">Start Now</a>
+  </div>
+</header>
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">Finanzas &amp; Fintech · Landing page</span>
+    <h1>Orbis</h1>
+    <p class="lead">Free AI website template. A fun, dark blue website for an NFT collection, with a cute 3D astronaut floating near a red planet and rows of toy space figures.</p>
+    <div class="pills"><span class="pill">React</span><span class="pill">TypeScript</span><span class="pill">Tailwind CSS</span><span class="pill">Vite</span><span class="pill">Lucide Icons</span></div>
+  </div>
+  <div class="stage">
+    <canvas id="heroCanvas" width="480" height="260" data-motion="bars"></canvas>
+  </div>
+</section>
+<section class="section" id="features">
+  <h2 style="font-family:'Inter Tight', Inter, system-ui, sans-serif;font-size:24px;font-weight:800;">Core Modules &amp; Experience</h2>
+  <div class="grid"><article class="card">
+        <span class="num">01</span>
+        <h3>Overview</h3>
+        <p>(Texto Íntegro Original)</p>
+        </article><article class="card">
+        <span class="num">02</span>
+        <h3>Core Architecture</h3>
+        <p>Anton - Used for all headings and navigation text (aliased as font-grotesk in Tailwind)</p>
+        </article><article class="card">
+        <span class="num">03</span>
+        <h3>Interactive Modules</h3>
+        <p>Condiment - A cursive script used for accent/overlay text (aliased as font-condiment in Tailwind)</p>
+        </article><article class="card">
+        <span class="num">04</span>
+        <h3>Analytics</h3>
+        <p>System monospace font (font-mono) - Used for body/description paragraphs</p>
+        </article></div>
+</section>
+<footer id="contact">Orbis · Generated locally by Web Studio AI (Zero external unlicensed media)</footer>
+<script>
+  const c = document.getElementById('heroCanvas');
+  const ctx = c.getContext('2d');
+  const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#22D3EE';
+  const mode = c.dataset.motion || 'orbital';
+  let t = 0;
+  function render() {
+    t += 0.025;
+    ctx.fillStyle = '#06080F';
+    ctx.fillRect(0, 0, c.width, c.height);
+    if (mode === 'wave') {
+      for (let l = 0; l < 4; l++) {
+        ctx.beginPath();
+        for (let x = 0; x <= c.width; x += 12) {
+          const y = c.height / 2 + Math.sin(x * 0.02 + t + l * 0.8) * (24 + l * 10);
+          if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = accent; ctx.globalAlpha = 0.25 + l * 0.16; ctx.lineWidth = 2; ctx.stroke();
+      }
+    } else if (mode === 'grid3d') {
+      ctx.strokeStyle = accent; ctx.globalAlpha = 0.25; ctx.lineWidth = 1;
+      for (let i = -6; i <= 6; i++) {
+        ctx.beginPath(); ctx.moveTo(c.width/2 + i*18, 20); ctx.lineTo(c.width/2 + i*58, c.height); ctx.stroke();
+      }
+      for (let j = 0; j < 7; j++) {
+        const y = 30 + ((j * 36 + t * 20) % (c.height - 30));
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(c.width, y); ctx.stroke();
+      }
+    } else if (mode === 'particles') {
+      for (let i = 0; i < 24; i++) {
+        const x = (i * 53 + Math.sin(t + i) * 28) % c.width;
+        const y = (i * 37 + Math.cos(t * 0.8 + i) * 24) % c.height;
+        ctx.fillStyle = accent; ctx.globalAlpha = 0.45;
+        ctx.beginPath(); ctx.arc(Math.abs(x), Math.abs(y), 3 + (i % 3), 0, Math.PI * 2); ctx.fill();
+      }
+    } else if (mode === 'bars') {
+      for (let i = 0; i < 14; i++) {
+        const h = 40 + Math.abs(Math.sin(t + i * 0.5)) * 150;
+        ctx.fillStyle = accent; ctx.globalAlpha = 0.25 + (i % 3) * 0.2;
+        ctx.fillRect(28 + i * 31, c.height - h - 20, 18, h);
+      }
+    } else {
+      for (let i = 0; i < 5; i++) {
+        const r = 34 + i * 24 + Math.sin(t + i) * 6;
+        ctx.strokeStyle = accent; ctx.globalAlpha = 0.16 + (5 - i) * 0.08; ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(c.width / 2 + Math.cos(t * 0.7 + i) * 18, c.height / 2 + Math.sin(t * 0.5 + i) * 12, r, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(render);
+  }
+  render();
+</script>
+</body>
+</html>

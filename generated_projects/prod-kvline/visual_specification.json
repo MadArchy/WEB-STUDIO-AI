@@ -1,0 +1,68 @@
+{
+  "prompt_id": "01-sites__168-kvline-freight-globe",
+  "project_slug": "prod-kvline",
+  "name": "Kvline",
+  "category": "Websites & Landing Pages",
+  "resource_type": "Landing page",
+  "visual_style": [
+    "Dark Luxury",
+    "3D Interactive",
+    "Editorial",
+    "Futuristic / AI",
+    "Clean Light"
+  ],
+  "palette": [
+    "#1D3B44",
+    "#C8402F",
+    "#2A4F8F",
+    "#9AA3A8",
+    "#111111",
+    "#FFFFFF"
+  ],
+  "lighting_type": "emissive_volumetric",
+  "materials": [
+    "brushed_anodized_metal"
+  ],
+  "perspective": "3d_perspective_spatial",
+  "composition": "full_bleed_hero_overlay",
+  "framing": {
+    "desktop": "16:9 wide with clean typographic safe-zone",
+    "mobile": "4:5 / 9:16 subject-centered crop"
+  },
+  "depth_layers": 3,
+  "camera_movement": "orbital_turntable_360",
+  "realism_level": "photorealistic_editorial",
+  "cinematic_traits": [
+    "looping_ambient_or_scrub_video"
+  ],
+  "aspect_ratios": [
+    "16:9",
+    "4:3",
+    "9:16"
+  ],
+  "scroll_behavior": "pinned_scroll_scrub",
+  "required_assets": [
+    "photography",
+    "background",
+    "illustration",
+    "model_3d",
+    "video",
+    "poster",
+    "cinematic_sequence",
+    "icon",
+    "animation",
+    "interactive_effect"
+  ],
+  "technologies_detected": [
+    "HTML5 Canvas",
+    "Vanilla HTML/CSS/JS"
+  ],
+  "visual_components": [
+    "Hero",
+    "Form / Auth",
+    "Dashboard / Metrics"
+  ],
+  "external_media_mentions_detected": 9,
+  "original_rights_policy": "Prompts originales privados en solo lectura. Todos los activos generados son 100% originales sin hotlinks externos.",
+  "priority_tier": "P2_high_visual_impact"
+}

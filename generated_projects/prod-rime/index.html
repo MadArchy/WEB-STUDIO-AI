@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>N07 — Rime Alpine Apparel Dashboard</title>
+
+
+<style>
+    :root {
+      --white: #f2f8fc;
+      --card: #e1eef8;
+      --ink: #0f2a3d;
+      --ink2: #1d3d55;
+      --deep: #173f5c;
+      --word: #1d4766;
+      --plus: #2e6390;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100vh;
+      background: radial-gradient(120% 90% at 50% -10%, #2f5a7b 0%, #224d6c 45%, #1b4361 100%);
+      color: var(--white);
+      font-family: 'Lexend', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    .mark { font-family: 'Michroma', sans-serif; font-weight: 400; line-height: 1; }
+    button { font: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+    .app {
+      max-width: 1440px; min-height: 100vh; margin: 0 auto;
+      padding: 20px 24px; display: grid; grid-template-rows: auto 1fr; gap: 16px;
+    }
+    .tbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .logo-circle {
+      width: 48px; height: 48px; border-radius: 50%; background: var(--deep);
+      box-shadow: 0 0 0 4px rgba(255,255,255,0.14); display: grid; place-items: center;
+    }
+    .navp {
+      height: 44px; padding: 0 22px; border-radius: 999px;
+      background: rgba(255,255,255,0.12); font-size: 0.92rem; letter-spacing: 0.02em;
+      display: inline-flex; align-items: center; gap: 10px; transition: background 0.25s;
+    }
+    .navp:hover { background: rgba(255,255,255,0.22); }
+    .spacer { flex: 1; }
+    .shop-arrow {
+      width: 30px; height: 30px; border-radius: 50%; background: rgba(255,255,255,0.16);
+      display: grid; place-items: center;
+    }
+    .icon-circle {
+      width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,0.12);
+      display: grid; place-items: center; position: relative; transition: background 0.25s;
+    }
+    .icon-circle:hover { background: rgba(255,255,255,0.22); }
+    .cart-badge {
+      position: absolute; top: -4px; right: -4px; min-width: 20px; height: 20px;
+      border-radius: 999px; background: #eef3f9; color: #194560;
+      font-size: 0.72rem; font-weight: 700; display: grid; place-items: center; padding: 0 5px;
+    }
+
+    /* Main Grid */
+    .main { display: grid; grid-template-columns: 47.6fr 52.4fr; gap: 14px; }
+    .left { display: grid; grid-template-rows: auto 1fr; gap: 12px; }
+    .brand-card {
+      background: var(--card); color: var(--ink); border-radius: 24px;
+      padding: 26px 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+    }
+    .brand-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+    .n07 { font-size: clamp(3rem, 5.5vw, 5.4rem); color: var(--word); letter-spacing: 0.04em; }
+    .about-pill {
+      background: var(--deep); color: var(--white); padding: 10px 18px; border-radius: 999px;
+      font-size: 0.84rem; font-weight: 500; white-space: nowrap;
+    }
+    .brand-meta {
+      border-top: 1px solid #9db3c4; padding-top: 14px;
+      display: flex; justify-content: space-between; gap: 1rem; font-size: 0.84rem; color: var(--ink2); flex-wrap: wrap;
+    }
+
+    .duo { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .sub-card {
+      background: var(--card); color: var(--ink); border-radius: 24px;
+      padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+      position: relative; overflow: hidden;
+    }
+    .media-well {
+      border-radius: 16px; overflow: hidden; background: #cfe0ee; height: 220px; position: relative;
+    }
+    .media-well video, .media-well img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .sub-foot { display: flex; justify-content: space-between; align-items: center; }
+    .sub-foot h3 { font-size: 1.05rem; font-weight: 600; color: var(--ink2); }
+    .sub-foot p { font-size: 0.78rem; color: #476a84; }
+    .plus-btn {
+      width: 38px; height: 38px; border-radius: 50%; background: var(--plus); color: #fff;
+      font-size: 1.3rem; display: grid; place-items: center; transition: transform 0.2s, background 0.2s;
+    }
+    .plus-btn:hover { transform: scale(1.06); background: #245278; }
+
+    /* Right Column: 3D Parka Turntable Panel */
+    .product-panel {
+      border-radius: 26px; padding: 26px 28px;
+      background: linear-gradient(180deg, #36607f 0%, #2a5574 55%, #24506f 100%);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08);
+      display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden;
+    }
+    .pp-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; z-index: 3; }
+    .pp-kicker { font-size: 0.76rem; letter-spacing: 0.2em; color: #b7d7ee; font-weight: 600; }
+    .pp-title { font-size: clamp(1.8rem, 3.2vw, 2.8rem); margin: 0.35rem 0 0.2rem; }
+    .pp-sub { color: #c4dff2; font-size: 0.95rem; }
+    .size-row { display: flex; gap: 6px; margin-top: 12px; }
+    .size-chip {
+      padding: 6px 13px; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
+      background: rgba(255,255,255,0.12); color: var(--white); transition: all 0.2s;
+    }
+    .size-chip.active { background: #eef3f9; color: #194560; }
+
+    .view-strip { display: flex; flex-direction: column; gap: 8px; }
+    .view-btn {
+      padding: 8px 12px; border-radius: 12px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em;
+      background: rgba(255,255,255,0.12); color: var(--white);
+    }
+    .view-btn.active { background: #e9f2f9; color: #194560; }
+
+    /* Interactive 3D Parka Stage */
+    .stage-3d {
+      flex: 1; display: grid; place-items: center; min-height: 290px; position: relative;
+      cursor: grab; user-select: none;
+    }
+    .parka-rig {
+      width: 240px; height: 290px; position: relative; display: grid; place-items: center;
+      transition: transform 0.35s cubic-bezier(.2,.8,.2,1);
+    }
+    .ring-base {
+      position: absolute; bottom: 8px; width: 220px; height: 42px; border-radius: 50%;
+      border: 1.5px solid rgba(242,248,252,0.28); background: radial-gradient(closest-side, rgba(15,42,61,0.45), transparent);
+    }
+    .pp-bottom { display: flex; justify-content: space-between; align-items: center; z-index: 3; }
+    .turn-btns { display: flex; gap: 8px; }
+    .turn-btn {
+      width: 42px; height: 42px; border-radius: 50%; background: rgba(255,255,255,0.14);
+      display: grid; place-items: center; font-size: 1.1rem; transition: background 0.2s;
+    }
+    .turn-btn:hover { background: rgba(255,255,255,0.26); }
+    .price-add { display: flex; align-items: center; gap: 14px; }
+    .price-tag { font-size: 1.35rem; font-weight: 600; }
+    .big-plus {
+      width: 54px; height: 54px; border-radius: 50%; background: #eef3f9; color: #194560;
+      font-size: 1.7rem; font-weight: 600; display: grid; place-items: center;
+      box-shadow: 0 12px 28px rgba(15,42,61,0.35); transition: transform 0.2s;
+    }
+    .big-plus:hover { transform: scale(1.07); }
+
+    @media (max-width: 960px) {
+      .main, .duo { grid-template-columns: 1fr; }
+      .spacer { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="tbar">
+      <div class="logo-circle" aria-label="N07">
+        <svg width="20" height="20" viewBox="0 0 16 16" fill="#f4f9fd"><path d="M8 0c.6 4.4 3.6 7.4 8 8-4.4.6-7.4 3.6-8 8-.6-4.4-3.6-7.4-8-8 4.4-.6 7.4-3.6 8-8z"/></svg>
+      </div>
+      <button type="button" class="navp">About</button>
+      <button type="button" class="navp">Guides</button>
+      <div class="spacer"></div>
+      <button type="button" class="navp" style="padding-right:8px;">Shop <span class="shop-arrow">→</span></button>
+      <div class="spacer"></div>
+      <button type="button" class="icon-circle" aria-label="Search">⌕</button>
+      <button type="button" class="icon-circle" id="cartBtn" aria-label="Cart">
+        BAG <span class="cart-badge" id="cartCount">0</span>
+      </button>
+    </header>
+
+    <main class="main">
+      <div class="left">
+        <section class="brand-card">
+          <div class="brand-top">
+            <h1 class="n07 mark">N07</h1>
+            <button type="button" class="about-pill">About N07 +</button>
+          </div>
+          <div class="brand-meta">
+            <span>ALPINE TECHNICAL SHELLS · -35°C RATED</span>
+            <span>3-LAYER GORE-MEMBRANE · GLACIER SERIES 26</span>
+          </div>
+        </section>
+
+        <div class="duo">
+          <article class="sub-card">
+            <div class="media-well">
+              <video autoplay muted loop playsinline poster="assets/hero-poster.jpg">
+                <source src="assets/hero.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="sub-foot">
+              <div><h3>New collection</h3><p>Dawn glacier ridge · 14 pieces</p></div>
+              <button type="button" class="plus-btn" onclick="addCart('Glacier Shell')">+</button>
+            </div>
+          </article>
+
+          <article class="sub-card">
+            <div class="media-well" style="display:grid;place-items:center;background:linear-gradient(155deg,#d3e3f0,#b2cce0);">
+              <svg width="165" height="145" viewBox="0 0 200 170" fill="none">
+                <ellipse cx="100" cy="148" rx="74" ry="12" fill="rgba(15,42,61,0.18)"/>
+                <path d="M52 38h52l14 48 44 22c10 5 14 14 14 26H38c-4 0-6-4-5-9l12-78c1-5 3-9 7-9z" fill="#173f5c"/>
+                <path d="M36 126h140v14H36z" fill="#f2f8fc"/>
+                <path d="M62 56h38M65 72h38M70 88h36" stroke="#7eb3d6" stroke-width="5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="sub-foot">
+              <div><h3>Future by Rime</h3><p>Sub-zero crampon boot · $340</p></div>
+              <button type="button" class="plus-btn" onclick="addCart('Rime Boot')">+</button>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <section class="product-panel">
+        <div class="pp-top">
+          <div>
+            <div class="pp-kicker">NEW IN · TURNTABLE 360°</div>
+            <h2 class="pp-title mark">Parka</h2>
+            <p class="pp-sub">Arctic Summit Insulated Shell · <span id="angleReadout">0° FRONT</span></p>
+            <div class="size-row" id="sizes">
+              <button type="button" class="size-chip">S</button>
+              <button type="button" class="size-chip active">M</button>
+              <button type="button" class="size-chip">L</button>
+              <button type="button" class="size-chip">XL</button>
+            </div>
+          </div>
+          <div class="view-strip">
+            <button type="button" class="view-btn active" id="vFront">FRONT</button>
+            <button type="button" class="view-btn" id="vBack">BACK</button>
+          </div>
+        </div>
+
+        <div class="stage-3d" id="stage3d" title="Click arrows to rotate parka">
+          <div class="ring-base"></div>
+          <div class="parka-rig" id="parkaRig">
+            <svg width="220" height="270" viewBox="0 0 220 270" fill="none">
+              <!-- Sculptural White & Navy Alpine Parka -->
+              <path d="M74 26c14-14 58-14 72 0l12 22 34 32-24 114-24-8-6 66H82l-6-66-24 8L28 80l34-32 12-22z" fill="#f2f8fc" stroke="#173f5c" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M62 48h96l14 44-16 10-8 148H72l-8-148-16-10 14-44z" fill="#173f5c" opacity="0.92"/>
+              <path d="M110 48v202" stroke="#7eb3d6" stroke-width="3" stroke-dasharray="6 4"/>
+              <rect x="78" y="138" width="24" height="36" rx="4" fill="#2e6390" stroke="#f2f8fc" stroke-width="2"/>
+              <rect x="118" y="138" width="24" height="36" rx="4" fill="#2e6390" stroke="#f2f8fc" stroke-width="2"/>
+              <circle cx="110" cy="30" r="14" fill="#0f2a3d"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="pp-bottom">
+          <div class="turn-btns">
+            <button type="button" class="turn-btn" id="rotLeft" aria-label="Rotate left">←</button>
+            <button type="button" class="turn-btn" id="rotRight" aria-label="Rotate right">→</button>
+          </div>
+          <div class="price-add">
+            <span class="price-tag">$680</span>
+            <button type="button" class="big-plus" id="addParka" aria-label="Add Parka to cart">+</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    let angle = 0;
+    let cart = 0;
+    const rig = document.getElementById('parkaRig');
+    const readout = document.getElementById('angleReadout');
+    const updateRig = () => {
+      rig.style.transform = `perspective(900px) rotateY(${angle}deg)`;
+      const norm = ((angle % 360) + 360) % 360;
+      readout.textContent = `${norm}° ${norm > 90 && norm < 270 ? 'BACK' : 'FRONT'}`;
+      document.getElementById('vFront').classList.toggle('active', !(norm > 90 && norm < 270));
+      document.getElementById('vBack').classList.toggle('active', norm > 90 && norm < 270);
+    };
+    document.getElementById('rotLeft').addEventListener('click', () => { angle -= 45; updateRig(); });
+    document.getElementById('rotRight').addEventListener('click', () => { angle += 45; updateRig(); });
+    document.getElementById('vFront').addEventListener('click', () => { angle = 0; updateRig(); });
+    document.getElementById('vBack').addEventListener('click', () => { angle = 180; updateRig(); });
+    document.querySelectorAll('.size-chip').forEach((c) => {
+      c.addEventListener('click', () => {
+        document.querySelectorAll('.size-chip').forEach((x) => x.classList.remove('active'));
+        c.classList.add('active');
+      });
+    });
+    function addCart() {
+      cart += 1;
+      const b = document.getElementById('cartCount');
+      b.textContent = String(cart);
+      b.style.transform = 'scale(1.35)';
+      setTimeout(() => (b.style.transform = 'scale(1)'), 180);
+    }
+    document.getElementById('addParka').addEventListener('click', addCart);
+  </script>
+</body>
+</html>

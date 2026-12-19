@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Firma de consultoría empresarial especializada en auditoría, impuestos, asesoría estratégica y cumplimiento normativo." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070B14'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='13' fill='%23C8A96A'%3EVL%3C/text%3E%3C/svg%3E" />
+  <title>VL Consulting Partners — Integridad, confianza y crecimiento</title>
+  <style>
+/* Module 01: Unified Executive Design System */
+:root {
+  --bg: #070B14;
+  --surface: #0E1525;
+  --surface-2: #141E33;
+  --accent: #C8A96A;
+  --accent-2: #38BDF8;
+  --text: #F8FAFC;
+  --muted: #B6C2D6;
+  --border: rgba(255, 255, 255, 0.10);
+  --border-accent: rgba(200, 169, 106, 0.38);
+  --radius-lg: 22px;
+  --radius-md: 14px;
+  --font-display: 'Inter Tight', 'Segoe UI', system-ui, sans-serif;
+  --font-sans: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; overflow-wrap: anywhere; }
+html { scroll-behavior: smooth; background: var(--bg); color: var(--text); font-family: var(--font-sans); }
+body { line-height: 1.6; overflow-x: hidden; background: radial-gradient(circle at 18% 0%, rgba(200,169,106,0.09), transparent 45%), radial-gradient(circle at 85% 20%, rgba(56,189,248,0.07), transparent 42%), var(--bg); }
+a { color: inherit; }
+button, input, select, textarea { font-family: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.skip-link { position: absolute; left: -9999px; top: 8px; background: var(--accent); color: #070B14; padding: 10px 16px; border-radius: 10px; font-weight: 700; z-index: 100; }
+.skip-link:focus { left: 16px; }
+.container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+.eyebrow { display: inline-block; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
+.section { padding: 84px 0; }
+.section-head { max-width: 720px; margin-bottom: 36px; }
+.section-head h2 { margin-top: 10px; font-family: var(--font-display); font-size: clamp(1.75rem, 3vw, 2.55rem); line-height: 1.12; letter-spacing: -0.025em; }
+.section-head p { margin-top: 12px; color: var(--muted); font-size: 15px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 22px; border-radius: 12px; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; border: 1px solid var(--border); background: rgba(255,255,255,0.04); color: var(--text); transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease; }
+.btn:hover { transform: translateY(-2px); border-color: var(--border-accent); background: rgba(255,255,255,0.08); }
+.btn-primary { background: var(--accent); color: #070B14; border-color: transparent; font-weight: 700; }
+.btn-primary:hover { background: #D7BA7F; color: #070B14; }
+.glass { background: rgba(14, 21, 37, 0.78); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid var(--border); }
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22,1,0.36,1); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .btn { transition: none; }
+}
+/* Header & Nav */
+.site-header { position: sticky; top: 0; z-index: 50; background: rgba(7, 11, 20, 0.86); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+.nav-wrap { display: flex; align-items: center; justify-content: space-between; min-height: 74px; gap: 16px; }
+.brand-link { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
+.brand-mark { width: 38px; height: 38px; border-radius: 10px; background: linear-gradient(135deg, rgba(200,169,106,0.22), rgba(56,189,248,0.12)); border: 1px solid var(--border-accent); display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; color: var(--accent); font-size: 15px; letter-spacing: 0.04em; }
+.brand-name { font-family: var(--font-display); font-weight: 700; font-size: 16px; letter-spacing: -0.01em; display: block; }
+.brand-sub { font-size: 11px; color: var(--muted); display: block; }
+.nav-links { display: flex; align-items: center; gap: 22px; list-style: none; }
+.nav-links a { font-size: 13px; color: var(--muted); text-decoration: none; font-weight: 500; transition: color 0.2s; }
+.nav-links a:hover { color: var(--text); }
+.menu-toggle { display: none; background: rgba(255,255,255,0.06); border: 1px solid var(--border); color: var(--text); padding: 8px 12px; border-radius: 10px; cursor: pointer; font-size: 13px; }
+.mobile-drawer { display: none; border-top: 1px solid var(--border); padding: 16px 24px 20px; background: rgba(7,11,20,0.98); }
+.mobile-drawer.open { display: flex; flex-direction: column; gap: 12px; }
+.mobile-drawer a { color: var(--text); text-decoration: none; font-size: 14px; padding: 6px 0; }
+/* Hero */
+.hero { padding: 72px 0 64px; }
+.hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: center; }
+.hero h1 { margin-top: 14px; font-family: var(--font-display); font-size: clamp(2.2rem, 4.4vw, 3.7rem); line-height: 1.06; letter-spacing: -0.03em; }
+.hero-lead { margin-top: 18px; font-size: 16px; color: var(--muted); max-width: 600px; }
+.hero-actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
+.hero-pillars { margin-top: 32px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.pillar { padding: 14px; border-radius: 14px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); }
+.pillar strong { display: block; font-size: 13px; color: var(--text); }
+.pillar span { font-size: 11px; color: var(--muted); }
+.hero-stage { border-radius: 26px; padding: 18px; position: relative; overflow: hidden; }
+.hero-stage canvas { width: 100%; height: 340px; display: block; border-radius: 18px; background: #050811; }
+.stage-caption { margin-top: 12px; display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+/* Grids */
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.card { border-radius: var(--radius-lg); padding: 24px; transition: transform 0.3s ease, border-color 0.3s ease; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+.card:hover { transform: translateY(-4px); border-color: var(--border-accent); }
+.badge { display: inline-block; font-family: var(--font-mono); font-size: 11px; color: var(--accent); background: rgba(200,169,106,0.12); padding: 4px 10px; border-radius: 99px; width: fit-content; }
+.card h3 { font-family: var(--font-display); font-size: 19px; margin-top: 8px; }
+.card p { font-size: 14px; color: var(--muted); }
+.filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.filter-btn { background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: var(--muted); padding: 8px 14px; border-radius: 99px; font-size: 12px; font-weight: 600; cursor: pointer; }
+.filter-btn.active { background: var(--accent); color: #070B14; border-color: transparent; }
+.ref-chip { border-radius: 14px; padding: 14px 16px; border: 1px solid var(--border); background: rgba(255,255,255,0.025); }
+.ref-chip strong { display: block; font-size: 13px; color: var(--text); }
+.ref-chip span { display: block; font-family: var(--font-mono); font-size: 11px; color: var(--accent-2); margin-top: 4px; }
+/* Form */
+.form-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 28px; align-items: start; }
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+.field label { font-size: 12px; font-weight: 600; color: #DCE5F2; }
+.field input, .field select, .field textarea { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: rgba(5,8,17,0.75); color: var(--text); font-size: 14px; }
+.notice-box { border-radius: 14px; padding: 14px 16px; border: 1px solid rgba(200,169,106,0.3); background: rgba(200,169,106,0.07); font-size: 13px; color: #E8DEC7; margin-top: 16px; }
+.form-status { margin-top: 14px; padding: 12px 14px; border-radius: 12px; font-size: 13px; display: none; }
+.form-status.ok { display: block; background: rgba(16,185,129,0.14); border: 1px solid rgba(16,185,129,0.4); color: #A7F3D0; }
+/* Modal */
+.modal-backdrop { position: fixed; inset: 0; background: rgba(3,6,12,0.82); backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 90; }
+.modal-backdrop.open { display: flex; }
+.modal-card { max-width: 640px; width: 100%; border-radius: 22px; padding: 28px; position: relative; }
+/* Footer */
+.site-footer { border-top: 1px solid var(--border); padding: 48px 0 36px; margin-top: 40px; background: rgba(5,8,17,0.7); }
+.footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.2fr; gap: 28px; }
+.footer-grid h4 { font-family: var(--font-display); font-size: 14px; margin-bottom: 12px; color: var(--accent); }
+.footer-grid ul { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--muted); }
+.footer-grid a { text-decoration: none; }
+.footer-grid a:hover { color: var(--text); }
+.footer-bottom { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 12px; color: var(--muted); }
+@media (max-width: 980px) {
+  .hero-grid, .form-grid, .footer-grid { grid-template-columns: 1fr; }
+  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nav-links, .nav-cta { display: none; }
+  .menu-toggle { display: inline-flex; }
+}
+@media (max-width: 600px) {
+  .section { padding: 56px 0; }
+  .grid-4, .grid-3, .grid-2, .hero-pillars { grid-template-columns: 1fr; }
+  .hero-stage canvas { height: 240px; }
+}
+
+  </style>
+</head>
+<body>
+<!-- Module 02: Liquid Glass Accessible Navigation -->
+<a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand-link" href="#inicio" aria-label="VL Consulting Partners Inicio">
+      <span class="brand-mark" aria-hidden="true">VL</span>
+      <span>
+        <span class="brand-name">VL Consulting Partners</span>
+        <span class="brand-sub">Integridad, confianza y crecimiento</span>
+      </span>
+    </a>
+    <nav aria-label="Navegación principal">
+      <ul class="nav-links">
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#sectores">Sectores</a></li>
+        <li><a href="#publicaciones">Publicaciones</a></li>
+        <li><a href="#enfoque">Enfoque</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary nav-cta" href="#contacto">Solicitar Consulta</a>
+    <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer">Menú</button>
+  </div>
+  <nav id="mobileDrawer" class="mobile-drawer" aria-label="Navegación móvil">
+    <a href="#servicios">Servicios</a>
+    <a href="#sectores">Sectores</a>
+    <a href="#publicaciones">Publicaciones</a>
+    <a href="#enfoque">Enfoque</a>
+    <a href="#contacto">Solicitar Consulta</a>
+  </nav>
+</header>
+<main id="main-content">
+<!-- Module 03: Cinematic Executive Hero -->
+<section id="inicio" class="hero">
+  <div class="container hero-grid">
+    <div class="reveal visible">
+      <span class="eyebrow">Auditoría, impuestos y estrategia</span>
+      <h1>Asesoría integral para su crecimiento empresarial sostenible</h1>
+      <p class="hero-lead">VL Consulting Partners garantiza integridad, confianza y crecimiento a través de auditoría, impuestos y cumplimiento normativo experto.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#contacto">Agendar Consulta Ejecutiva</a>
+        <a class="btn" href="#servicios">Explorar Áreas de Práctica</a>
+      </div>
+      <div class="hero-pillars">
+        <div class="pillar"><strong>4 Áreas Integradas</strong><span>Auditoría, Impuestos, Consultoría y Cumplimiento</span></div>
+        <div class="pillar"><strong>Gobierno y Riesgos</strong><span>Decisiones críticas con respaldo técnico</span></div>
+        <div class="pillar"><strong>Confidencialidad</strong><span>Manejo riguroso de información sensible</span></div>
+      </div>
+    </div>
+    <div class="hero-stage glass reveal visible">
+      <canvas id="executiveCanvas" width="520" height="340" aria-label="Visualización geométrica de arquitectura corporativa"></canvas>
+      <div class="stage-caption">
+        <span>VL CONSULTING PARTNERS</span>
+        <span>INTEGRIDAD · CONFIANZA · CRECIMIENTO</span>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Module 04: Practice Areas / Services -->
+<section id="servicios" class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">ÁREAS DE PRÁCTICA</span>
+      <h2>Soluciones coordinadas para decisiones críticas de negocio</h2>
+      <p>Acompañamos a organizaciones en la toma de decisiones críticas, la gestión de riesgos y la generación de valor sostenible.</p>
+    </div>
+    <div class="grid-4">
+      <article class="card glass reveal">
+        <div>
+          <span class="badge">Aseguramiento y Control</span>
+          <h3>Auditoría</h3>
+          <p style="margin-top:10px;">Evaluamos su información financiera con objetividad, rigor y enfoque en la mejora continua.</p>
+        </div>
+        <button type="button" class="btn service-detail-btn" data-title="Auditoría" data-badge="Aseguramiento y Control" data-full="Revisión independiente orientada a la confiabilidad de la información financiera y a la mejora de controles internos.">Ver alcance técnico</button>
+      </article>
+      <article class="card glass reveal">
+        <div>
+          <span class="badge">Eficiencia Fiscal</span>
+          <h3>Impuestos</h3>
+          <p style="margin-top:10px;">Planeación, cumplimiento y acompañamiento tributario con visión de negocio.</p>
+        </div>
+        <button type="button" class="btn service-detail-btn" data-title="Impuestos" data-badge="Eficiencia Fiscal" data-full="Acompañamiento tributario para cumplir obligaciones y tomar decisiones fiscales informadas.">Ver alcance técnico</button>
+      </article>
+      <article class="card glass reveal">
+        <div>
+          <span class="badge">Estrategia de Crecimiento</span>
+          <h3>Consultoría</h3>
+          <p style="margin-top:10px;">Asesoría en estrategia, procesos, finanzas y gestión de riesgos.</p>
+        </div>
+        <button type="button" class="btn service-detail-btn" data-title="Consultoría" data-badge="Estrategia de Crecimiento" data-full="Apoyo estratégico y operativo para optimizar procesos, gobernanza y crecimiento empresarial.">Ver alcance técnico</button>
+      </article>
+      <article class="card glass reveal">
+        <div>
+          <span class="badge">Gobierno y Riesgos</span>
+          <h3>Cumplimiento</h3>
+          <p style="margin-top:10px;">Diseño e implementación de marcos de cumplimiento normativo y corporativo.</p>
+        </div>
+        <button type="button" class="btn service-detail-btn" data-title="Cumplimiento" data-badge="Gobierno y Riesgos" data-full="Marcos de cumplimiento que reducen riesgos regulatorios y reputacionales.">Ver alcance técnico</button>
+      </article>
+    </div>
+  </div>
+</section>
+<!-- Module 05: Sectors & Executive Publications Catalog -->
+<section id="sectores" class="section" style="background:rgba(255,255,255,0.015);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">SECTORES Y ORGANIZACIONES</span>
+      <h2>Acompañamiento adaptado a la complejidad de su estructura</h2>
+    </div>
+    <div class="grid-3">
+      <article class="card glass reveal">
+        <div>
+          <span class="badge">Sector Atendido</span>
+          <h3>Empresas privadas</h3>
+          <p style="margin-top:10px;">Apoyo en control interno, reporting y decisiones fiscales y estratégicas.</p>
+        </div>
+      </article>
+      <article class="card glass reveal">
+        <div>
+          <span class="badge">Sector Atendido</span>
+          <h3>Grupos y holdings</h3>
+          <p style="margin-top:10px;">Coordinación de revisiones, políticas y cumplimiento en estructuras complejas.</p>
+        </div>
+      </article>
+      <article class="card glass reveal">
+        <div>
+          <span class="badge">Sector Atendido</span>
+          <h3>Organizaciones en crecimiento</h3>
+          <p style="margin-top:10px;">Ordenamiento de procesos, riesgos y gobierno corporativo a medida que escalan.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+<section id="publicaciones" class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">PUBLICACIONES Y CRITERIO TÉCNICO</span>
+      <h2>Perspectivas en auditoría, planeación fiscal y gobierno corporativo</h2>
+      <p>Análisis elaborados por nuestros equipos técnicos para direcciones financieras y comités.</p>
+    </div>
+    <div class="filter-bar" role="group" aria-label="Filtrar publicaciones por práctica">
+      <button type="button" class="filter-btn active" data-filter="all">Todas (3)</button>
+      <button type="button" class="filter-btn" data-filter="Auditoría">Auditoría</button>
+      <button type="button" class="filter-btn" data-filter="Impuestos">Impuestos</button>
+      <button type="button" class="filter-btn" data-filter="Cumplimiento">Cumplimiento</button>
+    </div>
+    <div class="grid-3" id="pubGrid">
+      <article class="card glass reveal pub-item" data-category="Auditoría">
+        <div>
+          <span class="badge">Auditoría · 5 min de lectura</span>
+          <h3>Auditoría Interna y Control en Tiempos de Transformación Digital</h3>
+          <p style="margin-top:10px;">Cómo la automatización de procesos y el análisis masivo de datos están transformando los marcos de control interno y la confiabilidad de los estados financieros.</p>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:10px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);">
+          <span>Comité de Auditoría y Aseguramiento</span>
+          <button type="button" class="btn service-detail-btn" style="padding:6px 12px;font-size:12px;" data-title="Auditoría Interna y Control en Tiempos de Transformación Digital" data-badge="Auditoría · 2025-01-28" data-full="Descubra cómo robustecer el sistema de control interno y la auditoría financiera corporativa en organizaciones con alta madurez digital.">Leer resumen</button>
+        </div>
+      </article>
+      <article class="card glass reveal pub-item" data-category="Cumplimiento">
+        <div>
+          <span class="badge">Cumplimiento · 7 min de lectura</span>
+          <h3>Marcos de Cumplimiento Normativo y Gobierno Corporativo: Claves para la Resiliencia</h3>
+          <p style="margin-top:10px;">Por qué un programa de cumplimiento normativo efectivo va más allá del papeleo legal y se convierte en el mayor blindaje reputacional para su negocio.</p>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:10px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);">
+          <span>Área de Compliance e Integridad Corporativa</span>
+          <button type="button" class="btn service-detail-btn" style="padding:6px 12px;font-size:12px;" data-title="Marcos de Cumplimiento Normativo y Gobierno Corporativo: Claves para la Resiliencia" data-badge="Cumplimiento · 2025-01-10" data-full="Estrategias para implementar programas de cumplimiento normativo y compliance penal y administrativo en medianas y grandes empresas.">Leer resumen</button>
+        </div>
+      </article>
+      <article class="card glass reveal pub-item" data-category="Impuestos">
+        <div>
+          <span class="badge">Impuestos · 6 min de lectura</span>
+          <h3>Planeación Tributaria Estratégica: Claves para la Gestión Fiscal Corporativa</h3>
+          <p style="margin-top:10px;">Un análisis riguroso sobre cómo las empresas pueden optimizar su carga impositiva dentro del marco legal vigente, minimizando riesgos de contingencias y asegurando el cumplimiento normativo.</p>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:10px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);">
+          <span>Equipo Tributario VL Consulting</span>
+          <button type="button" class="btn service-detail-btn" style="padding:6px 12px;font-size:12px;" data-title="Planeación Tributaria Estratégica: Claves para la Gestión Fiscal Corporativa" data-badge="Impuestos · 2025-02-15" data-full="Guía estratégica sobre planeación tributaria empresarial, prevención de contingencias fiscales y optimización financiera bajo el marco legal.">Leer resumen</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+<!-- Module 06: Differentiators, Methodology & Visual DNA Gallery -->
+<section id="enfoque" class="section" style="background:rgba(255,255,255,0.015);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">POR QUÉ VL CONSULTING PARTNERS</span>
+      <h2>Criterio independiente, claridad ejecutiva y confidencialidad</h2>
+    </div>
+    <div class="grid-4">
+      <article class="card glass reveal">
+        <div>
+          <span class="badge">01</span>
+          <h3>Enfoque ejecutivo</h3>
+          <p style="margin-top:8px;">Comunicación precisa para direcciones y comités, sin ruido ni jerga innecesaria.</p>
+        </div>
+      </article>
+      <article class="card glass reveal">
+        <div>
+          <span class="badge">02</span>
+          <h3>Metodología ordenada</h3>
+          <p style="margin-top:8px;">Procesos estructurados que facilitan el seguimiento, la evidencia y la toma de decisiones.</p>
+        </div>
+      </article>
+      <article class="card glass reveal">
+        <div>
+          <span class="badge">03</span>
+          <h3>Visión integral</h3>
+          <p style="margin-top:8px;">Auditoría, impuestos, consultoría y cumplimiento coordinados cuando el contexto lo requiere.</p>
+        </div>
+      </article>
+      <article class="card glass reveal">
+        <div>
+          <span class="badge">04</span>
+          <h3>Confidencialidad</h3>
+          <p style="margin-top:8px;">Tratamiento cuidadoso de la información sensible de cada organización.</p>
+        </div>
+      </article>
+    </div>
+    <div class="section-head reveal" style="margin-top:56px;">
+      <span class="eyebrow">METODOLOGÍA DE TRABAJO</span>
+      <h2>Cómo estructuramos cada proyecto de consultoría</h2>
+    </div>
+    <div class="grid-3">
+      <article class="card glass reveal">
+        <div>
+          <span class="badge">Etapa 01</span>
+          <h3>Consultoría Empresarial</h3>
+          <p style="margin-top:8px;">Análisis estratégico de su negocio.</p>
+        </div>
+      </article>
+      <article class="card glass reveal">
+        <div>
+          <span class="badge">Etapa 02</span>
+          <h3>Auditoría Financiera</h3>
+          <p style="margin-top:8px;">Revisión exhaustiva de sus cuentas.</p>
+        </div>
+      </article>
+      <article class="card glass reveal">
+        <div>
+          <span class="badge">Etapa 03</span>
+          <h3>Cumplimiento Normativo</h3>
+          <p style="margin-top:8px;">Garantía de adhesión a la legislación.</p>
+        </div>
+      </article>
+    </div>
+    <div class="reveal" style="margin-top:44px;">
+      <span class="eyebrow">SISTEMA VISUAL UNIFICADO (5 REFERENCIAS INTEGRADAS)</span>
+      <div class="grid-3" style="margin-top:14px;">
+      <div class="ref-chip">
+        <strong>Ostrel (Finanzas &amp; Fintech)</strong>
+        <span>Componentes adoptados: overall_style, layout, cover, navigation, animations</span>
+      </div>
+      <div class="ref-chip">
+        <strong>TrustFlow (Finanzas &amp; Fintech)</strong>
+        <span>Componentes adoptados: overall_style, layout, cover, navigation, animations</span>
+      </div>
+      <div class="ref-chip">
+        <strong>Stratum (Inmobiliaria &amp; Arquitectura)</strong>
+        <span>Componentes adoptados: overall_style, layout, cover, navigation, animations</span>
+      </div>
+      <div class="ref-chip">
+        <strong>Orbis (Finanzas &amp; Fintech)</strong>
+        <span>Componentes adoptados: overall_style, layout, cover, navigation, animations</span>
+      </div>
+      <div class="ref-chip">
+        <strong>Falcon (Secciones UI)</strong>
+        <span>Componentes adoptados: overall_style, layout, navigation, animations</span>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Module 08: Executive Consultation Form -->
+<section id="contacto" class="section">
+  <div class="container form-grid">
+    <div class="reveal">
+      <span class="eyebrow">CONTACTO EJECUTIVO</span>
+      <h2 style="margin-top:10px;font-family:var(--font-display);font-size:clamp(1.75rem,3vw,2.45rem);line-height:1.12;">Asesoría integral para su éxito empresarial</h2>
+      <p style="margin-top:14px;color:var(--muted);font-size:15px;">Ofrecemos consultoría experta en auditoría, impuestos y cumplimiento normativo para optimizar sus operaciones.</p>
+      <div class="notice-box" role="note">
+        <strong>Gobierno de datos:</strong> Política de verificación de datos: No publicar teléfono, dirección, correo ni horarios hasta confirmación oficial de la firma. Este formulario prepara su solicitud ejecutiva de forma local para envío una vez activado el endpoint corporativo.
+      </div>
+    </div>
+    <form id="consultForm" class="card glass reveal" novalidate>
+      <div class="field">
+        <label for="fName">Nombre y cargo *</label>
+        <input id="fName" name="name" type="text" required placeholder="Ej: Dirección Financiera" />
+      </div>
+      <div class="field">
+        <label for="fOrg">Organización *</label>
+        <input id="fOrg" name="org" type="text" required placeholder="Nombre de la empresa o grupo" />
+      </div>
+      <div class="field">
+        <label for="fArea">Área de práctica *</label>
+        <select id="fArea" name="area">
+          <option value="Auditoría">Auditoría — Aseguramiento y Control</option>
+          <option value="Impuestos">Impuestos — Eficiencia Fiscal</option>
+          <option value="Consultoría">Consultoría — Estrategia de Crecimiento</option>
+          <option value="Cumplimiento">Cumplimiento — Gobierno y Riesgos</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="fNotes">Resumen de requerimiento *</label>
+        <textarea id="fNotes" name="notes" rows="3" required placeholder="Describa brevemente el alcance o reto de su organización..."></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">Preparar Solicitud Confidencial</button>
+      <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+</main>
+<!-- Module 09: Executive Footer & Modal Container -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="brand-link">
+          <span class="brand-mark" aria-hidden="true">VL</span>
+          <span>
+            <span class="brand-name">VL Consulting Partners</span>
+            <span class="brand-sub">Integridad, confianza y crecimiento</span>
+          </span>
+        </div>
+        <p style="margin-top:14px;font-size:13px;color:var(--muted);max-width:340px;">Firma de consultoría empresarial especializada en auditoría, impuestos, asesoría estratégica y cumplimiento normativo.</p>
+      </div>
+      <div>
+        <h4>Prácticas</h4>
+        <ul>
+          <li><a href="#servicios">Auditoría</a></li>
+          <li><a href="#servicios">Impuestos</a></li>
+          <li><a href="#servicios">Consultoría</a></li>
+          <li><a href="#servicios">Cumplimiento</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="#sectores">Sectores</a></li>
+          <li><a href="#publicaciones">Publicaciones</a></li>
+          <li><a href="#enfoque">Enfoque</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Confidencialidad</h4>
+        <p style="font-size:12px;color:var(--muted);line-height:1.6;">Tratamiento cuidadoso de la información corporativa. Canales públicos sujetos a confirmación oficial de la firma.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 VL Consulting Partners. Todos los derechos reservados.</span>
+      <span>Proyecto independiente ensamblado modularmente · Cero dependencias externas no autorizadas</span>
+    </div>
+  </div>
+</footer>
+<div id="detailModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card glass">
+    <span id="modalBadge" class="badge"></span>
+    <h3 id="modalTitle" style="font-family:var(--font-display);font-size:22px;margin-top:10px;"></h3>
+    <p id="modalBody" style="margin-top:12px;color:var(--muted);font-size:15px;"></p>
+    <div style="margin-top:22px;display:flex;justify-content:flex-end;gap:10px;">
+      <a href="#contacto" id="modalCta" class="btn btn-primary">Consultar esta práctica</a>
+      <button type="button" id="modalClose" class="btn">Cerrar</button>
+    </div>
+  </div>
+</div>
+<script>
+/* Module 07: Procedural Canvas & Reduced-Motion Aware Reveal Animations */
+(function () {
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reveals = document.querySelectorAll('.reveal');
+  if (prefersReduced || !('IntersectionObserver' in window)) {
+    reveals.forEach((el) => el.classList.add('visible'));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach((el) => io.observe(el));
+  }
+
+  const canvas = document.getElementById('executiveCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let t = 0;
+  function drawFrame() {
+    const w = canvas.width, h = canvas.height;
+    ctx.fillStyle = '#060A14';
+    ctx.fillRect(0, 0, w, h);
+    // Subtle architectural grid
+    ctx.strokeStyle = 'rgba(255,255,255,0.04)';
+    ctx.lineWidth = 1;
+    for (let x = 26; x < w; x += 36) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+    for (let y = 26; y < h; y += 36) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+    // Concentric precision rings
+    const cx = w * 0.52, cy = h * 0.5;
+    for (let i = 0; i < 5; i++) {
+      const r = 38 + i * 28 + Math.sin(t + i * 0.7) * 5;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.strokeStyle = i % 2 === 0 ? 'rgba(200,169,106,0.34)' : 'rgba(56,189,248,0.22)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    }
+    // Orbiting telemetry nodes
+    for (let j = 0; j < 4; j++) {
+      const angle = t * (0.45 + j * 0.12) + j * 1.57;
+      const rad = 66 + j * 28;
+      const nx = cx + Math.cos(angle) * rad;
+      const ny = cy + Math.sin(angle) * rad;
+      ctx.fillStyle = j % 2 === 0 ? '#C8A96A' : '#38BDF8';
+      ctx.beginPath();
+      ctx.arc(nx, ny, 4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    if (!prefersReduced) {
+      t += 0.015;
+      requestAnimationFrame(drawFrame);
+    }
+  }
+  drawFrame();
+})();
+/* Module 10: Interactive Filters, Accessible Modal, Mobile Menu & Form Validation */
+(function () {
+  // Mobile menu
+  const toggle = document.getElementById('menuToggle');
+  const drawer = document.getElementById('mobileDrawer');
+  if (toggle && drawer) {
+    toggle.addEventListener('click', () => {
+      const open = drawer.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+    drawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => {
+      drawer.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }));
+  }
+
+  // Publication category filter
+  document.querySelectorAll('.filter-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      document.querySelectorAll('.pub-item').forEach((item) => {
+        item.style.display = (f === 'all' || item.dataset.category === f) ? '' : 'none';
+      });
+    });
+  });
+
+  // Accessible detail modal
+  const modal = document.getElementById('detailModal');
+  const mBadge = document.getElementById('modalBadge');
+  const mTitle = document.getElementById('modalTitle');
+  const mBody = document.getElementById('modalBody');
+  const mClose = document.getElementById('modalClose');
+  const mCta = document.getElementById('modalCta');
+  function closeModal() { modal?.classList.remove('open'); }
+  document.querySelectorAll('.service-detail-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (!modal) return;
+      mBadge.textContent = btn.dataset.badge || '';
+      mTitle.textContent = btn.dataset.title || '';
+      mBody.textContent = btn.dataset.full || '';
+      modal.classList.add('open');
+      mClose?.focus();
+    });
+  });
+  mClose?.addEventListener('click', closeModal);
+  mCta?.addEventListener('click', closeModal);
+  modal?.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+  // Executive form validation & local brief preparation
+  const form = document.getElementById('consultForm');
+  const status = document.getElementById('formStatus');
+  if (form && status) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = form.querySelector('#fName').value.trim();
+      const org = form.querySelector('#fOrg').value.trim();
+      const area = form.querySelector('#fArea').value;
+      const notes = form.querySelector('#fNotes').value.trim();
+      if (name.length < 2 || org.length < 2 || notes.length < 8) {
+        status.className = 'form-status ok';
+        status.style.borderColor = 'rgba(244,63,94,0.45)';
+        status.style.background = 'rgba(244,63,94,0.12)';
+        status.style.color = '#FECDD3';
+        status.textContent = 'Complete nombre, organización y un breve resumen de su requerimiento (mínimo 8 caracteres).';
+        return;
+      }
+      status.className = 'form-status ok';
+      status.removeAttribute('style');
+      status.textContent = `Solicitud validada para ${org} (${area}). Resumen ejecutivo listo para envío en entorno de producción confirmado.`;
+      form.reset();
+    });
+  }
+})();
+</script>
+</body>
+</html>

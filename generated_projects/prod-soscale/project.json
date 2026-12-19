@@ -1,0 +1,26 @@
+{
+  "slug": "prod-soscale",
+  "name": "Soscale",
+  "project_type": "production_batch_04",
+  "industry": "Portafolios & Creativos",
+  "source_prompt_id": "01-sites__282-soscale-gold-standard",
+  "references": [
+    {
+      "prompt_id": "01-sites__282-soscale-gold-standard",
+      "name": "Soscale",
+      "category": "Portafolios & Creativos",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__282-soscale-gold-standard",
+    "archetype": "portfolio_studio"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-soscale/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:44:27.405679+00:00"
+}

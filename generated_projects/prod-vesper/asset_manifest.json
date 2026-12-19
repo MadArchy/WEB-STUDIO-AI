@@ -1,0 +1,127 @@
+{
+  "schema_version": "1.0",
+  "project_slug": "prod-vesper",
+  "source_prompt_id": "01-sites__272-vesper-agent-wave",
+  "generated_at": "2026-12-18T20:29:24.143877+00:00",
+  "total_assets": 4,
+  "total_bytes": 810211,
+  "before_after": {
+    "before_poster": "assets/posters/before-snapshot.webp",
+    "after_poster": "assets/posters/after-snapshot.webp",
+    "after_mobile_poster": "assets/posters/after-mobile.webp",
+    "after_ok": true,
+    "after_console_errors": [],
+    "after_viewports": {
+      "desktop": {
+        "width": 1440,
+        "height": 900,
+        "overflow_x": false,
+        "scroll_height": 900,
+        "interactive_elements": 14,
+        "title": "Vesper.ai â€” Operational AI Infrastructure"
+      },
+      "tablet": {
+        "width": 768,
+        "height": 1024,
+        "overflow_x": false,
+        "scroll_height": 1024,
+        "interactive_elements": 14,
+        "title": "Vesper.ai â€” Operational AI Infrastructure"
+      },
+      "mobile": {
+        "width": 390,
+        "height": 844,
+        "overflow_x": false,
+        "scroll_height": 844,
+        "interactive_elements": 14,
+        "title": "Vesper.ai â€” Operational AI Infrastructure"
+      }
+    }
+  },
+  "assets": [
+    {
+      "id": "prod-vesper-hero-img",
+      "source_prompt_id": "01-sites__272-vesper-agent-wave",
+      "project_slug": "prod-vesper",
+      "asset_type": "background",
+      "generation_prompt": "Moody monochrome luminous particle silk wave powering an interactive AI operations telemetry workspace",
+      "engine_used": "session_image_gen+pillow_webp",
+      "model_used": "session_image_gen_v1",
+      "resolution": "1280x720",
+      "duration_sec": 0.0,
+      "size_bytes": 105778,
+      "format": "WEBP",
+      "local_path": "assets/images/vesper-particle-wave.webp",
+      "provenance_and_rights": "Original generado localmente para Web Studio AI (uso comercial interno autorizado, 0 activos de terceros)",
+      "integration_status": "integrated",
+      "quality_status": "pending_human_review",
+      "created_at": "2026-12-18T19:42:41.604943+00:00",
+      "updated_at": "2026-12-18T19:42:41.604943+00:00",
+      "hardware_metrics": {
+        "duration_ms": 291
+      }
+    },
+    {
+      "id": "prod-vesper-hero-mob",
+      "source_prompt_id": "01-sites__272-vesper-agent-wave",
+      "project_slug": "prod-vesper",
+      "asset_type": "image",
+      "generation_prompt": "Mobile 4:5 editorial crop — Moody monochrome luminous particle silk wave powering an interactive AI operations telemetry workspace",
+      "engine_used": "pillow_webp",
+      "model_used": "webp_method6",
+      "resolution": "576x720",
+      "duration_sec": 0.0,
+      "size_bytes": 53256,
+      "format": "WEBP",
+      "local_path": "assets/images/vesper-particle-wave-mobile.webp",
+      "provenance_and_rights": "Original generado localmente para Web Studio AI (uso comercial interno autorizado, 0 activos de terceros)",
+      "integration_status": "integrated",
+      "quality_status": "pending_human_review",
+      "created_at": "2026-12-18T19:42:41.610942+00:00",
+      "updated_at": "2026-12-18T19:42:41.610942+00:00",
+      "hardware_metrics": {}
+    },
+    {
+      "id": "prod-vesper-hero-poster",
+      "source_prompt_id": "01-sites__272-vesper-agent-wave",
+      "project_slug": "prod-vesper",
+      "asset_type": "poster",
+      "generation_prompt": "Local WebP video poster for prod-vesper",
+      "engine_used": "pillow_webp",
+      "model_used": "webp_method6",
+      "resolution": "1280x720",
+      "duration_sec": 0.0,
+      "size_bytes": 97384,
+      "format": "WEBP",
+      "local_path": "assets/posters/vesper-particle-wave-poster.webp",
+      "provenance_and_rights": "Original generado localmente para Web Studio AI (uso comercial interno autorizado, 0 activos de terceros)",
+      "integration_status": "integrated",
+      "quality_status": "pending_human_review",
+      "created_at": "2026-12-18T19:42:43.261228+00:00",
+      "updated_at": "2026-12-18T19:42:43.261228+00:00",
+      "hardware_metrics": {}
+    },
+    {
+      "id": "prod-vesper-hero-video",
+      "source_prompt_id": "01-sites__272-vesper-agent-wave",
+      "project_slug": "prod-vesper",
+      "asset_type": "video",
+      "generation_prompt": "Cinematic ambient_pan motion loop — Moody monochrome luminous particle silk wave powering an interactive AI operations telemetry workspace",
+      "engine_used": "ffmpeg_8.1_libx264_vp9",
+      "model_used": "ambient_pan_v2",
+      "resolution": "1280x720",
+      "duration_sec": 6.0,
+      "size_bytes": 553793,
+      "format": "MP4",
+      "local_path": "assets/videos/vesper-particle-wave.mp4",
+      "provenance_and_rights": "Original generado localmente para Web Studio AI (uso comercial interno autorizado, 0 activos de terceros)",
+      "integration_status": "integrated",
+      "quality_status": "pending_human_review",
+      "created_at": "2026-12-18T19:42:43.255228+00:00",
+      "updated_at": "2026-12-18T19:42:43.255228+00:00",
+      "hardware_metrics": {
+        "duration_ms": 1629
+      }
+    }
+  ]
+}

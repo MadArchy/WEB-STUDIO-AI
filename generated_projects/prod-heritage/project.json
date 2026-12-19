@@ -1,0 +1,26 @@
+{
+  "slug": "prod-heritage",
+  "name": "Heritage",
+  "project_type": "production_batch",
+  "industry": "Secciones UI",
+  "source_prompt_id": "03-sections__48-heritage-heritage-grove",
+  "references": [
+    {
+      "prompt_id": "03-sections__48-heritage-heritage-grove",
+      "name": "Heritage",
+      "category": "Secciones UI",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "03-sections__48-heritage-heritage-grove",
+    "resource_type": "Componente UI"
+  },
+  "engine_used": "ai_ollama",
+  "preview_url": "/previews/prod-heritage/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:31:30.900103+00:00"
+}

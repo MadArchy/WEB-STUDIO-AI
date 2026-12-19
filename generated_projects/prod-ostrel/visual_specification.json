@@ -1,0 +1,71 @@
+{
+  "prompt_id": "01-sites__151-ostrel-finance-hand",
+  "project_slug": "prod-ostrel",
+  "name": "Ostrel",
+  "category": "Finanzas & Fintech",
+  "resource_type": "Landing page",
+  "visual_style": [
+    "Dark Luxury",
+    "3D Interactive",
+    "Editorial",
+    "Clean Light"
+  ],
+  "palette": [
+    "#E4E0D1",
+    "#1B1613",
+    "#8F8279",
+    "#8A857A",
+    "#8D887E",
+    "#7B3237"
+  ],
+  "lighting_type": "soft_diffused_daylight",
+  "materials": [
+    "architectural_concrete_oak_linen",
+    "brushed_anodized_metal"
+  ],
+  "perspective": "3d_perspective_spatial",
+  "composition": "full_bleed_hero_overlay",
+  "framing": {
+    "desktop": "16:9 wide with clean typographic safe-zone",
+    "mobile": "4:5 / 9:16 subject-centered crop"
+  },
+  "depth_layers": 3,
+  "camera_movement": "scroll_linked_parallax_glide",
+  "realism_level": "photorealistic_editorial",
+  "cinematic_traits": [
+    "looping_ambient_or_scrub_video",
+    "scroll_driven_narrative"
+  ],
+  "aspect_ratios": [
+    "16:9",
+    "4:3",
+    "9:16"
+  ],
+  "scroll_behavior": "smooth_stagger_reveal",
+  "required_assets": [
+    "photography",
+    "background",
+    "texture",
+    "model_3d",
+    "video",
+    "poster",
+    "cinematic_sequence",
+    "product_photo",
+    "icon",
+    "animation",
+    "interactive_effect"
+  ],
+  "technologies_detected": [
+    "Three.js / WebGL",
+    "HTML5 Canvas"
+  ],
+  "visual_components": [
+    "Hero",
+    "Pricing",
+    "Form / Auth",
+    "Dashboard / Metrics"
+  ],
+  "external_media_mentions_detected": 5,
+  "original_rights_policy": "Prompts originales privados en solo lectura. Todos los activos generados son 100% originales sin hotlinks externos.",
+  "priority_tier": "P2_high_visual_impact"
+}

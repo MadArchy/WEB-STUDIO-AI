@@ -1,0 +1,26 @@
+{
+  "slug": "prod-cozypaws",
+  "name": "CozyPaws",
+  "project_type": "production_batch_05",
+  "industry": "Websites & Landing Pages",
+  "source_prompt_id": "01-sites__292-cozypaws-cozypaws",
+  "references": [
+    {
+      "prompt_id": "01-sites__292-cozypaws-cozypaws",
+      "name": "CozyPaws",
+      "category": "Websites & Landing Pages",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__292-cozypaws-cozypaws",
+    "archetype": "portfolio_studio"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-cozypaws/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:45:05.865242+00:00"
+}

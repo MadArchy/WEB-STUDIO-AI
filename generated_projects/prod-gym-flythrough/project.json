@@ -1,0 +1,26 @@
+{
+  "slug": "prod-gym-flythrough",
+  "name": "Gym Flythrough",
+  "project_type": "production_batch_06",
+  "industry": "Websites & Landing Pages",
+  "source_prompt_id": "01-sites__128-gym-flythrough-gym-flythrough",
+  "references": [
+    {
+      "prompt_id": "01-sites__128-gym-flythrough-gym-flythrough",
+      "name": "Gym Flythrough",
+      "category": "Websites & Landing Pages",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__128-gym-flythrough-gym-flythrough",
+    "archetype": "saas_bento_product"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-gym-flythrough/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:45:43.189533+00:00"
+}

@@ -1,0 +1,1 @@
+Build an original Aplicación for 'Drift' (SaaS & Tecnología) using palette #1F1003 / #F6E4CF and modules: Fonts, Inter, Instrument Serif, Color Palette, Tailwind Config, SECTION 1: HERO.

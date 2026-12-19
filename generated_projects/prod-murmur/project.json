@@ -1,0 +1,26 @@
+{
+  "slug": "prod-murmur",
+  "name": "Murmur",
+  "project_type": "production_batch_08",
+  "industry": "Websites & Landing Pages",
+  "source_prompt_id": "01-sites__213-murmur-murmur",
+  "references": [
+    {
+      "prompt_id": "01-sites__213-murmur-murmur",
+      "name": "Murmur",
+      "category": "Websites & Landing Pages",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__213-murmur-murmur",
+    "archetype": "saas_bento_product"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-murmur/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:46:59.048018+00:00"
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "prod-strata",
+  "name": "Strata",
+  "project_type": "production_batch_08",
+  "industry": "SaaS & Tecnología",
+  "source_prompt_id": "01-sites__216-strata-strata-ai",
+  "references": [
+    {
+      "prompt_id": "01-sites__216-strata-strata-ai",
+      "name": "Strata",
+      "category": "SaaS & Tecnología",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__216-strata-strata-ai",
+    "archetype": "saas_bento_product"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-strata/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:46:59.133016+00:00"
+}

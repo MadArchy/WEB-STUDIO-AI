@@ -1,0 +1,39 @@
+{
+  "slug": "demo-ember-bun",
+  "name": "Ember & Bun — Smash Burger Kitchen",
+  "project_type": "catalog_demo",
+  "industry": "Restaurantes & Gastronomía",
+  "source_prompt_id": "01-sites__01-emberbun-burger-stack",
+  "references": [
+    {
+      "prompt_id": "01-sites__01-emberbun-burger-stack",
+      "name": "Ember & Bun — Smash Burger Kitchen",
+      "traits": [
+        "cover",
+        "colors",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "slug": "demo-ember-bun",
+    "source_prompt_id": "01-sites__01-emberbun-burger-stack",
+    "name": "Ember & Bun — Smash Burger Kitchen",
+    "industry": "Restaurantes & Gastronomía",
+    "tagline": "Burgers, stacked one layer at a time.",
+    "description": "Cocina artesanal de smash burgers con experiencia visual oscura, armado interactivo por capas y pedidos directos en minutos.",
+    "services": [
+      "Double Smash Clásica",
+      "Truffle & Smoked Cheddar",
+      "Pedidos Express a Mesa y Domicilio"
+    ],
+    "accent": "#F59E0B",
+    "bg": "#080605",
+    "surface": "#14100D",
+    "theme_variant": "hex"
+  },
+  "engine_used": "antigravity_local",
+  "preview_url": "/previews/demo-ember-bun/index.html",
+  "thumbnail_url": "/thumbnails/demo-ember-bun.png",
+  "updated_at": "2026-12-18T15:26:31.104273+00:00"
+}

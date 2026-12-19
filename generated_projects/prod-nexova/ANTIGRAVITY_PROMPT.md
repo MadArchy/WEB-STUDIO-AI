@@ -1,0 +1,1 @@
+Build an original Hero section for 'Nexova' (Secciones UI) using palette #05060A / #0B0F1A and modules: Logo, Desktop nav links, Login button, Mobile hamburger, Backdrop, Menu panel.

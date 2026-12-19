@@ -1,0 +1,1 @@
+Build an original Landing page for 'ConSentinel' (Agencias & Estudios) using palette #020C21 / #0F182F and modules: Overview, Core Architecture, Interactive Modules, Analytics.

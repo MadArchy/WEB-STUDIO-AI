@@ -1,0 +1,1 @@
+Build an original Hero section for 'Tech-Forward' (Websites & Landing Pages) using palette #05060A / #F4F4F6 and modules: Overview, Core Architecture, Interactive Modules, Analytics.

@@ -1,0 +1,67 @@
+{
+  "prompt_id": "01-sites__185-heliora-lifeline-sun-hero",
+  "project_slug": "prod-heliora",
+  "name": "Heliora",
+  "category": "3D & Experiencias Interactivas",
+  "resource_type": "Sitio completo",
+  "visual_style": [
+    "3D Interactive",
+    "Editorial",
+    "Minimalist",
+    "Futuristic / AI",
+    "Clean Light"
+  ],
+  "palette": [
+    "#05060A",
+    "#0B0F1A",
+    "#22D3EE",
+    "#FFFFFF"
+  ],
+  "lighting_type": "emissive_volumetric",
+  "materials": [
+    "matte_digital_surface"
+  ],
+  "perspective": "3d_perspective_spatial",
+  "composition": "full_bleed_hero_overlay",
+  "framing": {
+    "desktop": "16:9 wide with clean typographic safe-zone",
+    "mobile": "4:5 / 9:16 subject-centered crop"
+  },
+  "depth_layers": 3,
+  "camera_movement": "scroll_linked_parallax_glide",
+  "realism_level": "pbr_3d_rendered",
+  "cinematic_traits": [
+    "looping_ambient_or_scrub_video",
+    "scroll_driven_narrative"
+  ],
+  "aspect_ratios": [
+    "16:9",
+    "4:3",
+    "9:16"
+  ],
+  "scroll_behavior": "pinned_scroll_scrub",
+  "required_assets": [
+    "photography",
+    "background",
+    "model_3d",
+    "video",
+    "poster",
+    "cinematic_sequence",
+    "animation",
+    "interactive_effect"
+  ],
+  "technologies_detected": [
+    "Three.js / WebGL",
+    "HTML5 Canvas",
+    "Vanilla HTML/CSS/JS"
+  ],
+  "visual_components": [
+    "Hero",
+    "Carousel / Slider",
+    "Form / Auth"
+  ],
+  "external_media_mentions_detected": 0,
+  "original_rights_policy": "Prompts originales privados en solo lectura. Todos los activos generados son 100% originales sin hotlinks externos.",
+  "priority_tier": "P1_specialized_media",
+  "fidelity_rebuild": "v3_prompt_faithful"
+}

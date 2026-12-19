@@ -1,0 +1,72 @@
+{
+  "prompt_id": "01-sites__54-prisma-prisma-landing",
+  "project_slug": "prod-prisma",
+  "name": "Prisma",
+  "category": "Agencias & Estudios",
+  "resource_type": "Landing page",
+  "visual_style": [
+    "Dark Luxury",
+    "Editorial",
+    "Clean Light"
+  ],
+  "palette": [
+    "#DEDBC8",
+    "#000000",
+    "#101010",
+    "#212121",
+    "#E1E0CC"
+  ],
+  "lighting_type": "balanced_studio_contrast",
+  "materials": [
+    "frosted_smoked_glass",
+    "analog_grain_paper"
+  ],
+  "perspective": "wide_cinematic_2d",
+  "composition": "full_bleed_hero_overlay",
+  "framing": {
+    "desktop": "16:9 wide with clean typographic safe-zone",
+    "mobile": "4:5 / 9:16 subject-centered crop"
+  },
+  "depth_layers": 3,
+  "camera_movement": "scroll_linked_parallax_glide",
+  "realism_level": "photorealistic_editorial",
+  "cinematic_traits": [
+    "looping_ambient_or_scrub_video",
+    "film_grain_overlay",
+    "scroll_driven_narrative"
+  ],
+  "aspect_ratios": [
+    "16:9",
+    "4:3",
+    "9:16"
+  ],
+  "scroll_behavior": "pinned_scroll_scrub",
+  "required_assets": [
+    "photography",
+    "background",
+    "texture",
+    "video",
+    "poster",
+    "cinematic_sequence",
+    "product_photo",
+    "icon",
+    "animation",
+    "interactive_effect"
+  ],
+  "technologies_detected": [
+    "React",
+    "TypeScript",
+    "Tailwind CSS",
+    "HTML5 Canvas",
+    "Framer Motion",
+    "Vite",
+    "Lucide Icons"
+  ],
+  "visual_components": [
+    "Navbar",
+    "Hero"
+  ],
+  "external_media_mentions_detected": 13,
+  "original_rights_policy": "Prompts originales privados en solo lectura. Todos los activos generados son 100% originales sin hotlinks externos.",
+  "priority_tier": "P1_specialized_media"
+}

@@ -1,0 +1,1 @@
+Construir sitio web ejecutable para Solvane — Cellular Longevity Lab (Salud & Bienestar). Titular: 'Cell science that renews every body.'. Paleta: fondo #060908, acento #34D399. Servicios: Panel de Biomarcadores, Protocolos de Longevidad, Seguimiento Clínico Digital. Sin dependencias ni medios sin licencia.

@@ -1,0 +1,26 @@
+{
+  "slug": "prod-nebula",
+  "name": "Nebula",
+  "project_type": "production_batch_06",
+  "industry": "3D & Experiencias Interactivas",
+  "source_prompt_id": "01-sites__234-nebula-nebula-hero",
+  "references": [
+    {
+      "prompt_id": "01-sites__234-nebula-nebula-hero",
+      "name": "Nebula",
+      "category": "3D & Experiencias Interactivas",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__234-nebula-nebula-hero",
+    "archetype": "interactive_3d_stage"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-nebula/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:45:43.358312+00:00"
+}

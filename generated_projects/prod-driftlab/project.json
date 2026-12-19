@@ -1,0 +1,26 @@
+{
+  "slug": "prod-driftlab",
+  "name": "Driftlab",
+  "project_type": "production_batch",
+  "industry": "3D & Experiencias Interactivas",
+  "source_prompt_id": "01-sites__122-driftlab-driftlab-hero",
+  "references": [
+    {
+      "prompt_id": "01-sites__122-driftlab-driftlab-hero",
+      "name": "Driftlab",
+      "category": "3D & Experiencias Interactivas",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__122-driftlab-driftlab-hero",
+    "resource_type": "Sitio completo"
+  },
+  "engine_used": "programmatic_composition",
+  "preview_url": "/previews/prod-driftlab/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:32:05.161216+00:00"
+}

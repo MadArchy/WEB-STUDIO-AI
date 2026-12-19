@@ -1,0 +1,1 @@
+Build an original Landing page for 'Trylook' (E-Commerce & Moda) using palette #151413 / #E4E4E4 and modules: Try the Look, Inter 600, Everything else, Left column, Right column, Queue body.

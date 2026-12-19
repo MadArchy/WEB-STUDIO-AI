@@ -1,0 +1,26 @@
+{
+  "slug": "prod-powerai",
+  "name": "PowerAI",
+  "project_type": "production_batch_09",
+  "industry": "IA & Automatización",
+  "source_prompt_id": "01-sites__295-powerai-power-ai-hero",
+  "references": [
+    {
+      "prompt_id": "01-sites__295-powerai-power-ai-hero",
+      "name": "PowerAI",
+      "category": "IA & Automatización",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__295-powerai-power-ai-hero",
+    "archetype": "saas_bento_product"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-powerai/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:47:36.374688+00:00"
+}

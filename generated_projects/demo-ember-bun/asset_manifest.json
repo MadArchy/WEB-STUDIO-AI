@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "project_slug": "demo-ember-bun",
+  "source_prompt_id": "01-sites__01-emberbun-burger-stack",
+  "generated_at": "2026-12-18T19:50:58.762579+00:00",
+  "total_assets": 2,
+  "total_bytes": 1475898,
+  "before_after": {
+    "before_poster": "assets/hero-poster.jpg",
+    "after_poster": "assets/posters/after-snapshot.webp",
+    "after_mobile_poster": "assets/posters/after-mobile.webp",
+    "after_ok": true,
+    "after_console_errors": [],
+    "after_viewports": {
+      "desktop": {
+        "width": 1440,
+        "height": 900,
+        "overflow_x": false,
+        "scroll_height": 2847,
+        "interactive_elements": 18,
+        "title": "Ember & Bun â€” Wood-Fired Artisanal Craft Burgers"
+      },
+      "tablet": {
+        "width": 768,
+        "height": 1024,
+        "overflow_x": false,
+        "scroll_height": 3799,
+        "interactive_elements": 18,
+        "title": "Ember & Bun â€” Wood-Fired Artisanal Craft Burgers"
+      },
+      "mobile": {
+        "width": 390,
+        "height": 844,
+        "overflow_x": false,
+        "scroll_height": 4101,
+        "interactive_elements": 18,
+        "title": "Ember & Bun â€” Wood-Fired Artisanal Craft Burgers"
+      }
+    }
+  },
+  "assets": [
+    {
+      "id": "demo-ember-bun-stage-poster",
+      "source_prompt_id": "01-sites__01-emberbun-burger-stack",
+      "project_slug": "demo-ember-bun",
+      "asset_type": "poster",
+      "generation_prompt": "Póster HD local para Emberbun",
+      "engine_used": "local_cinematic_poster",
+      "model_used": "stage_poster_jpg",
+      "resolution": "1344x756",
+      "duration_sec": 0.0,
+      "size_bytes": 629896,
+      "format": "JPG",
+      "local_path": "assets/hero-poster.jpg",
+      "provenance_and_rights": "Original generado localmente para Web Studio AI (uso comercial interno autorizado, 0 activos de terceros)",
+      "integration_status": "integrated",
+      "quality_status": "pending_human_review",
+      "created_at": "2026-12-18T19:50:55.373070+00:00",
+      "updated_at": "2026-12-18T19:50:55.373070+00:00",
+      "hardware_metrics": {}
+    },
+    {
+      "id": "demo-ember-bun-stage-video",
+      "source_prompt_id": "01-sites__01-emberbun-burger-stack",
+      "project_slug": "demo-ember-bun",
+      "asset_type": "video",
+      "generation_prompt": "Video cinematográfico HD local para Emberbun",
+      "engine_used": "ffmpeg_hd_cinematic",
+      "model_used": "stage_cinematic_mp4",
+      "resolution": "1280x720",
+      "duration_sec": 5.0,
+      "size_bytes": 846002,
+      "format": "MP4",
+      "local_path": "assets/hero.mp4",
+      "provenance_and_rights": "Original generado localmente para Web Studio AI (uso comercial interno autorizado, 0 activos de terceros)",
+      "integration_status": "integrated",
+      "quality_status": "pending_human_review",
+      "created_at": "2026-12-18T19:50:55.364069+00:00",
+      "updated_at": "2026-12-18T19:50:55.364069+00:00",
+      "hardware_metrics": {}
+    }
+  ]
+}

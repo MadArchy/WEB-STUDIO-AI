@@ -1,0 +1,70 @@
+{
+  "prompt_id": "02-dashboards-apps__06-rime-parka-3d-dashboard",
+  "project_slug": "prod-rime",
+  "name": "Rime",
+  "category": "Dashboards & Apps",
+  "resource_type": "Dashboard",
+  "visual_style": [
+    "Dark Luxury",
+    "3D Interactive",
+    "Editorial",
+    "Clean Light"
+  ],
+  "palette": [
+    "#2F5A7B",
+    "#224D6C",
+    "#1B4361",
+    "#F2F8FC",
+    "#E1EEF8",
+    "#0F2A3D"
+  ],
+  "lighting_type": "natural_golden_directional",
+  "materials": [
+    "matte_digital_surface"
+  ],
+  "perspective": "3d_perspective_spatial",
+  "composition": "full_bleed_hero_overlay",
+  "framing": {
+    "desktop": "16:9 wide with clean typographic safe-zone",
+    "mobile": "4:5 / 9:16 subject-centered crop"
+  },
+  "depth_layers": 3,
+  "camera_movement": "orbital_turntable_360",
+  "realism_level": "photorealistic_editorial",
+  "cinematic_traits": [
+    "looping_ambient_or_scrub_video",
+    "high_dynamic_rim_lighting"
+  ],
+  "aspect_ratios": [
+    "16:9",
+    "4:3",
+    "9:16"
+  ],
+  "scroll_behavior": "single_viewport_interactive",
+  "required_assets": [
+    "photography",
+    "background",
+    "texture",
+    "model_3d",
+    "video",
+    "poster",
+    "cinematic_sequence",
+    "product_photo",
+    "icon",
+    "animation",
+    "interactive_effect"
+  ],
+  "technologies_detected": [
+    "Three.js / WebGL",
+    "HTML5 Canvas",
+    "Vanilla HTML/CSS/JS"
+  ],
+  "visual_components": [
+    "Hero",
+    "Dashboard / Metrics",
+    "3D / Product Configurator"
+  ],
+  "external_media_mentions_detected": 10,
+  "original_rights_policy": "Prompts originales privados en solo lectura. Todos los activos generados son 100% originales sin hotlinks externos.",
+  "priority_tier": "P2_high_visual_impact"
+}

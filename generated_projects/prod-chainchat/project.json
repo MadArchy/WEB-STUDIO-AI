@@ -1,0 +1,26 @@
+{
+  "slug": "prod-chainchat",
+  "name": "Chainchat",
+  "project_type": "production_batch_07",
+  "industry": "Finanzas & Fintech",
+  "source_prompt_id": "01-sites__195-chainchat-vela-terms-hero",
+  "references": [
+    {
+      "prompt_id": "01-sites__195-chainchat-vela-terms-hero",
+      "name": "Chainchat",
+      "category": "Finanzas & Fintech",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__195-chainchat-vela-terms-hero",
+    "archetype": "saas_bento_product"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-chainchat/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:46:21.796700+00:00"
+}

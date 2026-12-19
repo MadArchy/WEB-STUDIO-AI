@@ -1,0 +1,1 @@
+Build an original Componente UI for 'Lavastep' (Secciones UI) using palette #000000 / #DA3A16 and modules: Image overlay, Video, SpotlightReveal baseRadius, Big stat, Inline SVG chart, Title.

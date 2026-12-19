@@ -1,0 +1,26 @@
+{
+  "slug": "prod-leon",
+  "name": "Leon",
+  "project_type": "production_batch_04",
+  "industry": "Portafolios & Creativos",
+  "source_prompt_id": "01-sites__05-leon-vasari-vhs-hero",
+  "references": [
+    {
+      "prompt_id": "01-sites__05-leon-vasari-vhs-hero",
+      "name": "Leon",
+      "category": "Portafolios & Creativos",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__05-leon-vasari-vhs-hero",
+    "archetype": "portfolio_studio"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-leon/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:44:27.550816+00:00"
+}

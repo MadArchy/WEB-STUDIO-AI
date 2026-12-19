@@ -1,0 +1,26 @@
+{
+  "slug": "prod-hiven",
+  "name": "Hiven",
+  "project_type": "production_batch_04",
+  "industry": "Restaurantes & Gastronomía",
+  "source_prompt_id": "01-sites__91-hiven-honey-jar",
+  "references": [
+    {
+      "prompt_id": "01-sites__91-hiven-honey-jar",
+      "name": "Hiven",
+      "category": "Restaurantes & Gastronomía",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__91-hiven-honey-jar",
+    "archetype": "hospitality_menu"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-hiven/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:44:28.169155+00:00"
+}

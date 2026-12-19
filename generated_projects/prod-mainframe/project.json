@@ -1,0 +1,26 @@
+{
+  "slug": "prod-mainframe",
+  "name": "Mainframe",
+  "project_type": "production_batch_08",
+  "industry": "Agencias & Estudios",
+  "source_prompt_id": "01-sites__223-mainframe-contact-cybernetic",
+  "references": [
+    {
+      "prompt_id": "01-sites__223-mainframe-contact-cybernetic",
+      "name": "Mainframe",
+      "category": "Agencias & Estudios",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__223-mainframe-contact-cybernetic",
+    "archetype": "portfolio_studio"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-mainframe/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:46:58.560285+00:00"
+}

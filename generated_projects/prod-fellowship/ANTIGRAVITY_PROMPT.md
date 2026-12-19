@@ -1,0 +1,1 @@
+Build an original Dashboard for 'Fellowship' (Dashboards & Apps) using palette #F1E5C6 / #5A4C41 and modules: Overview, Core Architecture, Interactive Modules, Analytics.

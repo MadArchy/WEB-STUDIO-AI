@@ -1,0 +1,26 @@
+{
+  "slug": "prod-railhaul",
+  "name": "Railhaul",
+  "project_type": "production_batch_06",
+  "industry": "Websites & Landing Pages",
+  "source_prompt_id": "01-sites__285-railhaul-logistics-freight",
+  "references": [
+    {
+      "prompt_id": "01-sites__285-railhaul-logistics-freight",
+      "name": "Railhaul",
+      "category": "Websites & Landing Pages",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__285-railhaul-logistics-freight",
+    "archetype": "saas_bento_product"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-railhaul/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:45:43.727609+00:00"
+}

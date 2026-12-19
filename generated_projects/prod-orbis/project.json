@@ -1,0 +1,26 @@
+{
+  "slug": "prod-orbis",
+  "name": "Orbis",
+  "project_type": "production_batch",
+  "industry": "Finanzas & Fintech",
+  "source_prompt_id": "01-sites__246-orbis-orbis-nft-landing",
+  "references": [
+    {
+      "prompt_id": "01-sites__246-orbis-orbis-nft-landing",
+      "name": "Orbis",
+      "category": "Finanzas & Fintech",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__246-orbis-orbis-nft-landing",
+    "resource_type": "Landing page"
+  },
+  "engine_used": "programmatic_composition",
+  "preview_url": "/previews/prod-orbis/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:33:12.684203+00:00"
+}

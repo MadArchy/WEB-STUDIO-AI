@@ -1,0 +1,1 @@
+Build an original Landing page for 'Chaverse' (Restaurantes & Gastronomía) using palette #0028FF / #7A1C1A and modules: CHAVERSE — recreation brief, Intro walk-in, Hero, Tea slider, Menu, Two.

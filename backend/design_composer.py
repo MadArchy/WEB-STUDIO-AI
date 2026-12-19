@@ -403,6 +403,29 @@ canvas {{ width: 100%; height: 300px; display: block; border-radius: 16px; backg
   </nav>
 </header>"""
 
+    # Optional reused own visual asset from Visual Asset Engine 2.0 (image, video, or 3D GLB model)
+    hero_media_path = state.get("reused_asset_relpath") or ""
+    hero_media_kind = state.get("reused_asset_kind") or ""
+    hero_media_label = state.get("reused_asset_label") or ""
+    hero_glb_bridge = state.get("reused_asset_glb_bridge") or ""
+    if hero_media_path and hero_media_kind == "model_3d":
+        stage_visual = (
+            f'<canvas id="reusedGlbCanvas" width="500" height="300" style="width:100%;height:300px;border-radius:16px;display:block;background:{canvas_bg};" '
+            f'aria-label="Modelo 3D GLB propio reutilizado para {_esc(brand)}"></canvas>'
+            + (f'<script src="{_esc(hero_glb_bridge)}"></script>' if hero_glb_bridge else "")
+            + '<script>(function(){const c=document.getElementById("reusedGlbCanvas"),m=window.__WS_GLB_MESH__;if(!c||!m)return;const g=c.getContext("webgl2")||c.getContext("webgl");if(!g)return;const vs="attribute vec3 aP;attribute vec3 aN;uniform float uT;uniform float uA;varying vec3 vN;void main(){float cs=cos(uT),sn=sin(uT);vec3 p=vec3(aP.x*cs-aP.z*sn,aP.y,aP.x*sn+aP.z*cs)*0.78;vN=vec3(aN.x*cs-aN.z*sn,aN.y,aN.x*sn+aN.z*cs);gl_Position=vec4(p.x/uA,p.y,p.z*0.3,1.0-p.z*0.25);}";const fs="precision mediump float;varying vec3 vN;void main(){vec3 n=normalize(vN);float d=max(dot(n,normalize(vec3(.5,.8,.7))),.18);float r=pow(1.0-abs(n.z),2.2);gl_FragColor=vec4(vec3(.12,.22,.34)*d+vec3(.20,.82,.92)*r,1.0);}";const mk=(t,s)=>{const sh=g.createShader(t);g.shaderSource(sh,s);g.compileShader(sh);return sh;};const pr=g.createProgram();g.attachShader(pr,mk(g.VERTEX_SHADER,vs));g.attachShader(pr,mk(g.FRAGMENT_SHADER,fs));g.linkProgram(pr);g.useProgram(pr);const bd=(a,k)=>{const b=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,b);g.bufferData(g.ARRAY_BUFFER,new Float32Array(a),g.STATIC_DRAW);const l=g.getAttribLocation(pr,k);g.enableVertexAttribArray(l);g.vertexAttribPointer(l,3,g.FLOAT,false,0,0);};bd(m.positions,"aP");bd(m.normals,"aN");const ib=g.createBuffer();g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,ib);g.bufferData(g.ELEMENT_ARRAY_BUFFER,new Uint16Array(m.indices),g.STATIC_DRAW);g.enable(g.DEPTH_TEST);const uT=g.getUniformLocation(pr,"uT"),uA=g.getUniformLocation(pr,"uA");const red=window.matchMedia("(prefers-reduced-motion: reduce)").matches;function f(t){g.viewport(0,0,c.width,c.height);g.clearColor(0.03,0.05,0.1,1);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);g.uniform1f(uT,red?0.4:t*0.0009);g.uniform1f(uA,c.width/Math.max(1,c.height));g.drawElements(g.TRIANGLES,m.indices.length,g.UNSIGNED_SHORT,0);requestAnimationFrame(f);}requestAnimationFrame(f);})();</script>'
+        )
+        stage_caption = f'MODELO 3D GLB REUTILIZADO: {_esc(hero_media_path)}'
+    elif hero_media_path and hero_media_kind == "video":
+        stage_visual = f'<video src="{_esc(hero_media_path)}" autoplay loop muted playsinline style="width:100%;height:300px;object-fit:cover;border-radius:16px;display:block;" aria-label="{_esc(hero_media_label or brand)}"></video>'
+        stage_caption = f'ACTIVO PROPIO REUTILIZADO: {_esc(hero_media_label or hero_media_path)}'
+    elif hero_media_path:
+        stage_visual = f'<img src="{_esc(hero_media_path)}" alt="{_esc(hero_media_label or brand)}" style="width:100%;height:300px;object-fit:cover;border-radius:16px;display:block;" loading="lazy" />'
+        stage_caption = f'ACTIVO PROPIO REUTILIZADO: {_esc(hero_media_label or hero_media_path)}'
+    else:
+        stage_visual = f'<canvas id="composerCanvas" width="500" height="300" data-motion="{_esc(canvas_mode)}" aria-label="Escenario visual interactivo de {_esc(brand)}"></canvas>'
+        stage_caption = f'MOTOR VISUAL: {_esc(canvas_mode.upper())}'
+
     # 03 Hero
     mod_03_hero = f"""<!-- Module 03: Hero (Origin: {_esc(comp_trace.get('hero',{}).get('origin_name','Unified'))}) -->
 <section id="hero" class="hero">
@@ -417,9 +440,9 @@ canvas {{ width: 100%; height: 300px; display: block; border-radius: 16px; backg
       </div>
     </div>
     <div class="stage">
-      <canvas id="composerCanvas" width="500" height="300" data-motion="{_esc(canvas_mode)}" aria-label="Escenario visual interactivo de {_esc(brand)}"></canvas>
+      {stage_visual}
       <div class="stage-ctrl">
-        <span>MOTOR VISUAL: {_esc(canvas_mode.upper())}</span>
+        <span>{stage_caption}</span>
         <button type="button" class="fbtn" id="toggleMotionBtn">Cambiar Modo</button>
       </div>
     </div>
@@ -717,12 +740,43 @@ def build_composed_project(payload: Dict[str, Any]) -> Dict[str, Any]:
         "component_map": comp_map,
     }
 
+    slug = validate_slug(slugify(f"composed-{payload['company_name']}"))
+    ensure_dir(GENERATED_DIR, slug, "components")
+
+    # Copy optional own reusable visual asset from Visual Asset Engine into standalone project
+    reusable_asset_id = str(ov.get("reusable_asset_id") or payload.get("reusable_asset_id") or "").strip()
+    if reusable_asset_id:
+        import shutil
+        vconn = get_conn()
+        arow = vconn.execute("SELECT * FROM visual_assets WHERE id = ?", (reusable_asset_id,)).fetchone()
+        vconn.close()
+        if arow:
+            src_slug = validate_slug(arow["project_slug"])
+            rel_parts = [p for p in str(arow["local_path"]).split("/") if p]
+            src_abs = project_file(src_slug, *rel_parts)
+            if os.path.isfile(src_abs):
+                is_glb = str(arow["asset_type"]) == "model_3d" or str(arow["format"]).upper() in ("GLB", "GLTF")
+                is_vid = str(arow["asset_type"]) == "video" or str(arow["format"]).upper() in ("MP4", "WEBM")
+                sub = "models" if is_glb else ("videos" if is_vid else "images")
+                ensure_dir(GENERATED_DIR, slug, "assets", sub)
+                dst_name = os.path.basename(src_abs)
+                dst_abs = project_file(slug, "assets", sub, dst_name)
+                shutil.copy2(src_abs, dst_abs)
+                state["reused_asset_id"] = reusable_asset_id
+                state["reused_asset_relpath"] = f"assets/{sub}/{dst_name}"
+                state["reused_asset_kind"] = "model_3d" if is_glb else ("video" if is_vid else "image")
+                state["reused_asset_label"] = f"{arow['project_slug']} · {arow['asset_type']}"
+                if is_glb:
+                    bridge_src = os.path.splitext(src_abs)[0] + ".js"
+                    if os.path.isfile(bridge_src):
+                        bridge_name = os.path.basename(bridge_src)
+                        shutil.copy2(bridge_src, project_file(slug, "assets", sub, bridge_name))
+                        state["reused_asset_glb_bridge"] = f"assets/{sub}/{bridge_name}"
+
     try:
         full_html, modules = _render_composed_html(state)
     except ContentRejected as exc:
         raise ValueError(str(exc)) from exc
-    slug = validate_slug(slugify(f"composed-{payload['company_name']}"))
-    ensure_dir(GENERATED_DIR, slug, "components")
 
     for fname, content in modules.items():
         if not re.fullmatch(r"[0-9]{2}_[a-z0-9_]+\.(css|html|js)", fname):

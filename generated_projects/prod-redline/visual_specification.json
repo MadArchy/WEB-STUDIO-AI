@@ -1,0 +1,69 @@
+{
+  "prompt_id": "01-sites__186-redline-redline-mars-hero",
+  "project_slug": "prod-redline",
+  "name": "Redline",
+  "category": "Viajes & Hospitalidad",
+  "resource_type": "Landing page",
+  "visual_style": [
+    "3D Interactive",
+    "Editorial",
+    "Minimalist",
+    "Clean Light"
+  ],
+  "palette": [
+    "#E9DFD2",
+    "#E8283C",
+    "#2A0D04",
+    "#D0591F",
+    "#A23F12",
+    "#6B2409"
+  ],
+  "lighting_type": "balanced_studio_contrast",
+  "materials": [
+    "brushed_anodized_metal"
+  ],
+  "perspective": "3d_perspective_spatial",
+  "composition": "full_bleed_hero_overlay",
+  "framing": {
+    "desktop": "16:9 wide with clean typographic safe-zone",
+    "mobile": "4:5 / 9:16 subject-centered crop"
+  },
+  "depth_layers": 3,
+  "camera_movement": "orbital_turntable_360",
+  "realism_level": "photorealistic_editorial",
+  "cinematic_traits": [
+    "looping_ambient_or_scrub_video"
+  ],
+  "aspect_ratios": [
+    "16:9",
+    "4:3",
+    "9:16"
+  ],
+  "scroll_behavior": "standard_editorial_scroll",
+  "required_assets": [
+    "photography",
+    "background",
+    "texture",
+    "model_3d",
+    "video",
+    "poster",
+    "cinematic_sequence",
+    "icon",
+    "animation",
+    "interactive_effect"
+  ],
+  "technologies_detected": [
+    "Three.js / WebGL",
+    "HTML5 Canvas",
+    "Vanilla HTML/CSS/JS"
+  ],
+  "visual_components": [
+    "Navbar",
+    "Hero",
+    "Form / Auth",
+    "Dashboard / Metrics"
+  ],
+  "external_media_mentions_detected": 14,
+  "original_rights_policy": "Prompts originales privados en solo lectura. Todos los activos generados son 100% originales sin hotlinks externos.",
+  "priority_tier": "P1_specialized_media"
+}

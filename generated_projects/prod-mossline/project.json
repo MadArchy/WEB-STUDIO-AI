@@ -1,0 +1,26 @@
+{
+  "slug": "prod-mossline",
+  "name": "Mossline",
+  "project_type": "production_batch_04",
+  "industry": "SaaS & Tecnología",
+  "source_prompt_id": "01-sites__34-mossline-moss-island",
+  "references": [
+    {
+      "prompt_id": "01-sites__34-mossline-moss-island",
+      "name": "Mossline",
+      "category": "SaaS & Tecnología",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__34-mossline-moss-island",
+    "archetype": "saas_bento_product"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-mossline/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:44:27.957501+00:00"
+}

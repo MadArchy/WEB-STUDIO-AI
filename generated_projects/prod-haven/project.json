@@ -1,0 +1,26 @@
+{
+  "slug": "prod-haven",
+  "name": "Haven",
+  "project_type": "production_batch",
+  "industry": "Dashboards & Apps",
+  "source_prompt_id": "02-dashboards-apps__04-haven-smart-home",
+  "references": [
+    {
+      "prompt_id": "02-dashboards-apps__04-haven-smart-home",
+      "name": "Haven",
+      "category": "Dashboards & Apps",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "02-dashboards-apps__04-haven-smart-home",
+    "resource_type": "Dashboard"
+  },
+  "engine_used": "programmatic_composition",
+  "preview_url": "/previews/prod-haven/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:08:28.488428+00:00"
+}

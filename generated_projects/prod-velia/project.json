@@ -1,0 +1,26 @@
+{
+  "slug": "prod-velia",
+  "name": "Velia",
+  "project_type": "production_batch_04",
+  "industry": "Portafolios & Creativos",
+  "source_prompt_id": "01-sites__220-velia-velia",
+  "references": [
+    {
+      "prompt_id": "01-sites__220-velia-velia",
+      "name": "Velia",
+      "category": "Portafolios & Creativos",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__220-velia-velia",
+    "archetype": "portfolio_studio"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-velia/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:44:27.334680+00:00"
+}

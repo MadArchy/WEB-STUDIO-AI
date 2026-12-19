@@ -1,0 +1,26 @@
+{
+  "slug": "prod-cast",
+  "name": "Cast",
+  "project_type": "production_batch_05",
+  "industry": "3D & Experiencias Interactivas",
+  "source_prompt_id": "01-sites__222-cast-cast-and-render",
+  "references": [
+    {
+      "prompt_id": "01-sites__222-cast-cast-and-render",
+      "name": "Cast",
+      "category": "3D & Experiencias Interactivas",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__222-cast-cast-and-render",
+    "archetype": "interactive_3d_stage"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-cast/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:45:05.779137+00:00"
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "prod-kvline",
+  "name": "Kvline",
+  "project_type": "production_batch_04",
+  "industry": "Websites & Landing Pages",
+  "source_prompt_id": "01-sites__168-kvline-freight-globe",
+  "references": [
+    {
+      "prompt_id": "01-sites__168-kvline-freight-globe",
+      "name": "Kvline",
+      "category": "Websites & Landing Pages",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__168-kvline-freight-globe",
+    "archetype": "saas_bento_product"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-kvline/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:44:27.364680+00:00"
+}

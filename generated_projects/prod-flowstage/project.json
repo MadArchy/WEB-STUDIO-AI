@@ -1,0 +1,26 @@
+{
+  "slug": "prod-flowstage",
+  "name": "Flowstage",
+  "project_type": "production_batch_07",
+  "industry": "Secciones UI",
+  "source_prompt_id": "03-sections__53-flowstage-nexacore-results",
+  "references": [
+    {
+      "prompt_id": "03-sections__53-flowstage-nexacore-results",
+      "name": "Flowstage",
+      "category": "Secciones UI",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "03-sections__53-flowstage-nexacore-results",
+    "archetype": "ui_component_showcase"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-flowstage/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:46:21.170556+00:00"
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "prod-stratum",
+  "name": "Stratum",
+  "project_type": "production_batch",
+  "industry": "Inmobiliaria & Arquitectura",
+  "source_prompt_id": "01-sites__65-stratum-monolith-hero",
+  "references": [
+    {
+      "prompt_id": "01-sites__65-stratum-monolith-hero",
+      "name": "Stratum",
+      "category": "Inmobiliaria & Arquitectura",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__65-stratum-monolith-hero",
+    "resource_type": "Landing page"
+  },
+  "engine_used": "programmatic_composition",
+  "preview_url": "/previews/prod-stratum/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:09:02.831180+00:00"
+}

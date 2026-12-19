@@ -1,0 +1,26 @@
+{
+  "slug": "prod-steadfast",
+  "name": "Steadfast",
+  "project_type": "production_batch_07",
+  "industry": "Secciones UI",
+  "source_prompt_id": "03-sections__51-steadfast-nexacore-control",
+  "references": [
+    {
+      "prompt_id": "03-sections__51-steadfast-nexacore-control",
+      "name": "Steadfast",
+      "category": "Secciones UI",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "03-sections__51-steadfast-nexacore-control",
+    "archetype": "ui_component_showcase"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-steadfast/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:46:21.319898+00:00"
+}

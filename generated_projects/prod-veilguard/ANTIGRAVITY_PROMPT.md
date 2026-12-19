@@ -1,0 +1,1 @@
+Build an original Hero section for 'VeilGuard' (Secciones UI) using palette #060607 / #D6D7E6 and modules: Prompt: VeilGuard AI communication firewall hero, Media, Background, Scale, Frame, Desktop.

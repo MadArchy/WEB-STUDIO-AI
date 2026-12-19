@@ -1,0 +1,26 @@
+{
+  "slug": "prod-ostrel",
+  "name": "Ostrel",
+  "project_type": "production_batch",
+  "industry": "Finanzas & Fintech",
+  "source_prompt_id": "01-sites__151-ostrel-finance-hand",
+  "references": [
+    {
+      "prompt_id": "01-sites__151-ostrel-finance-hand",
+      "name": "Ostrel",
+      "category": "Finanzas & Fintech",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__151-ostrel-finance-hand",
+    "resource_type": "Landing page"
+  },
+  "engine_used": "ai_ollama",
+  "preview_url": "/previews/prod-ostrel/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T15:42:37.721204+00:00"
+}

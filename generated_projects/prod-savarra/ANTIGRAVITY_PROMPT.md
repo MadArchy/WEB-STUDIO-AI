@@ -1,0 +1,1 @@
+Build an original Landing page for 'Savarra' (Viajes & Hospitalidad) using palette #120C07 / #29190C and modules: Savarra — Safari Lodge Investment: full build prompt, Lenis, Poster, Caching, Scrub, Below 992 px.

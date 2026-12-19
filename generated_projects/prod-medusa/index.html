@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Medusa JF-4 — Field Simulator</title>
+
+
+<style>
+    :root {
+      --bg1: #f1fbfa;
+      --bg2: #e3f4f3;
+      --ink: #0e3a3d;
+      --mid: #5d8284;
+      --line: #cde4e3;
+      --coral: #ff5a3c;
+      --teal: #0f9d8a;
+      --aqua: #46c9bf;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100vh;
+      background: linear-gradient(160deg, var(--bg1), var(--bg2));
+      color: var(--ink);
+      font-family: 'JetBrains Mono', monospace;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    button { font: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+    .sim {
+      position: relative; min-height: 100vh; padding: 18px 22px;
+      display: grid; grid-template-rows: auto 1fr auto; gap: 14px;
+    }
+    .stage-bg {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    }
+    .stage-bg video { width: 100%; height: 100%; object-fit: cover; opacity: 0.94; }
+
+    .hud-row { position: relative; z-index: 5; }
+    .top-hud {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap;
+    }
+    .brand-cluster { display: flex; gap: 14px; align-items: center; }
+    .coral-badge {
+      width: 92px; height: 54px; background: var(--coral); color: #fff;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      font-weight: 700; font-size: 0.95rem; letter-spacing: 0.06em;
+    }
+    .title-block h1 { font-family: 'Inter', sans-serif; font-size: clamp(1.4rem, 2.3vw, 2.1rem); font-weight: 700; letter-spacing: -0.02em; }
+    .title-block h1 span { color: var(--coral); }
+    .micro { font-size: 0.68rem; letter-spacing: 0.14em; color: var(--mid); text-transform: uppercase; }
+
+    .jet-meter {
+      background: rgba(255,255,255,0.72); backdrop-filter: blur(10px);
+      border: 1px solid var(--line); padding: 10px 14px; min-width: 260px;
+    }
+    .cells { display: grid; grid-template-columns: repeat(24, 1fr); gap: 2px; margin: 6px 0; }
+    .cell { height: 10px; background: #d6ebeb; }
+    .cell.on-ink { background: var(--ink); }
+    .cell.on-teal { background: var(--teal); }
+    .cell.on-coral { background: var(--coral); }
+
+    .unit-box {
+      background: rgba(255,255,255,0.72); backdrop-filter: blur(10px);
+      border: 1px solid var(--line); padding: 10px 14px; text-align: right; font-size: 0.72rem;
+    }
+    .status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--teal); margin-right: 5px; }
+
+    /* Middle HUD: Left Telemetry + Center Stage + Right Assemblies */
+    .mid-hud {
+      display: grid; grid-template-columns: 270px 1fr 280px; gap: 16px; align-items: center;
+    }
+    .hud-col { display: flex; flex-direction: column; gap: 10px; }
+    .card {
+      background: rgba(255,255,255,0.74); backdrop-filter: blur(10px);
+      border: 1px solid var(--line); padding: 12px 14px;
+    }
+    .card-hd { display: flex; justify-content: space-between; font-size: 0.7rem; font-weight: 600; color: var(--mid); margin-bottom: 8px; }
+    .big-num { font-family: 'Inter', sans-serif; font-size: 1.55rem; font-weight: 700; color: var(--ink); }
+    .kv { display: flex; justify-content: space-between; font-size: 0.72rem; padding: 3px 0; border-top: 1px dashed rgba(14,58,61,0.12); }
+
+    .asm-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+    .asm-btn {
+      padding: 7px 8px; border: 1px solid var(--line); background: rgba(255,255,255,0.7);
+      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; transition: all 0.2s;
+    }
+    .asm-btn.active, .asm-btn:hover { background: var(--coral); color: #fff; border-color: var(--coral); }
+
+    .center-mode {
+      align-self: end; padding-bottom: 12px; pointer-events: none;
+    }
+    .mode-name { font-family: 'Inter', sans-serif; font-size: clamp(1.6rem, 3vw, 2.6rem); font-weight: 700; color: var(--coral); }
+
+    /* Bottom Operation Log */
+    .bot-hud {
+      display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+      background: rgba(255,255,255,0.78); backdrop-filter: blur(10px);
+      border: 1px solid var(--line); padding: 12px 16px;
+    }
+    .play-btn {
+      width: 38px; height: 38px; border-radius: 50%; background: var(--coral); color: #fff;
+      display: grid; place-items: center; font-weight: 700;
+    }
+    .rail-wrap { flex: 1; min-width: 200px; }
+    .rail { width: 100%; accent-color: var(--coral); }
+
+    @media (max-width: 960px) {
+      .mid-hud { grid-template-columns: 1fr; }
+      .hud-col.left-col { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage-bg">
+    <video id="simVideo" autoplay muted loop playsinline poster="assets/hero-poster.jpg">
+      <source src="assets/hero.mp4" type="video/mp4" />
+    </video>
+  </div>
+
+  <div class="sim">
+    <header class="hud-row top-hud">
+      <div class="brand-cluster">
+        <div class="coral-badge">◎ JF-4</div>
+        <div class="title-block">
+          <div class="micro">ROBOTIC FIELD-SIMULATOR / OCEANIC EXPLORATION</div>
+          <h1>Medusa <span>/</span> JF-4</h1>
+          <div class="micro">SOFT-ROBOTIC TENTACLE DRONE · 224 ARTICULATED LINKS</div>
+        </div>
+      </div>
+
+      <div class="jet-meter">
+        <div class="card-hd" style="margin-bottom:4px;"><span>JET LOAD</span><span id="loadPct">64% THRUST</span></div>
+        <div class="cells" id="jetCells"></div>
+        <div class="micro" style="display:flex;justify-content:space-between;"><span>IDLE</span><span>THRUST</span><span>BURST</span></div>
+      </div>
+
+      <div class="unit-box">
+        <div><strong>UNIT ID</strong> JF4-0731</div>
+        <div><span class="status-dot"></span><strong>STATUS</strong> NOMINAL</div>
+        <div class="micro">OPERATOR TANK 2 · M.S.</div>
+      </div>
+    </header>
+
+    <main class="hud-row mid-hud">
+      <div class="hud-col left-col">
+        <div class="card">
+          <div class="card-hd"><span>JET 01</span><span>FLUID PROPULSION</span></div>
+          <div class="big-num" id="jetKpa">142.8 <span style="font-size:0.85rem;color:var(--mid);">kPa</span></div>
+          <div class="kv"><span>PULSE RATE</span><strong>1.8 Hz</strong></div>
+          <div class="kv"><span>SIPHON STATE</span><strong style="color:var(--teal);">OPEN</strong></div>
+        </div>
+        <div class="card">
+          <div class="card-hd"><span>POWER 02</span><span>SOLID-STATE CELL</span></div>
+          <div class="big-num">91.4%</div>
+          <div class="kv"><span>MOTOR TEMP</span><strong>28.4 °C</strong></div>
+          <div class="kv"><span>DRAW</span><strong>114 W</strong></div>
+        </div>
+        <div class="card">
+          <div class="card-hd"><span>ARM COIL 03</span><span>8 CHAINS</span></div>
+          <div class="kv"><span>R1–R4 TENSION</span><strong>NOMINAL</strong></div>
+          <div class="kv"><span>L1–L4 TENSION</span><strong>NOMINAL</strong></div>
+        </div>
+      </div>
+
+      <div class="center-mode">
+        <div class="micro">OPERATING MODE</div>
+        <div class="mode-name" id="modeName">OPTICS OPEN</div>
+        <div class="micro" id="modeDesc">CAMERA PUSHES IN · 18-TOOTH CORAL GEAR RING UNLOCKED</div>
+      </div>
+
+      <div class="hud-col">
+        <div class="card">
+          <div class="card-hd"><span>DEPTH 04</span><span>ATTITUDE</span></div>
+          <div class="big-num" id="depthVal">-418.2 <span style="font-size:0.85rem;color:var(--mid);">m</span></div>
+          <div class="kv"><span>PITCH / ROLL</span><strong>+2.4° / -0.8°</strong></div>
+          <div class="kv"><span>HOLD</span><strong style="color:var(--teal);">STATION KEEP</strong></div>
+        </div>
+        <div class="card">
+          <div class="card-hd"><span>ASSEMBLIES 05</span><span>INSPECT</span></div>
+          <div class="asm-grid" id="asmGrid">
+            <button type="button" class="asm-btn" data-mode="HOLDING" data-desc="WIDE STATION-KEEPING · ALL 8 ARMS COILED" data-kpa="112.0" data-depth="-410.0">HERO</button>
+            <button type="button" class="asm-btn active" data-mode="OPTICS OPEN" data-desc="18-TOOTH CORAL GEAR RING & IRIS OPEN" data-kpa="142.8" data-depth="-418.2">OPTICS</button>
+            <button type="button" class="asm-btn" data-mode="BELL OPEN" data-desc="8 GLASS PETALS HINGED OUTWARD AT RIM" data-kpa="168.4" data-depth="-426.5">BELL</button>
+            <button type="button" class="asm-btn" data-mode="PUMP OUT" data-desc="6 AQUA COILS & 7 STEEL PISTONS EXPOSED" data-kpa="194.2" data-depth="-432.0">PUMP</button>
+            <button type="button" class="asm-btn" data-mode="ARM R2 APART" data-desc="28 CERAMIC SLEEVE LINKS SEPARATED" data-kpa="128.6" data-depth="-415.4">ARM R2</button>
+            <button type="button" class="asm-btn" data-mode="SIPHON OPEN" data-desc="3-STAGE TELESCOPING NOZZLE · 6 FLAPS" data-kpa="215.0" data-depth="-445.8">SIPHON</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="hud-row bot-hud">
+      <button type="button" class="play-btn" id="playBtn" aria-label="Pause simulator">❚❚</button>
+      <div class="rail-wrap">
+        <div class="card-hd" style="margin-bottom:2px;">
+          <span style="color:var(--coral);" id="logMsg">OPERATOR · ISOLATE OPTICS</span>
+          <span id="timeCode">00:08.4 / 00:25.0</span>
+        </div>
+        <input type="range" class="rail" id="timeRail" min="0" max="25" step="0.5" value="8.5" aria-label="Timeline scrubber" />
+      </div>
+      <div class="micro">MEDUSA MARINE ROBOTICS · DEEP LAB</div>
+    </footer>
+  </div>
+
+  <script>
+    const cellsEl = document.getElementById('jetCells');
+    for (let i = 0; i < 24; i++) {
+      const d = document.createElement('div');
+      d.className = 'cell ' + (i < 10 ? 'on-ink' : i < 16 ? 'on-teal' : i < 19 ? 'on-coral' : '');
+      cellsEl.appendChild(d);
+    }
+    document.querySelectorAll('.asm-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.asm-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('modeName').textContent = btn.dataset.mode;
+        document.getElementById('modeDesc').textContent = btn.dataset.desc;
+        document.getElementById('jetKpa').innerHTML = `${btn.dataset.kpa} <span style="font-size:0.85rem;color:var(--mid);">kPa</span>`;
+        document.getElementById('depthVal').innerHTML = `${btn.dataset.depth} <span style="font-size:0.85rem;color:var(--mid);">m</span>`;
+        document.getElementById('logMsg').textContent = `OPERATOR · ISOLATE ${btn.textContent}`;
+      });
+    });
+    const vid = document.getElementById('simVideo');
+    const playBtn = document.getElementById('playBtn');
+    playBtn.addEventListener('click', () => {
+      if (vid.paused) { vid.play(); playBtn.textContent = '❚❚'; }
+      else { vid.pause(); playBtn.textContent = '▶'; }
+    });
+    document.getElementById('timeRail').addEventListener('input', (e) => {
+      document.getElementById('timeCode').textContent = `00:${Number(e.target.value).toFixed(1).padStart(4, '0')} / 00:25.0`;
+    });
+  </script>
+</body>
+</html>

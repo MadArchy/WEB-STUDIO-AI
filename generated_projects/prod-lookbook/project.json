@@ -1,0 +1,26 @@
+{
+  "slug": "prod-lookbook",
+  "name": "Lookbook",
+  "project_type": "production_batch_04",
+  "industry": "E-Commerce & Moda",
+  "source_prompt_id": "01-sites__171-lookbook-lookbook",
+  "references": [
+    {
+      "prompt_id": "01-sites__171-lookbook-lookbook",
+      "name": "Lookbook",
+      "category": "E-Commerce & Moda",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__171-lookbook-lookbook",
+    "archetype": "ecommerce_lookbook"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-lookbook/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:44:28.185154+00:00"
+}

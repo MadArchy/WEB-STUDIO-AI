@@ -1,0 +1,26 @@
+{
+  "slug": "prod-krung",
+  "name": "Krung",
+  "project_type": "production_batch",
+  "industry": "Viajes & Hospitalidad",
+  "source_prompt_id": "01-sites__30-krung-travel-booking",
+  "references": [
+    {
+      "prompt_id": "01-sites__30-krung-travel-booking",
+      "name": "Krung",
+      "category": "Viajes & Hospitalidad",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__30-krung-travel-booking",
+    "resource_type": "Landing page"
+  },
+  "engine_used": "programmatic_composition",
+  "preview_url": "/previews/prod-krung/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:32:59.545321+00:00"
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "prod-contour",
+  "name": "Contour",
+  "project_type": "production_batch_06",
+  "industry": "E-Commerce & Moda",
+  "source_prompt_id": "01-sites__44-contour-spin-product",
+  "references": [
+    {
+      "prompt_id": "01-sites__44-contour-spin-product",
+      "name": "Contour",
+      "category": "E-Commerce & Moda",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__44-contour-spin-product",
+    "archetype": "ecommerce_lookbook"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-contour/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:45:43.887854+00:00"
+}

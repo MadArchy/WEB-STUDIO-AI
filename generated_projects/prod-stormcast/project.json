@@ -1,0 +1,26 @@
+{
+  "slug": "prod-stormcast",
+  "name": "Stormcast",
+  "project_type": "production_batch",
+  "industry": "Dashboards & Apps",
+  "source_prompt_id": "02-dashboards-apps__03-stormcast-forecast-center",
+  "references": [
+    {
+      "prompt_id": "02-dashboards-apps__03-stormcast-forecast-center",
+      "name": "Stormcast",
+      "category": "Dashboards & Apps",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "02-dashboards-apps__03-stormcast-forecast-center",
+    "resource_type": "Dashboard"
+  },
+  "engine_used": "programmatic_composition",
+  "preview_url": "/previews/prod-stormcast/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:08:25.301240+00:00"
+}

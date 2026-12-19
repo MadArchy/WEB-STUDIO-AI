@@ -1,0 +1,26 @@
+{
+  "slug": "prod-fjordly",
+  "name": "Fjordly",
+  "project_type": "production_batch_09",
+  "industry": "Viajes & Hospitalidad",
+  "source_prompt_id": "01-sites__210-fjordly-wander-far",
+  "references": [
+    {
+      "prompt_id": "01-sites__210-fjordly-wander-far",
+      "name": "Fjordly",
+      "category": "Viajes & Hospitalidad",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__210-fjordly-wander-far",
+    "archetype": "hospitality_menu"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-fjordly/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:47:36.431688+00:00"
+}

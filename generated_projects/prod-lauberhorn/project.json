@@ -1,0 +1,26 @@
+{
+  "slug": "prod-lauberhorn",
+  "name": "Lauberhorn",
+  "project_type": "production_batch",
+  "industry": "Viajes & Hospitalidad",
+  "source_prompt_id": "01-sites__209-lauberhorn-lauberhorn-ridge",
+  "references": [
+    {
+      "prompt_id": "01-sites__209-lauberhorn-lauberhorn-ridge",
+      "name": "Lauberhorn",
+      "category": "Viajes & Hospitalidad",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__209-lauberhorn-lauberhorn-ridge",
+    "resource_type": "Aplicación"
+  },
+  "engine_used": "programmatic_composition",
+  "preview_url": "/previews/prod-lauberhorn/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:10:42.115667+00:00"
+}

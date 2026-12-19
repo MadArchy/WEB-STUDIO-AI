@@ -1,0 +1,26 @@
+{
+  "slug": "prod-chaverse",
+  "name": "Chaverse",
+  "project_type": "production_batch",
+  "industry": "Restaurantes & Gastronomía",
+  "source_prompt_id": "01-sites__36-chaverse-tea-house",
+  "references": [
+    {
+      "prompt_id": "01-sites__36-chaverse-tea-house",
+      "name": "Chaverse",
+      "category": "Restaurantes & Gastronomía",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__36-chaverse-tea-house",
+    "resource_type": "Landing page"
+  },
+  "engine_used": "programmatic_composition",
+  "preview_url": "/previews/prod-chaverse/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:32:30.177153+00:00"
+}

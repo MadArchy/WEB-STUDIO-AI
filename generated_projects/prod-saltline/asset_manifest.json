@@ -1,0 +1,201 @@
+{
+  "schema_version": "1.0",
+  "project_slug": "prod-saltline",
+  "source_prompt_id": "01-sites__15-saltline-cliff-house-build",
+  "generated_at": "2026-12-18T19:21:11.242334+00:00",
+  "total_assets": 6,
+  "total_bytes": 1380886,
+  "before_after": {
+    "before_thumbnail": "/thumbnails/prod-saltline-before.png",
+    "after_thumbnail": "/thumbnails/prod-saltline.png",
+    "before_poster": "assets/posters/before-snapshot.webp",
+    "after_poster": "assets/posters/after-snapshot.webp",
+    "before_ok": true,
+    "after_ok": true,
+    "after_console_errors": [],
+    "after_page_errors": [],
+    "after_viewports": {
+      "desktop": {
+        "width": 1440,
+        "height": 900,
+        "overflow_x": false,
+        "scroll_height": 2485,
+        "interactive_elements": 6,
+        "title": "Saltline Builders â€” Cliff House Architecture"
+      },
+      "tablet": {
+        "width": 768,
+        "height": 1024,
+        "overflow_x": false,
+        "scroll_height": 2660,
+        "interactive_elements": 6,
+        "title": "Saltline Builders â€” Cliff House Architecture"
+      },
+      "mobile": {
+        "width": 390,
+        "height": 844,
+        "overflow_x": false,
+        "scroll_height": 3088,
+        "interactive_elements": 6,
+        "title": "Saltline Builders â€” Cliff House Architecture"
+      }
+    },
+    "version_saved": 3,
+    "quality_status": "pending_human_review",
+    "after_mobile_poster": "assets/posters/after-mobile.webp",
+    "pilot_v2_revalidation": {
+      "ok": true,
+      "console_errors": [],
+      "viewports": {
+        "desktop": {
+          "width": 1440,
+          "height": 900,
+          "overflow_x": false,
+          "scroll_height": 3459,
+          "interactive_elements": 13,
+          "title": "Saltline Builders â€” Cliff House"
+        },
+        "tablet": {
+          "width": 768,
+          "height": 1024,
+          "overflow_x": false,
+          "scroll_height": 4594,
+          "interactive_elements": 13,
+          "title": "Saltline Builders â€” Cliff House"
+        },
+        "mobile": {
+          "width": 390,
+          "height": 844,
+          "overflow_x": false,
+          "scroll_height": 4818,
+          "interactive_elements": 13,
+          "title": "Saltline Builders â€” Cliff House"
+        }
+      }
+    }
+  },
+  "assets": [
+    {
+      "id": "prod-saltline-wave-icon",
+      "source_prompt_id": "01-sites__15-saltline-cliff-house-build",
+      "project_slug": "prod-saltline",
+      "asset_type": "icon",
+      "generation_prompt": "Saltline coastal wave emblem SVG",
+      "engine_used": "svg_sanitizer",
+      "model_used": "vector_v1",
+      "resolution": "vector",
+      "duration_sec": 0.0,
+      "size_bytes": 233,
+      "format": "SVG",
+      "local_path": "assets/icons/saltline-wave.svg",
+      "provenance_and_rights": "Original generado localmente para Web Studio AI (uso comercial interno autorizado, 0 activos de terceros)",
+      "integration_status": "integrated",
+      "quality_status": "pending_human_review",
+      "created_at": "2026-12-18T19:18:20.434514+00:00",
+      "updated_at": "2026-12-18T19:21:07.857202+00:00",
+      "hardware_metrics": {}
+    },
+    {
+      "id": "prod-saltline-sketch-img",
+      "source_prompt_id": "01-sites__15-saltline-cliff-house-build",
+      "project_slug": "prod-saltline",
+      "asset_type": "illustration",
+      "generation_prompt": "Sepia pencil and wash architectural sketch of coastal cliff villa in scaffolding",
+      "engine_used": "ai_image_gen+pillow_webp",
+      "model_used": "session_image_gen_v1",
+      "resolution": "1280x720",
+      "duration_sec": 0.0,
+      "size_bytes": 183344,
+      "format": "WEBP",
+      "local_path": "assets/images/saltline-sketch.webp",
+      "provenance_and_rights": "Original generado localmente para Web Studio AI (uso comercial interno autorizado, 0 activos de terceros)",
+      "integration_status": "integrated",
+      "quality_status": "pending_human_review",
+      "created_at": "2026-12-18T19:18:20.409510+00:00",
+      "updated_at": "2026-12-18T19:21:07.833202+00:00",
+      "hardware_metrics": {}
+    },
+    {
+      "id": "prod-saltline-finished-img",
+      "source_prompt_id": "01-sites__15-saltline-cliff-house-build",
+      "project_slug": "prod-saltline",
+      "asset_type": "photography",
+      "generation_prompt": "Photorealistic cantilevered concrete and limestone coastal cliff villa at dawn",
+      "engine_used": "ai_image_gen+pillow_webp",
+      "model_used": "session_image_gen_v1",
+      "resolution": "1280x720",
+      "duration_sec": 0.0,
+      "size_bytes": 91142,
+      "format": "WEBP",
+      "local_path": "assets/images/saltline-finished.webp",
+      "provenance_and_rights": "Original generado localmente para Web Studio AI (uso comercial interno autorizado, 0 activos de terceros)",
+      "integration_status": "integrated",
+      "quality_status": "pending_human_review",
+      "created_at": "2026-12-18T19:18:20.414510+00:00",
+      "updated_at": "2026-12-18T19:21:07.837201+00:00",
+      "hardware_metrics": {}
+    },
+    {
+      "id": "prod-saltline-build-poster",
+      "source_prompt_id": "01-sites__15-saltline-cliff-house-build",
+      "project_slug": "prod-saltline",
+      "asset_type": "poster",
+      "generation_prompt": "Local WebP poster for Saltline build video",
+      "engine_used": "pillow_webp",
+      "model_used": "webp_method6",
+      "resolution": "1280x720",
+      "duration_sec": 0.0,
+      "size_bytes": 164878,
+      "format": "WEBP",
+      "local_path": "assets/posters/saltline-build-poster.webp",
+      "provenance_and_rights": "Original generado localmente para Web Studio AI (uso comercial interno autorizado, 0 activos de terceros)",
+      "integration_status": "integrated",
+      "quality_status": "pending_human_review",
+      "created_at": "2026-12-18T19:18:20.424510+00:00",
+      "updated_at": "2026-12-18T19:21:07.847203+00:00",
+      "hardware_metrics": {}
+    },
+    {
+      "id": "prod-saltline-paper-tex",
+      "source_prompt_id": "01-sites__15-saltline-cliff-house-build",
+      "project_slug": "prod-saltline",
+      "asset_type": "texture",
+      "generation_prompt": "Warm sandy architectural drafting paper grain",
+      "engine_used": "python_numpy_pillow",
+      "model_used": "procedural_paper_v1",
+      "resolution": "512x512",
+      "duration_sec": 0.0,
+      "size_bytes": 6514,
+      "format": "WEBP",
+      "local_path": "assets/textures/saltline-paper.webp",
+      "provenance_and_rights": "Original generado localmente para Web Studio AI (uso comercial interno autorizado, 0 activos de terceros)",
+      "integration_status": "integrated",
+      "quality_status": "pending_human_review",
+      "created_at": "2026-12-18T19:18:20.428511+00:00",
+      "updated_at": "2026-12-18T19:21:07.852203+00:00",
+      "hardware_metrics": {}
+    },
+    {
+      "id": "prod-saltline-build-video",
+      "source_prompt_id": "01-sites__15-saltline-cliff-house-build",
+      "project_slug": "prod-saltline",
+      "asset_type": "video",
+      "generation_prompt": "Architectural cliff villa transition from sepia sketch to warm illuminated residence",
+      "engine_used": "ffmpeg_8.1_libx264_vp9",
+      "model_used": "xfade_morph_v1",
+      "resolution": "1280x720",
+      "duration_sec": 6.42,
+      "size_bytes": 934775,
+      "format": "MP4",
+      "local_path": "assets/videos/saltline-build.mp4",
+      "provenance_and_rights": "Original generado localmente para Web Studio AI (uso comercial interno autorizado, 0 activos de terceros)",
+      "integration_status": "integrated",
+      "quality_status": "pending_human_review",
+      "created_at": "2026-12-18T19:18:20.419511+00:00",
+      "updated_at": "2026-12-18T19:21:07.842202+00:00",
+      "hardware_metrics": {
+        "duration_ms": 3046
+      }
+    }
+  ]
+}

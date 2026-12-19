@@ -1,0 +1,26 @@
+{
+  "slug": "prod-ambrel",
+  "name": "Ambrel",
+  "project_type": "production_batch_06",
+  "industry": "SaaS & Tecnología",
+  "source_prompt_id": "01-sites__136-ambrel-energy-fibres",
+  "references": [
+    {
+      "prompt_id": "01-sites__136-ambrel-energy-fibres",
+      "name": "Ambrel",
+      "category": "SaaS & Tecnología",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__136-ambrel-energy-fibres",
+    "archetype": "saas_bento_product"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-ambrel/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:45:43.156532+00:00"
+}

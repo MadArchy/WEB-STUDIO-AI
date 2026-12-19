@@ -1,0 +1,26 @@
+{
+  "slug": "prod-paris-bakery",
+  "name": "Paris Bakery",
+  "project_type": "production_batch_06",
+  "industry": "Websites & Landing Pages",
+  "source_prompt_id": "01-sites__129-paris-bakery-paris-bakery",
+  "references": [
+    {
+      "prompt_id": "01-sites__129-paris-bakery-paris-bakery",
+      "name": "Paris Bakery",
+      "category": "Websites & Landing Pages",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__129-paris-bakery-paris-bakery",
+    "archetype": "portfolio_studio"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-paris-bakery/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:45:43.088444+00:00"
+}

@@ -1,0 +1,1 @@
+Build an original Landing page for 'Vesper' (IA & Automatización) using palette #000000 / #9A9A9A and modules: Fonts, Only, Image / asset URLs, Tokens, Layer stack, Header — 3-column grid.

@@ -1,0 +1,70 @@
+{
+  "prompt_id": "01-sites__50-halokit-halo-prism",
+  "project_slug": "prod-halokit",
+  "name": "Halokit",
+  "category": "3D & Experiencias Interactivas",
+  "resource_type": "Landing page",
+  "visual_style": [
+    "Dark Luxury",
+    "3D Interactive",
+    "Editorial",
+    "Futuristic / AI",
+    "Clean Light"
+  ],
+  "palette": [
+    "#151517",
+    "#1B1B1E",
+    "#EDEDED",
+    "#A1A1A1",
+    "#6E6E73"
+  ],
+  "lighting_type": "emissive_volumetric",
+  "materials": [
+    "frosted_smoked_glass"
+  ],
+  "perspective": "3d_perspective_spatial",
+  "composition": "full_bleed_hero_overlay",
+  "framing": {
+    "desktop": "16:9 wide with clean typographic safe-zone",
+    "mobile": "4:5 / 9:16 subject-centered crop"
+  },
+  "depth_layers": 3,
+  "camera_movement": "orbital_turntable_360",
+  "realism_level": "photorealistic_editorial",
+  "cinematic_traits": [
+    "looping_ambient_or_scrub_video"
+  ],
+  "aspect_ratios": [
+    "16:9",
+    "4:3",
+    "9:16"
+  ],
+  "scroll_behavior": "single_viewport_interactive",
+  "required_assets": [
+    "photography",
+    "background",
+    "texture",
+    "illustration",
+    "model_3d",
+    "video",
+    "poster",
+    "cinematic_sequence",
+    "product_photo",
+    "icon",
+    "animation",
+    "interactive_effect"
+  ],
+  "technologies_detected": [
+    "Three.js / WebGL",
+    "HTML5 Canvas"
+  ],
+  "visual_components": [
+    "Navbar",
+    "Hero",
+    "Dashboard / Metrics"
+  ],
+  "external_media_mentions_detected": 0,
+  "original_rights_policy": "Prompts originales privados en solo lectura. Todos los activos generados son 100% originales sin hotlinks externos.",
+  "priority_tier": "P1_specialized_media",
+  "fidelity_rebuild": "v3_2b_prompt_faithful_polished"
+}

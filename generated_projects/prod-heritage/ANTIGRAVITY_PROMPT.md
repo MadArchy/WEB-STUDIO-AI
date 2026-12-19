@@ -1,0 +1,1 @@
+Build an original Componente UI for 'Heritage' (Secciones UI) using palette #175A67 / #2A707C and modules: Overview, Core Architecture, Interactive Modules, Analytics.

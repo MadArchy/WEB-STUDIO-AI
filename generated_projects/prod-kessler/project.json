@@ -1,0 +1,26 @@
+{
+  "slug": "prod-kessler",
+  "name": "Kessler",
+  "project_type": "production_batch_05",
+  "industry": "Websites & Landing Pages",
+  "source_prompt_id": "01-sites__315-kessler-vision-reveal",
+  "references": [
+    {
+      "prompt_id": "01-sites__315-kessler-vision-reveal",
+      "name": "Kessler",
+      "category": "Websites & Landing Pages",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__315-kessler-vision-reveal",
+    "archetype": "saas_bento_product"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-kessler/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:45:05.923811+00:00"
+}

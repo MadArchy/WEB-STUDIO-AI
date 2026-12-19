@@ -1,0 +1,1 @@
+Build an original Landing page for 'TerraElix' (Salud & Bienestar) using palette #05060A / #ECEDEC and modules: Fonts, DM Sans, Inter, Background, Layout Structure, Navbar.

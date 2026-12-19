@@ -1,0 +1,26 @@
+{
+  "slug": "prod-verane",
+  "name": "Verane",
+  "project_type": "production_batch_04",
+  "industry": "Inmobiliaria & Arquitectura",
+  "source_prompt_id": "01-sites__166-verane-skyline-homes",
+  "references": [
+    {
+      "prompt_id": "01-sites__166-verane-skyline-homes",
+      "name": "Verane",
+      "category": "Inmobiliaria & Arquitectura",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__166-verane-skyline-homes",
+    "archetype": "saas_bento_product"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-verane/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:44:28.112155+00:00"
+}

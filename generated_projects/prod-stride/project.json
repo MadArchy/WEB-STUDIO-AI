@@ -1,0 +1,26 @@
+{
+  "slug": "prod-stride",
+  "name": "Stride",
+  "project_type": "production_batch",
+  "industry": "Restaurantes & Gastronomía",
+  "source_prompt_id": "01-sites__20-stride-protein-bars",
+  "references": [
+    {
+      "prompt_id": "01-sites__20-stride-protein-bars",
+      "name": "Stride",
+      "category": "Restaurantes & Gastronomía",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__20-stride-protein-bars",
+    "resource_type": "Landing page"
+  },
+  "engine_used": "ai_ollama",
+  "preview_url": "/previews/prod-stride/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:32:34.554521+00:00"
+}

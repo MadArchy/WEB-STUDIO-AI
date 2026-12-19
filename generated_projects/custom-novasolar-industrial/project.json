@@ -1,0 +1,185 @@
+{
+  "slug": "custom-novasolar-industrial",
+  "name": "NovaSolar Industrial",
+  "project_type": "custom_company",
+  "industry": "Energía Solar & Ingeniería Industrial",
+  "source_prompt_id": null,
+  "references": [
+    {
+      "prompt_id": "01-sites__75-drift-adhd-planner",
+      "name": "Drift",
+      "category": "SaaS & Tecnología",
+      "traits": [
+        "overall_style",
+        "layout",
+        "animations"
+      ],
+      "colors": [
+        "#F6E4CF",
+        "#321C04",
+        "#FFF9F2",
+        "#D9C4AA",
+        "#CEBA9E",
+        "#1F1003"
+      ],
+      "style": [
+        "Liquid Glass",
+        "Dark Luxury",
+        "Editorial",
+        "Clean Light"
+      ],
+      "animations": [
+        "Stagger Reveal",
+        "Hover Micro-interactions"
+      ]
+    },
+    {
+      "prompt_id": "03-sections__59-wavebank-animated-cards",
+      "name": "Wavebank",
+      "category": "Secciones UI",
+      "traits": [
+        "overall_style",
+        "layout",
+        "animations"
+      ],
+      "colors": [
+        "#000000",
+        "#FF3B30",
+        "#FF9500",
+        "#FFCC00",
+        "#34C759",
+        "#007AFF"
+      ],
+      "style": [
+        "Liquid Glass",
+        "Dark Luxury",
+        "3D Interactive",
+        "Clean Light"
+      ],
+      "animations": [
+        "Cursor-Tracking",
+        "3D / WebGL Motion",
+        "Hover Micro-interactions"
+      ]
+    },
+    {
+      "prompt_id": "01-sites__65-stratum-monolith-hero",
+      "name": "Stratum",
+      "category": "Inmobiliaria & Arquitectura",
+      "traits": [
+        "overall_style",
+        "layout",
+        "cover",
+        "animations"
+      ],
+      "colors": [
+        "#E8D1CB",
+        "#15131B",
+        "#04070D",
+        "#E3E8F2",
+        "#E6EAF5",
+        "#F4F7FF"
+      ],
+      "style": [
+        "Liquid Glass",
+        "Dark Luxury",
+        "3D Interactive",
+        "Editorial",
+        "Clean Light"
+      ],
+      "animations": [
+        "Cursor-Tracking",
+        "3D / WebGL Motion",
+        "Stagger Reveal",
+        "Hover Micro-interactions"
+      ]
+    },
+    {
+      "prompt_id": "03-sections__54-falcon-autonomous-ops",
+      "name": "Falcon",
+      "category": "Secciones UI",
+      "traits": [
+        "overall_style",
+        "layout",
+        "animations"
+      ],
+      "colors": [
+        "#F0F0F0",
+        "#FFFAF6",
+        "#282828",
+        "#FF6900",
+        "#FFDFCA",
+        "#4D8C35"
+      ],
+      "style": [
+        "Dark Luxury",
+        "3D Interactive",
+        "Editorial",
+        "Clean Light"
+      ],
+      "animations": [
+        "Hover Micro-interactions"
+      ]
+    }
+  ],
+  "company_brief": {
+    "company_name": "NovaSolar Industrial",
+    "industry": "Energía Solar & Ingeniería Industrial",
+    "tagline": "Microredes solares inteligentes y almacenamiento industrial BESS",
+    "description": "NovaSolar Industrial — Perfil Corporativo Empresa: NovaSolar Industrial Sector: Energía Solar & Ingeniería Industrial",
+    "services": [
+      "Ingeniería y montaje de plantas fotovoltaicas industriales",
+      "Sistemas de almacenamiento energético BESS",
+      "Telemetría predictiva y monitoreo SCADA 24/7",
+      "Auditoría de eficiencia y certificación ISO 50001",
+      "Plantas fotovoltaicas, Almacenamiento BESS, Telemetria SCADA",
+      "Contacto: ingenieria@novasolar-industrial.example"
+    ],
+    "contact_email": "ingenieria@novasolar-industrial.example",
+    "contact_phone": "+57 300 000 0000",
+    "primary_color": "#05060A",
+    "accent_color": "#05060A",
+    "language": "es",
+    "engine": "ollama",
+    "ollama_model": "gemma4:e2b",
+    "references": [
+      {
+        "prompt_id": "01-sites__75-drift-adhd-planner",
+        "traits": [
+          "overall_style",
+          "layout",
+          "animations"
+        ]
+      },
+      {
+        "prompt_id": "03-sections__59-wavebank-animated-cards",
+        "traits": [
+          "overall_style",
+          "layout",
+          "animations"
+        ]
+      },
+      {
+        "prompt_id": "01-sites__65-stratum-monolith-hero",
+        "traits": [
+          "overall_style",
+          "layout",
+          "cover",
+          "animations"
+        ]
+      },
+      {
+        "prompt_id": "03-sections__54-falcon-autonomous-ops",
+        "traits": [
+          "overall_style",
+          "layout",
+          "animations"
+        ]
+      }
+    ]
+  },
+  "engine_used": "ollama:gemma4:e2b+antigravity_local",
+  "preview_url": "/previews/custom-novasolar-industrial/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:13:45.641644+00:00"
+}

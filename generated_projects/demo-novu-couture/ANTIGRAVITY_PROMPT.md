@@ -1,0 +1,1 @@
+Construir sitio web ejecutable para Novu® Studio — Digital Fashion (E-Commerce & Moda). Titular: 'Sculpted streetwear for the new silhouette.'. Paleta: fondo #0A0908, acento #FB923C. Servicios: Colección Cápsula 01, Sastrería Avant-Garde, Envíos Internacionales D2C. Sin dependencias ni medios sin licencia.

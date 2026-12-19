@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prisma* — Worldwide Network of Visual Artists &amp; Filmmakers</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --about-card: #101010;
+      --feat-card: #212121;
+      --primary: #DEDBC8;
+      --ink: #E1E0CC;
+      --muted: #9ca3af;
+      --dim: #6b7280;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-card: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--ink); }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Almarai', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; background: none; border: none; color: inherit; }
+
+    /* Custom SVG noise utilities from prompt */
+    .noise-overlay {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 240px 240px;
+      opacity: 0.55;
+      mix-blend-mode: overlay;
+      pointer-events: none;
+    }
+    .bg-noise {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 260 260' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n2'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n2)'/%3E%3C/svg%3E");
+      background-size: 260px 260px;
+      opacity: 0.15;
+      pointer-events: none;
+    }
+
+    /* WordsPullUp animation */
+    .pull-word-wrap {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: bottom;
+      padding-bottom: 0.06em;
+      margin-bottom: -0.06em;
+    }
+    .pull-word {
+      display: inline-block;
+      transform: translateY(24px);
+      opacity: 0;
+      transition: transform 0.75s var(--ease-out), opacity 0.75s var(--ease-out);
+      will-change: transform, opacity;
+    }
+    .is-visible .pull-word {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    .fade-up {
+      transform: translateY(20px);
+      opacity: 0;
+      transition: transform 0.8s var(--ease-out), opacity 0.8s var(--ease-out);
+    }
+    .fade-up.in { transform: translateY(0); opacity: 1; }
+
+    /* SECTION 1: HERO */
+    .hero-section {
+      height: 100vh;
+      min-height: 620px;
+      padding: 16px;
+      background: #000;
+    }
+    @media (min-width: 768px) { .hero-section { padding: 24px; } }
+
+    .hero-frame {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #0d0b08;
+    }
+    @media (min-width: 768px) { .hero-frame { border-radius: 2rem; } }
+
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.03);
+      transition: transform 1.6s var(--ease-out);
+    }
+    .hero-frame.ready .hero-media { transform: scale(1); }
+
+    .hero-grain { position: absolute; inset: 0; z-index: 2; }
+    .hero-grad {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      background: linear-gradient(180deg, rgba(0,0,0,0.34) 0%, rgba(0,0,0,0.04) 48%, rgba(0,0,0,0.68) 100%);
+      pointer-events: none;
+    }
+
+    /* Hanging top-center black pill navbar */
+    .hero-nav {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      background: #000;
+      border-bottom-left-radius: 16px;
+      border-bottom-right-radius: 16px;
+      padding: 10px 18px 12px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      white-space: nowrap;
+      max-width: calc(100% - 24px);
+      overflow-x: auto;
+    }
+    @media (min-width: 640px) { .hero-nav { gap: 24px; padding: 11px 28px 13px; } }
+    @media (min-width: 768px) {
+      .hero-nav {
+        gap: 44px;
+        padding: 12px 34px 14px;
+        border-bottom-left-radius: 24px;
+        border-bottom-right-radius: 24px;
+      }
+    }
+    @media (min-width: 1024px) { .hero-nav { gap: 56px; } }
+    .hero-nav a {
+      font-size: 11px;
+      letter-spacing: 0.01em;
+      color: rgba(225, 224, 204, 0.8);
+      transition: color 0.25s ease;
+    }
+    @media (min-width: 640px) { .hero-nav a { font-size: 12.5px; } }
+    @media (min-width: 768px) { .hero-nav a { font-size: 14px; } }
+    .hero-nav a:hover { color: #E1E0CC; }
+
+    /* Hero bottom 12-column grid */
+    .hero-bottom {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 10;
+      padding: 24px 20px 26px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: end;
+    }
+    @media (min-width: 768px) {
+      .hero-bottom {
+        padding: 36px 40px 38px;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 24px;
+      }
+    }
+    .hero-title-col { grid-column: span 1; }
+    .hero-copy-col { grid-column: span 1; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+    @media (min-width: 768px) {
+      .hero-title-col { grid-column: span 8; }
+      .hero-copy-col { grid-column: span 4; padding-bottom: 12px; }
+    }
+
+    .prisma-wordmark {
+      font-size: clamp(4.6rem, 23vw, 18.5vw);
+      font-weight: 500;
+      line-height: 0.85;
+      letter-spacing: -0.07em;
+      color: #E1E0CC;
+      user-select: none;
+    }
+    .prisma-wordmark .pull-word-wrap { padding-right: 0.16em; padding-top: 0.04em; }
+    @media (min-width: 1024px) { .prisma-wordmark { font-size: clamp(7rem, 19vw, 17.5rem); } }
+    .prisma-last-a { position: relative; display: inline-block; }
+    .prisma-ast {
+      position: absolute;
+      top: 0.14em;
+      right: -0.34em;
+      font-size: 0.31em;
+      font-weight: 400;
+      line-height: 1;
+      color: #E1E0CC;
+    }
+
+    .hero-desc {
+      color: rgba(222, 219, 200, 0.78);
+      font-size: clamp(0.84rem, 1.05vw, 1rem);
+      line-height: 1.38;
+      max-width: 390px;
+    }
+
+    .join-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--primary);
+      color: #000;
+      border-radius: 999px;
+      padding: 6px 6px 6px 22px;
+      font-weight: 500;
+      font-size: 0.94rem;
+      transition: gap 0.3s var(--ease-out), transform 0.3s var(--ease-out), background 0.25s ease;
+    }
+    .join-btn:hover { gap: 22px; background: #ecead9; }
+    .join-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #000;
+      color: #E1E0CC;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s var(--ease-out);
+    }
+    .join-btn:hover .join-circle { transform: scale(1.1); }
+
+    /* SECTION 2: ABOUT */
+    .about-section {
+      background: #000;
+      padding: 96px 16px;
+    }
+    @media (min-width: 768px) { .about-section { padding: 132px 28px; } }
+    .about-card {
+      max-width: 1152px;
+      margin: 0 auto;
+      background: var(--about-card);
+      border: 1px solid rgba(222, 219, 200, 0.08);
+      border-radius: 28px;
+      padding: 56px 24px;
+      text-align: center;
+    }
+    @media (min-width: 768px) { .about-card { padding: 92px 64px; } }
+    .about-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 28px;
+    }
+    .about-heading {
+      max-width: 820px;
+      margin: 0 auto 44px;
+      font-size: clamp(2rem, 4.9vw, 4.35rem);
+      font-weight: 400;
+      line-height: 0.96;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      column-gap: 0.24em;
+      row-gap: 0.08em;
+    }
+    .serif-italic {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-weight: 400;
+      color: #f3f1e2;
+      padding-right: 0.06em;
+    }
+    .scroll-reveal-copy {
+      max-width: 680px;
+      margin: 0 auto;
+      font-size: clamp(0.95rem, 1.35vw, 1.15rem);
+      line-height: 1.65;
+      color: var(--primary);
+      font-weight: 300;
+    }
+    .scroll-char {
+      opacity: 0.2;
+      transition: opacity 0.12s linear;
+    }
+
+    /* SECTION 3: FEATURES */
+    .features-section {
+      position: relative;
+      min-height: 100vh;
+      background: #000;
+      padding: 80px 16px 110px;
+      overflow: hidden;
+    }
+    @media (min-width: 768px) { .features-section { padding: 104px 28px 130px; } }
+    .features-noise { position: absolute; inset: 0; z-index: 0; }
+    .features-inner { position: relative; z-index: 2; max-width: 1360px; margin: 0 auto; }
+    .features-header {
+      margin-bottom: 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .features-line {
+      font-size: clamp(1.35rem, 2.7vw, 2.45rem);
+      font-weight: 400;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: 0.25em;
+    }
+    .features-line.cream { color: var(--ink); }
+    .features-line.gray { color: var(--dim); }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 768px) { .features-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; } }
+    @media (min-width: 1024px) { .features-grid { grid-template-columns: repeat(4, 1fr); gap: 6px; } }
+
+    .feat-card {
+      position: relative;
+      min-height: 430px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--feat-card);
+      border: 1px solid rgba(222, 219, 200, 0.08);
+      padding: 26px 24px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      transform: scale(0.95) translateY(18px);
+      transition: transform 0.8s var(--ease-card), opacity 0.8s var(--ease-card), border-color 0.25s ease;
+    }
+    @media (min-width: 1024px) { .feat-card { height: 480px; } }
+    .feat-card.in { opacity: 1; transform: scale(1) translateY(0); }
+    .feat-card:hover { border-color: rgba(222, 219, 200, 0.24); }
+
+    .feat-video-card { padding: 0; }
+    .feat-video-card video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .feat-video-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.72) 100%);
+    }
+    .feat-video-label {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      bottom: 24px;
+      z-index: 2;
+      font-size: 1.55rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .feat-icon-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(222,219,200,0.16), rgba(222,219,200,0.04));
+      border: 1px solid rgba(222,219,200,0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+    .feat-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .feat-title-row h3 {
+      font-size: 1.38rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .feat-num {
+      font-size: 0.78rem;
+      color: rgba(222, 219, 200, 0.45);
+      font-family: ui-monospace, Consolas, monospace;
+    }
+    .feat-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-bottom: 22px;
+    }
+    .feat-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.87rem;
+      line-height: 1.42;
+      color: var(--muted);
+    }
+    .feat-check {
+      flex: 0 0 15px;
+      margin-top: 2px;
+      color: var(--primary);
+    }
+    .learn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--primary);
+      padding-top: 12px;
+      border-top: 1px solid rgba(222, 219, 200, 0.1);
+      transition: color 0.25s ease;
+    }
+    .learn-link svg {
+      transform: rotate(-45deg);
+      transition: transform 0.28s var(--ease-out);
+    }
+    .learn-link:hover svg { transform: rotate(0deg) translateX(3px); }
+
+    /* Interactive Lab Inquiry Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.74);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
+    .modal-panel {
+      width: 100%;
+      max-width: 460px;
+      background: #121210;
+      border: 1px solid rgba(222, 219, 200, 0.2);
+      border-radius: 22px;
+      padding: 30px;
+      transform: translateY(16px) scale(0.97);
+      transition: transform 0.35s var(--ease-out);
+    }
+    .modal-backdrop.open .modal-panel { transform: translateY(0) scale(1); }
+    .modal-panel h3 { font-size: 1.55rem; color: var(--ink); margin-bottom: 8px; }
+    .modal-panel p { font-size: 0.9rem; color: var(--muted); line-height: 1.5; margin-bottom: 18px; }
+    .modal-input {
+      width: 100%;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(222,219,200,0.18);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: var(--ink);
+      font: inherit;
+      margin-bottom: 12px;
+    }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px; }
+    .btn-ghost {
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(222,219,200,0.2);
+      font-size: 0.86rem;
+      color: var(--primary);
+    }
+    .btn-solid {
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #000;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pull-word, .fade-up, .feat-card { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .scroll-char { opacity: 1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- SECTION 1: HERO -->
+  <section class="hero-section" id="top">
+    <div class="hero-frame" id="heroFrame">
+      <video class="hero-media" autoplay loop muted playsinline poster="assets/posters/prisma-hero-cliff-poster.webp">
+        <source src="assets/videos/prisma-hero-cliff.webm" type="video/webm" />
+        <source src="assets/videos/prisma-hero-cliff.mp4" type="video/mp4" />
+      </video>
+      <div class="hero-grain noise-overlay"></div>
+      <div class="hero-grad"></div>
+
+      <nav class="hero-nav" aria-label="Primary navigation">
+        <a href="#about">Our story</a>
+        <a href="#about">Collective</a>
+        <a href="#features">Workshops</a>
+        <a href="#features">Programs</a>
+        <a href="#join" id="navInquiry">Inquiries</a>
+      </nav>
+
+      <div class="hero-bottom">
+        <div class="hero-title-col">
+          <h1 class="prisma-wordmark" data-pullup="hero" aria-label="Prisma">
+            <span class="pull-word-wrap"><span class="pull-word" style="transition-delay:0.06s">Prism<span class="prisma-last-a">a<sup class="prisma-ast">*</sup></span></span></span>
+          </h1>
+        </div>
+        <div class="hero-copy-col">
+          <p class="hero-desc fade-up" id="heroDesc" style="transition-delay:0.5s">
+            Prisma is a worldwide network of visual artists, filmmakers and storytellers bound not by place, status or labels but by passion and hunger to unlock potential through our unique perspectives.
+          </p>
+          <button type="button" class="join-btn fade-up" id="joinBtn" style="transition-delay:0.7s">
+            <span>Join the lab</span>
+            <span class="join-circle" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: ABOUT -->
+  <section class="about-section" id="about">
+    <div class="about-card">
+      <div class="about-eyebrow">Visual arts</div>
+      <h2 class="about-heading" id="aboutHeading" data-multistyle></h2>
+      <p class="scroll-reveal-copy" id="scrollRevealCopy">
+        Over the last seven years, I have worked with Parallax, a Berlin-based production house that crafts cinema, series, and Noir Studio in Paris. Together, we have created work that has earned international acclaim at several major festivals.
+      </p>
+    </div>
+  </section>
+
+  <!-- SECTION 3: FEATURES -->
+  <section class="features-section" id="features">
+    <div class="features-noise bg-noise"></div>
+    <div class="features-inner">
+      <div class="features-header" id="featuresHeader">
+        <div class="features-line cream" id="featLine1"></div>
+        <div class="features-line gray" id="featLine2"></div>
+      </div>
+
+      <div class="features-grid" id="featuresGrid">
+        <!-- Card 1: Full Video Card -->
+        <article class="feat-card feat-video-card" data-stagger="0">
+          <video autoplay loop muted playsinline poster="assets/posters/prisma-studio-poster.webp">
+            <source src="assets/videos/prisma-studio.webm" type="video/webm" />
+            <source src="assets/videos/prisma-studio.mp4" type="video/mp4" />
+          </video>
+          <div class="feat-video-scrim"></div>
+          <div class="feat-video-label">Your creative canvas.</div>
+        </article>
+
+        <!-- Card 2: Project Storyboard (01) -->
+        <article class="feat-card" data-stagger="1">
+          <div>
+            <div class="feat-icon-badge" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#DEDBC8" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg>
+            </div>
+            <div class="feat-title-row">
+              <h3>Project Storyboard.</h3>
+              <span class="feat-num">01</span>
+            </div>
+            <ul class="feat-list">
+              <li><svg class="feat-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg><span>Visual shot sequencing synced to live script beats</span></li>
+              <li><svg class="feat-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg><span>Frame-accurate color LUT palettes per scene</span></li>
+              <li><svg class="feat-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg><span>Collaborative director boards for remote crews</span></li>
+              <li><svg class="feat-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg><span>Instant animatic exports in 24fps cinema ratios</span></li>
+            </ul>
+          </div>
+          <button type="button" class="learn-link" data-open-modal="Project Storyboard">
+            <span>Learn more</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </article>
+
+        <!-- Card 3: Smart Critiques (02) -->
+        <article class="feat-card" data-stagger="2">
+          <div>
+            <div class="feat-icon-badge" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#DEDBC8" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>
+            </div>
+            <div class="feat-title-row">
+              <h3>Smart Critiques.</h3>
+              <span class="feat-num">02</span>
+            </div>
+            <ul class="feat-list">
+              <li><svg class="feat-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg><span>AI-assisted pacing, framing &amp; contrast analysis</span></li>
+              <li><svg class="feat-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg><span>Timecode-pinned creative notes from mentors</span></li>
+              <li><svg class="feat-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg><span>Native bridge to grading &amp; edit suite timelines</span></li>
+            </ul>
+          </div>
+          <button type="button" class="learn-link" data-open-modal="Smart Critiques">
+            <span>Learn more</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </article>
+
+        <!-- Card 4: Immersion Capsule (03) -->
+        <article class="feat-card" data-stagger="3">
+          <div>
+            <div class="feat-icon-badge" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#DEDBC8" stroke-width="1.6"><path d="M12 3a7 7 0 0 1 7 7v4a7 7 0 1 1-14 0v-4a7 7 0 0 1 7-7Z"/><path d="M9 12h6"/></svg>
+            </div>
+            <div class="feat-title-row">
+              <h3>Immersion Capsule.</h3>
+              <span class="feat-num">03</span>
+            </div>
+            <ul class="feat-list">
+              <li><svg class="feat-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg><span>Deep focus mode with full notification silencing</span></li>
+              <li><svg class="feat-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg><span>Curated analog tape &amp; ambient room soundscapes</span></li>
+              <li><svg class="feat-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg><span>Automated studio sprint &amp; schedule syncing</span></li>
+            </ul>
+          </div>
+          <button type="button" class="learn-link" data-open-modal="Immersion Capsule">
+            <span>Learn more</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lab Modal -->
+  <div class="modal-backdrop" id="labModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <h3 id="modalTitle">Join the Prisma Lab</h3>
+      <p id="modalCopy">Share your reel or portfolio focus to join the upcoming cohort of directors, colorists, and visual storytellers.</p>
+      <input class="modal-input" id="modalName" type="text" placeholder="Your name or studio" />
+      <input class="modal-input" id="modalFocus" type="text" placeholder="Discipline (e.g. Color grading, VFX, Direction)" />
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" id="modalClose">Close</button>
+        <button type="button" class="btn-solid" id="modalSubmit">Request invite</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // 1. Hero entrance (WordsPullUp + delayed fade-up)
+      requestAnimationFrame(() => {
+        const frame = document.getElementById('heroFrame');
+        frame.classList.add('ready');
+        document.querySelector('[data-pullup="hero"]').classList.add('is-visible');
+        document.getElementById('heroDesc').classList.add('in');
+        document.getElementById('joinBtn').classList.add('in');
+      });
+
+      // 2. WordsPullUpMultiStyle builder
+      function buildMultiStyle(container, segments) {
+        let wordIdx = 0;
+        segments.forEach((seg) => {
+          seg.text.split(/\s+/).filter(Boolean).forEach((w) => {
+            const wrap = document.createElement('span');
+            wrap.className = 'pull-word-wrap';
+            const inner = document.createElement('span');
+            inner.className = 'pull-word ' + (seg.cls || '');
+            inner.style.transitionDelay = (wordIdx * 0.08).toFixed(2) + 's';
+            inner.textContent = w;
+            wrap.appendChild(inner);
+            container.appendChild(wrap);
+            wordIdx += 1;
+          });
+        });
+      }
+
+      buildMultiStyle(document.getElementById('aboutHeading'), [
+        { text: 'I am Marcus Chen,', cls: '' },
+        { text: 'a self-taught director.', cls: 'serif-italic' },
+        { text: 'I have skills in color grading, visual effects, and narrative design.', cls: '' }
+      ]);
+      buildMultiStyle(document.getElementById('featLine1'), [
+        { text: 'Studio-grade workflows for visionary creators.', cls: '' }
+      ]);
+      buildMultiStyle(document.getElementById('featLine2'), [
+        { text: 'Built for pure vision. Powered by art.', cls: '' }
+      ]);
+
+      // 3. Scroll-linked per-character opacity reveal (AnimatedLetter: 0.2 -> 1.0)
+      const copyEl = document.getElementById('scrollRevealCopy');
+      const rawText = copyEl.textContent.trim();
+      copyEl.textContent = '';
+      const charSpans = [];
+      for (let i = 0; i < rawText.length; i++) {
+        const s = document.createElement('span');
+        s.className = 'scroll-char';
+        s.textContent = rawText[i];
+        copyEl.appendChild(s);
+        charSpans.push(s);
+      }
+
+      function updateScrollChars() {
+        if (reduced) return;
+        const rect = copyEl.getBoundingClientRect();
+        const vh = window.innerHeight || 900;
+        // Offset ['start 0.85', 'end 0.25']
+        const startY = vh * 0.85;
+        const endY = vh * 0.25;
+        const progress = Math.max(0, Math.min(1, (startY - rect.top) / Math.max(1, (startY - endY) + rect.height)));
+        const n = charSpans.length;
+        for (let i = 0; i < n; i++) {
+          const cp = i / n;
+          const lo = cp - 0.1;
+          const hi = cp + 0.05;
+          const t = Math.max(0, Math.min(1, (progress - lo) / (hi - lo)));
+          charSpans[i].style.opacity = (0.2 + 0.8 * t).toFixed(3);
+        }
+      }
+      window.addEventListener('scroll', updateScrollChars, { passive: true });
+      window.addEventListener('resize', updateScrollChars, { passive: true });
+      updateScrollChars();
+
+      // 4. IntersectionObserver for multi-style pull-ups & staggered 4-card Features grid
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          if (e.target.id === 'featuresGrid') {
+            e.target.querySelectorAll('.feat-card').forEach((card) => {
+              const idx = Number(card.dataset.stagger || 0);
+              card.style.transitionDelay = (idx * 0.15).toFixed(2) + 's';
+              card.classList.add('in');
+            });
+          } else {
+            e.target.classList.add('is-visible');
+          }
+          io.unobserve(e.target);
+        });
+      }, { threshold: 0.18, rootMargin: '0px 0px -60px 0px' });
+
+      io.observe(document.getElementById('aboutHeading'));
+      io.observe(document.getElementById('featuresHeader'));
+      io.observe(document.getElementById('featuresGrid'));
+
+      // 5. Lab Inquiry modal
+      const modal = document.getElementById('labModal');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalCopy = document.getElementById('modalCopy');
+      const openModal = (topic) => {
+        modalTitle.textContent = topic ? 'Prisma — ' + topic : 'Join the Prisma Lab';
+        modalCopy.textContent = topic
+          ? 'Explore how ' + topic + ' integrates into studio dailies, color pipelines, and festival submissions.'
+          : 'Share your reel or portfolio focus to join the upcoming cohort of directors, colorists, and visual storytellers.';
+        modal.classList.add('open');
+      };
+      document.getElementById('joinBtn').addEventListener('click', () => openModal(''));
+      document.getElementById('navInquiry').addEventListener('click', (e) => { e.preventDefault(); openModal('Studio Inquiries'); });
+      document.querySelectorAll('[data-open-modal]').forEach((btn) => {
+        btn.addEventListener('click', () => openModal(btn.dataset.openModal));
+      });
+      document.getElementById('modalClose').addEventListener('click', () => modal.classList.remove('open'));
+      modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+      document.getElementById('modalSubmit').addEventListener('click', () => {
+        modalCopy.textContent = 'Invitation request recorded locally for Marcus Chen & the Prisma Lab collective.';
+        setTimeout(() => modal.classList.remove('open'), 1100);
+      });
+    })();
+  </script>
+</body>
+</html>

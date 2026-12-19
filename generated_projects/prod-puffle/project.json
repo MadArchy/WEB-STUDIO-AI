@@ -1,0 +1,26 @@
+{
+  "slug": "prod-puffle",
+  "name": "Puffle",
+  "project_type": "production_batch_05",
+  "industry": "E-Commerce & Moda",
+  "source_prompt_id": "01-sites__24-puffle-plush-shelf",
+  "references": [
+    {
+      "prompt_id": "01-sites__24-puffle-plush-shelf",
+      "name": "Puffle",
+      "category": "E-Commerce & Moda",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__24-puffle-plush-shelf",
+    "archetype": "ecommerce_lookbook"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-puffle/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:45:05.361771+00:00"
+}

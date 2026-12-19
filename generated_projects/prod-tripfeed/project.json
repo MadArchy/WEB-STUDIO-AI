@@ -1,0 +1,26 @@
+{
+  "slug": "prod-tripfeed",
+  "name": "Tripfeed",
+  "project_type": "production_batch",
+  "industry": "Dashboards & Apps",
+  "source_prompt_id": "02-dashboards-apps__13-tripfeed-travel-journal",
+  "references": [
+    {
+      "prompt_id": "02-dashboards-apps__13-tripfeed-travel-journal",
+      "name": "Tripfeed",
+      "category": "Dashboards & Apps",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "02-dashboards-apps__13-tripfeed-travel-journal",
+    "resource_type": "Dashboard"
+  },
+  "engine_used": "programmatic_composition",
+  "preview_url": "/previews/prod-tripfeed/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:30:47.387994+00:00"
+}

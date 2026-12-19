@@ -1,0 +1,1 @@
+Build an original Componente UI for 'Vibecraft' (Secciones UI) using palette #000000 / #14191E and modules: Assets, Helper components, Behavior summary, Acceptance checklist.

@@ -1,0 +1,1 @@
+Build an original Landing page for 'Stride' (Restaurantes & Gastronomía) using palette #1C1A1F / #B79474 and modules: Stride — plant protein bar site with one travelling 3D bar, Crop boxes on the sheet, Head, Colour tokens, Ease token, Scaling.

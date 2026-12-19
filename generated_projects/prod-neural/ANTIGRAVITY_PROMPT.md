@@ -1,0 +1,1 @@
+Build an original Landing page for 'Neural' (Agencias & Estudios) using palette #05060A / #A2A9B8 and modules: Overview, Core Architecture, Interactive Modules, Analytics.

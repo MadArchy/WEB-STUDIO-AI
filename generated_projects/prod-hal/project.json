@@ -1,0 +1,26 @@
+{
+  "slug": "prod-hal",
+  "name": "Hal",
+  "project_type": "production_batch",
+  "industry": "IA & Automatización",
+  "source_prompt_id": "01-sites__189-hal-halden-port-hero",
+  "references": [
+    {
+      "prompt_id": "01-sites__189-hal-halden-port-hero",
+      "name": "Hal",
+      "category": "IA & Automatización",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__189-hal-halden-port-hero",
+    "resource_type": "Landing page"
+  },
+  "engine_used": "ai_ollama",
+  "preview_url": "/previews/prod-hal/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:32:50.700582+00:00"
+}

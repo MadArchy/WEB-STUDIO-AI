@@ -1,0 +1,26 @@
+{
+  "slug": "prod-falcon",
+  "name": "Falcon",
+  "project_type": "production_batch",
+  "industry": "Secciones UI",
+  "source_prompt_id": "03-sections__54-falcon-autonomous-ops",
+  "references": [
+    {
+      "prompt_id": "03-sections__54-falcon-autonomous-ops",
+      "name": "Falcon",
+      "category": "Secciones UI",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "03-sections__54-falcon-autonomous-ops",
+    "resource_type": "Componente UI"
+  },
+  "engine_used": "ai_ollama",
+  "preview_url": "/previews/prod-falcon/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:10:20.873893+00:00"
+}

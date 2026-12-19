@@ -1,0 +1,26 @@
+{
+  "slug": "prod-redtile",
+  "name": "Redtile",
+  "project_type": "production_batch_05",
+  "industry": "Restaurantes & Gastronomía",
+  "source_prompt_id": "01-sites__96-redtile-cherry-float-build",
+  "references": [
+    {
+      "prompt_id": "01-sites__96-redtile-cherry-float-build",
+      "name": "Redtile",
+      "category": "Restaurantes & Gastronomía",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__96-redtile-cherry-float-build",
+    "archetype": "hospitality_menu"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-redtile/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:45:05.580318+00:00"
+}

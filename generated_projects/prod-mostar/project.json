@@ -1,0 +1,26 @@
+{
+  "slug": "prod-mostar",
+  "name": "Mostar",
+  "project_type": "production_batch",
+  "industry": "Viajes & Hospitalidad",
+  "source_prompt_id": "01-sites__115-mostar-mostar-guide",
+  "references": [
+    {
+      "prompt_id": "01-sites__115-mostar-mostar-guide",
+      "name": "Mostar",
+      "category": "Viajes & Hospitalidad",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__115-mostar-mostar-guide",
+    "resource_type": "Sitio completo"
+  },
+  "engine_used": "ai_ollama",
+  "preview_url": "/previews/prod-mostar/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T15:42:45.313495+00:00"
+}

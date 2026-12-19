@@ -1,0 +1,38 @@
+<!-- Module 08: Executive Consultation Form -->
+<section id="contacto" class="section">
+  <div class="container form-grid">
+    <div class="reveal">
+      <span class="eyebrow">CONTACTO EJECUTIVO</span>
+      <h2 style="margin-top:10px;font-family:var(--font-display);font-size:clamp(1.75rem,3vw,2.45rem);line-height:1.12;">Asesoría integral para su éxito empresarial</h2>
+      <p style="margin-top:14px;color:var(--muted);font-size:15px;">Ofrecemos consultoría experta en auditoría, impuestos y cumplimiento normativo para optimizar sus operaciones.</p>
+      <div class="notice-box" role="note">
+        <strong>Gobierno de datos:</strong> Política de verificación de datos: No publicar teléfono, dirección, correo ni horarios hasta confirmación oficial de la firma. Este formulario prepara su solicitud ejecutiva de forma local para envío una vez activado el endpoint corporativo.
+      </div>
+    </div>
+    <form id="consultForm" class="card glass reveal" novalidate>
+      <div class="field">
+        <label for="fName">Nombre y cargo *</label>
+        <input id="fName" name="name" type="text" required placeholder="Ej: Dirección Financiera" />
+      </div>
+      <div class="field">
+        <label for="fOrg">Organización *</label>
+        <input id="fOrg" name="org" type="text" required placeholder="Nombre de la empresa o grupo" />
+      </div>
+      <div class="field">
+        <label for="fArea">Área de práctica *</label>
+        <select id="fArea" name="area">
+          <option value="Auditoría">Auditoría — Aseguramiento y Control</option>
+          <option value="Impuestos">Impuestos — Eficiencia Fiscal</option>
+          <option value="Consultoría">Consultoría — Estrategia de Crecimiento</option>
+          <option value="Cumplimiento">Cumplimiento — Gobierno y Riesgos</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="fNotes">Resumen de requerimiento *</label>
+        <textarea id="fNotes" name="notes" rows="3" required placeholder="Describa brevemente el alcance o reto de su organización..."></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">Preparar Solicitud Confidencial</button>
+      <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</section>

@@ -1,0 +1,26 @@
+{
+  "slug": "prod-emberleaf",
+  "name": "Emberleaf",
+  "project_type": "production_batch_05",
+  "industry": "Restaurantes & Gastronomía",
+  "source_prompt_id": "01-sites__158-emberleaf-tea-blends",
+  "references": [
+    {
+      "prompt_id": "01-sites__158-emberleaf-tea-blends",
+      "name": "Emberleaf",
+      "category": "Restaurantes & Gastronomía",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__158-emberleaf-tea-blends",
+    "archetype": "hospitality_menu"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-emberleaf/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:45:05.660882+00:00"
+}

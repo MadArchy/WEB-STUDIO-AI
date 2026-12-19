@@ -1,0 +1,26 @@
+{
+  "slug": "prod-glowcard",
+  "name": "Glowcard",
+  "project_type": "production_batch_09",
+  "industry": "Secciones UI",
+  "source_prompt_id": "03-sections__03-glowcard-glow-features",
+  "references": [
+    {
+      "prompt_id": "03-sections__03-glowcard-glow-features",
+      "name": "Glowcard",
+      "category": "Secciones UI",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "03-sections__03-glowcard-glow-features",
+    "archetype": "ui_component_showcase"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-glowcard/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:47:36.574237+00:00"
+}

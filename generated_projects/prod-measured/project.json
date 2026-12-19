@@ -1,0 +1,26 @@
+{
+  "slug": "prod-measured",
+  "name": "Measured",
+  "project_type": "production_batch_07",
+  "industry": "Salud & Bienestar",
+  "source_prompt_id": "01-sites__299-measured-wellness-device",
+  "references": [
+    {
+      "prompt_id": "01-sites__299-measured-wellness-device",
+      "name": "Measured",
+      "category": "Salud & Bienestar",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__299-measured-wellness-device",
+    "archetype": "hospitality_menu"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-measured/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:46:21.683603+00:00"
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "prod-mindai",
+  "name": "MindAI",
+  "project_type": "production_batch",
+  "industry": "3D & Experiencias Interactivas",
+  "source_prompt_id": "01-sites__310-mindai-mind-ai",
+  "references": [
+    {
+      "prompt_id": "01-sites__310-mindai-mind-ai",
+      "name": "MindAI",
+      "category": "3D & Experiencias Interactivas",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__310-mindai-mind-ai",
+    "resource_type": "Landing page"
+  },
+  "engine_used": "ai_ollama",
+  "preview_url": "/previews/prod-mindai/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:11:25.534068+00:00"
+}

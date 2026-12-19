@@ -1,0 +1,1 @@
+Build an original Componente UI for 'Wavebank' (Secciones UI) using palette #000000 / #FF3B30 and modules: Overview, Core Architecture, Interactive Modules, Analytics.

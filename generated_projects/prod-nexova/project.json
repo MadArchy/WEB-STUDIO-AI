@@ -1,0 +1,26 @@
+{
+  "slug": "prod-nexova",
+  "name": "Nexova",
+  "project_type": "production_batch",
+  "industry": "Secciones UI",
+  "source_prompt_id": "03-sections__58-nexova-404-planet",
+  "references": [
+    {
+      "prompt_id": "03-sections__58-nexova-404-planet",
+      "name": "Nexova",
+      "category": "Secciones UI",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "03-sections__58-nexova-404-planet",
+    "resource_type": "Hero section"
+  },
+  "engine_used": "programmatic_composition",
+  "preview_url": "/previews/prod-nexova/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:31:11.086011+00:00"
+}

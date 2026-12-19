@@ -1,0 +1,1 @@
+Build an original Landing page for 'Maison' (E-Commerce & Moda) using palette #151515 / #EFEDE9 and modules: HERO PROMPT —, Shop panel, Model, Look panels, Tops, Skirts.

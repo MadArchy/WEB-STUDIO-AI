@@ -1,0 +1,26 @@
+{
+  "slug": "prod-neural",
+  "name": "Neural",
+  "project_type": "production_batch",
+  "industry": "Agencias & Estudios",
+  "source_prompt_id": "01-sites__70-neural-neural-pathway",
+  "references": [
+    {
+      "prompt_id": "01-sites__70-neural-neural-pathway",
+      "name": "Neural",
+      "category": "Agencias & Estudios",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__70-neural-neural-pathway",
+    "resource_type": "Landing page"
+  },
+  "engine_used": "programmatic_composition",
+  "preview_url": "/previews/prod-neural/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:32:43.480508+00:00"
+}

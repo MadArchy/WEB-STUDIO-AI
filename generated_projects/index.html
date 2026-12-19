@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23f3efe6'/%3E%3C/svg%3E" />
+  <title>Web Studio AI — Vitrina</title>
+  <style>
+    :root {
+      --bg: #0c0b0a;
+      --panel: #161412;
+      --ink: #f6f1e8;
+      --mute: #b7aea2;
+      --line: rgba(246, 241, 232, 0.12);
+      --accent: #e7c7a1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    button, input { font: inherit; }
+    .top {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 16px 28px;
+      background: rgba(12, 11, 10, 0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; flex-direction: column; gap: 2px; text-decoration: none; }
+    .brand b { font-size: 15px; letter-spacing: 0.08em; }
+    .brand span { color: var(--mute); font-size: 12px; }
+    .top nav { display: flex; gap: 18px; color: var(--mute); font-size: 13px; }
+    .top nav a { text-decoration: none; }
+    .top nav a:hover { color: var(--ink); }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      padding: 36px 28px 28px;
+      max-width: 1440px;
+      margin: 0 auto;
+      align-items: stretch;
+    }
+    .hero-copy { display: flex; flex-direction: column; justify-content: flex-end; padding: 12px 0 8px; }
+    .kicker { color: var(--accent); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; }
+    h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; font-size: clamp(42px, 6vw, 76px); line-height: 0.95; letter-spacing: -0.03em; margin: 14px 0 16px; }
+    .lead { color: var(--mute); font-size: 17px; line-height: 1.55; max-width: 46ch; }
+    .stats { display: flex; gap: 22px; margin-top: 28px; flex-wrap: wrap; }
+    .stats div { min-width: 92px; }
+    .stats b { display: block; font-size: 28px; font-family: Georgia, serif; font-weight: 500; }
+    .stats span { color: var(--mute); font-size: 12px; }
+    .feature {
+      position: relative; min-height: 420px; border-radius: 28px; overflow: hidden;
+      background: #1a1816; display: block;
+    }
+    .feature .open { display: block; height: 100%; min-height: 420px; text-decoration: none; color: inherit; }
+    .feature img { width: 100%; height: 100%; object-fit: cover; display: block; position: absolute; inset: 0; }
+    .feature::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(12,11,10,0.05), rgba(12,11,10,0.78));
+    }
+    .feature .cap { position: absolute; left: 22px; right: 22px; bottom: 22px; z-index: 1; }
+    .feature small { color: var(--accent); letter-spacing: 0.12em; font-size: 11px; text-transform: uppercase; }
+    .feature strong { display: block; font-family: Georgia, serif; font-size: 32px; font-weight: 500; margin-top: 6px; }
+    .feature em { display: block; font-style: normal; color: #efe7dc; margin-top: 6px; font-size: 14px; }
+    .toolbar {
+      max-width: 1440px; margin: 0 auto; padding: 8px 28px 18px;
+      display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+    }
+    .search {
+      flex: 1 1 240px; min-width: 200px;
+      background: var(--panel); color: var(--ink);
+      border: 1px solid var(--line); border-radius: 999px;
+      padding: 12px 16px; outline: none;
+    }
+    .search:focus { border-color: var(--accent); }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .fbtn {
+      border: 1px solid var(--line); background: transparent; color: var(--mute);
+      padding: 8px 13px; border-radius: 999px; cursor: pointer;
+    }
+    .fbtn.active, .fbtn:hover { background: var(--ink); color: #141210; border-color: var(--ink); }
+    .meta-line { max-width: 1440px; margin: 0 auto; padding: 0 28px 14px; color: var(--mute); font-size: 13px; }
+    .grid {
+      max-width: 1440px; margin: 0 auto; padding: 0 28px 72px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+    }
+    .card {
+      position: relative;
+      background: var(--panel); border: 1px solid var(--line); border-radius: 22px; overflow: hidden;
+      display: flex; flex-direction: column; min-height: 100%;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .card:hover { transform: translateY(-3px); border-color: rgba(231, 199, 161, 0.55); }
+    .card .open { color: inherit; text-decoration: none; display: flex; flex-direction: column; min-height: 100%; flex: 1; }
+    .dl {
+      position: absolute; right: 12px; top: 12px; z-index: 3;
+      width: 38px; height: 38px; border-radius: 50%;
+      display: grid; place-items: center;
+      background: rgba(12, 11, 10, 0.78); color: var(--accent);
+      border: 1px solid var(--line); text-decoration: none;
+    }
+    .dl:hover, .dl:focus-visible { background: var(--ink); color: #141210; border-color: var(--ink); outline: none; }
+    .dl svg { width: 18px; height: 18px; display: block; }
+    .feature .dl { top: 16px; right: 16px; }
+    .media { position: relative; aspect-ratio: 16 / 10; background: #090807; overflow: hidden; }
+    .media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s ease; }
+    .card:hover .media img { transform: scale(1.04); }
+    .badge {
+      position: absolute; left: 12px; top: 12px;
+      background: rgba(12, 11, 10, 0.72); color: var(--accent);
+      border: 1px solid var(--line); border-radius: 999px;
+      padding: 5px 9px; font-size: 11px; letter-spacing: 0.04em;
+    }
+    .body { padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .body h2 { font-family: Georgia, serif; font-size: 26px; font-weight: 500; letter-spacing: -0.02em; color: #fffaf3; }
+    .body p { color: #e4d9cc; font-size: 14px; line-height: 1.45; flex: 1; }
+    .foot { display: flex; justify-content: space-between; gap: 12px; color: #f0d2a8; font-size: 13px; }
+    .empty { grid-column: 1 / -1; color: var(--mute); padding: 40px 0; }
+    .viewer {
+      position: fixed; inset: 0; z-index: 40; display: none; flex-direction: column;
+      background: #080706;
+    }
+    .viewer.on { display: flex; }
+    .viewer-bar {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      padding: 12px 16px; border-bottom: 1px solid var(--line);
+    }
+    .viewer-bar strong { font-family: Georgia, serif; font-size: 20px; font-weight: 500; margin-right: auto; color: var(--ink); }
+    .viewer-bar .sizes { display: flex; gap: 6px; flex-wrap: wrap; }
+    .viewer-bar button, .viewer-bar a.full {
+      border: 1px solid var(--line); background: transparent; color: var(--mute);
+      padding: 8px 12px; border-radius: 999px; cursor: pointer; text-decoration: none; font-size: 13px;
+    }
+    .viewer-bar button.on, .viewer-bar button:hover, .viewer-bar a.full:hover {
+      background: var(--ink); color: #141210; border-color: var(--ink);
+    }
+    .viewer-size { color: var(--mute); font-size: 12px; min-width: 92px; }
+    .stage { flex: 1; display: grid; place-items: center; overflow: hidden; padding: 16px; }
+    .fit { position: relative; overflow: hidden; }
+    .shell { transform-origin: top left; background: #000; box-shadow: 0 18px 50px rgba(0,0,0,.45); overflow: hidden; }
+    .shell iframe { display: block; border: 0; width: 100%; height: 100%; background: #111; }
+    body.viewing { overflow: hidden; }
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr; }
+      .feature { min-height: 280px; }
+      .feature .open { min-height: 280px; }
+      .grid { grid-template-columns: 1fr 1fr; }
+      .top nav { display: none; }
+      .viewer-bar strong { width: 100%; margin-right: 0; }
+    }
+    @media (max-width: 640px) {
+      .top, .hero, .toolbar, .meta-line, .grid { padding-left: 16px; padding-right: 16px; }
+      .grid { grid-template-columns: 1fr; }
+      h1 { font-size: 44px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#grid">
+      <b>WEB STUDIO AI</b>
+      <span>Vitrina local</span>
+    </a>
+    <nav>
+      <a href="#grid">Catálogo</a>
+      <a href="#olas">Olas</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="kicker">Páginas listas para abrir</div>
+      <h1>La vitrina de las olas ya construidas.</h1>
+      <p class="lead">Cada tarjeta abre un visor. Ahí eliges escritorio, tablet o móvil y puedes cambiar de tamaño sin volver al catálogo. El icono descarga el Markdown con el que se creó.</p>
+      <div class="stats">
+        <div><b id="statPages">56</b><span>páginas</span></div>
+        <div><b>6</b><span>olas reconstruidas</span></div>
+        <div><b>local</b><span>sin salir de esta máquina</span></div>
+      </div>
+    </div>
+    <div class="feature" id="feature">
+      <a class="open" href="./prod-kalapa/index.html">
+        <img src="./prod-kalapa/assets/hero-poster.jpg" alt="Kalapa, coco entero sobre un fondo beige" />
+        <div class="cap">
+          <small>Ola 3 · destacada</small>
+          <strong>Kalapa</strong>
+          <em>El coco se abre, el tarro se llena y los sabores pasan al frente.</em>
+        </div>
+      </a>
+      <a class="dl" href="./prompts/prod-kalapa.md" download="87-kalapa-kaya-jars.md" aria-label="Descargar el Markdown de Kalapa" title="Descargar Markdown">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 11.5 12 16l4.5-4.5"/><path d="M5 19h14"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <div class="toolbar" id="olas">
+    <input class="search" id="search" type="search" placeholder="Buscar una página" aria-label="Buscar una página" />
+    <div class="filters" id="filters"></div>
+  </div>
+  <p class="meta-line" id="metaLine"></p>
+  <main class="grid" id="grid"></main>
+
+  <div class="viewer" id="viewer" hidden>
+    <div class="viewer-bar">
+      <strong id="viewerName">Vista</strong>
+      <div class="sizes" role="group" aria-label="Tamaño de vista">
+        <button type="button" data-device="desktop">Escritorio</button>
+        <button type="button" data-device="tablet">Tablet</button>
+        <button type="button" data-device="mobile">Móvil</button>
+      </div>
+      <span class="viewer-size" id="viewerSize"></span>
+      <a class="full" id="viewerFull" href="#" target="_blank" rel="noopener">Abrir completa</a>
+      <button type="button" id="viewerClose">Cerrar</button>
+    </div>
+    <div class="stage" id="viewerStage">
+      <div class="fit" id="viewerFit">
+        <div class="shell" id="viewerShell">
+          <iframe id="viewerFrame" title="Vista de la página"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const items = [
+      { slug: "prod-prisma", name: "Prisma", wave: "Ola 1", cat: "Agencia", desc: "Portada sobre un mar de nubes, con video y grano de película." },
+      { slug: "prod-kilnhouse", name: "Halden", wave: "Ola 1", cat: "Tienda", desc: "Galería de cerámica con piezas que se arrastran y una ficha de producto." },
+      { slug: "prod-saltline", name: "Saltline", wave: "Ola 1", cat: "Arquitectura", desc: "La casa del acantilado pasa del boceto a la obra terminada." },
+      { slug: "prod-facet", name: "Facet", wave: "Ola 1", cat: "3D", desc: "Fragmentos de vidrio que se inclinan y se rompen al abrir el texto." },
+      { slug: "prod-haven", name: "HAVEN", wave: "Ola 1", cat: "Hogar", desc: "Panel de casa inteligente con termostato, luz y cámaras." },
+      { slug: "prod-viva", name: "Viva", wave: "Ola 2", cat: "Viaje", desc: "Calle de La Habana que pasa del día a la noche." },
+      { slug: "prod-wildline", name: "Wildline", wave: "Ola 2", cat: "Cine", desc: "Tres episodios de naturaleza con placas a pantalla completa." },
+      { slug: "prod-savarra", name: "Savarra", wave: "Ola 2", cat: "Viaje", desc: "Lodge de safari al atardecer, con lamas y capítulos al hacer scroll." },
+      { slug: "prod-ostara", name: "Ostara", wave: "Ola 2", cat: "Mesa", desc: "Bodega de quesos en tres secciones que se pasan con la rueda." },
+      { slug: "prod-vellum", name: "Vellum", wave: "Ola 2", cat: "Moda", desc: "Vestido que cambia de color y tarjetas que se pueden lanzar." },
+      { slug: "prod-jasmine", name: "Lumé", wave: "Ola 2", cat: "Cuidado", desc: "Historia de la crema de jazmín al hacer scroll, y luego la tienda." },
+      { slug: "prod-aeris", name: "Aeris", wave: "Ola 2", cat: "Arquitectura", desc: "Zoom continuo por residencias en altura." },
+      { slug: "prod-heliora", name: "Heliora", wave: "Ola 2", cat: "3D", desc: "Un sol que recorre su vida, de protoestrella a gigante." },
+      { slug: "prod-halokit", name: "Halokit", wave: "Ola 2", cat: "3D", desc: "Prisma que abre un arcoíris al mover el cursor." },
+      { slug: "prod-vesper", name: "Vesper", wave: "Ola 2", cat: "Estudio", desc: "Espacio de agentes con una ola de partículas." },
+      { slug: "prod-renn", name: "Kai Renn", wave: "Ola 3", cat: "Portafolio", desc: "Esfera de videos que se arrastra, y un índice de proyectos." },
+      { slug: "prod-cordex", name: "Cordex", wave: "Ola 3", cat: "Industria", desc: "La funda se abre con el scroll y deja ver los tubos." },
+      { slug: "prod-ombry", name: "Ombry", wave: "Ola 3", cat: "Fotografía", desc: "Anillo de retratos nocturnos que se gira, se inclina y se abre." },
+      { slug: "prod-halven", name: "Halven", wave: "Ola 3", cat: "Motor", desc: "Cuatro motos de color que cambian con las flechas." },
+      { slug: "prod-kalapa", name: "Kalapa", wave: "Ola 3", cat: "Mesa", desc: "Coco, tarro de kaya, sabores y la escena del pan." },
+      { slug: "prod-abyssal-ink-reveal", name: "Abyssal", wave: "Ola 4", cat: "Expedición", desc: "La tinta del cursor revela el texto oculto bajo las criaturas." },
+      { slug: "prod-ambrel", name: "Ambrel", wave: "Ola 4", cat: "Energía", desc: "Fibras doradas que cambian de forma con el scroll." },
+      { slug: "prod-arbor", name: "Lilac Arbor", wave: "Ola 4", cat: "Jardín", desc: "Dosel de glicinia, pétalos y un vuelo al hacer scroll." },
+      { slug: "prod-axion", name: "Axion Studio", wave: "Ola 4", cat: "Agencia", desc: "Estudio en blanco, reloj de Londres y proyectos en video." },
+      { slug: "prod-axon", name: "AXON", wave: "Ola 4", cat: "Laboratorio", desc: "Nube de partículas que el cursor remueve, con cuatro estudios." },
+      { slug: "prod-bakery-tour", name: "Maison Levain", wave: "Ola 5", cat: "Mesa", desc: "Recorrido por la panadería: interruptores, plano y salas." },
+      { slug: "prod-barbershop-walk-in", name: "Harlow & Sons", wave: "Ola 5", cat: "Cuidado", desc: "La calle entra al sillón y los recibos se imprimen al hacer scroll." },
+      { slug: "prod-bookshop", name: "Folio", wave: "Ola 5", cat: "Libros", desc: "Portada negra con libros en 3D que se levantan al pasar el cursor." },
+      { slug: "prod-cast", name: "Cast & Render", wave: "Ola 5", cat: "Estudio", desc: "La pieza avanza con el scroll y el texto cambia de panel." },
+      { slug: "prod-chainmind", name: "NOVA AGENT", wave: "Ola 5", cat: "3D", desc: "Robot de cajas que cambia de pose entre intro, producto y reseñas." },
+      { slug: "prod-dotworld", name: "LTX", wave: "Ola 6", cat: "Moda", desc: "La escena cambia de ropa, luz, lugar o modelo, y Reset la devuelve." },
+      { slug: "prod-ellsworth", name: "Noa Ellsworth", wave: "Ola 6", cat: "Portafolio", desc: "Retrato de 66,000 puntos. El cursor mueve la luz." },
+      { slug: "prod-emberleaf", name: "Emberleaf", wave: "Ola 6", cat: "Mesa", desc: "Taste Autumn: ingredientes, embudo y las latas al hacer scroll." },
+      { slug: "prod-feather", name: "Feather Atlas", wave: "Ola 6", cat: "Aves", desc: "Abubilla y martín pescador. Se giran, se acercan y cambian de día a ocaso." },
+      { slug: "prod-fennec", name: "Fennec", wave: "Ola 6", cat: "Estudio", desc: "Bosque de otoño y el personaje que flota y sigue el cursor." },
+      { slug: "demo-ember-bun", name: "Ember & Bun", wave: "Etapas", cat: "Mesa", desc: "Hamburguesas a la leña con video y galería." },
+      { slug: "demo-novu-couture", name: "Novu Couture", wave: "Etapas", cat: "Moda", desc: "Lookbook oscuro de alta costura." },
+      { slug: "demo-harborlux", name: "HarborLux", wave: "Etapas", cat: "Arquitectura", desc: "Residencias costeras con video aéreo." },
+      { slug: "demo-nightward", name: "Nightward", wave: "Etapas", cat: "Estudio", desc: "Panel de ciberseguridad y telemetría." },
+      { slug: "demo-solvane", name: "Solvane", wave: "Etapas", cat: "Cuidado", desc: "Santuario botánico de estética serena." },
+      { slug: "prod-ostrel", name: "Ostrel", wave: "Etapas", cat: "Finanzas", desc: "Finanzas en beige y oxblood, con circuitos." },
+      { slug: "prod-kolibrie", name: "Kolibrie", wave: "Etapas", cat: "Cine", desc: "Estudio de reels con un deck interactivo." },
+      { slug: "prod-chaverse", name: "Chaverse", wave: "Etapas", cat: "Mesa", desc: "Casa de té con seis rituales." },
+      { slug: "prod-rime", name: "Rime", wave: "Etapas", cat: "Moda", desc: "Parka en un panel glaciar." },
+      { slug: "prod-medusa", name: "Medusa", wave: "Etapas", cat: "3D", desc: "Simulador oceánico con panel de ensambles." },
+      { slug: "prod-trylook", name: "KOVA", wave: "Etapas", cat: "Moda", desc: "Pasarela con barra de looks y compra." },
+      { slug: "prod-redline", name: "Redline", wave: "Etapas", cat: "Viaje", desc: "Viaje a Marte con fases y reserva." },
+      { slug: "prod-stratum", name: "Stratum", wave: "Etapas", cat: "Arquitectura", desc: "Monolito sobre un lago nocturno." },
+      { slug: "prod-stormcast", name: "Stormcast", wave: "Etapas", cat: "Clima", desc: "Panel de tormenta y ciudades." },
+      { slug: "prod-kvline", name: "KV Line", wave: "Etapas", cat: "Industria", desc: "Globo logístico con rutas." },
+      { slug: "prod-phosphor", name: "Phosphor", wave: "Etapas", cat: "3D", desc: "Taller CRT con osciloscopio." },
+      { slug: "prod-nectarline", name: "Nectarline", wave: "Etapas", cat: "Estudio", desc: "Estanque con koi y un flujo de datos." },
+      { slug: "prod-mina", name: "Mina", wave: "Etapas", cat: "Portafolio", desc: "Portafolio 3D con tipografía metálica." },
+      { slug: "prod-flyway", name: "Northline", wave: "Etapas", cat: "Cine", desc: "Historia de migración ártica." },
+      { slug: "prod-reelcut", name: "Glaze", wave: "Etapas", cat: "Estudio", desc: "Editor de video con línea de tiempo." },
+      { slug: "prod-halo", name: "Halo USD", wave: "Etapas", cat: "Finanzas", desc: "Dólar digital en lavanda." }
+    ];
+
+    const waves = ["Todas", "Ola 1", "Ola 2", "Ola 3", "Ola 4", "Ola 5", "Ola 6", "Etapas"];
+    let active = "Todas";
+    const filtersEl = document.getElementById("filters");
+    const gridEl = document.getElementById("grid");
+    const searchEl = document.getElementById("search");
+    const metaEl = document.getElementById("metaLine");
+    document.getElementById("statPages").textContent = String(items.length);
+
+    function matches(item, q) {
+      if (!q) return true;
+      const hay = (item.name + " " + item.desc + " " + item.cat + " " + item.wave).toLowerCase();
+      return hay.includes(q);
+    }
+
+    function render() {
+      const q = searchEl.value.trim().toLowerCase();
+      filtersEl.innerHTML = waves.map((wave) => `<button type="button" class="fbtn ${wave === active ? "active" : ""}" data-wave="${wave}">${wave}</button>`).join("");
+      filtersEl.querySelectorAll("button").forEach((btn) => btn.addEventListener("click", () => { active = btn.dataset.wave; render(); }));
+      const list = items.filter((item) => (active === "Todas" || item.wave === active) && matches(item, q));
+      metaEl.textContent = list.length + (list.length === 1 ? " página" : " páginas");
+      if (!list.length) {
+        gridEl.innerHTML = `<p class="empty">No hay páginas con ese filtro.</p>`;
+        return;
+      }
+      gridEl.innerHTML = list.map((item) => `
+        <article class="card">
+          <a class="open" href="./${item.slug}/index.html">
+            <div class="media">
+              <img src="./${item.slug}/assets/hero-poster.jpg" alt="${item.name}" loading="lazy" />
+              <span class="badge">${item.wave} · ${item.cat}</span>
+            </div>
+            <div class="body">
+              <h2>${item.name}</h2>
+              <p>${item.desc}</p>
+              <div class="foot"><span>Elegir vista</span><span>→</span></div>
+            </div>
+          </a>
+          <a class="dl" href="./prompts/${item.slug}.md" download="${item.slug}.md" aria-label="Descargar el Markdown de ${item.name}" title="Descargar Markdown">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 11.5 12 16l4.5-4.5"/><path d="M5 19h14"/></svg>
+          </a>
+        </article>
+      `).join("");
+    }
+
+    searchEl.addEventListener("input", render);
+    render();
+
+    const devices = {
+      desktop: { w: 1440, h: 900, label: "Escritorio" },
+      tablet: { w: 834, h: 1112, label: "Tablet" },
+      mobile: { w: 390, h: 844, label: "Móvil" }
+    };
+    const viewer = document.getElementById("viewer");
+    const viewerName = document.getElementById("viewerName");
+    const viewerSize = document.getElementById("viewerSize");
+    const viewerFull = document.getElementById("viewerFull");
+    const viewerStage = document.getElementById("viewerStage");
+    const viewerFit = document.getElementById("viewerFit");
+    const viewerShell = document.getElementById("viewerShell");
+    const viewerFrame = document.getElementById("viewerFrame");
+    let device = "desktop";
+    let viewerHref = "";
+
+    function fitViewer() {
+      const spec = devices[device];
+      const box = viewerStage.getBoundingClientRect();
+      const stageStyle = getComputedStyle(viewerStage);
+      const padX = parseFloat(stageStyle.paddingLeft) + parseFloat(stageStyle.paddingRight);
+      const padY = parseFloat(stageStyle.paddingTop) + parseFloat(stageStyle.paddingBottom);
+      const scale = Math.min((box.width - padX) / spec.w, (box.height - padY) / spec.h, 1);
+      viewerFrame.style.width = spec.w + "px";
+      viewerFrame.style.height = spec.h + "px";
+      viewerShell.style.width = spec.w + "px";
+      viewerShell.style.height = spec.h + "px";
+      viewerShell.style.transform = "scale(" + scale + ")";
+      viewerFit.style.width = spec.w * scale + "px";
+      viewerFit.style.height = spec.h * scale + "px";
+      viewerSize.textContent = spec.w + " × " + spec.h;
+      viewer.querySelectorAll("[data-device]").forEach((btn) => btn.classList.toggle("on", btn.dataset.device === device));
+    }
+
+    function openViewer(href, name) {
+      device = "desktop";
+      viewerHref = href;
+      viewerName.textContent = name;
+      viewerFrame.title = "Vista de " + name;
+      viewerFull.href = href;
+      viewerFrame.src = href;
+      viewer.hidden = false;
+      viewer.classList.add("on");
+      document.body.classList.add("viewing");
+      fitViewer();
+      document.getElementById("viewerClose").focus();
+    }
+
+    function closeViewer() {
+      viewer.classList.remove("on");
+      viewer.hidden = true;
+      viewerFrame.src = "about:blank";
+      document.body.classList.remove("viewing");
+    }
+
+    function wantsViewer(event) {
+      return !(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0);
+    }
+
+    gridEl.addEventListener("click", (event) => {
+      const open = event.target.closest("a.open");
+      if (!open || !wantsViewer(event)) return;
+      event.preventDefault();
+      openViewer(open.getAttribute("href"), open.closest(".card").querySelector("h2").textContent);
+    });
+    document.querySelector(".feature .open").addEventListener("click", (event) => {
+      if (!wantsViewer(event)) return;
+      event.preventDefault();
+      openViewer("./prod-kalapa/index.html", "Kalapa");
+    });
+    viewer.querySelectorAll("[data-device]").forEach((btn) => btn.addEventListener("click", () => {
+      device = btn.dataset.device;
+      fitViewer();
+    }));
+    document.getElementById("viewerClose").addEventListener("click", closeViewer);
+    addEventListener("keydown", (event) => { if (event.key === "Escape" && viewer.classList.contains("on")) closeViewer(); });
+    addEventListener("resize", () => { if (viewer.classList.contains("on")) fitViewer(); });
+  </script>
+</body>
+</html>

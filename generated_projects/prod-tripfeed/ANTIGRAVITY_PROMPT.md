@@ -1,0 +1,1 @@
+Build an original Dashboard for 'Tripfeed' (Dashboards & Apps) using palette #0A0A0C / #1A1A1E and modules: Top-left, Top-right, Bottom, Tokyo, Seoul, Bali.

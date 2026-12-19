@@ -1,0 +1,26 @@
+{
+  "slug": "prod-atrium",
+  "name": "Atrium",
+  "project_type": "production_batch_07",
+  "industry": "Portafolios & Creativos",
+  "source_prompt_id": "01-sites__274-atrium-atrium-mtl",
+  "references": [
+    {
+      "prompt_id": "01-sites__274-atrium-atrium-mtl",
+      "name": "Atrium",
+      "category": "Portafolios & Creativos",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__274-atrium-atrium-mtl",
+    "archetype": "portfolio_studio"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-atrium/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:46:21.075895+00:00"
+}

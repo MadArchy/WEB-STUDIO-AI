@@ -8,6 +8,11 @@ import type {
   PromptItem,
   RecommendationItem,
   UploadedDoc,
+  VisualAssetItem,
+  VisualProductionJob,
+  VisualProjectBundle,
+  VisualSpec,
+  MediaAdapterStatus,
 } from './types';
 
 async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
@@ -264,4 +269,186 @@ export const api = {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
     }),
+
+  // Stage 2: External AI Providers (BYOK - Code + Images)
+  listProviders: () =>
+    requestJson<{
+      items: {
+        provider_id: string;
+        display_name: string;
+        supports_code: boolean;
+        supports_images: boolean;
+        base_url: string;
+        code_model: string;
+        image_model: string;
+        has_key: boolean;
+        masked_key: string;
+        enabled: boolean;
+        code_models: string[];
+        image_models: string[];
+        updated_at: string;
+      }[];
+    }>('/api/providers'),
+
+  saveProvider: (payload: {
+    provider_id: string;
+    api_key?: string;
+    clear_key?: boolean;
+    code_model?: string;
+    image_model?: string;
+    base_url?: string;
+    enabled?: boolean;
+  }) =>
+    requestJson<{
+      provider_id: string;
+      display_name: string;
+      supports_code: boolean;
+      supports_images: boolean;
+      base_url: string;
+      code_model: string;
+      image_model: string;
+      has_key: boolean;
+      masked_key: string;
+      enabled: boolean;
+      code_models: string[];
+      image_models: string[];
+      updated_at: string;
+    }>('/api/providers/save', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    }),
+
+  testProvider: (providerId: string) =>
+    requestJson<{
+      ok: boolean;
+      provider_id: string;
+      status_code?: number;
+      message: string;
+    }>(`/api/providers/${encodeURIComponent(providerId)}/test`, {
+      method: 'POST',
+    }),
+
+  enhanceProjectExternal: (
+    slug: string,
+    payload: { provider_id: string; instruction: string; model_override?: string }
+  ) =>
+    requestJson<{
+      version: number;
+      html: string;
+      versions: ProjectVersion[];
+    }>(`/api/projects/${encodeURIComponent(slug)}/enhance-external`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    }),
+
+  generateImageExternal: (
+    slug: string,
+    payload: { provider_id: string; prompt: string; filename?: string }
+  ) =>
+    requestJson<{
+      ok: boolean;
+      slug: string;
+      provider_id: string;
+      filename: string;
+      relative_asset_path: string;
+      preview_url: string;
+      bytes: number;
+    }>(`/api/projects/${encodeURIComponent(slug)}/generate-image`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    }),
+
+  // Visual Asset Engine 1.0
+  getVisualHardware: () =>
+    requestJson<Record<string, unknown>>('/api/visual/hardware'),
+
+  getVisualProjectBundle: (slugOrPromptId: string) =>
+    requestJson<VisualProjectBundle>(
+      `/api/visual/project/${encodeURIComponent(slugOrPromptId)}`
+    ),
+
+  updateVisualSpec: (slugOrPromptId: string, updates: Partial<VisualSpec>) =>
+    requestJson<VisualProjectBundle>(
+      `/api/visual/project/${encodeURIComponent(slugOrPromptId)}/spec`,
+      {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(updates),
+      }
+    ),
+
+  listReusableVisualAssets: (limit = 80) =>
+    requestJson<{ count: number; items: VisualAssetItem[] }>(
+      `/api/visual/assets?limit=${limit}`
+    ),
+
+  regenerateVisualAsset: (assetId: string) =>
+    requestJson<{ asset: VisualAssetItem }>(
+      `/api/visual/assets/${encodeURIComponent(assetId)}/regenerate`,
+      { method: 'POST' }
+    ),
+
+  replaceVisualAssetImage: (
+    assetId: string,
+    payload: { filename: string; content_base64: string }
+  ) =>
+    requestJson<{ asset: VisualAssetItem }>(
+      `/api/visual/assets/${encodeURIComponent(assetId)}/replace`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      }
+    ),
+
+  updateVisualAssetQuality: (assetId: string, quality_status: string) =>
+    requestJson<{ asset: VisualAssetItem }>(
+      `/api/visual/assets/${encodeURIComponent(assetId)}/quality`,
+      {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ quality_status }),
+      }
+    ),
+
+  // Visual Asset Engine 2.0: Adapters & Multimedia Production Queue
+  getVisualAdapters: () =>
+    requestJson<{
+      probed_at: string;
+      summary: Record<string, number>;
+      adapters: MediaAdapterStatus[];
+    }>('/api/visual/adapters'),
+
+  listVisualQueue: (limit = 80) =>
+    requestJson<{
+      paused: boolean;
+      counts: Record<string, number>;
+      pending_projects_without_assets: number;
+      items: VisualProductionJob[];
+    }>(`/api/visual/queue?limit=${limit}`),
+
+  pauseVisualQueue: () =>
+    requestJson<{ paused: boolean }>('/api/visual/queue/pause', { method: 'POST' }),
+
+  resumeVisualQueue: () =>
+    requestJson<{ paused: boolean }>('/api/visual/queue/resume', { method: 'POST' }),
+
+  enqueueNextVisualBatch: (limit = 5, batch_label = 'progressive_queue') =>
+    requestJson<{ enqueued_count: number; jobs: VisualProductionJob[] }>(
+      '/api/visual/queue/enqueue-next',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ limit, batch_label }),
+      }
+    ),
+
+  retryVisualJob: (jobId: string) =>
+    requestJson<{ job: VisualProductionJob }>(
+      `/api/visual/queue/${encodeURIComponent(jobId)}/retry`,
+      { method: 'POST' }
+    ),
 };

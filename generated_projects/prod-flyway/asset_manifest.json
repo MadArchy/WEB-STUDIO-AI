@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "project_slug": "prod-flyway",
+  "source_prompt_id": "01-sites__145-flyway-bird-migration",
+  "generated_at": "2026-12-18T19:52:00.701168+00:00",
+  "total_assets": 2,
+  "total_bytes": 1044546,
+  "before_after": {
+    "before_poster": "assets/hero-poster.jpg",
+    "after_poster": "assets/posters/after-snapshot.webp",
+    "after_mobile_poster": "assets/posters/after-mobile.webp",
+    "after_ok": true,
+    "after_console_errors": [],
+    "after_viewports": {
+      "desktop": {
+        "width": 1440,
+        "height": 900,
+        "overflow_x": false,
+        "scroll_height": 900,
+        "interactive_elements": 5,
+        "title": "Northline Migration â€” Ten Thousand Miles on Wind"
+      },
+      "tablet": {
+        "width": 768,
+        "height": 1024,
+        "overflow_x": false,
+        "scroll_height": 1024,
+        "interactive_elements": 5,
+        "title": "Northline Migration â€” Ten Thousand Miles on Wind"
+      },
+      "mobile": {
+        "width": 390,
+        "height": 844,
+        "overflow_x": false,
+        "scroll_height": 844,
+        "interactive_elements": 5,
+        "title": "Northline Migration â€” Ten Thousand Miles on Wind"
+      }
+    }
+  },
+  "assets": [
+    {
+      "id": "prod-flyway-stage-poster",
+      "source_prompt_id": "01-sites__145-flyway-bird-migration",
+      "project_slug": "prod-flyway",
+      "asset_type": "poster",
+      "generation_prompt": "Póster HD local para Flyway",
+      "engine_used": "local_cinematic_poster",
+      "model_used": "stage_poster_jpg",
+      "resolution": "1280x720",
+      "duration_sec": 0.0,
+      "size_bytes": 55500,
+      "format": "JPG",
+      "local_path": "assets/hero-poster.jpg",
+      "provenance_and_rights": "Original generado localmente para Web Studio AI (uso comercial interno autorizado, 0 activos de terceros)",
+      "integration_status": "integrated",
+      "quality_status": "pending_human_review",
+      "created_at": "2026-12-18T19:51:57.277810+00:00",
+      "updated_at": "2026-12-18T19:51:57.277810+00:00",
+      "hardware_metrics": {}
+    },
+    {
+      "id": "prod-flyway-stage-video",
+      "source_prompt_id": "01-sites__145-flyway-bird-migration",
+      "project_slug": "prod-flyway",
+      "asset_type": "video",
+      "generation_prompt": "Video cinematográfico HD local para Flyway",
+      "engine_used": "ffmpeg_hd_cinematic",
+      "model_used": "stage_cinematic_mp4",
+      "resolution": "1280x720",
+      "duration_sec": 4.0,
+      "size_bytes": 989046,
+      "format": "MP4",
+      "local_path": "assets/hero.mp4",
+      "provenance_and_rights": "Original generado localmente para Web Studio AI (uso comercial interno autorizado, 0 activos de terceros)",
+      "integration_status": "integrated",
+      "quality_status": "pending_human_review",
+      "created_at": "2026-12-18T19:51:57.266812+00:00",
+      "updated_at": "2026-12-18T19:51:57.266812+00:00",
+      "hardware_metrics": {}
+    }
+  ]
+}

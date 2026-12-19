@@ -1,0 +1,26 @@
+{
+  "slug": "prod-frostgate",
+  "name": "Frostgate",
+  "project_type": "production_batch_05",
+  "industry": "Restaurantes & Gastronomía",
+  "source_prompt_id": "01-sites__45-frostgate-ice-monastery",
+  "references": [
+    {
+      "prompt_id": "01-sites__45-frostgate-ice-monastery",
+      "name": "Frostgate",
+      "category": "Restaurantes & Gastronomía",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__45-frostgate-ice-monastery",
+    "archetype": "hospitality_menu"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-frostgate/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:45:05.283153+00:00"
+}

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ABYSSAL — Dive the Deep</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23E8E5D9'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%230B2238'/%3E%3C/svg%3E" />
+<style>
+  :root { --sand:#E8E5D9; --ink:#0B2238; --s:1; --ox:0px; --oy:0px; --n:1; --ring:70px; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { height:100%; overflow:hidden; background:var(--sand); color:var(--ink); }
+  body { font-family:"Segoe UI", Arial, sans-serif; }
+  .hero { position:fixed; inset:0; touch-action:none; background:var(--sand); }
+  .hero::before {
+    content:""; position:absolute; inset:0; pointer-events:none; opacity:.9;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .2 0 0 0 0 .25 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .copy, .scene { position:absolute; left:0; top:0; width:1440px; height:968px; transform-origin:0 0; transform:translate(var(--ox), var(--oy)) scale(var(--s)); }
+  .title { font-family:"Arial Black", Impact, sans-serif; font-weight:800; }
+  .title span { position:absolute; display:block; line-height:1; white-space:nowrap; color:var(--sand); -webkit-text-stroke:.07em var(--ink); paint-order:stroke fill; }
+  .l1 { left:71px; top:208px; font-size:118px; }
+  .l2 { left:68px; top:330px; font-size:136px; letter-spacing:.05em; }
+  .tag, .author { position:absolute; left:63px; font-family:Consolas, "Courier New", monospace; letter-spacing:.06em; color:var(--ink); white-space:nowrap; }
+  .tag { top:516px; font-size:17.7px; line-height:27.1px; }
+  .author { top:601px; font-size:15px; line-height:27.1px; }
+  #ink { position:absolute; inset:0; width:100%; height:100%; }
+  .scene { pointer-events:none; z-index:3; }
+  .obj { position:absolute; }
+  .obj canvas { display:block; width:100%; height:auto; }
+  .o-anchor { left:562.5px; top:647px; width:441.5px; }
+  .o-nautilus { left:31px; top:697.5px; width:183px; }
+  .o-sub { left:298px; top:596px; width:366px; }
+  .o-angler { left:1102.5px; top:700px; width:315px; }
+  .o-jelly { left:644px; top:81.5px; width:360px; }
+  .o-diver { left:872px; top:124px; width:602px; }
+  .nav { position:absolute; inset:0 0 auto 0; height:calc(96px * var(--n)); color:#F3FFFF; mix-blend-mode:difference; pointer-events:none; z-index:5; }
+  .nav a { pointer-events:auto; color:inherit; text-decoration:none; }
+  .logo { position:absolute; left:calc(47.8px * var(--n)); top:calc(32px * var(--n)); display:flex; align-items:center; gap:calc(13px * var(--n)); font-family:"Arial Narrow", Impact, sans-serif; font-size:calc(24px * var(--n)); letter-spacing:.02em; }
+  .logo svg { width:calc(44px * var(--n)); height:calc(47px * var(--n)); }
+  .links { position:absolute; right:calc(57.7px * var(--n)); top:calc(34px * var(--n)); display:flex; gap:calc(47px * var(--n)); list-style:none; font-family:"Arial Narrow", Impact, sans-serif; font-size:calc(24px * var(--n)); letter-spacing:.01em; }
+  .ring { position:fixed; width:var(--ring); height:var(--ring); margin:calc(var(--ring) / -2) 0 0 calc(var(--ring) / -2); border:1.5px solid #fff; border-radius:50%; mix-blend-mode:difference; pointer-events:none; opacity:0; z-index:6; transition:opacity .25s; }
+  .ring.on { opacity:1; }
+  @media (max-width:819px), (max-aspect-ratio: 1/1.05) {
+    .copy { position:relative; width:auto; height:auto; transform:none; padding:calc(222px * var(--n) + 14px) 24px 0; }
+    .title span { position:relative; left:auto; top:auto; white-space:nowrap; }
+    .tag, .author { position:relative; left:auto; top:auto; white-space:normal; }
+    .l1 { font-size:min(17vw, 96px); }
+    .l2 { font-size:min(23.7vw, 134px); margin-top:-.04em; }
+    .tag, .author { font-size:max(13px, min(3.6vw, 18px)); line-height:1.5; }
+    .tag { margin-top:min(7vw, 34px); }
+    .author { margin-top:min(4vw, 20px); }
+    .links { gap:calc(18px * var(--n)); }
+    .links li:nth-child(n+3) { display:none; }
+  }
+  @media (min-width:561px) and (max-width:819px) { .links li { display:list-item; } }
+</style>
+</head>
+<body>
+<main class="hero" id="hero">
+  <div class="copy" id="copy">
+    <h1 class="title" aria-label="Dive the deep"><span class="l1">DIVE THE</span><br class="desk" hidden /><span class="l2">DEEP</span></h1>
+    <p class="tag">Most of the ocean floor has never been seen by<br />human eyes, and that is where we go.</p>
+    <p class="author">Mara Lindqvist</p>
+  </div>
+  <canvas id="ink" aria-hidden="true"></canvas>
+  <div class="scene" aria-hidden="true">
+    <div class="obj o-anchor" data-obj="anchor"><canvas></canvas></div>
+    <div class="obj o-nautilus" data-obj="nautilus"><canvas></canvas></div>
+    <div class="obj o-sub" data-obj="sub"><canvas></canvas></div>
+    <div class="obj o-angler" data-obj="angler"><canvas></canvas></div>
+    <div class="obj o-jelly" data-obj="jelly"><canvas></canvas></div>
+    <div class="obj o-diver" data-obj="diver"><canvas></canvas></div>
+  </div>
+  <nav class="nav" aria-label="Primary">
+    <a class="logo" href="#hero">
+      <svg viewBox="0 0 44 47" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"><path d="M23 25.5c-1.6 1.2-4.2.2-4.2-2.2 0-3.3 3.9-4.9 6.7-3.1 3.9 2.5 3.3 8.6-.6 10.8-5.2 3-11.6-.6-12.3-6.4-.9-7.1 5.4-12.6 12.4-12 8.6.7 13.5 9.6 11.1 17.6-2.9 9.6-14.6 13.5-23.2 8.7C4.5 34.6 1.6 25.1 5.6 16.9 9 9.8 16.4 5.4 24.2 5.2"/></svg>
+      ABYSSAL
+    </a>
+    <ul class="links">
+      <li><a href="#hero">DIVES</a></li>
+      <li><a href="#hero">CREATURES</a></li>
+      <li><a href="#hero">RESEARCH</a></li>
+      <li><a href="#hero">CREW</a></li>
+      <li><a href="#hero">ABOUT</a></li>
+    </ul>
+  </nav>
+  <div class="ring" id="ring"></div>
+</main>
+<script>
+(() => {
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const hero = document.getElementById("hero");
+  const ink = document.getElementById("ink");
+  const ctx = ink.getContext("2d");
+  const ring = document.getElementById("ring");
+  const files = {
+    anchor: "assets/images/abyssal-anchor.jpg",
+    nautilus: "assets/images/abyssal-nautilus.jpg",
+    sub: "assets/images/abyssal-sub.jpg",
+    angler: "assets/images/abyssal-angler.jpg",
+    jelly: "assets/images/abyssal-jelly.jpg",
+    diver: "assets/images/abyssal-diver.jpg"
+  };
+  const shadow = [];
+  for (let i = 1; i <= 22; i++) {
+    const x = (-0.0028 * i).toFixed(4), y = (0.0088 * i).toFixed(4);
+    shadow.push(`${x}em ${y}em 0 #0B2238`);
+    shadow.push(`${(x - 0.03).toFixed(4)}em ${y}em 0 #0B2238`);
+    shadow.push(`${(Number(x) + 0.03).toFixed(4)}em ${(Number(y) + 0.01).toFixed(4)}em 0 #0B2238`);
+  }
+  document.querySelectorAll(".title span").forEach((el) => { el.style.textShadow = shadow.join(","); });
+  const mask = document.createElement("canvas");
+  const mctx = mask.getContext("2d");
+
+  function portrait() { return innerWidth < 820 || innerHeight > innerWidth * 1.05; }
+  function layout() {
+    const vw = innerWidth, vh = innerHeight;
+    let s, ox, oy, n;
+    if (!portrait()) {
+      s = Math.max(vw / 1440 * 0.88, vh / 968);
+      ox = (vw - 1440 * s) / 2;
+      oy = Math.min(0, vh - 968 * s) * 0.3;
+      n = s;
+    } else {
+      n = Math.min(1, Math.max(0.62, vw / 760));
+      const author = document.querySelector(".author");
+      const authorBottom = author ? author.getBoundingClientRect().bottom : 280;
+      const room = Math.max(vh * 0.4, vh - authorBottom - 8);
+      s = Math.min(room / 885, vw * 2.2 / 1440);
+      ox = Math.min(0, Math.max(vw - 1440 * s, vw / 2 - 864 * s));
+      oy = vh - 968 * s;
+    }
+    const root = document.documentElement.style;
+    root.setProperty("--s", s);
+    root.setProperty("--ox", ox + "px");
+    root.setProperty("--oy", oy + "px");
+    root.setProperty("--n", n);
+    root.setProperty("--ring", Math.max(46, 70 * s) + "px");
+    ink.width = Math.max(640, Math.round(vw * 0.5));
+    ink.height = Math.max(360, Math.round(vh * 0.5));
+    mask.width = ink.width;
+    mask.height = ink.height;
+  }
+  layout();
+  requestAnimationFrame(layout);
+  addEventListener("resize", layout);
+
+  function keyImage(url) {
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement("canvas");
+        c.width = img.naturalWidth; c.height = img.naturalHeight;
+        const g = c.getContext("2d");
+        g.drawImage(img, 0, 0);
+        const pix = g.getImageData(0, 0, c.width, c.height);
+        const d = pix.data;
+        for (let i = 0; i < d.length; i += 4) {
+          const r = d[i], gr = d[i + 1], b = d[i + 2];
+          if (gr > 150 && gr > r * 1.45 && gr > b * 1.25) d[i + 3] = 0;
+        }
+        g.putImageData(pix, 0, 0);
+        resolve(c);
+      };
+      img.src = url;
+    });
+  }
+  Promise.all(Object.entries(files).map(async ([name, url]) => {
+    const canvas = document.querySelector(`[data-obj="${name}"] canvas`);
+    const keyed = await keyImage(url);
+    canvas.width = keyed.width; canvas.height = keyed.height;
+    canvas.getContext("2d").drawImage(keyed, 0, 0);
+  })).then(intro);
+
+  function expo(tau, D) { return (t) => (1 - Math.exp(-t / tau)) / (1 - Math.exp(-D / tau)); }
+  function intro() {
+    if (reduced) return;
+    const specs = [
+      ["diver", 33, -173, 1.2, 1.27, 3.65],
+      ["sub", 29, -105, 1.1, 1.15, 3.3],
+      ["nautilus", 27, -86, 1.06, 1.3, 3.6],
+      ["angler", 0, -19, 1, 0.4, 1.3]
+    ];
+    specs.forEach(([name, x, y, sc, tau, dur]) => {
+      const el = document.querySelector(`[data-obj="${name}"]`);
+      const ease = expo(tau, dur);
+      const frames = [];
+      for (let i = 0; i <= 48; i++) {
+        const k = ease(i / 48);
+        frames.push({ transform: `translate(${x * (1 - k)}px, ${y * (1 - k)}px) scale(${sc + (1 - sc) * k})` });
+      }
+      el.animate(frames, { duration: dur * 1000, delay: 150, easing: "linear", fill: "backwards" });
+    });
+    const jelly = document.querySelector('[data-obj="jelly"]');
+    const jx = expo(0.38, 2.8), jy = expo(0.6, 2.8);
+    const jf = [];
+    for (let i = 0; i <= 48; i++) {
+      const t = i / 48;
+      jf.push({ transform: `translate(${-619 * (1 - jx(t))}px, ${151 * (1 - jy(t))}px) scale(${0.5 + 0.5 * jy(t)})` });
+    }
+    jelly.animate(jf, { duration: 2800, delay: 150, easing: "linear", fill: "backwards" });
+    document.querySelector(".copy").animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700, delay: 300, easing: "cubic-bezier(.3,0,.4,1)", fill: "backwards" });
+  }
+
+  const points = [];
+  let drawing = false;
+  function addPoint(x, y, w) {
+    points.push({ x, y, born: performance.now(), w });
+    if (points.length > 1400) points.shift();
+  }
+  let last = null;
+  hero.addEventListener("pointermove", (e) => {
+    ring.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+    ring.classList.add("on");
+    if (reduced) return;
+    if (e.pointerType !== "mouse" && !drawing) return;
+    if (!last) { addPoint(e.clientX, e.clientY, 1); last = { x: e.clientX, y: e.clientY }; return; }
+    addPoint(e.clientX, e.clientY, 0.31);
+    const dx = e.clientX - last.x, dy = e.clientY - last.y;
+    const dist = Math.hypot(dx, dy);
+    const step = 16;
+    for (let d = step; d <= dist; d += step) addPoint(last.x + dx * d / dist, last.y + dy * d / dist, 0.31);
+    if (dist >= step) last = { x: e.clientX, y: e.clientY };
+  });
+  hero.addEventListener("pointerdown", (e) => { drawing = true; last = null; if (e.pointerType !== "mouse") addPoint(e.clientX, e.clientY, 1); });
+  hero.addEventListener("pointerup", () => { drawing = false; last = null; });
+  hero.addEventListener("pointerleave", () => { drawing = false; last = null; ring.classList.remove("on"); });
+
+  const blobs = [
+    { x: 0.08, y: 0.02, r: 0.22 },
+    { x: 0.02, y: 0.92, r: 0.2 },
+    { x: 0.96, y: 0.9, r: 0.22 }
+  ];
+  function life(age) {
+    if (age < 0.35) { const k = age / 0.35; return 1 - Math.pow(1 - k, 3); }
+    if (age < 4) return 1;
+    if (age < 4.6) { const k = (age - 4) / 0.6; return 1 - k * k * (3 - 2 * k); }
+    return 0;
+  }
+  function frame(now) {
+    const w = ink.width, h = ink.height;
+    ctx.clearRect(0, 0, w, h);
+    ctx.save();
+    ctx.filter = "blur(16px)";
+    ctx.fillStyle = "#0B2238";
+    blobs.forEach((b) => {
+      ctx.beginPath();
+      ctx.ellipse(b.x * w, b.y * h, b.r * w, b.r * h * 0.82, 0, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    if (!reduced) {
+      for (let i = points.length - 1; i >= 0; i--) {
+        const p = points[i];
+        const a = life(Math.max(0, (now - p.born) / 1000));
+        if (a <= 0) { points.splice(i, 1); continue; }
+        ctx.globalAlpha = a;
+        ctx.beginPath();
+        ctx.arc(p.x * (w / innerWidth), p.y * (h / innerHeight), 54 * a * (w / innerWidth), 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+    ctx.restore();
+    mctx.clearRect(0, 0, w, h);
+    mctx.drawImage(ink, 0, 0);
+    const pix = mctx.getImageData(0, 0, w, h);
+    const d = pix.data;
+    for (let i = 0; i < d.length; i += 4) {
+      const on = d[i + 3] > 90;
+      d[i] = 11; d[i + 1] = 34; d[i + 2] = 56; d[i + 3] = on ? 255 : 0;
+    }
+    mctx.putImageData(pix, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    ctx.drawImage(mask, 0, 0);
+    ctx.save();
+    ctx.globalCompositeOperation = "source-atop";
+    ctx.fillStyle = "rgba(232,229,217,.85)";
+    for (let y = 12; y < h; y += 22) {
+      for (let x = 12; x < w; x += 22) {
+        const n = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453;
+        if (n - Math.floor(n) > 0.8) {
+          ctx.beginPath();
+          ctx.arc(x + 6, y + 5, 1.1, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+    ctx.fillStyle = "#E8E5D9";
+    const dpr = w / innerWidth;
+    const s = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--s")) || 1;
+    const ox = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--ox")) || 0;
+    const oy = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--oy")) || 0;
+    const head = portrait() ? document.querySelector(".l1").getBoundingClientRect() : null;
+    const tx = (portrait() ? 24 : ox + 73 * s) * dpr;
+    const titleH = portrait() ? Math.min(head.height, 72) : 118 * s;
+    const ty = (portrait() ? head.top + head.height * 0.72 : oy + (208 + (330 + 136 - 208) * 0.32) * s) * dpr;
+    ctx.font = `500 ${Math.round(Math.min(innerWidth - 44, titleH * 0.56) * dpr)}px Segoe UI, sans-serif`;
+    ctx.fillText("Mystery: What lives", tx, ty);
+    ctx.fillText("below 6,000 m?", tx, ty + titleH * 0.56 * 1.12 * dpr);
+    const tag = document.querySelector(".tag").getBoundingClientRect();
+    ctx.font = `500 ${Math.round(Math.max(13, tag.height * 0.62) * dpr)}px Segoe UI, sans-serif`;
+    const lines = ["Past six kilometres the floor drops into trenches", "colder than a fridge and darker than any night.", "Snailfish and glass sponges still live there, and", "we have mapped less of it than the Moon."];
+    const bodySize = Math.max(12, Math.min(16, tag.height * 0.28));
+    ctx.font = `500 ${Math.round(bodySize * dpr)}px Segoe UI, sans-serif`;
+    lines.forEach((line, i) => ctx.fillText(line, tag.left * dpr, (tag.top + bodySize + i * bodySize * 1.35) * dpr, (innerWidth - 48) * dpr));
+    ctx.restore();
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

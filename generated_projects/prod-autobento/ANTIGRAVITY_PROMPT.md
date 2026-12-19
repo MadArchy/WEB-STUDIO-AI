@@ -1,0 +1,1 @@
+Build an original Componente UI for 'Autobento' (Secciones UI) using palette #141414 / #F0F0F0 and modules: ROLE, PAGE META, FONT, MEASUREMENT SYSTEM, DESKTOP STAGE GRID, Card placement.

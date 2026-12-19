@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="data:," />
+<title>Solvane — Preventive Longevity &amp; Holistic Sanctuary</title>
+
+
+<style>
+  :root { --bg:#F8F5F0; --surface:#FFFFFF; --sage:#2A594B; --sand:#E8DFD1; --ink:#1B2622; --muted:#56635E; --border:rgba(27,38,34,0.12); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; background:var(--bg); color:var(--ink); font-family:'Inter',system-ui,sans-serif; }
+  body { overflow-x:hidden; }
+  .wrap { max-width:1200px; margin:0 auto; padding:0 24px; }
+  header { position:fixed; inset:0 0 auto 0; z-index:40; background:rgba(248,245,240,0.88); backdrop-filter:blur(16px); border-bottom:1px solid var(--border); }
+  .nav { height:74px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+  .brand { font-family:'Playfair Display',Georgia,serif; font-size:24px; font-weight:600; color:var(--ink); text-decoration:none; }
+  .links { display:flex; gap:24px; font-size:13px; color:var(--muted); }
+  .links a { color:inherit; text-decoration:none; }
+  .btn { padding:11px 22px; border-radius:999px; font-size:13px; font-weight:600; text-decoration:none; cursor:pointer; border:1px solid var(--border); background:#fff; color:var(--ink); display:inline-block; }
+  .btn-sage { background:var(--sage); color:#fff; border-color:transparent; }
+  .hero { position:relative; min-height:94vh; display:flex; align-items:flex-end; padding:120px 0 80px; overflow:hidden; color:#fff; }
+  .hero video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:brightness(0.75); }
+  .hero::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg,rgba(27,38,34,0.22) 0%, rgba(27,38,34,0.72) 100%); }
+  .hero-in { position:relative; z-index:2; max-width:680px; }
+  .kicker { font-size:11px; letter-spacing:0.22em; text-transform:uppercase; color:#DCECE6; font-weight:600; }
+  h1 { font-family:'Playfair Display',Georgia,serif; font-size:clamp(2.8rem,6vw,5.2rem); line-height:1.02; margin-top:12px; font-weight:500; }
+  h1 em { font-style:italic; }
+  .lead { margin-top:16px; font-size:16px; color:rgba(255,255,255,0.88); line-height:1.68; max-width:540px; }
+  section { padding:88px 0; }
+  h2 { font-family:'Playfair Display',Georgia,serif; font-size:clamp(2rem,3.6vw,3rem); font-weight:500; margin-top:10px; }
+  .prog-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; margin-top:32px; }
+  .pcard { background:var(--surface); border:1px solid var(--border); border-radius:22px; overflow:hidden; display:flex; flex-direction:column; }
+  .pcard img { width:100%; height:230px; object-fit:cover; display:block; }
+  .pbody { padding:24px; display:flex; flex-direction:column; gap:10px; flex:1; }
+  .pbody h3 { font-family:'Playfair Display',Georgia,serif; font-size:22px; }
+  .pbody p { font-size:14px; color:var(--muted); line-height:1.6; }
+  .consult { background:var(--sand); border-radius:28px; padding:42px; display:grid; grid-template-columns:1fr 1fr; gap:32px; align-items:center; }
+  input, select { width:100%; padding:12px 15px; border-radius:12px; border:1px solid var(--border); background:#fff; color:var(--ink); margin-bottom:12px; font-size:14px; }
+  footer { border-top:1px solid var(--border); padding:34px 0; text-align:center; font-size:12px; color:var(--muted); }
+  @media(max-width:900px) { .prog-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .consult { grid-template-columns:1fr; } .links { display:none; } }
+  @media(max-width:580px) { .prog-grid { grid-template-columns:1fr; } .consult { padding:26px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">Solvane</a>
+    <nav class="links"><a href="#programs">Programs</a><a href="#consult">Book Consultation</a></nav>
+    <a class="btn btn-sage" href="#consult">Begin Intake</a>
+  </div>
+</header>
+<section id="top" class="hero">
+  <video autoplay muted loop playsinline poster="assets/hero-poster.jpg">
+    <source src="assets/hero.mp4" type="video/mp4" />
+  </video>
+  <div class="wrap hero-in">
+    <span class="kicker">PREVENTIVE MEDICINE &amp; CALM SANCTUARY</span>
+    <h1>Clinical longevity, <em>humanly</em> paced.</h1>
+    <p class="lead">Comprehensive biomarker diagnostics, restorative sleep protocols, and botanical recovery designed around your biology in a light-filled architectural sanctuary.</p>
+    <div style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap;">
+      <a class="btn btn-sage" href="#programs">Explore Programs</a>
+      <a class="btn" href="#consult">Private Intake</a>
+    </div>
+  </div>
+</section>
+<section id="programs">
+  <div class="wrap">
+    <span class="kicker" style="color:var(--sage);">TAILORED PROTOCOLS</span>
+    <h2>Evidence-based restorative care</h2>
+    <div class="prog-grid">
+      <article class="pcard"><img src="assets/gallery-1.jpg" alt="Biomarker Longevity Assessment" /><div class="pbody"><h3>Cellular Diagnostics</h3><p>110+ metabolic, cardiovascular, and hormonal markers analyzed with a dedicated longevity physician.</p></div></article>
+      <article class="pcard"><img src="assets/gallery-2.jpg" alt="Restorative Nervous System Protocol" /><div class="pbody"><h3>Circadian &amp; Sleep Lab</h3><p>Precision chronobiology coaching, light therapy, and autonomic recovery tracking.</p></div></article>
+      <article class="pcard"><img src="assets/hero-poster.jpg" alt="Sanctuary Botanical Recovery" /><div class="pbody"><h3>Botanical &amp; Thermal Suite</h3><p>Contrast hydrotherapy, mineral infusions, and quiet architectural spaces for deep restoration.</p></div></article>
+    </div>
+  </div>
+</section>
+<section id="consult">
+  <div class="wrap consult">
+    <div>
+      <span class="kicker" style="color:var(--sage);">PRIVATE MEMBERSHIP</span>
+      <h2>Schedule your initial clinical conversation</h2>
+      <p style="margin-top:14px;color:var(--muted);font-size:15px;">Our care coordinators will prepare a confidential baseline guide tailored to your wellness objectives.</p>
+    </div>
+    <form id="sForm">
+      <input id="sName" type="text" placeholder="Full Name" required />
+      <input id="sEmail" type="email" placeholder="Email Address" required />
+      <select id="sProg"><option>Cellular Diagnostics</option><option>Circadian &amp; Sleep Lab</option><option>Full Annual Sanctuary Membership</option></select>
+      <button type="submit" class="btn btn-sage" style="width:100%;">Request Consultation</button>
+      <p id="sMsg" style="margin-top:10px;font-size:13px;color:var(--sage);font-weight:600;min-height:18px;"></p>
+    </form>
+  </div>
+</section>
+<footer>Solvane Sanctuary · Original Wellness Media &amp; Design by Web Studio AI</footer>
+<script>
+  document.getElementById('sForm').addEventListener('submit', e => {
+    e.preventDefault();
+    document.getElementById('sMsg').textContent = `Consultation intake registered for ${document.getElementById('sName').value} (${document.getElementById('sProg').value}).`;
+    e.target.reset();
+  });
+</script>
+</body>
+</html>

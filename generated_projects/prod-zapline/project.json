@@ -1,0 +1,26 @@
+{
+  "slug": "prod-zapline",
+  "name": "Zapline",
+  "project_type": "production_batch",
+  "industry": "Finanzas & Fintech",
+  "source_prompt_id": "01-sites__197-zapline-zapline-cta",
+  "references": [
+    {
+      "prompt_id": "01-sites__197-zapline-zapline-cta",
+      "name": "Zapline",
+      "category": "Finanzas & Fintech",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__197-zapline-zapline-cta",
+    "resource_type": "Aplicación"
+  },
+  "engine_used": "programmatic_composition",
+  "preview_url": "/previews/prod-zapline/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:31:04.927789+00:00"
+}

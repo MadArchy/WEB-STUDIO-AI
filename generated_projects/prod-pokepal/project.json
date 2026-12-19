@@ -1,0 +1,26 @@
+{
+  "slug": "prod-pokepal",
+  "name": "Pokepal",
+  "project_type": "production_batch",
+  "industry": "Dashboards & Apps",
+  "source_prompt_id": "02-dashboards-apps__01-pokepal-poke-builder",
+  "references": [
+    {
+      "prompt_id": "02-dashboards-apps__01-pokepal-poke-builder",
+      "name": "Pokepal",
+      "category": "Dashboards & Apps",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "02-dashboards-apps__01-pokepal-poke-builder",
+    "resource_type": "Dashboard"
+  },
+  "engine_used": "ai_ollama",
+  "preview_url": "/previews/prod-pokepal/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T15:42:29.872623+00:00"
+}

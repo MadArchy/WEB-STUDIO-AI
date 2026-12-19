@@ -1,0 +1,26 @@
+{
+  "slug": "prod-rime",
+  "name": "Rime",
+  "project_type": "production_batch",
+  "industry": "Dashboards & Apps",
+  "source_prompt_id": "02-dashboards-apps__06-rime-parka-3d-dashboard",
+  "references": [
+    {
+      "prompt_id": "02-dashboards-apps__06-rime-parka-3d-dashboard",
+      "name": "Rime",
+      "category": "Dashboards & Apps",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "02-dashboards-apps__06-rime-parka-3d-dashboard",
+    "resource_type": "Dashboard"
+  },
+  "engine_used": "ai_ollama",
+  "preview_url": "/previews/prod-rime/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T15:42:12.738701+00:00"
+}

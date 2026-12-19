@@ -1,0 +1,26 @@
+{
+  "slug": "prod-vellum",
+  "name": "Vellum",
+  "project_type": "production_batch_07",
+  "industry": "E-Commerce & Moda",
+  "source_prompt_id": "01-sites__147-vellum-turntable-shop",
+  "references": [
+    {
+      "prompt_id": "01-sites__147-vellum-turntable-shop",
+      "name": "Vellum",
+      "category": "E-Commerce & Moda",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__147-vellum-turntable-shop",
+    "archetype": "ecommerce_lookbook"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-vellum/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:46:21.090556+00:00"
+}

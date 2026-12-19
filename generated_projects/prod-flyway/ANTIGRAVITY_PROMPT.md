@@ -1,0 +1,1 @@
+Build an original Landing page for 'Flyway' (Websites & Landing Pages) using palette #1F1D1F / #EEEFF2 and modules: Northline Migration — exact recreation prompt, camInOut, customInOut, Owl only, Loader, Canvas.

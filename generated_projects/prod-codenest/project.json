@@ -1,0 +1,26 @@
+{
+  "slug": "prod-codenest",
+  "name": "CodeNest",
+  "project_type": "production_batch_09",
+  "industry": "SaaS & Tecnología",
+  "source_prompt_id": "01-sites__78-codenest-codenest-hero",
+  "references": [
+    {
+      "prompt_id": "01-sites__78-codenest-codenest-hero",
+      "name": "CodeNest",
+      "category": "SaaS & Tecnología",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__78-codenest-codenest-hero",
+    "archetype": "saas_bento_product"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-codenest/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:47:36.646814+00:00"
+}

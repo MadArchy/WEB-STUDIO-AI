@@ -1,0 +1,1 @@
+Build an original Aplicación for 'RidgeAI' (IA & Automatización) using palette #05060A / #2E2E2E and modules: Prompt: RidgeAI hero, Look and feel, Background, Type, Blueprint frame, Layout.

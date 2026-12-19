@@ -1,0 +1,26 @@
+{
+  "slug": "prod-vibrant",
+  "name": "Vibrant",
+  "project_type": "production_batch_08",
+  "industry": "Salud & Bienestar",
+  "source_prompt_id": "01-sites__307-vibrant-mind-body-healing",
+  "references": [
+    {
+      "prompt_id": "01-sites__307-vibrant-mind-body-healing",
+      "name": "Vibrant",
+      "category": "Salud & Bienestar",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__307-vibrant-mind-body-healing",
+    "archetype": "hospitality_menu"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-vibrant/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:46:59.148017+00:00"
+}

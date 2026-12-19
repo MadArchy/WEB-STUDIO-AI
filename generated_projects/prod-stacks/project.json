@@ -1,0 +1,26 @@
+{
+  "slug": "prod-stacks",
+  "name": "Stacks",
+  "project_type": "production_batch_04",
+  "industry": "Restaurantes & Gastronomía",
+  "source_prompt_id": "01-sites__150-stacks-pancake-cafe",
+  "references": [
+    {
+      "prompt_id": "01-sites__150-stacks-pancake-cafe",
+      "name": "Stacks",
+      "category": "Restaurantes & Gastronomía",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__150-stacks-pancake-cafe",
+    "archetype": "hospitality_menu"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-stacks/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:44:28.095608+00:00"
+}

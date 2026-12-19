@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "project_slug": "prod-chaverse",
+  "source_prompt_id": "01-sites__36-chaverse-tea-house",
+  "generated_at": "2026-12-18T19:51:23.100848+00:00",
+  "total_assets": 2,
+  "total_bytes": 167414,
+  "before_after": {
+    "before_poster": "assets/hero-poster.jpg",
+    "after_poster": "assets/posters/after-snapshot.webp",
+    "after_mobile_poster": "assets/posters/after-mobile.webp",
+    "after_ok": true,
+    "after_console_errors": [],
+    "after_viewports": {
+      "desktop": {
+        "width": 1440,
+        "height": 900,
+        "overflow_x": false,
+        "scroll_height": 2510,
+        "interactive_elements": 13,
+        "title": "Chaverse â€” A Taste of Stillness in Every Cup"
+      },
+      "tablet": {
+        "width": 768,
+        "height": 1024,
+        "overflow_x": false,
+        "scroll_height": 3342,
+        "interactive_elements": 13,
+        "title": "Chaverse â€” A Taste of Stillness in Every Cup"
+      },
+      "mobile": {
+        "width": 390,
+        "height": 844,
+        "overflow_x": false,
+        "scroll_height": 3349,
+        "interactive_elements": 13,
+        "title": "Chaverse â€” A Taste of Stillness in Every Cup"
+      }
+    }
+  },
+  "assets": [
+    {
+      "id": "prod-chaverse-stage-poster",
+      "source_prompt_id": "01-sites__36-chaverse-tea-house",
+      "project_slug": "prod-chaverse",
+      "asset_type": "poster",
+      "generation_prompt": "Póster HD local para Chaverse",
+      "engine_used": "local_cinematic_poster",
+      "model_used": "stage_poster_jpg",
+      "resolution": "1280x720",
+      "duration_sec": 0.0,
+      "size_bytes": 42783,
+      "format": "JPG",
+      "local_path": "assets/hero-poster.jpg",
+      "provenance_and_rights": "Original generado localmente para Web Studio AI (uso comercial interno autorizado, 0 activos de terceros)",
+      "integration_status": "integrated",
+      "quality_status": "pending_human_review",
+      "created_at": "2026-12-18T19:51:19.657629+00:00",
+      "updated_at": "2026-12-18T19:51:19.657629+00:00",
+      "hardware_metrics": {}
+    },
+    {
+      "id": "prod-chaverse-stage-video",
+      "source_prompt_id": "01-sites__36-chaverse-tea-house",
+      "project_slug": "prod-chaverse",
+      "asset_type": "video",
+      "generation_prompt": "Video cinematográfico HD local para Chaverse",
+      "engine_used": "ffmpeg_hd_cinematic",
+      "model_used": "stage_cinematic_mp4",
+      "resolution": "1280x720",
+      "duration_sec": 5.0,
+      "size_bytes": 124631,
+      "format": "MP4",
+      "local_path": "assets/hero.mp4",
+      "provenance_and_rights": "Original generado localmente para Web Studio AI (uso comercial interno autorizado, 0 activos de terceros)",
+      "integration_status": "integrated",
+      "quality_status": "pending_human_review",
+      "created_at": "2026-12-18T19:51:19.652629+00:00",
+      "updated_at": "2026-12-18T19:51:19.652629+00:00",
+      "hardware_metrics": {}
+    }
+  ]
+}

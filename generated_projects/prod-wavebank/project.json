@@ -1,0 +1,26 @@
+{
+  "slug": "prod-wavebank",
+  "name": "Wavebank",
+  "project_type": "production_batch",
+  "industry": "Secciones UI",
+  "source_prompt_id": "03-sections__59-wavebank-animated-cards",
+  "references": [
+    {
+      "prompt_id": "03-sections__59-wavebank-animated-cards",
+      "name": "Wavebank",
+      "category": "Secciones UI",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "03-sections__59-wavebank-animated-cards",
+    "resource_type": "Componente UI"
+  },
+  "engine_used": "programmatic_composition",
+  "preview_url": "/previews/prod-wavebank/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T15:42:55.429304+00:00"
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "prod-tidewell",
+  "name": "Tidewell",
+  "project_type": "production_batch_05",
+  "industry": "Agencias & Estudios",
+  "source_prompt_id": "01-sites__12-tidewell-coastal-cards",
+  "references": [
+    {
+      "prompt_id": "01-sites__12-tidewell-coastal-cards",
+      "name": "Tidewell",
+      "category": "Agencias & Estudios",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__12-tidewell-coastal-cards",
+    "archetype": "portfolio_studio"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-tidewell/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:45:05.194020+00:00"
+}

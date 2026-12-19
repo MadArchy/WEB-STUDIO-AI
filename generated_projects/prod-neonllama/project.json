@@ -1,0 +1,26 @@
+{
+  "slug": "prod-neonllama",
+  "name": "Neonllama",
+  "project_type": "production_batch_06",
+  "industry": "IA & Automatización",
+  "source_prompt_id": "01-sites__82-neonllama-neon-logic",
+  "references": [
+    {
+      "prompt_id": "01-sites__82-neonllama-neon-logic",
+      "name": "Neonllama",
+      "category": "IA & Automatización",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__82-neonllama-neon-logic",
+    "archetype": "saas_bento_product"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-neonllama/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:45:43.455417+00:00"
+}

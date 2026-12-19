@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "project_slug": "demo-novu-couture",
+  "source_prompt_id": "01-sites__17-novu-fox-couture",
+  "generated_at": "2026-12-18T19:51:02.202635+00:00",
+  "total_assets": 2,
+  "total_bytes": 1578223,
+  "before_after": {
+    "before_poster": "assets/hero-poster.jpg",
+    "after_poster": "assets/posters/after-snapshot.webp",
+    "after_mobile_poster": "assets/posters/after-mobile.webp",
+    "after_ok": true,
+    "after_console_errors": [],
+    "after_viewports": {
+      "desktop": {
+        "width": 1440,
+        "height": 900,
+        "overflow_x": false,
+        "scroll_height": 1777,
+        "interactive_elements": 18,
+        "title": "NOVU COUTURE â€” Architectural Luxury Maison"
+      },
+      "tablet": {
+        "width": 768,
+        "height": 1024,
+        "overflow_x": false,
+        "scroll_height": 2369,
+        "interactive_elements": 18,
+        "title": "NOVU COUTURE â€” Architectural Luxury Maison"
+      },
+      "mobile": {
+        "width": 390,
+        "height": 844,
+        "overflow_x": false,
+        "scroll_height": 2741,
+        "interactive_elements": 18,
+        "title": "NOVU COUTURE â€” Architectural Luxury Maison"
+      }
+    }
+  },
+  "assets": [
+    {
+      "id": "demo-novu-couture-stage-poster",
+      "source_prompt_id": "01-sites__17-novu-fox-couture",
+      "project_slug": "demo-novu-couture",
+      "asset_type": "poster",
+      "generation_prompt": "Póster HD local para Novu",
+      "engine_used": "local_cinematic_poster",
+      "model_used": "stage_poster_jpg",
+      "resolution": "1344x756",
+      "duration_sec": 0.0,
+      "size_bytes": 586077,
+      "format": "JPG",
+      "local_path": "assets/hero-poster.jpg",
+      "provenance_and_rights": "Original generado localmente para Web Studio AI (uso comercial interno autorizado, 0 activos de terceros)",
+      "integration_status": "integrated",
+      "quality_status": "pending_human_review",
+      "created_at": "2026-12-18T19:50:58.826579+00:00",
+      "updated_at": "2026-12-18T19:50:58.826579+00:00",
+      "hardware_metrics": {}
+    },
+    {
+      "id": "demo-novu-couture-stage-video",
+      "source_prompt_id": "01-sites__17-novu-fox-couture",
+      "project_slug": "demo-novu-couture",
+      "asset_type": "video",
+      "generation_prompt": "Video cinematográfico HD local para Novu",
+      "engine_used": "ffmpeg_hd_cinematic",
+      "model_used": "stage_cinematic_mp4",
+      "resolution": "1280x720",
+      "duration_sec": 6.0,
+      "size_bytes": 992146,
+      "format": "MP4",
+      "local_path": "assets/hero.mp4",
+      "provenance_and_rights": "Original generado localmente para Web Studio AI (uso comercial interno autorizado, 0 activos de terceros)",
+      "integration_status": "integrated",
+      "quality_status": "pending_human_review",
+      "created_at": "2026-12-18T19:50:58.820580+00:00",
+      "updated_at": "2026-12-18T19:50:58.820580+00:00",
+      "hardware_metrics": {}
+    }
+  ]
+}

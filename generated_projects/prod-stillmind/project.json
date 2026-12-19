@@ -1,0 +1,26 @@
+{
+  "slug": "prod-stillmind",
+  "name": "Stillmind",
+  "project_type": "production_batch_08",
+  "industry": "Websites & Landing Pages",
+  "source_prompt_id": "01-sites__279-stillmind-stillmind",
+  "references": [
+    {
+      "prompt_id": "01-sites__279-stillmind-stillmind",
+      "name": "Stillmind",
+      "category": "Websites & Landing Pages",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__279-stillmind-stillmind",
+    "archetype": "saas_bento_product"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-stillmind/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:46:58.689422+00:00"
+}

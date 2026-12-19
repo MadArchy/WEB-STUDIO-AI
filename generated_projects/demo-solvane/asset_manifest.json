@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "project_slug": "demo-solvane",
+  "source_prompt_id": "01-sites__114-solvane-dna-helix",
+  "generated_at": "2026-12-18T19:51:12.364736+00:00",
+  "total_assets": 2,
+  "total_bytes": 1289250,
+  "before_after": {
+    "before_poster": "assets/hero-poster.jpg",
+    "after_poster": "assets/posters/after-snapshot.webp",
+    "after_mobile_poster": "assets/posters/after-mobile.webp",
+    "after_ok": true,
+    "after_console_errors": [],
+    "after_viewports": {
+      "desktop": {
+        "width": 1440,
+        "height": 900,
+        "overflow_x": false,
+        "scroll_height": 2098,
+        "interactive_elements": 10,
+        "title": "Solvane â€” Preventive Longevity & Holistic Sanctuary"
+      },
+      "tablet": {
+        "width": 768,
+        "height": 1024,
+        "overflow_x": false,
+        "scroll_height": 2711,
+        "interactive_elements": 10,
+        "title": "Solvane â€” Preventive Longevity & Holistic Sanctuary"
+      },
+      "mobile": {
+        "width": 390,
+        "height": 844,
+        "overflow_x": false,
+        "scroll_height": 3008,
+        "interactive_elements": 10,
+        "title": "Solvane â€” Preventive Longevity & Holistic Sanctuary"
+      }
+    }
+  },
+  "assets": [
+    {
+      "id": "demo-solvane-stage-poster",
+      "source_prompt_id": "01-sites__114-solvane-dna-helix",
+      "project_slug": "demo-solvane",
+      "asset_type": "poster",
+      "generation_prompt": "Póster HD local para Solvane",
+      "engine_used": "local_cinematic_poster",
+      "model_used": "stage_poster_jpg",
+      "resolution": "1344x756",
+      "duration_sec": 0.0,
+      "size_bytes": 515527,
+      "format": "JPG",
+      "local_path": "assets/hero-poster.jpg",
+      "provenance_and_rights": "Original generado localmente para Web Studio AI (uso comercial interno autorizado, 0 activos de terceros)",
+      "integration_status": "integrated",
+      "quality_status": "pending_human_review",
+      "created_at": "2026-12-18T19:51:09.074934+00:00",
+      "updated_at": "2026-12-18T19:51:09.074934+00:00",
+      "hardware_metrics": {}
+    },
+    {
+      "id": "demo-solvane-stage-video",
+      "source_prompt_id": "01-sites__114-solvane-dna-helix",
+      "project_slug": "demo-solvane",
+      "asset_type": "video",
+      "generation_prompt": "Video cinematográfico HD local para Solvane",
+      "engine_used": "ffmpeg_hd_cinematic",
+      "model_used": "stage_cinematic_mp4",
+      "resolution": "1280x720",
+      "duration_sec": 6.0,
+      "size_bytes": 773723,
+      "format": "MP4",
+      "local_path": "assets/hero.mp4",
+      "provenance_and_rights": "Original generado localmente para Web Studio AI (uso comercial interno autorizado, 0 activos de terceros)",
+      "integration_status": "integrated",
+      "quality_status": "pending_human_review",
+      "created_at": "2026-12-18T19:51:09.068935+00:00",
+      "updated_at": "2026-12-18T19:51:09.068935+00:00",
+      "hardware_metrics": {}
+    }
+  ]
+}

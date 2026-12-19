@@ -1,0 +1,26 @@
+{
+  "slug": "prod-qasr",
+  "name": "Qasr",
+  "project_type": "production_batch_06",
+  "industry": "Viajes & Hospitalidad",
+  "source_prompt_id": "01-sites__104-qasr-oasis-retreat",
+  "references": [
+    {
+      "prompt_id": "01-sites__104-qasr-oasis-retreat",
+      "name": "Qasr",
+      "category": "Viajes & Hospitalidad",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__104-qasr-oasis-retreat",
+    "archetype": "hospitality_menu"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-qasr/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:45:43.103532+00:00"
+}

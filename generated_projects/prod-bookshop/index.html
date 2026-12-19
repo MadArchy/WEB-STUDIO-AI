@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Folio — Independent press</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Crect x='8' y='6' width='16' height='20' rx='2' fill='%23b8a58a'/%3E%3C/svg%3E" />
+<style>
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { height:100%; overflow:hidden; background:#000; color:#fff; }
+  body { font-family:"Segoe UI", Arial, sans-serif; }
+  canvas { position:fixed; inset:0; width:100%; height:100%; z-index:2; }
+  .word { position:fixed; z-index:1; left:0; right:0; top:calc(46.5vh - min(46vh, 32vw) * .8); text-align:center; font-family:Georgia, "Times New Roman", serif; font-size:min(46vh, 32vw); line-height:1; letter-spacing:-.02em; font-weight:400; }
+  .links { position:fixed; z-index:1; top:51.1vh; left:0; right:0; display:flex; justify-content:center; gap:2.1vw; font-size:max(10px, .74vw); font-weight:500; }
+  .links a { color:#fff; text-decoration:none; opacity:.88; }
+  nav { position:fixed; z-index:5; left:23.3vw; right:23.4vw; top:4.6vh; height:4.4vh; display:flex; align-items:center; font-size:max(11px, .78vw); font-weight:500; }
+  .logo { display:flex; align-items:center; gap:10px; }
+  .tile { width:2.1vw; height:2.4vw; min-width:22px; min-height:26px; background:#b8a58a; border-radius:4px; position:relative; }
+  .tile i { position:absolute; left:32%; top:18%; width:24%; height:64%; background:#16120d; }
+  .logo b { display:block; font-family:Georgia, serif; font-size:max(17px, 1.55vw); font-weight:400; }
+  .logo small { display:block; font-size:max(8px, .6vw); opacity:.7; font-weight:400; }
+  .mid { display:flex; gap:2.3vw; margin-left:11.4vw; }
+  .mid a, .right a { color:#fff; text-decoration:none; opacity:.88; }
+  .right { margin-left:auto; display:flex; align-items:center; gap:2.4vw; }
+  .pill { background:#fff; color:#000; border-radius:.4vw; padding:.55vw 1vw; }
+  .right a.pill { color:#000; }
+  @media (max-width:760px) {
+    nav { left:5vw; right:5vw; top:2.5vh; }
+    .mid, .right a:not(.pill) { display:none; }
+    .word { font-size:36vw; top:14vh; }
+    .links { top:36vh; flex-wrap:wrap; padding:0 8vw; gap:10px 16px; font-size:12px; }
+  }
+</style>
+</head>
+<body>
+<div class="word" id="word">Folio</div>
+<div class="links">
+  <a href="#">New Releases</a><a href="#">Bestsellers</a><a href="#">Fiction</a><a href="#">Nonfiction</a><a href="#">Poetry</a><a href="#">Classics</a><a href="#">Independent Voices</a><a href="#">Gift Cards</a>
+</div>
+<nav id="nav">
+  <div class="logo"><span class="tile"><i></i></span><span><b>Folio</b><small>independent press</small></span></div>
+  <div class="mid"><a href="#">Books ⌄</a><a href="#">Authors</a><a href="#">Journal</a><a href="#">More ⌄</a></div>
+  <div class="right"><a href="#">Sign in</a><a class="pill" href="#">Start reading</a></div>
+</nav>
+<canvas id="gl"></canvas>
+<script>
+(() => {
+  const canvas = document.getElementById("gl");
+  const gl = canvas.getContext("webgl", { alpha: true, antialias: true });
+  const vs = `
+    attribute vec3 aPos; attribute vec2 aUv; attribute vec3 aN;
+    uniform mat4 uM; uniform mat4 uV; uniform mat4 uP;
+    varying vec2 vUv; varying vec3 vN;
+    void main(){ vUv = aUv; vN = mat3(uM) * aN; gl_Position = uP * uV * uM * vec4(aPos, 1.0); }`;
+  const fs = `
+    precision mediump float; varying vec2 vUv; varying vec3 vN;
+    uniform sampler2D uTex; uniform vec3 uColor; uniform float uUse;
+    void main(){
+      vec3 n = normalize(vN);
+      float l = 0.42 + 0.58 * max(dot(n, normalize(vec3(-0.4, 0.7, 0.6))), 0.0);
+      vec3 base = uUse > 0.5 ? texture2D(uTex, vUv).rgb : uColor;
+      gl_FragColor = vec4(base * l, 1.0);
+    }`;
+  function sh(t, s) { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog); gl.useProgram(prog);
+  function face(nx, ny, nz, corners) {
+    const out = [];
+    const order = [0, 1, 2, 0, 2, 3];
+    order.forEach((i) => out.push(...corners[i], 0, 0, nx, ny, nz));
+    const uvs = [[0, 1], [1, 1], [1, 0], [0, 0]];
+    for (let k = 0; k < 6; k++) { out[k * 8 + 3] = uvs[order[k]][0]; out[k * 8 + 4] = uvs[order[k]][1]; }
+    return out;
+  }
+  const hw = 0.5, hh = 0.75, hd = 0.1;
+  const mesh = new Float32Array([
+    ...face(1, 0, 0, [[hw, -hh, hd], [hw, -hh, -hd], [hw, hh, -hd], [hw, hh, hd]]),
+    ...face(-1, 0, 0, [[-hw, -hh, -hd], [-hw, -hh, hd], [-hw, hh, hd], [-hw, hh, -hd]]),
+    ...face(0, 1, 0, [[-hw, hh, hd], [hw, hh, hd], [hw, hh, -hd], [-hw, hh, -hd]]),
+    ...face(0, -1, 0, [[-hw, -hh, -hd], [hw, -hh, -hd], [hw, -hh, hd], [-hw, -hh, hd]]),
+    ...face(0, 0, 1, [[-hw, -hh, hd], [hw, -hh, hd], [hw, hh, hd], [-hw, hh, hd]]),
+    ...face(0, 0, -1, [[hw, -hh, -hd], [-hw, -hh, -hd], [-hw, hh, -hd], [hw, hh, -hd]])
+  ]);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, mesh, gl.STATIC_DRAW);
+  const stride = 32;
+  [["aPos", 3, 0], ["aUv", 2, 12], ["aN", 3, 20]].forEach(([n, s, o]) => {
+    const loc = gl.getAttribLocation(prog, n);
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, s, gl.FLOAT, false, stride, o);
+  });
+  const uM = gl.getUniformLocation(prog, "uM");
+  const uV = gl.getUniformLocation(prog, "uV");
+  const uP = gl.getUniformLocation(prog, "uP");
+  const uTex = gl.getUniformLocation(prog, "uTex");
+  const uColor = gl.getUniformLocation(prog, "uColor");
+  const uUse = gl.getUniformLocation(prog, "uUse");
+  gl.enable(gl.DEPTH_TEST);
+  gl.uniform1i(uTex, 0);
+
+  function mul(a, b) {
+    const o = new Float32Array(16);
+    for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) o[j * 4 + i] = a[i] * b[j * 4] + a[4 + i] * b[j * 4 + 1] + a[8 + i] * b[j * 4 + 2] + a[12 + i] * b[j * 4 + 3];
+    return o;
+  }
+  function persp(fovy, aspect, near, far) {
+    const f = 1 / Math.tan(fovy / 2), nf = 1 / (near - far);
+    return new Float32Array([f / aspect, 0, 0, 0, 0, f, 0, 0, 0, 0, (far + near) * nf, -1, 0, 0, 2 * far * near * nf, 0]);
+  }
+  function look(ex, ey, ez, tx, ty, tz) {
+    let zx = ex - tx, zy = ey - ty, zz = ez - tz; const zl = Math.hypot(zx, zy, zz); zx /= zl; zy /= zl; zz /= zl;
+    let xx = zz, xy = 0, xz = -zx; const xl = Math.hypot(xx, xy, xz) || 1; xx /= xl; xz /= xl;
+    const yx = zy * xz - zz * xy, yy = zz * xx - zx * xz, yz = zx * xy - zy * xx;
+    return new Float32Array([xx, yx, zx, 0, xy, yy, zy, 0, xz, yz, zz, 0, -(xx * ex + xy * ey + xz * ez), -(yx * ex + yy * ey + yz * ez), -(zx * ex + zy * ey + zz * ez), 1]);
+  }
+  function model(x, y, z, ry, rx) {
+    const cy = Math.cos(ry), sy = Math.sin(ry), cx = Math.cos(rx), sx = Math.sin(rx);
+    const r = mul(new Float32Array([cy, 0, -sy, 0, 0, 1, 0, 0, sy, 0, cy, 0, 0, 0, 0, 1]), new Float32Array([1, 0, 0, 0, 0, cx, sx, 0, 0, -sx, cx, 0, 0, 0, 0, 1]));
+    r[12] = x; r[13] = y; r[14] = z;
+    return r;
+  }
+  const spines = ["#2c4f63","#195433","#c62420","#f4f3ef","#2d86cf","#f7d547","#494e68","#f2ecde","#7893a3","#0c0b0b","#ddd0c1","#013eb0","#f2f1ed","#0a291c","#c61111","#7f7263","#ae4716","#021f42","#d1cd8c","#000621","#b8acd3","#e6bd7e","#076368","#ad8357","#cfa94d","#497f9d","#02878a","#170402","#09150b","#f57664","#f3f3f3","#2a2929","#3fb1b9","#6b1405","#ceba9f","#1c565e"];
+  const order = [0, 22, 5, 30, 9, 13, 26, 2, 19, 11, 33, 7, 15, 24, 4, 28, 17, 21, 1, 31, 14, 8, 25, 35, 3, 18, 10, 29, 16, 23, 6, 34];
+  function hex(h) { const n = parseInt(h.slice(1), 16); return [((n >> 16) & 255) / 255 * 0.62, ((n >> 8) & 255) / 255 * 0.62, (n & 255) / 255 * 0.62]; }
+  const textures = new Array(36).fill(null);
+  function slice(img, index) {
+    const col = index % 6, row = Math.floor(index / 6);
+    const cw = img.width / 6, ch = img.height / 3;
+    const c = document.createElement("canvas");
+    c.width = 256; c.height = 384;
+    const ctx2 = c.getContext("2d");
+    ctx2.translate(0, 384);
+    ctx2.rotate(-Math.PI / 2);
+    ctx2.drawImage(img, col * cw + 3, row * ch + 3, cw - 6, ch - 6, 0, 0, 384, 256);
+    const tex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    return tex;
+  }
+  function load(src, base) {
+    const img = new Image();
+    img.onload = () => { for (let i = 0; i < 18; i++) textures[base + i] = slice(img, i); };
+    img.src = src;
+  }
+  load("assets/images/folio-sheet-a.jpg", 0);
+  load("assets/images/folio-sheet-b.jpg", 18);
+
+  const books = order.map((cover, i) => ({ cover, y: -3, vy: 0, z: 0, vz: 0, born: 0.25 + (32 - i) * 0.035 }));
+  let mx = innerWidth * 0.7, my = innerHeight * 0.7, moved = performance.now(), inside = true;
+  addEventListener("pointermove", (e) => { mx = e.clientX; my = e.clientY; moved = performance.now(); inside = true; });
+  addEventListener("pointerleave", () => { inside = false; });
+  function resize() {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = Math.round(innerWidth * dpr);
+    canvas.height = Math.round(innerHeight * dpr);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+  }
+  resize(); addEventListener("resize", resize);
+  document.getElementById("word").animate([{ opacity: 0, transform: "translateY(4vh)", filter: "blur(14px)" }, { opacity: 1, transform: "none", filter: "blur(0)" }], { duration: 1400, delay: 150, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" });
+  document.getElementById("nav").animate([{ opacity: 0, transform: "translateY(-1.2vh)" }, { opacity: 1, transform: "none" }], { duration: 900, delay: 700, fill: "backwards" });
+
+  let last = performance.now();
+  const start = last;
+  function project(m, v, p) {
+    const pv = mul(p, mul(v, m));
+    const x = pv[12], y = pv[13], w = pv[15] || 1;
+    return [(x / w * 0.5 + 0.5) * innerWidth, (1 - (y / w * 0.5 + 0.5)) * innerHeight];
+  }
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    const t = (now - start) / 1000;
+    if ((!inside || now - moved > 4000) && matchMedia("(pointer: coarse)").matches || now - moved > 4000) {
+      const u = (Math.sin(t * 0.45) + 1) / 2;
+      mx = innerWidth * (0.18 + u * 0.64);
+      my = innerHeight * 0.72;
+    }
+    const fov = innerWidth < innerHeight ? 40 : 19.5;
+    const P = persp(fov * Math.PI / 180, innerWidth / innerHeight, 0.1, 40);
+    const V = look(3.6, 2.15, 7.4, -1.4, 0.05, -0.6);
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.uniformMatrix4fv(uP, false, P);
+    gl.uniformMatrix4fv(uV, false, V);
+    const s = Math.max(innerWidth, innerHeight) * 0.085;
+    for (let i = books.length - 1; i >= 0; i--) {
+      const b = books[i];
+      const gx = 1.55 + i * -0.5;
+      const gz = 0.9 + i * -0.2;
+      const baseY = -1.12;
+      const M0 = model(gx, baseY, gz, 0.32, 0);
+      const scr = project(M0, V, P);
+      const influence = Math.exp(-(((scr[0] - mx) ** 2) + (((scr[1] - my) * 0.55) ** 2)) / (s * s));
+      const target = t < b.born ? -3 : -1.12 + 0.78 * influence;
+      const h = dt / 4;
+      for (let k = 0; k < 4; k++) {
+        b.vy += ((target - b.y) * 70 - b.vy * 12.5) * h;
+        b.y += b.vy * h;
+        const zt = (target + 1.12) * 0.35;
+        b.vz += ((zt - b.z) * 70 - b.vz * 12.5) * h;
+        b.z += b.vz * h;
+      }
+      const M = model(gx, b.y, gz + b.z, 0.32, -b.vy * 0.012);
+      gl.uniformMatrix4fv(uM, false, M);
+      const tex = textures[b.cover];
+      for (let f = 0; f < 6; f++) {
+        if (f === 4 && tex) {
+          gl.bindTexture(gl.TEXTURE_2D, tex);
+          gl.uniform1f(uUse, 1);
+        } else {
+          gl.uniform1f(uUse, 0);
+          const col = f === 1 || f === 5 ? hex(spines[b.cover]) : [0.94, 0.91, 0.84];
+          gl.uniform3fv(uColor, col);
+        }
+        gl.drawArrays(gl.TRIANGLES, f * 6, 6);
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

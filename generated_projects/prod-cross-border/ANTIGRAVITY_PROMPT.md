@@ -1,0 +1,1 @@
+Build an original Dashboard for 'Cross-Border' (Dashboards & Apps) using palette #1A1A1A / #2A2A2A and modules: Structure, Fonts, SECTION 1: Hero, SECTION 2: Info Card, SECTION 3: Contact Us, Animation System.

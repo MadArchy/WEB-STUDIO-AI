@@ -1,0 +1,26 @@
+{
+  "slug": "prod-meli",
+  "name": "Meli",
+  "project_type": "production_batch_08",
+  "industry": "Restaurantes & Gastronomía",
+  "source_prompt_id": "01-sites__144-meli-honey-pour",
+  "references": [
+    {
+      "prompt_id": "01-sites__144-meli-honey-pour",
+      "name": "Meli",
+      "category": "Restaurantes & Gastronomía",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__144-meli-honey-pour",
+    "archetype": "hospitality_menu"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-meli/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:46:58.764421+00:00"
+}

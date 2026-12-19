@@ -1,0 +1,26 @@
+{
+  "slug": "prod-sellix",
+  "name": "Sellix",
+  "project_type": "production_batch_04",
+  "industry": "SaaS & Tecnología",
+  "source_prompt_id": "01-sites__56-sellix-sellix",
+  "references": [
+    {
+      "prompt_id": "01-sites__56-sellix-sellix",
+      "name": "Sellix",
+      "category": "SaaS & Tecnología",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__56-sellix-sellix",
+    "archetype": "saas_bento_product"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-sellix/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:44:28.062608+00:00"
+}

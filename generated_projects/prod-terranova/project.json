@@ -1,0 +1,26 @@
+{
+  "slug": "prod-terranova",
+  "name": "Terranova",
+  "project_type": "production_batch_04",
+  "industry": "Websites & Landing Pages",
+  "source_prompt_id": "01-sites__69-terranova-planetary-pulse",
+  "references": [
+    {
+      "prompt_id": "01-sites__69-terranova-planetary-pulse",
+      "name": "Terranova",
+      "category": "Websites & Landing Pages",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__69-terranova-planetary-pulse",
+    "archetype": "portfolio_studio"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-terranova/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:44:27.764193+00:00"
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "prod-ostara",
+  "name": "Ostara",
+  "project_type": "production_batch_05",
+  "industry": "Restaurantes & Gastronomía",
+  "source_prompt_id": "01-sites__143-ostara-aged-cheese",
+  "references": [
+    {
+      "prompt_id": "01-sites__143-ostara-aged-cheese",
+      "name": "Ostara",
+      "category": "Restaurantes & Gastronomía",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__143-ostara-aged-cheese",
+    "archetype": "hospitality_menu"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-ostara/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:45:05.898241+00:00"
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "prod-terraelix",
+  "name": "TerraElix",
+  "project_type": "production_batch",
+  "industry": "Salud & Bienestar",
+  "source_prompt_id": "01-sites__233-terraelix-wellness-balance",
+  "references": [
+    {
+      "prompt_id": "01-sites__233-terraelix-wellness-balance",
+      "name": "TerraElix",
+      "category": "Salud & Bienestar",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__233-terraelix-wellness-balance",
+    "resource_type": "Landing page"
+  },
+  "engine_used": "ai_ollama",
+  "preview_url": "/previews/prod-terraelix/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:33:06.861419+00:00"
+}

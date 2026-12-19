@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>VELLUM — Satin Slip Dress</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%231A1140'/%3E%3Ccircle cx='8' cy='8' r='4' fill='none' stroke='white' stroke-width='1.5'/%3E%3C/svg%3E" />
+<style>
+:root {
+  --bg: #08000d;
+  --plum: #2A1B55;
+  font-size: clamp(6px, min(calc(100vw / 140), calc(100vh / 78.5)), 14px);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: #fff;
+  font-family: Outfit, Inter, system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased; user-select: none; touch-action: none;
+  cursor: grab;
+}
+body.grabbing { cursor: grabbing; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+
+#room {
+  position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 0;
+}
+#arc {
+  position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 1; pointer-events: none;
+}
+
+.frame {
+  position: fixed; left: 50%; top: 50%; width: 140rem; height: 78.5rem;
+  transform: translate(-50%, -50%); z-index: 5; pointer-events: none;
+  perspective: 140rem;
+}
+
+/* Spatial frosted glass panels */
+.glass {
+  position: absolute; pointer-events: auto; border-radius: 2.4rem;
+  background: linear-gradient(135deg, rgba(255,255,255,0.22) 0%, rgba(160,130,220,0.12) 48%, rgba(255,255,255,0.08) 100%);
+  backdrop-filter: blur(18px) saturate(1.25); -webkit-backdrop-filter: blur(18px) saturate(1.25);
+  border: 1px solid rgba(255,255,255,0.34);
+  border-top-color: rgba(255,255,255,0.62);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.42), 0 2.4rem 5rem rgba(0,0,0,0.52);
+  will-change: transform;
+}
+
+/* Navbar pill */
+.nav {
+  left: 25.5rem; right: 26rem; top: 3rem; height: 5.3rem;
+  display: flex; align-items: center; justify-content: space-between; padding: 0 3rem;
+  border-radius: 999px;
+}
+.wm { font-size: 2rem; font-weight: 300; letter-spacing: .3em; }
+.nav-links { display: flex; gap: 6.4rem; font-size: 1.05rem; font-weight: 500; letter-spacing: .1em; }
+.nav-links a.active { text-decoration: underline; text-underline-offset: .5rem; }
+.nav-icons { display: flex; align-items: center; gap: 2rem; }
+.bag-wrap { position: relative; display: grid; place-items: center; }
+.bag-num {
+  position: absolute; top: -.6rem; right: -.8rem; min-width: 1.6rem; height: 1.6rem;
+  border-radius: 999px; background: #fff; color: var(--plum); font-size: 1rem; font-weight: 600;
+  display: grid; place-items: center; transform: scale(0); transition: transform .25s cubic-bezier(.3,1.5,.5,1);
+}
+.bag-num.show { transform: scale(1); }
+
+/* Toast */
+.toast {
+  position: fixed; left: 50%; top: 10rem; transform: translate(-50%, -1.4rem); z-index: 20;
+  background: #fff; color: var(--plum); padding: 1rem 2.2rem; border-radius: 999px;
+  font-size: 1.3rem; font-weight: 500; box-shadow: 0 1.2rem 3rem rgba(0,0,0,0.4);
+  opacity: 0; pointer-events: none; transition: opacity .3s, transform .3s;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* Copy card (left, throwable) */
+.copy-card {
+  left: 14rem; top: 18rem; width: 31.7rem; height: 30rem; padding: 3.4rem;
+  display: flex; flex-direction: column; justify-content: center; cursor: grab;
+}
+.copy-card h1 { font-size: 4.3rem; font-weight: 500; line-height: 1.04; letter-spacing: -.02em; }
+.copy-card p { font-size: 1.65rem; line-height: 1.45; color: rgba(255,255,255,0.84); margin-top: 2rem; width: 22rem; font-weight: 300; }
+.copy-card .hair { width: 9.6rem; height: 1px; background: rgba(255,255,255,0.45); margin-top: 2.6rem; }
+
+/* Garment card (upper right, throwable) */
+.garment-card {
+  left: 91rem; top: 13.3rem; width: 29.2rem; height: 22.5rem; padding: 2.2rem 2.6rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 2rem; cursor: grab;
+}
+#miniDress { width: 12rem; height: 17.5rem; border-radius: 1.2rem; }
+.swatches { display: grid; grid-template-columns: repeat(2, 3.2rem); gap: 1.4rem; }
+.sw {
+  width: 3.2rem; height: 3.2rem; border-radius: 50%; border: 1px solid rgba(255,255,255,0.28);
+  transition: transform .2s ease; position: relative;
+}
+.sw:hover { transform: scale(1.14); }
+.sw.on::after {
+  content: ""; position: absolute; inset: -.45rem; border-radius: 50%; border: 1.8px solid #fff;
+}
+
+/* Buy card (lower right, throwable) */
+.buy-card {
+  left: 94rem; top: 38.5rem; width: 31rem; height: 22.6rem; padding: 2.8rem;
+  display: flex; flex-direction: column; justify-content: space-between; cursor: grab;
+}
+.price-row { display: flex; align-items: baseline; gap: 1.2rem; }
+.price { font-size: 3.4rem; font-weight: 500; }
+.cname { font-size: 1.4rem; color: rgba(255,255,255,0.72); }
+.size-row { display: flex; align-items: center; gap: .8rem; font-size: 1.35rem; }
+.sz {
+  width: 3.4rem; height: 3.4rem; border-radius: 50%; border: 1px solid rgba(255,255,255,0.34);
+  font-size: 1.2rem; font-weight: 500; transition: background .2s, color .2s;
+}
+.sz.on { background: #fff; color: var(--plum); border-color: #fff; }
+.buy-btn {
+  height: 4.8rem; border-radius: 999px; border: 1.2px solid rgba(255,255,255,0.72);
+  display: inline-flex; align-items: center; justify-content: center; gap: 1rem;
+  font-size: 1.45rem; font-weight: 500; transition: background .25s, color .25s;
+}
+.buy-btn:hover, .buy-btn.added { background: #fff; color: var(--plum); }
+
+/* Hint & Angle strip */
+.hint {
+  position: absolute; left: 50%; bottom: 13.8rem; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 1.2rem; font-size: 1.2rem; letter-spacing: .12em;
+  color: rgba(255,255,255,0.78); transition: opacity .25s;
+}
+body.grabbing .hint { opacity: 0; }
+
+.strip {
+  left: 50%; bottom: 2rem; transform: translateX(-50%);
+  width: 31.2rem; height: 10.4rem; padding: 1.2rem;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;
+}
+.thumb {
+  border-radius: 1.2rem; overflow: hidden; border: 2px solid transparent;
+  background: rgba(8,0,13,0.65); transition: transform .2s, border-color .2s;
+}
+.thumb:hover { transform: translateY(-.3rem); }
+.thumb.on { border-color: #fff; }
+.thumb canvas { width: 100%; height: 100%; display: block; }
+
+@media (max-aspect-ratio: 4/5) {
+  :root { font-size: calc(100vw / 44); }
+  .frame { width: 100vw; height: 100vh; }
+  .nav { left: 1.6rem; right: 1.6rem; top: 1.6rem; }
+  .nav-links, .copy-card, .strip, .hint { display: none; }
+  .garment-card { left: 1.6rem; top: auto; bottom: 1.8rem; width: 19.6rem; height: 22rem; flex-direction: column; padding: 1.4rem; }
+  #miniDress { width: 7rem; height: 10rem; }
+  .swatches { grid-template-columns: repeat(3, 2.8rem); gap: .8rem; }
+  .sw { width: 2.8rem; height: 2.8rem; }
+  .buy-card { left: auto; right: 1.6rem; top: auto; bottom: 1.8rem; width: 19.6rem; height: 22rem; padding: 1.6rem; }
+  .sz { width: 2.6rem; height: 2.6rem; font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+<canvas id="room"></canvas>
+<canvas id="arc"></canvas>
+<div class="toast" id="toast">Black · S added to your bag</div>
+
+<div class="frame" id="frame">
+  <header class="glass nav">
+    <a class="wm" href="#top">VELLUM</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a class="active" href="#shop">SHOP</a>
+      <a href="#new">NEW</a>
+      <a href="#about">ABOUT</a>
+    </nav>
+    <div class="nav-icons">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.6-4 5-6 8-6s6.4 2 8 6"/></svg>
+      <span class="bag-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5.5 8.5h13l-1 12h-11z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg>
+        <span class="bag-num" id="bagNum">0</span>
+      </span>
+    </div>
+  </header>
+
+  <article class="glass copy-card" id="cardCopy" data-ry="13" data-rz="1.2" data-depth="1.4">
+    <h1>Seen from<br/>every side.</h1>
+    <p>The <span id="descColor">black</span> satin slip dress. Timeless shape, modern feel. Designed for how you move, from day to night.</p>
+    <div class="hair"></div>
+  </article>
+
+  <article class="glass garment-card" id="cardGarment" data-ry="-6" data-rz="0" data-depth="2.0">
+    <canvas id="miniDress" width="240" height="350"></canvas>
+    <div class="swatches" id="swatches" role="radiogroup" aria-label="Dress colour"></div>
+  </article>
+
+  <article class="glass buy-card" id="cardBuy" data-ry="-11" data-rz="2.2" data-depth="1.7">
+    <div class="price-row"><span class="price">$563</span><span class="cname" id="colorName">Black</span></div>
+    <div class="size-row">
+      <span>Size:</span>
+      <button type="button" class="sz">XS</button>
+      <button type="button" class="sz on">S</button>
+      <button type="button" class="sz">M</button>
+      <button type="button" class="sz">L</button>
+      <button type="button" class="sz">XL</button>
+    </div>
+    <button type="button" class="buy-btn" id="buyBtn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5.5 8.5h13l-1 12h-11z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg>
+      <span>Add to bag</span>
+    </button>
+  </article>
+
+  <div class="hint">
+    <svg width="18" height="10" viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M17 8C12 2 6 2 1 8M1 4v4h4"/></svg>
+    <span>Drag to turn 360°</span>
+    <svg width="18" height="10" viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1 8C6 2 12 2 17 8M17 4v4h-4"/></svg>
+  </div>
+
+  <div class="glass strip" id="strip" data-ry="0" data-rz="0" data-depth="1.1"></div>
+</div>
+
+<script>
+(() => {
+  const SWATCHES = [
+    { name: 'Black', hex: '#0C0C10', lin: [0.06, 0.06, 0.08] },
+    { name: 'Plum',  hex: '#5A1650', lin: [0.37, 0.085, 0.32] },
+    { name: 'Navy',  hex: '#1C2A6E', lin: [0.11, 0.165, 0.44] },
+    { name: 'Mauve', hex: '#A5587F', lin: [0.66, 0.35, 0.51] },
+    { name: 'Ivory', hex: '#EDE6D6', lin: [0.96, 0.90, 0.80] },
+    { name: 'Sage',  hex: '#8A9A82', lin: [0.54, 0.61, 0.51] },
+  ];
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const room = document.getElementById('room');
+  const arcCanvas = document.getElementById('arc');
+  const arcCtx = arcCanvas.getContext('2d');
+  const miniCanvas = document.getElementById('miniDress');
+  const miniCtx = miniCanvas.getContext('2d');
+  const strip = document.getElementById('strip');
+
+  let selSw = 0, selSize = 'S', bag = 0;
+  let curCol = [...SWATCHES[0].lin], tgtCol = [...SWATCHES[0].lin];
+  let angle = 0, vel = 0, ptrX = 0, ptrY = 0, pEaseX = 0, pEaseY = 0;
+  let dragging = false, lastX = 0;
+
+  // Build swatches
+  const swEl = document.getElementById('swatches');
+  SWATCHES.forEach((s, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'sw' + (i === 0 ? ' on' : '');
+    b.style.background = s.hex; b.title = s.name; b.setAttribute('aria-label', s.name);
+    b.addEventListener('click', () => {
+      selSw = i; tgtCol = [...s.lin];
+      swEl.querySelectorAll('.sw').forEach((x, xi) => x.classList.toggle('on', xi === i));
+      document.getElementById('colorName').textContent = s.name;
+      document.getElementById('descColor').textContent = s.name.toLowerCase();
+      repaintMiniAndThumbs();
+    });
+    swEl.appendChild(b);
+  });
+
+  // Build 4 angle strip thumbnails
+  const thumbs = [0, 90, 180, 270].map((deg, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'thumb' + (i === 0 ? ' on' : '');
+    b.setAttribute('aria-label', `Angle ${deg}°`);
+    const c = document.createElement('canvas'); c.width = 120; c.height = 160;
+    b.appendChild(c);
+    b.addEventListener('click', () => { angle = deg; vel = 0; });
+    strip.appendChild(b);
+    return { b, c, ctx: c.getContext('2d'), deg };
+  });
+
+  // Sizes & Add to bag
+  document.querySelectorAll('.sz').forEach(b => b.addEventListener('click', () => {
+    selSize = b.textContent;
+    document.querySelectorAll('.sz').forEach(x => x.classList.toggle('on', x === b));
+  }));
+  const buyBtn = document.getElementById('buyBtn');
+  const toast = document.getElementById('toast');
+  const bagNum = document.getElementById('bagNum');
+  let bt = 0;
+  buyBtn.addEventListener('click', () => {
+    bag++;
+    bagNum.textContent = String(bag); bagNum.classList.add('show');
+    buyBtn.classList.add('added'); buyBtn.lastElementChild.textContent = 'Added ✓';
+    toast.textContent = `${SWATCHES[selSw].name} · ${selSize} added to your bag`;
+    toast.classList.add('show');
+    clearTimeout(bt);
+    bt = setTimeout(() => {
+      buyBtn.classList.remove('added'); buyBtn.lastElementChild.textContent = 'Add to bag';
+      toast.classList.remove('show');
+    }, 1900);
+  });
+
+  // WebGL 1 live green-screen dress recolor shader (exact formula from prompt)
+  const gl = room.getContext('webgl', { alpha: false, antialias: true });
+  let uni = null, tex = null;
+  if (gl) {
+    const vs = 'attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5, 1.-(a.y*.5+.5));gl_Position=vec4(a,0.,1.);}';
+    const fs = `precision highp float;
+      uniform sampler2D u_tex;
+      uniform vec2 u_res;
+      uniform vec3 u_col;
+      uniform float u_turn;
+      varying vec2 v;
+      void main(){
+        float aspect = u_res.x / max(1.0, u_res.y);
+        float imgAsp = 16.0 / 9.0;
+        vec2 uv = v;
+        if (aspect > imgAsp) {
+          float s = imgAsp / aspect;
+          uv.y = (uv.y - 0.5) * s + 0.5;
+        } else {
+          float s = aspect / imgAsp;
+          uv.x = (uv.x - 0.5) * s + 0.5;
+        }
+        // Subtle 3D turntable perspective horizontal shift on the model strip
+        if (uv.x > 0.38 && uv.x < 0.62 && uv.y > 0.08 && uv.y < 0.96) {
+          float cx = (uv.x - 0.5) / 0.12;
+          float squeeze = 1.0 + abs(u_turn) * 0.14;
+          uv.x = 0.5 + (uv.x - 0.5) * squeeze + u_turn * 0.012 * (1.0 - cx*cx);
+        }
+        vec3 c = texture2D(u_tex, clamp(uv, 0.001, 0.999)).rgb;
+        float mx = max(c.r, c.b);
+        float key = c.g > 0.02 ? (c.g - mx) / c.g : 0.0;
+        float mask = smoothstep(0.08, 0.28, key) * smoothstep(0.06, 0.14, c.g);
+        float vShade = c.g;
+        vec3 satin = u_col * (0.46 + 1.06 * vShade) + vec3(pow(vShade, 3.0) * 0.36) + vec3(0.03, 0.01, 0.05) * (1.0 - vShade);
+        // Remove residual green spill on hair/edges/floor
+        vec3 despilled = vec3(c.r, min(c.g, 0.50 * (c.r + c.b)), c.b);
+        vec3 outC = mix(c, despilled, smoothstep(0.015, 0.10, key));
+        outC = mix(outC, satin, mask);
+        gl_FragColor = vec4(outC, 1.0);
+      }`;
+    const mk = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
+    const pr = gl.createProgram();
+    gl.attachShader(pr, mk(gl.VERTEX_SHADER, vs));
+    gl.attachShader(pr, mk(gl.FRAGMENT_SHADER, fs));
+    gl.linkProgram(pr); gl.useProgram(pr);
+    const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+    const a = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+    uni = {
+      res: gl.getUniformLocation(pr, 'u_res'),
+      col: gl.getUniformLocation(pr, 'u_col'),
+      turn: gl.getUniformLocation(pr, 'u_turn'),
+    };
+    tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  }
+
+  const img = new Image();
+  let imgReady = false;
+  img.onload = () => {
+    imgReady = true;
+    if (gl) {
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+    }
+    repaintMiniAndThumbs();
+  };
+  img.src = 'assets/images/vellum-green-model.webp';
+
+  function repaintMiniAndThumbs() {
+    if (!imgReady) return;
+    const col = SWATCHES[selSw].hex;
+    // Draw cropped dress silhouette tinted cleanly
+    const drawCrop = (ctx, w, h, flip) => {
+      ctx.clearRect(0, 0, w, h);
+      ctx.save();
+      if (flip) { ctx.translate(w, 0); ctx.scale(-1, 1); }
+      const sh = img.height * 0.78;
+      const sw = sh * (w / h);
+      const sx = Math.max(0, (img.width - sw) * 0.5);
+      ctx.drawImage(img, sx, img.height * 0.10, sw, sh, 0, 0, w, h);
+      const id = ctx.getImageData(0, 0, w, h);
+      const d = id.data;
+      const [tr, tg, tb] = SWATCHES[selSw].lin;
+      for (let i = 0; i < d.length; i += 4) {
+        const r = d[i]/255, g = d[i+1]/255, b = d[i+2]/255;
+        const mx = Math.max(r, b);
+        const key = g > 0.03 ? (g - mx) / g : 0;
+        if (key > 0.1) {
+          const m = Math.min(1, (key - 0.1) / 0.18);
+          const sr = Math.min(1, tr * (0.46 + 1.06 * g) + g*g*g * 0.36);
+          const sg = Math.min(1, tg * (0.46 + 1.06 * g) + g*g*g * 0.36);
+          const sb = Math.min(1, tb * (0.46 + 1.06 * g) + g*g*g * 0.36);
+          d[i] = Math.round((r*(1-m) + sr*m)*255);
+          d[i+1] = Math.round((g*(1-m) + sg*m)*255);
+          d[i+2] = Math.round((b*(1-m) + sb*m)*255);
+        }
+      }
+      ctx.putImageData(id, 0, 0);
+      ctx.restore();
+    };
+    drawCrop(miniCtx, miniCanvas.width, miniCanvas.height, false);
+    thumbs.forEach((th, i) => drawCrop(th.ctx, th.c.width, th.c.height, i % 2 === 1));
+  }
+
+  // Throwable spring panels (stiffness 0.09, damping 0.82)
+  const cards = ['cardCopy','cardGarment','cardBuy'].map(id => {
+    const el = document.getElementById(id);
+    const st = { el, ry: +el.dataset.ry, rz: +el.dataset.rz, depth: +el.dataset.depth, x: 0, y: 0, vx: 0, vy: 0, grab: false, lx: 0, ly: 0 };
+    el.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button, a')) return;
+      e.stopPropagation();
+      st.grab = true; st.lx = e.clientX; st.ly = e.clientY; el.setPointerCapture(e.pointerId);
+      el.style.cursor = 'grabbing';
+    });
+    el.addEventListener('pointermove', (e) => {
+      if (!st.grab) return;
+      const dx = e.clientX - st.lx, dy = e.clientY - st.ly;
+      st.lx = e.clientX; st.ly = e.clientY;
+      st.x += dx; st.y += dy; st.vx = dx; st.vy = dy;
+    });
+    const rel = () => { st.grab = false; el.style.cursor = 'grab'; };
+    el.addEventListener('pointerup', rel); el.addEventListener('pointercancel', rel);
+    return st;
+  });
+
+  // Global turntable drag + wheel + keys
+  window.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('.glass')) return;
+    dragging = true; lastX = e.clientX; document.body.classList.add('grabbing');
+  });
+  window.addEventListener('pointermove', (e) => {
+    ptrX = (e.clientX / Math.max(1, innerWidth)) * 2 - 1;
+    ptrY = (e.clientY / Math.max(1, innerHeight)) * 2 - 1;
+    if (!dragging) return;
+    const dx = e.clientX - lastX; lastX = e.clientX;
+    angle += dx * 0.42; vel = dx * 0.42;
+  });
+  window.addEventListener('pointerup', () => { dragging = false; document.body.classList.remove('grabbing'); });
+  window.addEventListener('wheel', (e) => { e.preventDefault(); vel += e.deltaY * 0.03; }, { passive: false });
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') vel += 6;
+    else if (e.key === 'ArrowLeft') vel -= 6;
+  });
+
+  let W = innerWidth, H = innerHeight, dpr = 1;
+  function resize() {
+    W = innerWidth; H = innerHeight; dpr = Math.min(window.devicePixelRatio || 1, 2);
+    room.width = Math.round(W * dpr); room.height = Math.round(H * dpr);
+    arcCanvas.width = room.width; arcCanvas.height = room.height;
+    if (gl) gl.viewport(0, 0, room.width, room.height);
+  }
+  resize(); window.addEventListener('resize', resize);
+
+  function frame() {
+    // Ease dress colour over ~0.33s
+    for (let i = 0; i < 3; i++) curCol[i] += (tgtCol[i] - curCol[i]) * 0.14;
+    if (!dragging) {
+      angle += vel; vel *= 0.945;
+      if (Math.abs(vel) < 0.01) vel = 0;
+    }
+    pEaseX += (ptrX - pEaseX) * (reduced ? 1 : 0.07);
+    pEaseY += (ptrY - pEaseY) * (reduced ? 1 : 0.07);
+    const liveAngle = angle + (reduced ? 0 : pEaseX * 26);
+
+    if (gl && imgReady) {
+      gl.uniform2f(uni.res, W, H);
+      gl.uniform3fv(uni.col, curCol);
+      gl.uniform1f(uni.turn, Math.sin(liveAngle * Math.PI / 180));
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
+
+    // Active 57° white arc + dot on the elliptical floor ring
+    arcCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    arcCtx.clearRect(0, 0, W, H);
+    const rx = Math.min(W, H * 1.777) * 0.185;
+    const ry = rx * 0.155;
+    const cx = W * 0.5, cy = H * 0.855;
+    const rad = (liveAngle * Math.PI / 180) + Math.PI * 0.5;
+    const span = 57 * Math.PI / 180;
+    arcCtx.save();
+    arcCtx.strokeStyle = 'rgba(255,255,255,0.95)';
+    arcCtx.lineWidth = 3;
+    arcCtx.shadowColor = '#fff'; arcCtx.shadowBlur = 14;
+    arcCtx.beginPath();
+    arcCtx.ellipse(cx, cy, rx, ry, 0, rad - span * 0.5, rad + span * 0.5);
+    arcCtx.stroke();
+    arcCtx.fillStyle = '#fff';
+    arcCtx.beginPath();
+    arcCtx.arc(cx + Math.cos(rad) * rx, cy + Math.sin(rad) * ry, 4.5, 0, Math.PI * 2);
+    arcCtx.fill();
+    arcCtx.restore();
+
+    // Update active thumbnail quarter-turn
+    const q = Math.round(((liveAngle % 360) + 360) % 360 / 90) % 4;
+    thumbs.forEach((th, i) => th.b.classList.toggle('on', i === q));
+
+    // Update floating & throwable cards
+    for (const c of cards) {
+      if (!c.grab) {
+        c.vx = (c.vx - c.x * 0.09) * 0.82;
+        c.vy = (c.vy - c.y * 0.09) * 0.82;
+        c.x += c.vx; c.y += c.vy;
+      }
+      const dx = (reduced ? 0 : -pEaseX * c.depth * 12) + c.x;
+      const dy = (reduced ? 0 : -pEaseY * c.depth * 8) + c.y;
+      const ry = c.ry + (reduced ? 0 : pEaseX * 4);
+      const rxT = reduced ? 0 : -pEaseY * 3;
+      c.el.style.transform = `translate3d(${dx.toFixed(1)}px,${dy.toFixed(1)}px,0) rotateY(${ry.toFixed(2)}deg) rotateX(${rxT.toFixed(2)}deg) rotateZ(${c.rz}deg)`;
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

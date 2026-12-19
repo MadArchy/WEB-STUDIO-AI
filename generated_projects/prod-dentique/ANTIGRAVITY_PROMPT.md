@@ -1,0 +1,1 @@
+Build an original Landing page for 'Dentique' (Salud & Bienestar) using palette #05060A / #0B0F1A and modules: SETUP, IMAGE URLS, DATA CONSTANTS, CORE TECHNICAL CONCEPT, ANIMATION, SPLASH SCREEN.

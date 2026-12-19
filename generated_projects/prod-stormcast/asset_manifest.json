@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "project_slug": "prod-stormcast",
+  "source_prompt_id": "02-dashboards-apps__03-stormcast-forecast-center",
+  "generated_at": "2026-12-18T19:51:43.562122+00:00",
+  "total_assets": 2,
+  "total_bytes": 440370,
+  "before_after": {
+    "before_poster": "assets/hero-poster.jpg",
+    "after_poster": "assets/posters/after-snapshot.webp",
+    "after_mobile_poster": "assets/posters/after-mobile.webp",
+    "after_ok": true,
+    "after_console_errors": [],
+    "after_viewports": {
+      "desktop": {
+        "width": 1440,
+        "height": 900,
+        "overflow_x": false,
+        "scroll_height": 900,
+        "interactive_elements": 4,
+        "title": "Stormcast â€” Aurora Weather Forecast"
+      },
+      "tablet": {
+        "width": 768,
+        "height": 1024,
+        "overflow_x": false,
+        "scroll_height": 1024,
+        "interactive_elements": 4,
+        "title": "Stormcast â€” Aurora Weather Forecast"
+      },
+      "mobile": {
+        "width": 390,
+        "height": 844,
+        "overflow_x": false,
+        "scroll_height": 967,
+        "interactive_elements": 4,
+        "title": "Stormcast â€” Aurora Weather Forecast"
+      }
+    }
+  },
+  "assets": [
+    {
+      "id": "prod-stormcast-stage-poster",
+      "source_prompt_id": "02-dashboards-apps__03-stormcast-forecast-center",
+      "project_slug": "prod-stormcast",
+      "asset_type": "poster",
+      "generation_prompt": "Póster HD local para Stormcast",
+      "engine_used": "local_cinematic_poster",
+      "model_used": "stage_poster_jpg",
+      "resolution": "1280x720",
+      "duration_sec": 0.0,
+      "size_bytes": 42421,
+      "format": "JPG",
+      "local_path": "assets/hero-poster.jpg",
+      "provenance_and_rights": "Original generado localmente para Web Studio AI (uso comercial interno autorizado, 0 activos de terceros)",
+      "integration_status": "integrated",
+      "quality_status": "pending_human_review",
+      "created_at": "2026-12-18T19:51:40.281883+00:00",
+      "updated_at": "2026-12-18T19:51:40.281883+00:00",
+      "hardware_metrics": {}
+    },
+    {
+      "id": "prod-stormcast-stage-video",
+      "source_prompt_id": "02-dashboards-apps__03-stormcast-forecast-center",
+      "project_slug": "prod-stormcast",
+      "asset_type": "video",
+      "generation_prompt": "Video cinematográfico HD local para Stormcast",
+      "engine_used": "ffmpeg_hd_cinematic",
+      "model_used": "stage_cinematic_mp4",
+      "resolution": "1280x720",
+      "duration_sec": 4.0,
+      "size_bytes": 397949,
+      "format": "MP4",
+      "local_path": "assets/hero.mp4",
+      "provenance_and_rights": "Original generado localmente para Web Studio AI (uso comercial interno autorizado, 0 activos de terceros)",
+      "integration_status": "integrated",
+      "quality_status": "pending_human_review",
+      "created_at": "2026-12-18T19:51:40.275885+00:00",
+      "updated_at": "2026-12-18T19:51:40.275885+00:00",
+      "hardware_metrics": {}
+    }
+  ]
+}

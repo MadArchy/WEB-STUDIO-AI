@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0",
+  "project_slug": "prod-heliora",
+  "source_prompt_id": "01-sites__185-heliora-lifeline-sun-hero",
+  "generated_at": "2026-12-18T20:29:20.021319+00:00",
+  "total_assets": 3,
+  "total_bytes": 183806,
+  "before_after": {
+    "before_poster": "assets/posters/before-snapshot.webp",
+    "after_poster": "assets/posters/after-snapshot.webp",
+    "after_mobile_poster": "assets/posters/after-mobile.webp",
+    "after_ok": true,
+    "after_console_errors": [],
+    "after_viewports": {
+      "desktop": {
+        "width": 1440,
+        "height": 900,
+        "overflow_x": false,
+        "scroll_height": 900,
+        "interactive_elements": 1,
+        "title": "The Life of the Sun"
+      },
+      "tablet": {
+        "width": 768,
+        "height": 1024,
+        "overflow_x": false,
+        "scroll_height": 1024,
+        "interactive_elements": 1,
+        "title": "The Life of the Sun"
+      },
+      "mobile": {
+        "width": 390,
+        "height": 844,
+        "overflow_x": false,
+        "scroll_height": 844,
+        "interactive_elements": 1,
+        "title": "The Life of the Sun"
+      }
+    }
+  },
+  "assets": [
+    {
+      "id": "prod-heliora-hero-img",
+      "source_prompt_id": "01-sites__185-heliora-lifeline-sun-hero",
+      "project_slug": "prod-heliora",
+      "asset_type": "background",
+      "generation_prompt": "Interactive WebGL2 3D solar granulation sphere (GLB mesh) scaling through 12B years of stellar evolution",
+      "engine_used": "session_image_gen+pillow_webp",
+      "model_used": "session_image_gen_v1",
+      "resolution": "1280x720",
+      "duration_sec": 0.0,
+      "size_bytes": 113378,
+      "format": "WEBP",
+      "local_path": "assets/images/heliora-solar-core.webp",
+      "provenance_and_rights": "Original generado localmente para Web Studio AI (uso comercial interno autorizado, 0 activos de terceros)",
+      "integration_status": "integrated",
+      "quality_status": "pending_human_review",
+      "created_at": "2026-12-18T19:42:26.905526+00:00",
+      "updated_at": "2026-12-18T19:42:26.905526+00:00",
+      "hardware_metrics": {
+        "duration_ms": 314
+      }
+    },
+    {
+      "id": "prod-heliora-hero-mob",
+      "source_prompt_id": "01-sites__185-heliora-lifeline-sun-hero",
+      "project_slug": "prod-heliora",
+      "asset_type": "image",
+      "generation_prompt": "Mobile 4:5 editorial crop — Interactive WebGL2 3D solar granulation sphere (GLB mesh) scaling through 12B years of stellar evolution",
+      "engine_used": "pillow_webp",
+      "model_used": "webp_method6",
+      "resolution": "576x720",
+      "duration_sec": 0.0,
+      "size_bytes": 50584,
+      "format": "WEBP",
+      "local_path": "assets/images/heliora-solar-core-mobile.webp",
+      "provenance_and_rights": "Original generado localmente para Web Studio AI (uso comercial interno autorizado, 0 activos de terceros)",
+      "integration_status": "integrated",
+      "quality_status": "pending_human_review",
+      "created_at": "2026-12-18T19:42:26.910527+00:00",
+      "updated_at": "2026-12-18T19:42:26.910527+00:00",
+      "hardware_metrics": {}
+    },
+    {
+      "id": "prod-heliora-glb-model",
+      "source_prompt_id": "01-sites__185-heliora-lifeline-sun-hero",
+      "project_slug": "prod-heliora",
+      "asset_type": "model_3d",
+      "generation_prompt": "Binary glTF 2.0 PBR 3D mesh for prod-heliora",
+      "engine_used": "python_numpy_gltf2",
+      "model_used": "procedural_pbr_glb_v2",
+      "resolution": "532v/1008t",
+      "duration_sec": 0.0,
+      "size_bytes": 19844,
+      "format": "GLB",
+      "local_path": "assets/models/heliora-solar-core.glb",
+      "provenance_and_rights": "Original generado localmente para Web Studio AI (uso comercial interno autorizado, 0 activos de terceros)",
+      "integration_status": "integrated",
+      "quality_status": "pending_human_review",
+      "created_at": "2026-12-18T19:42:26.921097+00:00",
+      "updated_at": "2026-12-18T19:42:26.921097+00:00",
+      "hardware_metrics": {}
+    }
+  ]
+}

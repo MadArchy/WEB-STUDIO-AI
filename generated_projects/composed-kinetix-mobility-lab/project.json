@@ -1,0 +1,66 @@
+{
+  "slug": "composed-kinetix-mobility-lab",
+  "name": "Kinetix Mobility Lab",
+  "project_type": "design_composer",
+  "industry": "Movilidad Eléctrica & Telemetría",
+  "source_prompt_id": null,
+  "references": [
+    {
+      "prompt_id": "01-sites__151-ostrel-finance-hand",
+      "name": "Ostrel",
+      "category": "Finanzas & Fintech",
+      "traits": [
+        "navbar",
+        "layout"
+      ]
+    },
+    {
+      "prompt_id": "03-sections__50-vela-vela-ul",
+      "name": "Vela",
+      "category": "Secciones UI",
+      "traits": [
+        "hero",
+        "cards"
+      ]
+    },
+    {
+      "prompt_id": "01-sites__161-tarrow-workwear-store",
+      "name": "Tarrow",
+      "category": "E-Commerce & Moda",
+      "traits": [
+        "typography",
+        "colors"
+      ]
+    },
+    {
+      "prompt_id": "01-sites__03-trylook-outfit-carousel",
+      "name": "Trylook",
+      "category": "E-Commerce & Moda",
+      "traits": [
+        "services",
+        "galleries"
+      ]
+    },
+    {
+      "prompt_id": "01-sites__46-medusa-medusa-jellyfish-hero",
+      "name": "Medusa",
+      "category": "3D & Experiencias Interactivas",
+      "traits": [
+        "animations",
+        "forms",
+        "footer"
+      ]
+    }
+  ],
+  "company_brief": {
+    "company_name": "Kinetix Mobility Lab",
+    "sector": "Movilidad Eléctrica & Telemetría",
+    "missing_fields": [
+      "Teléfono / WhatsApp oficial de operaciones"
+    ]
+  },
+  "engine_used": "design_composer_v7_modular",
+  "preview_url": "/previews/composed-kinetix-mobility-lab/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T18:07:17.307475+00:00"
+}

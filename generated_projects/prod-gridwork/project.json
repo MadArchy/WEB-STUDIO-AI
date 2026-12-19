@@ -1,0 +1,26 @@
+{
+  "slug": "prod-gridwork",
+  "name": "Gridwork",
+  "project_type": "production_batch_08",
+  "industry": "Portafolios & Creativos",
+  "source_prompt_id": "01-sites__208-gridwork-gridwork-co",
+  "references": [
+    {
+      "prompt_id": "01-sites__208-gridwork-gridwork-co",
+      "name": "Gridwork",
+      "category": "Portafolios & Creativos",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__208-gridwork-gridwork-co",
+    "archetype": "portfolio_studio"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-gridwork/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:46:58.885703+00:00"
+}

@@ -1,0 +1,1 @@
+Build an original Landing page for 'Keylight' (SaaS & Tecnología) using palette #030712 / #4A4D54 and modules: Prompt: Recreate the Keylight sign-in page exactly, What it is, Split screen, Scaling, Entrance, Reduced motion.

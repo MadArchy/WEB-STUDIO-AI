@@ -1,0 +1,69 @@
+{
+  "prompt_id": "01-sites__99-kolibrie-video-studio",
+  "project_slug": "prod-kolibrie",
+  "name": "Kolibrie",
+  "category": "Agencias & Estudios",
+  "resource_type": "Landing page",
+  "visual_style": [
+    "Dark Luxury",
+    "3D Interactive",
+    "Editorial",
+    "Clean Light"
+  ],
+  "palette": [
+    "#FAF3E4",
+    "#141110",
+    "#EF4A23",
+    "#FFD46E",
+    "#8FC6E8",
+    "#F6A9C2"
+  ],
+  "lighting_type": "natural_golden_directional",
+  "materials": [
+    "frosted_smoked_glass",
+    "artisanal_stoneware_plaster"
+  ],
+  "perspective": "3d_perspective_spatial",
+  "composition": "full_bleed_hero_overlay",
+  "framing": {
+    "desktop": "16:9 wide with clean typographic safe-zone",
+    "mobile": "4:5 / 9:16 subject-centered crop"
+  },
+  "depth_layers": 3,
+  "camera_movement": "orbital_turntable_360",
+  "realism_level": "photorealistic_editorial",
+  "cinematic_traits": [
+    "looping_ambient_or_scrub_video",
+    "high_dynamic_rim_lighting"
+  ],
+  "aspect_ratios": [
+    "16:9",
+    "4:3",
+    "9:16"
+  ],
+  "scroll_behavior": "pinned_scroll_scrub",
+  "required_assets": [
+    "photography",
+    "background",
+    "model_3d",
+    "video",
+    "poster",
+    "cinematic_sequence",
+    "product_photo",
+    "icon",
+    "animation",
+    "interactive_effect"
+  ],
+  "technologies_detected": [
+    "Lenis Smooth Scroll",
+    "GSAP"
+  ],
+  "visual_components": [
+    "Hero",
+    "Carousel / Slider",
+    "Form / Auth"
+  ],
+  "external_media_mentions_detected": 21,
+  "original_rights_policy": "Prompts originales privados en solo lectura. Todos los activos generados son 100% originales sin hotlinks externos.",
+  "priority_tier": "P2_high_visual_impact"
+}

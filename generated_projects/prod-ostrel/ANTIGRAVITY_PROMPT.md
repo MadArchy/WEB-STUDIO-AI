@@ -1,0 +1,1 @@
+Build an original Landing page for 'Ostrel' (Finanzas & Fintech) using palette #1B1613 / #E4E0D1 and modules: Finance Hand — 3D interactive finance hero, Assets, Colour tokens, Sizing system, Hero — layers from back to front, About section.

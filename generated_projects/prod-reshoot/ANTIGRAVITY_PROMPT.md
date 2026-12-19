@@ -1,0 +1,1 @@
+Build an original Landing page for 'Reshoot' (SaaS & Tecnología) using palette #0B090D / #F9F0F5 and modules: Reshoot: recreation brief for the full landing page, Preloader, Fixed header, Menu panel, Section 1, Section 2.

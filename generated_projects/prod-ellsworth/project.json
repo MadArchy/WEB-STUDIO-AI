@@ -1,0 +1,26 @@
+{
+  "slug": "prod-ellsworth",
+  "name": "Ellsworth",
+  "project_type": "production_batch_05",
+  "industry": "Portafolios & Creativos",
+  "source_prompt_id": "01-sites__170-ellsworth-dot-portrait",
+  "references": [
+    {
+      "prompt_id": "01-sites__170-ellsworth-dot-portrait",
+      "name": "Ellsworth",
+      "category": "Portafolios & Creativos",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__170-ellsworth-dot-portrait",
+    "archetype": "portfolio_studio"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-ellsworth/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:45:05.345771+00:00"
+}

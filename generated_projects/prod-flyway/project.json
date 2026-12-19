@@ -1,0 +1,26 @@
+{
+  "slug": "prod-flyway",
+  "name": "Flyway",
+  "project_type": "production_batch",
+  "industry": "Websites & Landing Pages",
+  "source_prompt_id": "01-sites__145-flyway-bird-migration",
+  "references": [
+    {
+      "prompt_id": "01-sites__145-flyway-bird-migration",
+      "name": "Flyway",
+      "category": "Websites & Landing Pages",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__145-flyway-bird-migration",
+    "resource_type": "Landing page"
+  },
+  "engine_used": "programmatic_composition",
+  "preview_url": "/previews/prod-flyway/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:09:11.461236+00:00"
+}

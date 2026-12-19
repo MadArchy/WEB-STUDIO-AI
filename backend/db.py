@@ -7,9 +7,11 @@ DATA_DIR = os.environ.get("WEB_STUDIO_DATA_DIR", os.path.join(BASE_DIR, "data"))
 DB_PATH = os.path.join(DATA_DIR, "web_studio.db")
 GENERATED_DIR = os.environ.get("WEB_STUDIO_GENERATED_DIR", os.path.join(STUDIO_ROOT, "generated_projects"))
 THUMBNAILS_DIR = os.environ.get("WEB_STUDIO_THUMBNAILS_DIR", os.path.join(STUDIO_ROOT, "thumbnails"))
+_LOCAL_PROMPTS = os.path.join(STUDIO_ROOT, "prompts")
+_DESKTOP_PROMPTS = r"c:\Users\user\Desktop\set de paginas web\prompts"
 PROMPTS_ROOT = os.environ.get(
     "WEB_STUDIO_PROMPTS_ROOT",
-    r"c:\Users\user\Desktop\set de paginas web\prompts",
+    _LOCAL_PROMPTS if os.path.isdir(_LOCAL_PROMPTS) else _DESKTOP_PROMPTS,
 )
 
 os.makedirs(DATA_DIR, exist_ok=True)
@@ -130,6 +132,85 @@ def init_db() -> None:
             engine_used TEXT NOT NULL,
             html_content TEXT NOT NULL,
             created_at TEXT NOT NULL
+        )
+        """
+    )
+
+    cur.execute(
+        """
+        CREATE TABLE IF NOT EXISTS visual_specs (
+            prompt_id TEXT PRIMARY KEY,
+            project_slug TEXT,
+            priority_tier TEXT NOT NULL DEFAULT 'P3_visual_upgrade',
+            spec_json TEXT NOT NULL,
+            needs_json TEXT NOT NULL,
+            quality_status TEXT NOT NULL DEFAULT 'pending_human_review',
+            updated_at TEXT NOT NULL
+        )
+        """
+    )
+
+    cur.execute(
+        """
+        CREATE TABLE IF NOT EXISTS visual_assets (
+            id TEXT PRIMARY KEY,
+            source_prompt_id TEXT NOT NULL,
+            project_slug TEXT NOT NULL,
+            asset_type TEXT NOT NULL,
+            generation_prompt TEXT NOT NULL,
+            engine_used TEXT NOT NULL,
+            model_used TEXT NOT NULL,
+            resolution TEXT NOT NULL DEFAULT '',
+            duration_sec REAL NOT NULL DEFAULT 0,
+            size_bytes INTEGER NOT NULL DEFAULT 0,
+            format TEXT NOT NULL,
+            local_path TEXT NOT NULL,
+            provenance_and_rights TEXT NOT NULL,
+            integration_status TEXT NOT NULL DEFAULT 'generated',
+            quality_status TEXT NOT NULL DEFAULT 'technically_integrated',
+            hardware_metrics_json TEXT NOT NULL DEFAULT '{}',
+            created_at TEXT NOT NULL,
+            updated_at TEXT NOT NULL
+        )
+        """
+    )
+
+    cur.execute(
+        """
+        CREATE TABLE IF NOT EXISTS ai_provider_configs (
+            provider_id TEXT PRIMARY KEY,
+            display_name TEXT NOT NULL,
+            supports_code INTEGER NOT NULL DEFAULT 1,
+            supports_images INTEGER NOT NULL DEFAULT 0,
+            base_url TEXT NOT NULL,
+            code_model TEXT NOT NULL,
+            image_model TEXT NOT NULL DEFAULT '',
+            api_key TEXT NOT NULL DEFAULT '',
+            enabled INTEGER NOT NULL DEFAULT 0,
+            updated_at TEXT NOT NULL
+        )
+        """
+    )
+
+    cur.execute(
+        """
+        CREATE TABLE IF NOT EXISTS visual_production_jobs (
+            id TEXT PRIMARY KEY,
+            project_slug TEXT NOT NULL,
+            prompt_id TEXT NOT NULL,
+            batch_label TEXT NOT NULL DEFAULT 'batch_queue',
+            status TEXT NOT NULL DEFAULT 'queued',
+            engine_used TEXT NOT NULL DEFAULT '',
+            model_used TEXT NOT NULL DEFAULT '',
+            artistic_prompt TEXT NOT NULL DEFAULT '',
+            files_produced_json TEXT NOT NULL DEFAULT '[]',
+            duration_ms INTEGER NOT NULL DEFAULT 0,
+            hardware_json TEXT NOT NULL DEFAULT '{}',
+            error_message TEXT,
+            quality_status TEXT NOT NULL DEFAULT 'pending_human_review',
+            provenance_and_rights TEXT NOT NULL DEFAULT '',
+            created_at TEXT NOT NULL,
+            updated_at TEXT NOT NULL
         )
         """
     )

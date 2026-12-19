@@ -1,0 +1,26 @@
+{
+  "slug": "prod-helio",
+  "name": "Helio",
+  "project_type": "production_batch_04",
+  "industry": "Restaurantes & Gastronomía",
+  "source_prompt_id": "01-sites__98-helio-hot-sauce",
+  "references": [
+    {
+      "prompt_id": "01-sites__98-helio-hot-sauce",
+      "name": "Helio",
+      "category": "Restaurantes & Gastronomía",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__98-helio-hot-sauce",
+    "archetype": "hospitality_menu"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-helio/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:44:28.200154+00:00"
+}

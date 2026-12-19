@@ -1,0 +1,26 @@
+{
+  "slug": "prod-vertex3d",
+  "name": "Vertex3D",
+  "project_type": "production_batch_09",
+  "industry": "Secciones UI",
+  "source_prompt_id": "03-sections__34-vertex3d-vertex3d-login",
+  "references": [
+    {
+      "prompt_id": "03-sections__34-vertex3d-vertex3d-login",
+      "name": "Vertex3D",
+      "category": "Secciones UI",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "03-sections__34-vertex3d-vertex3d-login",
+    "archetype": "ui_component_showcase"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-vertex3d/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:47:36.588238+00:00"
+}

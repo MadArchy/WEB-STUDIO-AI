@@ -1,0 +1,1 @@
+Build an original Aplicación for 'Zapline' (Finanzas & Fintech) using palette #05060A / #F7F7F8 and modules: Prompt: Zapline trading CTA hero, Media, Glow video, Fallback, Stars, Dashboard glow.

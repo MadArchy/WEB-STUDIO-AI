@@ -1,0 +1,26 @@
+{
+  "slug": "prod-axon",
+  "name": "Axon",
+  "project_type": "production_batch_07",
+  "industry": "Portafolios & Creativos",
+  "source_prompt_id": "01-sites__192-axon-axon",
+  "references": [
+    {
+      "prompt_id": "01-sites__192-axon-axon",
+      "name": "Axon",
+      "category": "Portafolios & Creativos",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__192-axon-axon",
+    "archetype": "portfolio_studio"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-axon/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:46:21.060895+00:00"
+}

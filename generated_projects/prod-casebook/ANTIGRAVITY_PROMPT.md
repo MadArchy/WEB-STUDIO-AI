@@ -1,0 +1,1 @@
+Build an original Sitio completo for 'Casebook' (3D & Experiencias Interactivas) using palette #05060A / #7A4526 and modules: Casebook — recreation prompt, Sprite table, Room layer, Design frame, Title, Portrait.

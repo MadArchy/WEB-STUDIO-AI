@@ -1,0 +1,26 @@
+{
+  "slug": "prod-vanguard",
+  "name": "Vanguard",
+  "project_type": "production_batch_08",
+  "industry": "Agencias & Estudios",
+  "source_prompt_id": "01-sites__240-vanguard-bold-studio",
+  "references": [
+    {
+      "prompt_id": "01-sites__240-vanguard-bold-studio",
+      "name": "Vanguard",
+      "category": "Agencias & Estudios",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__240-vanguard-bold-studio",
+    "archetype": "portfolio_studio"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-vanguard/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:46:58.675423+00:00"
+}

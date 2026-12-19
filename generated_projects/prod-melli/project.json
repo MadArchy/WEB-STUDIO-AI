@@ -1,0 +1,26 @@
+{
+  "slug": "prod-melli",
+  "name": "Melli",
+  "project_type": "production_batch_05",
+  "industry": "Agencias & Estudios",
+  "source_prompt_id": "01-sites__217-melli-honey-bee",
+  "references": [
+    {
+      "prompt_id": "01-sites__217-melli-honey-bee",
+      "name": "Melli",
+      "category": "Agencias & Estudios",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__217-melli-honey-bee",
+    "archetype": "portfolio_studio"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-melli/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:45:05.379771+00:00"
+}

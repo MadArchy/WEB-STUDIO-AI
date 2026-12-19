@@ -1,0 +1,26 @@
+{
+  "slug": "prod-zentrade",
+  "name": "Zentrade",
+  "project_type": "production_batch_08",
+  "industry": "Secciones UI",
+  "source_prompt_id": "03-sections__44-zentrade-zentrade-faq",
+  "references": [
+    {
+      "prompt_id": "03-sections__44-zentrade-zentrade-faq",
+      "name": "Zentrade",
+      "category": "Secciones UI",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "03-sections__44-zentrade-zentrade-faq",
+    "archetype": "ui_component_showcase"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-zentrade/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:46:58.737421+00:00"
+}

@@ -1,0 +1,72 @@
+{
+  "prompt_id": "01-sites__15-saltline-cliff-house-build",
+  "project_slug": "prod-saltline",
+  "name": "Saltline",
+  "category": "Inmobiliaria & Arquitectura",
+  "resource_type": "Landing page",
+  "visual_style": [
+    "3D Interactive",
+    "Editorial",
+    "Minimalist",
+    "Clean Light"
+  ],
+  "palette": [
+    "#EDE3D8",
+    "#D6E0E5",
+    "#C07A58",
+    "#2A211B",
+    "#15120F",
+    "#F2EEE8"
+  ],
+  "lighting_type": "soft_diffused_daylight",
+  "materials": [
+    "artisanal_stoneware_plaster",
+    "architectural_concrete_oak_linen",
+    "analog_grain_paper"
+  ],
+  "perspective": "3d_perspective_spatial",
+  "composition": "full_bleed_hero_overlay",
+  "framing": {
+    "desktop": "16:9 wide with clean typographic safe-zone",
+    "mobile": "4:5 / 9:16 subject-centered crop"
+  },
+  "depth_layers": 3,
+  "camera_movement": "orbital_turntable_360",
+  "realism_level": "photorealistic_editorial",
+  "cinematic_traits": [
+    "looping_ambient_or_scrub_video",
+    "film_grain_overlay"
+  ],
+  "aspect_ratios": [
+    "16:9",
+    "4:3",
+    "9:16"
+  ],
+  "scroll_behavior": "pinned_scroll_scrub",
+  "required_assets": [
+    "photography",
+    "background",
+    "texture",
+    "illustration",
+    "model_3d",
+    "video",
+    "poster",
+    "cinematic_sequence",
+    "product_photo",
+    "icon",
+    "animation",
+    "interactive_effect"
+  ],
+  "technologies_detected": [
+    "HTML5 Canvas",
+    "Lenis Smooth Scroll"
+  ],
+  "visual_components": [
+    "Hero",
+    "Pricing",
+    "FAQ Accordion"
+  ],
+  "external_media_mentions_detected": 2,
+  "original_rights_policy": "Prompts originales privados en solo lectura. Todos los activos generados son 100% originales sin hotlinks externos.",
+  "priority_tier": "P2_human_review"
+}

@@ -1,0 +1,1 @@
+Build an original Landing page for 'MindAI' (3D & Experiencias Interactivas) using palette #000000 / #F6EAF2 and modules: Overview, Core Architecture, Interactive Modules, Analytics.

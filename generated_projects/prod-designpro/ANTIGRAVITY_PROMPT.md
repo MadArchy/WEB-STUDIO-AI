@@ -1,0 +1,1 @@
+Build an original Hero section for 'DesignPro' (Websites & Landing Pages) using palette #000000 / #64CEFB and modules: Overview, Core Architecture, Interactive Modules, Analytics.

@@ -1,0 +1,26 @@
+{
+  "slug": "prod-vize",
+  "name": "Vize",
+  "project_type": "production_batch_07",
+  "industry": "Secciones UI",
+  "source_prompt_id": "03-sections__11-vize-vize-footer",
+  "references": [
+    {
+      "prompt_id": "03-sections__11-vize-vize-footer",
+      "name": "Vize",
+      "category": "Secciones UI",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "03-sections__11-vize-vize-footer",
+    "archetype": "ui_component_showcase"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-vize/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:46:21.514044+00:00"
+}

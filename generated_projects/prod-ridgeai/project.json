@@ -1,0 +1,26 @@
+{
+  "slug": "prod-ridgeai",
+  "name": "RidgeAI",
+  "project_type": "production_batch",
+  "industry": "IA & Automatización",
+  "source_prompt_id": "01-sites__23-ridgeai-ridgeai",
+  "references": [
+    {
+      "prompt_id": "01-sites__23-ridgeai-ridgeai",
+      "name": "RidgeAI",
+      "category": "IA & Automatización",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__23-ridgeai-ridgeai",
+    "resource_type": "Aplicación"
+  },
+  "engine_used": "programmatic_composition",
+  "preview_url": "/previews/prod-ridgeai/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:10:45.286624+00:00"
+}

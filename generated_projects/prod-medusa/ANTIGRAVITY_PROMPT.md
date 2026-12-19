@@ -1,0 +1,1 @@
+Build an original Sitio completo for 'Medusa' (3D & Experiencias Interactivas) using palette #0E3A3D / #F1FBFA and modules: Robot Jellyfish — Medusa JF-4 3D Field Simulator Hero, Everything is a function of the playhead, It is one continuous machine, Arms are chains, The page stays light and technical, Top left.

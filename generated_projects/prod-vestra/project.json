@@ -1,0 +1,26 @@
+{
+  "slug": "prod-vestra",
+  "name": "Vestra",
+  "project_type": "production_batch_05",
+  "industry": "E-Commerce & Moda",
+  "source_prompt_id": "01-sites__49-vestra-jacket-try-on",
+  "references": [
+    {
+      "prompt_id": "01-sites__49-vestra-jacket-try-on",
+      "name": "Vestra",
+      "category": "E-Commerce & Moda",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__49-vestra-jacket-try-on",
+    "archetype": "ecommerce_lookbook"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-vestra/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:45:05.643882+00:00"
+}

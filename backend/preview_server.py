@@ -16,12 +16,19 @@ PREVIEW_CSP = (
     "script-src 'self' 'unsafe-inline'; "
     "style-src 'self' 'unsafe-inline'; "
     "img-src 'self' data: blob:; "
+    "media-src 'self'; "
     "font-src 'self' data:; "
     "connect-src 'none'; "
     "form-action 'none'; "
     "base-uri 'none'; "
     "frame-ancestors http://127.0.0.1:5174 http://localhost:5174"
 )
+
+mimetypes.add_type("image/webp", ".webp")
+mimetypes.add_type("video/mp4", ".mp4")
+mimetypes.add_type("video/webm", ".webm")
+mimetypes.add_type("model/gltf-binary", ".glb")
+mimetypes.add_type("model/gltf+json", ".gltf")
 
 _LOCAL_CLIENTS = {"127.0.0.1", "::1"}
 
@@ -53,6 +60,10 @@ def create_preview_app() -> FastAPI:
         if "set-cookie" in response.headers:
             del response.headers["set-cookie"]
         return response
+
+    @app.get("/favicon.ico")
+    def no_favicon():
+        return Response(status_code=204)
 
     @app.get("/p/{slug}/{asset_path:path}")
     def preview_asset(slug: str, asset_path: str):

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nectarline — Supply Side Studio</title>
+
+
+<style>
+    :root { --ink: #f4f2ff; --ink2: rgba(236,232,255,0.74); --peri: #6f78ff; --peri2: #8d94ff; --navy: #0d0830; --line: rgba(196,178,255,0.16); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: var(--navy); color: var(--ink); font-family: 'Inter Tight', sans-serif; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+    .mono { font-family: 'Fira Code', monospace; }
+    .serif { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+
+    .pond-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+    .pond-bg video { width: 100%; height: 100%; object-fit: cover; opacity: 0.88; }
+    .pond-grad { position: fixed; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(13,8,48,0.42) 0%, rgba(13,8,48,0.72) 70%, rgba(11,6,34,0.96) 100%); }
+
+    .wrap { position: relative; z-index: 5; max-width: 1220px; margin: 0 auto; padding: 0 28px; }
+    .nav { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; border-bottom: 1px solid var(--line); }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 1.05rem; }
+    .orb { width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff, var(--peri)); box-shadow: 0 0 18px var(--peri); }
+    .nav-links { display: flex; gap: 24px; font-size: 0.88rem; color: var(--ink2); }
+    .btn-peri { background: var(--peri); color: #fff; padding: 10px 20px; border-radius: 999px; font-size: 0.86rem; font-weight: 500; transition: background 0.2s; }
+    .btn-peri:hover { background: var(--peri2); }
+
+    .hero { min-height: 86vh; display: flex; flex-direction: column; justify-content: center; padding: 64px 0; }
+    .tag { font-size: 0.76rem; color: var(--peri2); letter-spacing: 0.14em; margin-bottom: 16px; }
+    h1 { font-size: clamp(3rem, 6.8vw, 6rem); font-weight: 400; line-height: 0.98; letter-spacing: -0.03em; max-width: 920px; }
+    h1 .serif { font-size: 1.12em; color: #c4c9ff; }
+    .lead { margin: 22px 0 32px; max-width: 560px; font-size: 1.1rem; line-height: 1.55; color: var(--ink2); }
+
+    .studio-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 22px; padding-bottom: 84px; }
+    .glass {
+      background: linear-gradient(160deg, rgba(120,100,255,0.14), rgba(22,12,64,0.68));
+      backdrop-filter: blur(18px); border: 1px solid var(--line); border-radius: 20px; padding: 24px;
+    }
+    .code-box {
+      background: rgba(8,4,24,0.72); border: 1px solid var(--line); border-radius: 12px;
+      padding: 16px; font-size: 0.78rem; line-height: 1.65; color: #c9ceff; overflow-x: auto; margin-top: 14px;
+    }
+    .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+    .kpi { background: rgba(13,8,48,0.55); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+    .kpi strong { display: block; font-size: 1.45rem; color: #fff; }
+    .kpi span { font-size: 0.74rem; color: var(--ink2); }
+
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+      .studio-grid, .kpi-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="pond-bg">
+    <video autoplay muted loop playsinline poster="assets/hero-poster.jpg">
+      <source src="assets/hero.mp4" type="video/mp4" />
+    </video>
+  </div>
+  <div class="pond-grad"></div>
+
+  <div class="wrap">
+    <header class="nav">
+      <a href="#top" class="logo"><span class="orb"></span> Nectarline <span class="mono" style="font-size:0.7rem;color:var(--peri2);">STUDIO®</span></a>
+      <nav class="nav-links">
+        <a href="#studio">Curate</a>
+        <a href="#studio">Bidstream</a>
+        <a href="#studio">Publishers</a>
+      </nav>
+      <a href="#studio" class="btn-peri">Launch Studio</a>
+    </header>
+
+    <section class="hero" id="top">
+      <div class="tag mono">01 · SUPPLY SIDE STUDIO · ZERO-HOP CURATION</div>
+      <h1>Curate <span class="serif">luminous</span> programmatic supply in real time.</h1>
+      <p class="lead">The independent self-serve studio for building transparent, carbon-light deal IDs directly across premium publisher inventory.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="#studio" class="btn-peri" style="padding:13px 26px;">Inspect Live Bidstream</a>
+      </div>
+    </section>
+
+    <section class="studio-grid" id="studio">
+      <div class="glass">
+        <div class="mono" style="font-size:0.74rem;color:var(--peri2);">LIVE OPENRTB 2.6 CURATION STREAM</div>
+        <h2 style="font-size:1.75rem;font-weight:500;margin-top:6px;">Crystal Deal Routing</h2>
+        <pre class="code-box mono" id="rtbOut">{
+  "deal_id": "NCTR-KOI-8841",
+  "floor_cpm": 4.85,
+  "viewability": "94.2%",
+  "hops": 1,
+  "carbon_g_per_imp": 0.11,
+  "status": "MATCHED_DIRECT"
+}</pre>
+      </div>
+
+      <div class="glass" style="display:flex;flex-direction:column;justify-content:space-between;">
+        <div>
+          <div class="mono" style="font-size:0.74rem;color:var(--peri2);">NETWORK EFFICIENCY</div>
+          <h2 style="font-size:1.75rem;font-weight:500;margin-top:6px;">Higher win rates. Cleaner ponds.</h2>
+          <p style="margin-top:10px;color:var(--ink2);line-height:1.58;font-size:0.95rem;">Eliminate redundant reseller hops and route verified audience signals straight to your DSP in under 12 milliseconds.</p>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi"><strong>94.2%</strong><span>Viewability</span></div>
+          <div class="kpi"><strong>11 ms</strong><span>Route Latency</span></div>
+          <div class="kpi"><strong>-62%</strong><span>Supply Waste</span></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

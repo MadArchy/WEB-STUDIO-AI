@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saltline Builders — Cliff House</title>
+  <style>
+    :root {
+      --sand: #EDE3D8;
+      --mist: #D6E0E5;
+      --acc: #C07A58;
+      --ink: #2A211B;
+      --dark: #15120F;
+      --lt: #F2EEE8;
+      --grey: #766A5F;
+      --l1: #8B7F74;
+      --bar: #F4EDE4;
+      --u: min(calc(100vw / 1440), calc(100vh / 900));
+      --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: var(--dark);
+      color: var(--lt);
+      font-family: 'Inter Tight', Inter, system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+      scroll-behavior: smooth;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; background: none; border: none; color: inherit; }
+
+    /* Fixed pill navigation */
+    .nav {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(30, 25, 21, 0.94);
+      border: 1px solid rgba(242, 238, 232, 0.14);
+      border-radius: 999px;
+      padding: 5px 5px 5px 14px;
+      color: var(--lt);
+      font-size: 12.5px;
+      white-space: nowrap;
+      backdrop-filter: blur(12px);
+    }
+    .nav-wave { margin-right: 12px; display: inline-flex; align-items: center; }
+    .nav a.nl { padding: 7px 12px; opacity: 0.82; transition: opacity 0.25s ease; }
+    .nav a.nl:hover { opacity: 1; }
+    .nav a.nq {
+      margin-left: 8px;
+      background: var(--lt);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 7px 15px;
+      font-weight: 500;
+    }
+
+    /* Character blur reveal & line mask reveal */
+    .ch {
+      display: inline-block;
+      white-space: pre;
+      opacity: 0;
+      filter: blur(8px);
+      transition: opacity 0.18s ease-out, filter 0.18s ease-out;
+    }
+    .ch.in { opacity: 1; filter: blur(0px); }
+    .fadeup {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
+    }
+    .fadeup.in { opacity: 1; transform: none; }
+    .ln { display: block; overflow: hidden; padding-bottom: 0.06em; margin-bottom: -0.06em; }
+    .ln > span {
+      display: inline-block;
+      transform: translateY(105%);
+      transition: transform 0.9s var(--ease);
+    }
+    .rv.in .ln > span { transform: none; }
+    .rv.in .ln:nth-child(2) > span { transition-delay: 0.06s; }
+    .rv.in .ln:nth-child(3) > span { transition-delay: 0.12s; }
+
+    /* SECTION 5: HERO (330vh sticky scroll-driven architectural construction) */
+    #hero {
+      position: relative;
+      height: 330vh;
+      background: var(--sand);
+    }
+    .hero-stick {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: hidden;
+      background: var(--sand);
+    }
+    .hero-media {
+      position: absolute;
+      inset: 0;
+    }
+    .hero-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 72% 50%;
+      will-change: transform, opacity, clip-path;
+    }
+    #heroFinished {
+      clip-path: inset(0 0 0 100%);
+      opacity: 1;
+    }
+    /* Scrims guarantee clean contrast over left copy */
+    .scrimL {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(237,227,216,0.95) 0%, rgba(237,227,216,0.84) 32%, rgba(237,227,216,0) 56%);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .scrimR {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(270deg, rgba(237,227,216,0.94) 0%, rgba(237,227,216,0.78) 32%, rgba(237,227,216,0) 56%);
+      pointer-events: none;
+      opacity: 0;
+      z-index: 2;
+    }
+    .scrimMob {
+      display: none;
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 62%;
+      background: linear-gradient(0deg, rgba(237,227,216,0.96) 0%, rgba(237,227,216,0.88) 50%, rgba(237,227,216,0) 100%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Staggered vertical bar load-reveal canvas */
+    #cells {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 15;
+      pointer-events: none;
+    }
+
+    /* Copy A & Copy B */
+    .copy {
+      position: absolute;
+      left: calc(100 * var(--u));
+      top: calc(300 * var(--u));
+      width: calc(560 * var(--u));
+      z-index: 6;
+    }
+    .copy p.s {
+      font-size: max(13.5px, calc(15 * var(--u)));
+      line-height: 1.62;
+      color: var(--grey);
+      max-width: calc(340 * var(--u));
+      margin-bottom: calc(40 * var(--u));
+    }
+    .copy h1 {
+      font-size: max(36px, calc(64 * var(--u)));
+      font-weight: 300;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+    }
+    .copy .l1 { display: block; color: var(--l1); }
+    .copy .l2 { display: block; color: var(--ink); font-weight: 500; }
+
+    #copyB {
+      left: auto;
+      right: calc(90 * var(--u));
+      width: calc(600 * var(--u));
+      text-align: right;
+      pointer-events: none;
+    }
+    #copyB.on { pointer-events: auto; }
+    #copyB p.s { margin-left: auto; }
+    .cta-row {
+      margin-top: calc(34 * var(--u));
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: calc(22 * var(--u));
+      font-size: max(13px, calc(14 * var(--u)));
+    }
+    .cta-pill {
+      background: var(--ink);
+      color: var(--sand);
+      border-radius: 999px;
+      padding: calc(12 * var(--u)) calc(22 * var(--u));
+      font-weight: 500;
+    }
+    .cta-link { color: var(--grey); border-bottom: 1px solid rgba(42,33,27,0.3); padding-bottom: 2px; }
+
+    .scroll-cue {
+      position: absolute;
+      left: calc(100 * var(--u));
+      bottom: 28px;
+      z-index: 6;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .scroll-track {
+      width: 96px;
+      height: 2px;
+      background: rgba(42, 33, 27, 0.2);
+      overflow: hidden;
+    }
+    .scroll-fill { height: 100%; width: 0%; background: var(--acc); }
+
+    /* SECTION 6: PROOF (dark) */
+    #proof {
+      padding: calc(170 * var(--u)) calc(100 * var(--u)) calc(50 * var(--u));
+      background: var(--dark);
+    }
+    .proof-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .proof-top h2 {
+      font-size: max(36px, calc(64 * var(--u)));
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+    .dim { color: rgba(242, 238, 232, 0.55); }
+    .acc { color: var(--acc); }
+    .proof-top p {
+      max-width: calc(360 * var(--u));
+      font-size: max(13.5px, calc(14.5 * var(--u)));
+      line-height: 1.6;
+      color: rgba(242, 238, 232, 0.62);
+    }
+    .stats {
+      margin-top: calc(68 * var(--u));
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid rgba(242, 238, 232, 0.14);
+      border-radius: calc(12 * var(--u));
+      overflow: hidden;
+    }
+    .stat-cell {
+      padding: calc(26 * var(--u)) calc(28 * var(--u));
+      border-left: 1px solid rgba(242, 238, 232, 0.14);
+    }
+    .stat-cell:first-child { border-left: none; }
+    .stat-cell b { display: block; font-size: max(22px, calc(30 * var(--u))); font-weight: 500; letter-spacing: -0.02em; }
+    .stat-cell span { display: block; margin-top: 8px; font-size: max(10px, calc(10.5 * var(--u))); letter-spacing: 0.22em; text-transform: uppercase; color: rgba(242,238,232,0.52); }
+
+    /* SECTION 7: PINNED 3D HORIZONTAL PROJECT GALLERY */
+    #gallery {
+      position: relative;
+      height: 360vh;
+      background: var(--dark);
+    }
+    .gal-stick {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: hidden;
+      perspective: 1400px;
+    }
+    .gal-track {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+    }
+    .slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 80vw;
+      height: 100%;
+      will-change: transform;
+    }
+    .slide-txt {
+      position: absolute;
+      left: 8vw;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 27vw;
+    }
+    .eyebrow {
+      font-size: max(10px, calc(11 * var(--u)));
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(242, 238, 232, 0.62);
+    }
+    .slide-txt h3 {
+      font-size: max(34px, calc(62 * var(--u)));
+      font-weight: 500;
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      margin: calc(18 * var(--u)) 0 calc(28 * var(--u));
+      min-height: 1.96em;
+    }
+    .slide-txt hr { border: none; border-top: 1px solid rgba(242, 238, 232, 0.18); margin-bottom: calc(18 * var(--u)); }
+    .slide-val {
+      font-size: max(24px, calc(32 * var(--u)));
+      color: var(--acc);
+      font-variant-numeric: tabular-nums;
+      margin: 8px 0 18px;
+    }
+    .slide-txt p {
+      font-size: max(13px, calc(14 * var(--u)));
+      line-height: 1.6;
+      color: rgba(242, 238, 232, 0.68);
+      max-width: calc(330 * var(--u));
+    }
+    .slide-more {
+      display: inline-block;
+      margin-top: calc(30 * var(--u));
+      border-bottom: 1px solid rgba(242, 238, 232, 0.4);
+      padding-bottom: 4px;
+    }
+    .slide-card {
+      position: absolute;
+      left: 41vw;
+      top: 50%;
+      width: 44vw;
+      height: min(62vh, 34vw);
+      margin-top: calc(-0.5 * min(62vh, 34vw));
+      border-radius: calc(14 * var(--u));
+      overflow: hidden;
+      background: #222;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+      will-change: transform;
+    }
+    .slide-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .gal-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 8;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(21, 18, 15, 0.72);
+      border: 1px solid rgba(242, 238, 232, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(242, 238, 232, 0.8);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .gal-arrow:hover { border-color: var(--acc); transform: translateY(-50%) scale(1.06); }
+    #galPrev { left: 2vw; }
+    #galNext { right: 2vw; }
+    .gal-prog {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 2px;
+      background: rgba(242, 238, 232, 0.08);
+    }
+    .gal-prog-fill { height: 100%; width: 0%; background: var(--acc); }
+
+    /* SECTION 8: PROCESS (4 stages + horizontal clip-path photo wipe) */
+    #process {
+      border-top: 1px solid rgba(242, 238, 232, 0.1);
+      background: var(--dark);
+    }
+    .proc-intro {
+      padding: calc(150 * var(--u)) calc(100 * var(--u)) calc(40 * var(--u));
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .proc-intro h2 {
+      font-size: max(34px, calc(60 * var(--u)));
+      font-weight: 400;
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+    }
+    .proc-intro p {
+      max-width: calc(340 * var(--u));
+      font-size: max(13.5px, calc(14 * var(--u)));
+      line-height: 1.6;
+      color: rgba(242, 238, 232, 0.62);
+    }
+    .proc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 0 calc(100 * var(--u)) calc(100 * var(--u));
+      gap: 40px;
+    }
+    .stage-block {
+      min-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      max-width: calc(460 * var(--u));
+    }
+    .stage-badge-row { display: flex; align-items: center; gap: 12px; }
+    .stage-badge {
+      background: var(--acc);
+      color: var(--dark);
+      font-weight: 600;
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 3px;
+    }
+    .stage-block h3 {
+      font-size: max(28px, calc(46 * var(--u)));
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      margin: 22px 0;
+    }
+    .stage-block p {
+      font-size: max(13.5px, calc(14.5 * var(--u)));
+      line-height: 1.62;
+      color: rgba(242, 238, 232, 0.68);
+      margin-bottom: 18px;
+    }
+    .stage-list { list-style: none; }
+    .stage-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 7px 0;
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: rgba(242, 238, 232, 0.78);
+    }
+    .stage-list li::before { content: ""; width: 22px; height: 1px; background: var(--acc); display: inline-block; }
+
+    .pcol { position: relative; }
+    .pcard {
+      position: sticky;
+      top: calc(50vh - min(30vh, 19vw));
+      height: min(60vh, 38vw);
+      border-radius: calc(14 * var(--u));
+      overflow: hidden;
+      background: #201c19;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+    }
+    .play {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+    }
+    .play.wipe {
+      clip-path: inset(0 0 0 100%);
+      transition: clip-path 0.36s cubic-bezier(0.65, 0, 0.35, 1);
+    }
+    .play.wipe.go { clip-path: inset(0 0 0 0); }
+    .pcap {
+      position: absolute;
+      left: 18px;
+      bottom: 18px;
+      z-index: 4;
+      background: rgba(21, 18, 15, 0.84);
+      backdrop-filter: blur(8px);
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 10.5px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      line-height: 1.5;
+    }
+
+    /* SECTION 9: STRIP & FULL-WIDTH PARALLAX BAND */
+    .strip { height: 14px; background: var(--sand); }
+    #band {
+      position: relative;
+      height: 100vh;
+      min-height: 540px;
+      overflow: hidden;
+      background: #1d1a1a;
+      clip-path: inset(0);
+    }
+    .band-img {
+      position: absolute;
+      left: 0; right: 0; top: -8vh; height: 116vh;
+      background: url('assets/images/saltline-finished.webp') center / cover no-repeat;
+      will-change: transform;
+    }
+    .band-shade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(10,9,9,0.52), rgba(10,9,9,0) 58%),
+                  linear-gradient(0deg, rgba(10,9,9,0.55), rgba(10,9,9,0) 48%);
+    }
+    .band-wash {
+      position: absolute;
+      inset: 0;
+      background: var(--sand);
+      opacity: 0.55;
+      pointer-events: none;
+    }
+    .band-head {
+      position: absolute;
+      left: calc(100 * var(--u));
+      bottom: calc(80 * var(--u));
+      z-index: 3;
+      font-size: max(38px, calc(88 * var(--u)));
+      font-weight: 500;
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      color: var(--lt);
+    }
+    .band-stat {
+      position: absolute;
+      right: calc(100 * var(--u));
+      bottom: calc(86 * var(--u));
+      z-index: 3;
+      text-align: right;
+    }
+    .band-stat b { display: block; font-size: max(28px, calc(42 * var(--u))); font-weight: 500; }
+    .band-stat span { font-size: 10.5px; letter-spacing: 0.26em; opacity: 0.75; }
+
+    /* Responsive <= 820px */
+    @media (max-width: 820px) {
+      .nav { top: 12px; font-size: 11px; padding: 4px 4px 4px 10px; }
+      .nav a.nl { padding: 6px; }
+      .nav a.nq { padding: 6px 11px; }
+      .scrimL, .scrimR { display: none; }
+      .scrimMob { display: block; }
+      .copy, #copyB {
+        left: 6vw; right: 6vw; top: auto; bottom: 11vh; width: auto; text-align: left;
+      }
+      #copyB p.s { margin-left: 0; }
+      .cta-row { justify-content: flex-start; }
+      .scroll-cue { left: 6vw; bottom: 20px; }
+      #proof { padding: 100px 6vw 32px; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .stat-cell { border-left: none; border-top: 1px solid rgba(242,238,232,0.14); padding: 20px; }
+      .stat-cell:nth-child(even) { border-left: 1px solid rgba(242,238,232,0.14); }
+      .stat-cell:nth-child(-n+2) { border-top: none; }
+      .slide { width: 100vw; }
+      .slide-txt { left: 7vw; top: 11vh; transform: none; width: 86vw; }
+      .slide-card { left: 7vw; top: auto; bottom: 8vh; margin-top: 0; width: 86vw; height: 34vh; }
+      .gal-arrow { display: none; }
+      .proc-intro { padding: 96px 6vw 24px; }
+      .proc-grid { grid-template-columns: 1fr; padding: 0 6vw 60px; }
+      .pcol { order: -1; }
+      .pcard { top: 64px; height: 32vh; }
+      .stage-block { min-height: 54vh; }
+      .band-head { left: 6vw; bottom: 17vh; }
+      .band-stat { left: 6vw; right: auto; bottom: 7vh; text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav" aria-label="Primary navigation">
+    <a href="#hero" class="nav-wave" aria-label="Saltline Builders">
+      <svg width="26" height="14" viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 9c3-5 5-5 8 0s5 5 8 0 5-5 8 0"/></svg>
+    </a>
+    <a href="#process" class="nl">Process</a>
+    <a href="#proof" class="nl">Services</a>
+    <a href="#gallery" class="nl">Projects</a>
+    <a href="#band" class="nl">FAQ</a>
+    <a href="#band" class="nq">Get a quote</a>
+  </nav>
+
+  <!-- SECTION 5: 330vh SCROLL-DRIVEN CONSTRUCTION HERO -->
+  <section id="hero">
+    <div class="hero-stick">
+      <div class="hero-media">
+        <img id="heroSketch" class="hero-img" src="assets/images/saltline-sketch.webp" alt="Sepia architectural sketch of cliff villa" />
+        <img id="heroFinished" class="hero-img" src="assets/images/saltline-finished.webp" alt="Finished warm-lit coastal concrete villa" />
+      </div>
+      <div class="scrimL" id="scrimL"></div>
+      <div class="scrimR" id="scrimR"></div>
+      <div class="scrimMob"></div>
+      <canvas id="cells"></canvas>
+
+      <!-- Copy A (top of scroll) -->
+      <div class="copy" id="copyA">
+        <p class="s fadeup">Custom homes, built for coastal living. Timeless design, natural materials, and a commitment to lasting quality.</p>
+        <h1 class="split" data-lines="Walls of stone|and open sea —"></h1>
+      </div>
+
+      <!-- Copy B (completed build on right) -->
+      <div class="copy" id="copyB">
+        <p class="s fadeup">From first survey to final handover, one team builds your home on the cliff edge and stands behind it for decades.</p>
+        <h1 class="split" data-lines="— and a home|that's built to stay."></h1>
+        <div class="cta-row fadeup">
+          <a href="#band" class="cta-pill">Request a quote</a>
+          <a href="#gallery" class="cta-link">See our work</a>
+        </div>
+      </div>
+
+      <div class="scroll-cue">
+        <span id="buildStageLbl">01 · SKETCH</span>
+        <span class="scroll-track"><span class="scroll-fill" id="heroScrollFill"></span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: PROOF -->
+  <section id="proof">
+    <div class="proof-top">
+      <h2 class="rv">
+        <span class="ln"><span>Built, signed off,</span></span>
+        <span class="ln dim"><span>and standing <em class="acc" style="font-style:normal">today.</em></span></span>
+      </h2>
+      <p class="fadeup">A cross-section of recent work on the coast — private villas, terraced retreats and restorations. Every project is real, every figure is the contract value as signed.</p>
+    </div>
+    <div class="stats">
+      <div class="stat-cell fadeup"><b>€24,000,000+</b><span>Value delivered</span></div>
+      <div class="stat-cell fadeup"><b>140+</b><span>Homes completed</span></div>
+      <div class="stat-cell fadeup"><b>22 yrs</b><span>On the coast</span></div>
+      <div class="stat-cell fadeup"><b>98%</b><span>On-time handover</span></div>
+    </div>
+  </section>
+
+  <!-- SECTION 7: PINNED 3D HORIZONTAL GALLERY -->
+  <section id="gallery">
+    <div class="gal-stick">
+      <div class="gal-track" id="galTrack"></div>
+      <button type="button" class="gal-arrow" id="galPrev" aria-label="Previous project">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4 6.5 10l6 6"/></svg>
+      </button>
+      <button type="button" class="gal-arrow" id="galNext" aria-label="Next project">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 4l6 6-6 6"/></svg>
+      </button>
+      <div class="gal-prog"><div class="gal-prog-fill" id="galProgFill"></div></div>
+    </div>
+  </section>
+
+  <!-- SECTION 8: PROCESS WITH CLIP-PATH PHOTO WIPE -->
+  <section id="process">
+    <div class="proc-intro">
+      <h2 class="rv">
+        <span class="ln"><span>A skeleton becomes a home,</span></span>
+        <span class="ln dim"><span>one careful <em class="acc" style="font-style:normal">stage at a time.</em></span></span>
+      </h2>
+      <p class="fadeup">We plan, build and finish in-house, so every stage is handed to the next by the same people who will hand you the keys.</p>
+    </div>
+
+    <div class="proc-grid">
+      <div id="stageCol">
+        <article class="stage-block" data-stage="0">
+          <div class="stage-badge-row fadeup"><span class="stage-badge">01</span><span class="eyebrow">Stage / Design</span></div>
+          <h3 class="rv"><span class="ln"><span>It starts on paper,</span></span><span class="ln"><span>not on the cliff.</span></span></h3>
+          <p class="fadeup">Surveys, structure and permits come first. We draw the house around the rock, the wind and the view before a single stake goes in.</p>
+          <ul class="stage-list fadeup"><li>Site survey</li><li>Design &amp; permits</li><li>Fixed price</li></ul>
+        </article>
+        <article class="stage-block" data-stage="1">
+          <div class="stage-badge-row fadeup"><span class="stage-badge">02</span><span class="eyebrow">Stage / Structure</span></div>
+          <h3 class="rv"><span class="ln"><span>We get the bones</span></span><span class="ln"><span>right first.</span></span></h3>
+          <p class="fadeup">Foundations anchored into the limestone, a concrete frame poured in stages and inspected at every floor.</p>
+          <ul class="stage-list fadeup"><li>Foundations</li><li>Concrete frame</li><li>Roof &amp; shell</li></ul>
+        </article>
+        <article class="stage-block" data-stage="2">
+          <div class="stage-badge-row fadeup"><span class="stage-badge">03</span><span class="eyebrow">Stage / Build</span></div>
+          <h3 class="rv"><span class="ln"><span>From foundation</span></span><span class="ln"><span>to final detail.</span></span></h3>
+          <p class="fadeup">We manage every stage with precision and care — from site preparation and structural work to finishes that bring your home to life.</p>
+          <ul class="stage-list fadeup"><li>Structure &amp; shell</li><li>Interiors &amp; finishes</li><li>Final handover</li></ul>
+        </article>
+        <article class="stage-block" data-stage="3">
+          <div class="stage-badge-row fadeup"><span class="stage-badge">04</span><span class="eyebrow">Stage / Handover</span></div>
+          <h3 class="rv"><span class="ln"><span>Done means</span></span><span class="ln"><span>signed off.</span></span></h3>
+          <p class="fadeup">Snagging closed, certificates filed, keys handed over — and a ten-year structural warranty that starts the day you move in.</p>
+          <ul class="stage-list fadeup"><li>Snagging &amp; sign-off</li><li>Certificates &amp; docs</li><li>Warranty &amp; aftercare</li></ul>
+        </article>
+      </div>
+
+      <div class="pcol">
+        <div class="pcard" id="pcard">
+          <div class="play" style="background-image:url('assets/images/saltline-sketch.webp')"></div>
+          <div class="pcap" id="pcap">Cliff House<br />Site survey 2022</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 9: STRIP & FULL-WIDTH PARALLAX BAND -->
+  <div class="strip"></div>
+  <section id="band">
+    <div class="band-img" id="bandImg"></div>
+    <div class="band-shade"></div>
+    <div class="band-wash" id="bandWash"></div>
+    <h2 class="band-head rv">
+      <span class="ln"><span>Cliff House</span></span>
+      <span class="ln"><span>Built for a higher life</span></span>
+    </h2>
+    <div class="band-stat fadeup">
+      <b>140+</b>
+      <span>HOMES COMPLETED</span>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const clamp01 = (v) => Math.max(0, Math.min(1, v));
+      const easeIO = (x) => 0.5 - 0.5 * Math.cos(Math.PI * clamp01(x));
+
+      // 1. Character blur split for Copy A and Copy B
+      function initSplit(block) {
+        const h1 = block.querySelector('h1.split');
+        const lines = h1.dataset.lines.split('|');
+        h1.innerHTML = '';
+        lines.forEach((txt, li) => {
+          const spanLine = document.createElement('span');
+          spanLine.className = li === 0 ? 'l1' : 'l2';
+          for (let i = 0; i < txt.length; i++) {
+            const ch = document.createElement('span');
+            ch.className = 'ch';
+            ch.dataset.li = String(li);
+            ch.dataset.ci = String(i);
+            ch.textContent = txt[i];
+            spanLine.appendChild(ch);
+          }
+          h1.appendChild(spanLine);
+        });
+      }
+      const copyA = document.getElementById('copyA');
+      const copyB = document.getElementById('copyB');
+      initSplit(copyA);
+      initSplit(copyB);
+
+      function setCharsIn(block, on) {
+        if (block._on === on) return;
+        block._on = on;
+        (block._timers || []).forEach(clearTimeout);
+        block._timers = [];
+        const chars = block.querySelectorAll('.ch');
+        const fades = block.querySelectorAll('.fadeup');
+        if (!on) {
+          chars.forEach((c) => c.classList.remove('in'));
+          fades.forEach((f) => f.classList.remove('in'));
+          return;
+        }
+        chars.forEach((c) => {
+          const delay = reduced ? 0 : Number(c.dataset.li) * 30 + Number(c.dataset.ci) * 8;
+          block._timers.push(setTimeout(() => c.classList.add('in'), delay));
+        });
+        fades.forEach((f, k) => {
+          const delay = reduced ? 0 : 120 + k * 120;
+          block._timers.push(setTimeout(() => f.classList.add('in'), delay));
+        });
+      }
+
+      // 2. Load reveal: 10 staggered vertical bars (#F4EDE4, 52ms stagger, 280ms sweep)
+      const cellsCv = document.getElementById('cells');
+      const cellsCtx = cellsCv.getContext('2d');
+      let introDone = reduced;
+
+      function runBarReveal() {
+        if (reduced) {
+          cellsCv.style.display = 'none';
+          setCharsIn(copyA, true);
+          return;
+        }
+        const W = window.innerWidth, H = window.innerHeight;
+        cellsCv.width = W;
+        cellsCv.height = H;
+        const small = W <= 820;
+        const GC = small ? 5 : 10;
+        const STAG = small ? 90 : 52;
+        const BAR = 280;
+        const DUR = (GC - 1) * STAG + BAR;
+
+        function draw(ms) {
+          cellsCtx.clearRect(0, 0, W, H);
+          cellsCtx.fillStyle = '#F4EDE4';
+          for (let c = 0; c < GC; c++) {
+            const p = easeIO((ms - c * STAG) / BAR);
+            if (p < 1) {
+              const x0 = Math.round((c * W) / GC);
+              const x1 = Math.round(((c + 1) * W) / GC);
+              const y0 = Math.round(p * H);
+              cellsCtx.fillRect(x0, y0, x1 - x0 + 1, H - y0);
+            }
+          }
+        }
+        draw(0);
+        setTimeout(() => {
+          const t0 = performance.now();
+          function step(now) {
+            const ms = now - t0;
+            draw(ms);
+            if (!introDone && ms >= DUR - 250) {
+              introDone = true;
+              setCharsIn(copyA, true);
+            }
+            if (ms < DUR) requestAnimationFrame(step);
+            else setTimeout(() => { cellsCv.style.display = 'none'; }, 100);
+          }
+          requestAnimationFrame(step);
+        }, 150);
+      }
+      runBarReveal();
+
+      // 3. Build 4 Gallery slides with 3D rotateY, title glitch scramble, and value rolling counter
+      const PROJECTS = [
+        { title: 'Cliff\nHouse', val: 2140000, img: 'assets/images/saltline-finished.webp', text: 'A modern coastal villa with panoramic sea views, natural textures and seamless indoor-outdoor living on a dramatic clifftop site.' },
+        { title: 'Sun\nTerrace', val: 3480000, img: 'assets/gallery-1.jpg', text: 'A low limestone house stepping down the headland, built around an infinity pool that faces the evening sun.' },
+        { title: 'Olive\nSteps', val: 1760000, img: 'assets/gallery-2.jpg', text: 'Two stacked whitewashed floors with deep shaded balconies, set among old olive trees and dry-stone terraces.' },
+        { title: 'Cypress\nCourt', val: 1290000, img: 'assets/hero-poster.jpg', text: 'A quiet courtyard villa with blue-grey shutters and hand-laid stone walls, restored and extended for a family.' },
+      ];
+      const galTrack = document.getElementById('galTrack');
+      const slideEls = PROJECTS.map((pr, idx) => {
+        const el = document.createElement('div');
+        el.className = 'slide';
+        el.innerHTML = `
+          <div class="slide-txt">
+            <div class="eyebrow">Project 0${idx + 1} / 04</div>
+            <h3 data-orig="${pr.title.replace('\n', ' / ')}">${pr.title.replace('\n', '<br />')}</h3>
+            <hr />
+            <div class="eyebrow">Project value</div>
+            <div class="slide-val" data-val="${pr.val}">€${pr.val.toLocaleString('en-US')}</div>
+            <p>${pr.text}</p>
+            <a href="#process" class="slide-more eyebrow">View project →</a>
+          </div>
+          <div class="slide-card"><img src="${pr.img}" alt="${pr.title.replace('\n', ' ')}" loading="lazy" /></div>
+        `;
+        galTrack.appendChild(el);
+        return el;
+      });
+
+      const GLYPHS = '!<>-_\\/[]{}=+*^?#ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+      function glitchTitle(h3El, rawTitle) {
+        if (reduced) return;
+        const t0 = performance.now();
+        function step(now) {
+          const k = clamp01((now - t0) / 340);
+          const out = rawTitle.split('\n').map((line) => {
+            let s = '';
+            for (let i = 0; i < line.length; i++) {
+              if (line[i] === ' ' || (i / line.length) < k * 1.15 - 0.1) s += line[i];
+              else s += GLYPHS[(Math.random() * GLYPHS.length) | 0];
+            }
+            return s;
+          }).join('<br />');
+          h3El.innerHTML = out;
+          h3El.style.textShadow = `${((1 - k) * 3).toFixed(1)}px 0 rgba(242,238,232,0.35)`;
+          if (k < 1) requestAnimationFrame(step);
+          else { h3El.innerHTML = rawTitle.replace('\n', '<br />'); h3El.style.textShadow = 'none'; }
+        }
+        requestAnimationFrame(step);
+      }
+
+      function rollValue(valEl, targetNum) {
+        if (reduced) return;
+        const formatted = '€' + targetNum.toLocaleString('en-US');
+        const t0 = performance.now();
+        function step(now) {
+          const k = clamp01((now - t0) / 900);
+          let out = '';
+          for (let i = 0; i < formatted.length; i++) {
+            const c = formatted[i];
+            if (!/\d/.test(c) || (i / formatted.length) < k) out += c;
+            else out += String((Math.random() * 10) | 0);
+          }
+          valEl.textContent = out;
+          if (k < 1) requestAnimationFrame(step);
+          else valEl.textContent = formatted;
+        }
+        requestAnimationFrame(step);
+      }
+
+      // 4. Process clip-path horizontal wipe
+      const STAGES = [
+        { img: 'assets/images/saltline-sketch.webp', cap: 'Cliff House<br />Site survey 2022' },
+        { img: 'assets/gallery-1.jpg', cap: 'Cliff House<br />Shell complete 2023' },
+        { img: 'assets/images/saltline-finished.webp', cap: 'Cliff House<br />Completed 2024' },
+        { img: 'assets/gallery-2.jpg', cap: 'Cliff House<br />Handed over 2024' },
+      ];
+      let activeStage = 0;
+      const pcard = document.getElementById('pcard');
+      const pcap = document.getElementById('pcap');
+      function switchStage(idx) {
+        if (idx === activeStage) return;
+        activeStage = idx;
+        const st = STAGES[idx];
+        const lay = document.createElement('div');
+        lay.className = 'play wipe';
+        lay.style.backgroundImage = `url('${st.img}')`;
+        pcard.insertBefore(lay, pcap);
+        pcap.innerHTML = st.cap;
+        requestAnimationFrame(() => requestAnimationFrame(() => lay.classList.add('go')));
+        setTimeout(() => {
+          const old = pcard.querySelectorAll('.play');
+          for (let i = 0; i < old.length - 1; i++) old[i].remove();
+        }, 420);
+      }
+
+      // 5. IntersectionObserver for .rv & .fadeup outside Hero
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        });
+      }, { threshold: 0.22 });
+      document.querySelectorAll('.rv, #proof .fadeup, #process .fadeup, #band .fadeup').forEach((el) => io.observe(el));
+
+      // 6. Main unified rAF loop driving Hero scroll-scrub, 3D Gallery, Process wipe, and Band parallax
+      const heroSec = document.getElementById('hero');
+      const heroSketch = document.getElementById('heroSketch');
+      const heroFinished = document.getElementById('heroFinished');
+      const scrimL = document.getElementById('scrimL');
+      const scrimR = document.getElementById('scrimR');
+      const heroScrollFill = document.getElementById('heroScrollFill');
+      const buildStageLbl = document.getElementById('buildStageLbl');
+      const galSec = document.getElementById('gallery');
+      const galProgFill = document.getElementById('galProgFill');
+      const stageBlocks = Array.from(document.querySelectorAll('.stage-block'));
+      const bandSec = document.getElementById('band');
+      const bandImg = document.getElementById('bandImg');
+      const bandWash = document.getElementById('bandWash');
+
+      let activeSlide = -1;
+
+      function scrollToSlide(idx) {
+        const clamped = Math.max(0, Math.min(3, idx));
+        const top = galSec.offsetTop + (clamped / 3) * (galSec.offsetHeight - window.innerHeight);
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+      document.getElementById('galPrev').addEventListener('click', () => scrollToSlide((activeSlide < 0 ? 0 : activeSlide) - 1));
+      document.getElementById('galNext').addEventListener('click', () => scrollToSlide((activeSlide < 0 ? 0 : activeSlide) + 1));
+
+      function frame() {
+        const vh = window.innerHeight || 900;
+        const vw = window.innerWidth || 1440;
+
+        // A) Hero scroll-driven build transition (sketch -> finished villa + camera travel)
+        const hRect = heroSec.getBoundingClientRect();
+        const raw = clamp01(-hRect.top / Math.max(1, heroSec.offsetHeight - vh));
+        const heroP = clamp01(raw / 0.84);
+        heroScrollFill.style.width = (heroP * 100).toFixed(1) + '%';
+
+        const wipePct = Math.max(0, Math.min(100, (1 - clamp01(heroP / 0.62)) * 100));
+        heroFinished.style.clipPath = `inset(0 0 0 ${wipePct.toFixed(2)}%)`;
+
+        // Camera glides & grows villa toward left in second half (heroP 0.45 -> 1.0)
+        const travel = clamp01((heroP - 0.45) / 0.55);
+        const scale = 1 + travel * 0.14;
+        const panX = -travel * (vw <= 820 ? 6 : 12);
+        heroSketch.style.transform = `scale(${scale.toFixed(3)}) translate3d(${panX.toFixed(2)}%, 0, 0)`;
+        heroFinished.style.transform = `scale(${scale.toFixed(3)}) translate3d(${panX.toFixed(2)}%, 0, 0)`;
+
+        scrimL.style.opacity = String(1 - clamp01((heroP - 0.35) / 0.2));
+        scrimR.style.opacity = String(clamp01((heroP - 0.52) / 0.22));
+
+        // Copy A out / Copy B in
+        const aOp = 1 - clamp01((heroP - 0.44) / 0.12);
+        copyA.style.opacity = aOp.toFixed(3);
+        copyA.style.filter = `blur(${((1 - aOp) * 6).toFixed(1)}px)`;
+        if (introDone && heroP < 0.44) setCharsIn(copyA, true);
+        if (heroP > 0.56) setCharsIn(copyA, false);
+
+        const bOn = heroP > 0.56;
+        copyB.classList.toggle('on', bOn);
+        copyB.style.opacity = bOn ? '1' : '0';
+        setCharsIn(copyB, bOn);
+
+        buildStageLbl.textContent = heroP < 0.25 ? '01 · SKETCH' : heroP < 0.6 ? '02 · STRUCTURE' : '03 · COMPLETED VILLA';
+
+        // B) Pinned 3D Horizontal Project Gallery
+        const gRect = galSec.getBoundingClientRect();
+        if (gRect.bottom > 0 && gRect.top < vh) {
+          const gp = clamp01(-gRect.top / Math.max(1, galSec.offsetHeight - vh));
+          const pitch = vw <= 820 ? vw : vw * 0.8;
+          const travelPx = pitch * 3;
+          const x = -gp * travelPx;
+          galProgFill.style.width = (gp * 100).toFixed(1) + '%';
+
+          slideEls.forEach((sEl, i) => {
+            const sx = i * pitch + x;
+            sEl.style.transform = `translate3d(${sx.toFixed(1)}px, 0, 0)`;
+            const txt = sEl.querySelector('.slide-txt');
+            txt.style.opacity = Math.max(0.12, Math.min(1, 1 - Math.abs(sx / pitch) * 1.1)).toFixed(3);
+
+            const card = sEl.querySelector('.slide-card');
+            const cRect = card.getBoundingClientRect();
+            const cl = cRect.left + cRect.width * 0.5;
+            const rest = vw <= 820 ? vw * 0.5 : vw * 0.63;
+            const d = (cl - rest) / vw;
+            const rot = Math.max(-62, Math.min(32, d < 0 ? d * 120 : d * 70));
+            card.style.transformOrigin = d < 0 ? '100% 50%' : '0% 50%';
+            card.style.transform = `perspective(${Math.round(vw * 0.9)}px) rotateY(${rot.toFixed(2)}deg)`;
+          });
+
+          const nearIdx = Math.round(gp * 3);
+          if (nearIdx !== activeSlide && gRect.top <= 40 && gRect.bottom >= vh - 40) {
+            activeSlide = nearIdx;
+            const sEl = slideEls[nearIdx];
+            glitchTitle(sEl.querySelector('h3'), PROJECTS[nearIdx].title);
+            rollValue(sEl.querySelector('.slide-val'), PROJECTS[nearIdx].val);
+          }
+        }
+
+        // C) Process stage detection -> clip-path wipe
+        let bestIdx = activeStage, bestDist = 1e9;
+        const refY = vw <= 820 ? vh * 0.65 : vh * 0.5;
+        stageBlocks.forEach((blk, idx) => {
+          const r = blk.getBoundingClientRect();
+          const dist = Math.abs((r.top + r.height * 0.5) - refY);
+          if (dist < bestDist) { bestDist = dist; bestIdx = idx; }
+        });
+        switchStage(bestIdx);
+
+        // D) Band parallax + sand wash fade
+        const bRect = bandSec.getBoundingClientRect();
+        if (bRect.bottom > 0 && bRect.top < vh) {
+          bandImg.style.transform = `translate3d(0, ${(bRect.top * 0.08).toFixed(1)}px, 0)`;
+          const washOp = 0.55 * (1 - clamp01((vh - bRect.top) / (vh * 0.75)));
+          bandWash.style.opacity = washOp.toFixed(3);
+        }
+
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    })();
+  </script>
+</body>
+</html>

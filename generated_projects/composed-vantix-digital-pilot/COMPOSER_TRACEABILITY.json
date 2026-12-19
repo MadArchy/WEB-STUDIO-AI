@@ -1,0 +1,438 @@
+{
+  "slug": "composed-vantix-digital-pilot",
+  "generated_at": "2026-12-18T18:14:31.598939+00:00",
+  "duration_ms": 14,
+  "engine_used": "design_composer_v7_modular",
+  "selected_references": [
+    {
+      "slug": "prod-alwayzz",
+      "name": "Alwayzz",
+      "category": "Agencias & Estudios",
+      "quality_status": "visually_approved_auto"
+    },
+    {
+      "slug": "prod-mainframe",
+      "name": "Mainframe",
+      "category": "Agencias & Estudios",
+      "quality_status": "visually_approved_auto"
+    },
+    {
+      "slug": "prod-tarrow",
+      "name": "Tarrow",
+      "category": "E-Commerce & Moda",
+      "quality_status": "visually_approved_auto"
+    },
+    {
+      "slug": "prod-atelier",
+      "name": "Atelier",
+      "category": "Agencias & Estudios",
+      "quality_status": "visually_approved_auto"
+    },
+    {
+      "slug": "prod-asterisk",
+      "name": "Asterisk",
+      "category": "Agencias & Estudios",
+      "quality_status": "visually_approved_auto"
+    }
+  ],
+  "component_trace": {
+    "navbar": {
+      "slot": "navbar",
+      "extraction_status": "extracted_from_code",
+      "origin_slug": "prod-alwayzz",
+      "origin_name": "Alwayzz",
+      "summary": "Barra de navegación sticky con backdrop-filter",
+      "css_dependencies": [
+        "header",
+        ".nav",
+        "backdrop-filter"
+      ],
+      "js_dependencies": [
+        "none"
+      ],
+      "snippet_preview": "header.sticky + brand + links/controls"
+    },
+    "hero": {
+      "slot": "hero",
+      "extraction_status": "extracted_from_code",
+      "origin_slug": "prod-mainframe",
+      "origin_name": "Mainframe",
+      "summary": "Portada ejecutable detectada ('Mainframe')",
+      "css_dependencies": [
+        ".hero",
+        "clamp() display typography",
+        "radial-gradient"
+      ],
+      "js_dependencies": [
+        "none"
+      ],
+      "snippet_preview": "<h1>Mainframe</h1>"
+    },
+    "typography": {
+      "slot": "typography",
+      "extraction_status": "extracted_from_code",
+      "origin_slug": "prod-tarrow",
+      "origin_name": "Tarrow",
+      "summary": "Fuentes extraídas: Inter,system-ui,sans-serif, Georgia, 'Playfair Display', serif",
+      "css_dependencies": [
+        "font-family",
+        "letter-spacing",
+        "clamp()"
+      ],
+      "js_dependencies": [],
+      "snippet_preview": "Inter,system-ui,sans-serif"
+    },
+    "colors": {
+      "slot": "colors",
+      "extraction_status": "extracted_from_code",
+      "origin_slug": "prod-tarrow",
+      "origin_name": "Tarrow",
+      "summary": "Tema Claro: bg=#E4E1E2, surface=#FFFFFF, accent=#CAC2B6",
+      "css_dependencies": [
+        ":root --bg",
+        "--surface",
+        "--accent",
+        "--text",
+        "--muted"
+      ],
+      "js_dependencies": [],
+      "snippet_preview": "--bg:#E4E1E2; --surface:#FFFFFF; --accent:#CAC2B6; --text:#0F172A;"
+    },
+    "layout": {
+      "slot": "layout",
+      "extraction_status": "extracted_from_code",
+      "origin_slug": "prod-alwayzz",
+      "origin_name": "Alwayzz",
+      "summary": "Arquitectura CSS Grid responsive multi-breakpoint",
+      "css_dependencies": [
+        "display:grid",
+        "@media responsive breakpoints"
+      ],
+      "js_dependencies": [],
+      "snippet_preview": "grid-template-columns + responsive media queries"
+    },
+    "services": {
+      "slot": "services",
+      "extraction_status": "extracted_from_code",
+      "origin_slug": "prod-atelier",
+      "origin_name": "Atelier",
+      "summary": "Bloque de servicios / capacidades estructurado",
+      "css_dependencies": [
+        ".grid",
+        ".card",
+        ".bento"
+      ],
+      "js_dependencies": [
+        "none"
+      ],
+      "snippet_preview": ""
+    },
+    "cards": {
+      "slot": "cards",
+      "extraction_status": "extracted_from_code",
+      "origin_slug": "prod-mainframe",
+      "origin_name": "Mainframe",
+      "summary": "Tarjetas interactivas con hover y bordes translúcidos",
+      "css_dependencies": [
+        ".card/.prod/.bcard/.case",
+        "border-radius",
+        "hover transform"
+      ],
+      "js_dependencies": [
+        "none"
+      ],
+      "snippet_preview": ""
+    },
+    "galleries": {
+      "slot": "galleries",
+      "extraction_status": "extracted_from_code",
+      "origin_slug": "prod-atelier",
+      "origin_name": "Atelier",
+      "summary": "Galería / showcase de catálogo o casos con filtros",
+      "css_dependencies": [
+        ".grid-ec/.asym/.bento",
+        "aspect-ratio/swatch"
+      ],
+      "js_dependencies": [
+        "none"
+      ],
+      "snippet_preview": ""
+    },
+    "forms": {
+      "slot": "forms",
+      "extraction_status": "requires_new_implementation",
+      "origin_slug": "prod-asterisk",
+      "origin_name": "Asterisk",
+      "summary": "Sin formulario en el origen; requiere implementación original",
+      "css_dependencies": [],
+      "js_dependencies": [],
+      "snippet_preview": ""
+    },
+    "animations": {
+      "slot": "animations",
+      "extraction_status": "extracted_from_code",
+      "origin_slug": "prod-asterisk",
+      "origin_name": "Asterisk",
+      "summary": "Animación Canvas/CSS detectada (modo: orbital)",
+      "css_dependencies": [
+        "transition",
+        "backdrop-filter"
+      ],
+      "js_dependencies": [
+        "css-transitions"
+      ],
+      "snippet_preview": "canvas_motion=orbital"
+    },
+    "footer": {
+      "slot": "footer",
+      "extraction_status": "extracted_from_code",
+      "origin_slug": "prod-asterisk",
+      "origin_name": "Asterisk",
+      "summary": "Pie de página estructurado detectado",
+      "css_dependencies": [
+        "footer",
+        "border-top"
+      ],
+      "js_dependencies": [],
+      "snippet_preview": ""
+    }
+  },
+  "compatibility_issues": [
+    "Incompatibilidad de polaridad cromática: mezcla de referencias en tema claro y tema oscuro.",
+    "El componente 'forms' no existe en 'Asterisk'."
+  ],
+  "compatibility_resolutions": [
+    "Sistema visual unificado sobre polaridad 'Claro' heredada de 'Tarrow' mediante tokens CSS :root normalizados.",
+    "El módulo 'forms' se generará como implementación original adaptada al sistema visual unificado."
+  ],
+  "specialized_media_refs": [],
+  "visual_state": {
+    "company_name": "VANTIX Digital Pilot",
+    "tagline": "Arquitectura digital de precisión, experiencias interactivas y conversión comercial",
+    "sector": "Agencia Digital, Desarrollo Web & Inteligencia Artificial",
+    "description": "Estudio especializado en desarrollo web corporativo, comercio electrónico de alto rendimiento, dashboards de telemetría, automatización e inteligencia artificial.",
+    "services": [
+      "Desarrollo web corporativo y plataformas a medida",
+      "Comercio electrónico de alto rendimiento",
+      "Aplicaciones web y dashboards de telemetría",
+      "Automatización de procesos empresariales",
+      "Experiencias interactivas y visualización procedural",
+      "Integración de inteligencia artificial local y en la nube"
+    ],
+    "products": [
+      "VANTIX Core Web Architecture",
+      "VANTIX Commerce Engine",
+      "VANTIX AI Studio & Dashboards"
+    ],
+    "cta_label": "Iniciar Proyecto VANTIX",
+    "cta_href": "#contacto",
+    "logo_data_uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwNTA2MEEiLz4KICA8cGF0aCBkPSJNMTYgMThMMzIgNDhMNDggMTgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzIyRDNFRSIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjE4IiByPSI0IiBmaWxsPSIjMTBCOTgxIi8+Cjwvc3ZnPgo=",
+    "contact_email": "",
+    "contact_phone": "",
+    "missing_fields": [
+      "Correo corporativo oficial confirmado",
+      "Teléfono / WhatsApp comercial confirmado"
+    ],
+    "section_order": [
+      "hero",
+      "services",
+      "gallery",
+      "references",
+      "contact"
+    ],
+    "animation_level": "cinematic",
+    "tokens": {
+      "bg": "#05060A",
+      "surface": "#0B0F1A",
+      "accent": "#22D3EE",
+      "text": "#F8FAFC",
+      "muted": "#B8C5D9",
+      "is_light": false,
+      "heading_font": "'Inter Tight', Inter, system-ui, sans-serif",
+      "body_font": "Inter, system-ui, sans-serif",
+      "canvas_mode": "orbital"
+    },
+    "component_trace": {
+      "navbar": {
+        "slot": "navbar",
+        "extraction_status": "extracted_from_code",
+        "origin_slug": "prod-alwayzz",
+        "origin_name": "Alwayzz",
+        "summary": "Barra de navegación sticky con backdrop-filter",
+        "css_dependencies": [
+          "header",
+          ".nav",
+          "backdrop-filter"
+        ],
+        "js_dependencies": [
+          "none"
+        ],
+        "snippet_preview": "header.sticky + brand + links/controls"
+      },
+      "hero": {
+        "slot": "hero",
+        "extraction_status": "extracted_from_code",
+        "origin_slug": "prod-mainframe",
+        "origin_name": "Mainframe",
+        "summary": "Portada ejecutable detectada ('Mainframe')",
+        "css_dependencies": [
+          ".hero",
+          "clamp() display typography",
+          "radial-gradient"
+        ],
+        "js_dependencies": [
+          "none"
+        ],
+        "snippet_preview": "<h1>Mainframe</h1>"
+      },
+      "typography": {
+        "slot": "typography",
+        "extraction_status": "extracted_from_code",
+        "origin_slug": "prod-tarrow",
+        "origin_name": "Tarrow",
+        "summary": "Fuentes extraídas: Inter,system-ui,sans-serif, Georgia, 'Playfair Display', serif",
+        "css_dependencies": [
+          "font-family",
+          "letter-spacing",
+          "clamp()"
+        ],
+        "js_dependencies": [],
+        "snippet_preview": "Inter,system-ui,sans-serif"
+      },
+      "colors": {
+        "slot": "colors",
+        "extraction_status": "extracted_from_code",
+        "origin_slug": "prod-tarrow",
+        "origin_name": "Tarrow",
+        "summary": "Tema Claro: bg=#E4E1E2, surface=#FFFFFF, accent=#CAC2B6",
+        "css_dependencies": [
+          ":root --bg",
+          "--surface",
+          "--accent",
+          "--text",
+          "--muted"
+        ],
+        "js_dependencies": [],
+        "snippet_preview": "--bg:#E4E1E2; --surface:#FFFFFF; --accent:#CAC2B6; --text:#0F172A;"
+      },
+      "layout": {
+        "slot": "layout",
+        "extraction_status": "extracted_from_code",
+        "origin_slug": "prod-alwayzz",
+        "origin_name": "Alwayzz",
+        "summary": "Arquitectura CSS Grid responsive multi-breakpoint",
+        "css_dependencies": [
+          "display:grid",
+          "@media responsive breakpoints"
+        ],
+        "js_dependencies": [],
+        "snippet_preview": "grid-template-columns + responsive media queries"
+      },
+      "services": {
+        "slot": "services",
+        "extraction_status": "extracted_from_code",
+        "origin_slug": "prod-atelier",
+        "origin_name": "Atelier",
+        "summary": "Bloque de servicios / capacidades estructurado",
+        "css_dependencies": [
+          ".grid",
+          ".card",
+          ".bento"
+        ],
+        "js_dependencies": [
+          "none"
+        ],
+        "snippet_preview": ""
+      },
+      "cards": {
+        "slot": "cards",
+        "extraction_status": "extracted_from_code",
+        "origin_slug": "prod-mainframe",
+        "origin_name": "Mainframe",
+        "summary": "Tarjetas interactivas con hover y bordes translúcidos",
+        "css_dependencies": [
+          ".card/.prod/.bcard/.case",
+          "border-radius",
+          "hover transform"
+        ],
+        "js_dependencies": [
+          "none"
+        ],
+        "snippet_preview": ""
+      },
+      "galleries": {
+        "slot": "galleries",
+        "extraction_status": "extracted_from_code",
+        "origin_slug": "prod-atelier",
+        "origin_name": "Atelier",
+        "summary": "Galería / showcase de catálogo o casos con filtros",
+        "css_dependencies": [
+          ".grid-ec/.asym/.bento",
+          "aspect-ratio/swatch"
+        ],
+        "js_dependencies": [
+          "none"
+        ],
+        "snippet_preview": ""
+      },
+      "forms": {
+        "slot": "forms",
+        "extraction_status": "requires_new_implementation",
+        "origin_slug": "prod-asterisk",
+        "origin_name": "Asterisk",
+        "summary": "Sin formulario en el origen; requiere implementación original",
+        "css_dependencies": [],
+        "js_dependencies": [],
+        "snippet_preview": ""
+      },
+      "animations": {
+        "slot": "animations",
+        "extraction_status": "extracted_from_code",
+        "origin_slug": "prod-asterisk",
+        "origin_name": "Asterisk",
+        "summary": "Animación Canvas/CSS detectada (modo: orbital)",
+        "css_dependencies": [
+          "transition",
+          "backdrop-filter"
+        ],
+        "js_dependencies": [
+          "css-transitions"
+        ],
+        "snippet_preview": "canvas_motion=orbital"
+      },
+      "footer": {
+        "slot": "footer",
+        "extraction_status": "extracted_from_code",
+        "origin_slug": "prod-asterisk",
+        "origin_name": "Asterisk",
+        "summary": "Pie de página estructurado detectado",
+        "css_dependencies": [
+          "footer",
+          "border-top"
+        ],
+        "js_dependencies": [],
+        "snippet_preview": ""
+      }
+    },
+    "reference_slugs": [
+      "prod-alwayzz",
+      "prod-mainframe",
+      "prod-tarrow",
+      "prod-atelier",
+      "prod-asterisk"
+    ],
+    "component_map": {
+      "navbar": "prod-alwayzz",
+      "layout": "prod-alwayzz",
+      "hero": "prod-mainframe",
+      "cards": "prod-mainframe",
+      "typography": "prod-tarrow",
+      "colors": "prod-tarrow",
+      "services": "prod-atelier",
+      "galleries": "prod-atelier",
+      "animations": "prod-asterisk",
+      "forms": "prod-asterisk",
+      "footer": "prod-asterisk"
+    }
+  }
+}

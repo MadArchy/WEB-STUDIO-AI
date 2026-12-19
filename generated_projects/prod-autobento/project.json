@@ -1,0 +1,26 @@
+{
+  "slug": "prod-autobento",
+  "name": "Autobento",
+  "project_type": "production_batch",
+  "industry": "Secciones UI",
+  "source_prompt_id": "03-sections__56-autobento-task-engine",
+  "references": [
+    {
+      "prompt_id": "03-sections__56-autobento-task-engine",
+      "name": "Autobento",
+      "category": "Secciones UI",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "03-sections__56-autobento-task-engine",
+    "resource_type": "Componente UI"
+  },
+  "engine_used": "programmatic_composition",
+  "preview_url": "/previews/prod-autobento/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:10:23.613388+00:00"
+}

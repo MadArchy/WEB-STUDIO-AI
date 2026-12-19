@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REDLINE — Mars Orbital Voyages</title>
+
+
+<style>
+    :root { --red: #e8283c; --deep: #2a0d04; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100vh; background: var(--deep); color: #fff;
+      font-family: 'Montserrat', system-ui, sans-serif;
+      overflow-x: hidden; -webkit-font-smoothing: antialiased;
+    }
+    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+
+    .hero {
+      position: relative; min-height: 100vh; overflow: hidden;
+      background: radial-gradient(58% 72% at 50% 47%, #d0591f 0%, #a23f12 32%, #6b2409 62%, #3b1405 100%);
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 24px 36px 28px;
+    }
+    .mars-media { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+    .mars-media video { width: 100%; height: 100%; object-fit: cover; opacity: 0.96; }
+
+    .topbar {
+      position: relative; z-index: 10;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+    }
+    .brand { font-weight: 800; letter-spacing: 0.24em; font-size: 0.95rem; display: flex; align-items: center; gap: 10px; }
+    .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--red); box-shadow: 0 0 16px var(--red); }
+    .step-tabs { display: flex; gap: 8px; }
+    .step-tab {
+      padding: 8px 16px; border-radius: 999px; font-size: 11px; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      background: rgba(42,13,4,0.48); border: 1px solid rgba(255,255,255,0.22);
+      transition: all 0.25s;
+    }
+    .step-tab.active, .step-tab:hover { background: var(--red); border-color: var(--red); }
+
+    /* Center Giant Typography + Landing Sites Rail */
+    .stage-mid {
+      position: relative; z-index: 6; flex: 1;
+      display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 24px;
+      padding: 20px 0;
+    }
+    .word-block { pointer-events: none; }
+    .eyebrow { font-weight: 300; font-size: clamp(12px, 1.3vw, 18px); letter-spacing: 0.24em; text-transform: uppercase; opacity: 0.9; }
+    .giant-word {
+      font-weight: 900; font-size: clamp(4.2rem, 15vw, 13.5rem);
+      line-height: 0.84; letter-spacing: -0.04em; text-transform: uppercase;
+      text-shadow: 0 24px 70px rgba(42,13,4,0.55);
+    }
+    .region-desc {
+      margin-top: 14px; max-width: 440px; font-size: 0.95rem; line-height: 1.6;
+      color: rgba(255,255,255,0.88); background: rgba(42,13,4,0.42); backdrop-filter: blur(8px);
+      padding: 12px 16px; border-left: 3px solid var(--red);
+    }
+
+    /* Right Landing Sites Timeline */
+    .sites {
+      list-style: none; display: flex; flex-direction: column; gap: 26px;
+      position: relative; padding-right: 14px;
+    }
+    .sites::before {
+      content: ""; position: absolute; right: 5px; top: 8px; bottom: 8px; width: 1px; background: rgba(255,255,255,0.45);
+    }
+    .sites button {
+      position: relative; text-align: right; padding-right: 26px;
+      font-size: 11.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+      opacity: 0.72; transition: all 0.25s;
+    }
+    .sites button::after {
+      content: ""; position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+      width: 9px; height: 9px; border-radius: 50%; background: #fff; transition: all 0.25s;
+    }
+    .sites button.on { opacity: 1; font-size: 13.5px; }
+    .sites button.on::after { background: var(--red); box-shadow: 0 0 0 6px rgba(232,40,60,0.35); transform: translateY(-50%) scale(1.35); }
+
+    /* Bottom Floating White Booking Bar */
+    .booking-bar {
+      position: relative; z-index: 10;
+      background: #ffffff; color: #1d0c06; border-radius: 4px;
+      padding: 14px 20px; display: flex; justify-content: space-between; align-items: center;
+      gap: 18px; flex-wrap: wrap; box-shadow: 0 24px 60px rgba(20,4,0,0.48);
+    }
+    .bk-item label { display: block; font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #8c5a48; }
+    .bk-item strong { font-size: 14px; font-weight: 700; }
+    .book-cta {
+      background: var(--red); color: #fff; padding: 13px 26px; border-radius: 3px;
+      font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+    .book-cta:hover { transform: translateY(-2px); opacity: 0.94; }
+
+    @media (max-width: 860px) {
+      .hero { padding: 16px 18px 22px; }
+      .stage-mid { grid-template-columns: 1fr; }
+      .sites { flex-direction: row; flex-wrap: wrap; gap: 12px; padding-right: 0; }
+      .sites::before, .sites button::after { display: none; }
+      .sites button { padding: 6px 10px; border: 1px solid rgba(255,255,255,0.28); text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <div class="mars-media">
+      <video autoplay muted loop playsinline poster="assets/hero-poster.jpg">
+        <source src="assets/hero.mp4" type="video/mp4" />
+      </video>
+    </div>
+
+    <header class="topbar">
+      <div class="brand"><span class="brand-dot"></span> REDLINE ORBITAL</div>
+      <div class="step-tabs" id="stepTabs">
+        <button type="button" class="step-tab active" data-word="MARS" data-eye="01 · PLANETARY DEPARTURE" data-desc="Direct Hohmann transfer from Low Earth Orbit aboard Redline Starliner MK-IV. 118-day pressurized transit with artificial gravity decks.">01 MARS</button>
+        <button type="button" class="step-tab" data-word="THARSIS" data-eye="02 · VOLCANIC HIGHLAND SECTOR" data-desc="Orbital insertion above the Tharsis volcanic plateau — home to Olympus Mons and the pressurized glass dome resorts of Redline Base Alpha.">02 THARSIS</button>
+        <button type="button" class="step-tab" data-word="LANDING" data-eye="03 · CANYON TOUCHDOWN" data-desc="Propulsive descent through red dust spires onto heated basalt landing pads. Immediate pressurized rover transfer to canyon suites.">03 LANDING</button>
+      </div>
+    </header>
+
+    <main class="stage-mid">
+      <div class="word-block">
+        <div class="eyebrow" id="eyeTxt">01 · PLANETARY DEPARTURE</div>
+        <h1 class="giant-word" id="wordTxt">MARS</h1>
+        <p class="region-desc" id="descTxt">Direct Hohmann transfer from Low Earth Orbit aboard Redline Starliner MK-IV. 118-day pressurized transit with artificial gravity decks.</p>
+      </div>
+
+      <ul class="sites" id="siteList">
+        <li><button type="button" class="on" data-dest="THARSIS RIDGE" data-win="OCT 2028 · 118 DAYS" data-fare="$245,000">Olympus Mons Base</button></li>
+        <li><button type="button" data-dest="VALLES MARINERIS" data-win="NOV 2028 · 122 DAYS" data-fare="$280,000">Valles Marineris Rim</button></li>
+        <li><button type="button" data-dest="JEZERO CRATER" data-win="DEC 2028 · 116 DAYS" data-fare="$230,000">Jezero Delta Camp</button></li>
+        <li><button type="button" data-dest="ARCADIA PLANITIA" data-win="JAN 2029 · 124 DAYS" data-fare="$260,000">Arcadia Ice Station</button></li>
+      </ul>
+    </main>
+
+    <footer class="booking-bar">
+      <div class="bk-item"><label>Landing Sector</label><strong id="bkDest">THARSIS RIDGE</strong></div>
+      <div class="bk-item"><label>Launch Window</label><strong id="bkWin">OCT 2028 · 118 DAYS</strong></div>
+      <div class="bk-item"><label>Cabin Class</label><strong>OBSERVATION SUITE</strong></div>
+      <div class="bk-item"><label>Seat Allocation</label><strong id="bkFare">$245,000</strong></div>
+      <button type="button" class="book-cta" onclick="alert('Redline Mars seat reservation dossier initialized for ' + document.getElementById('bkDest').textContent);">Reserve Seat →</button>
+    </footer>
+  </div>
+
+  <script>
+    document.querySelectorAll('.step-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.step-tab').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('wordTxt').textContent = btn.dataset.word;
+        document.getElementById('eyeTxt').textContent = btn.dataset.eye;
+        document.getElementById('descTxt').textContent = btn.dataset.desc;
+      });
+    });
+    document.querySelectorAll('#siteList button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#siteList button').forEach((b) => b.classList.remove('on'));
+        btn.classList.add('on');
+        document.getElementById('bkDest').textContent = btn.dataset.dest;
+        document.getElementById('bkWin').textContent = btn.dataset.win;
+        document.getElementById('bkFare').textContent = btn.dataset.fare;
+      });
+    });
+  </script>
+</body>
+</html>

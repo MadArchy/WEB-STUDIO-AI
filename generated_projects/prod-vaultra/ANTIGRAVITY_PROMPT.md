@@ -1,0 +1,1 @@
+Build original Hero section (ui_component_showcase) for 'Vaultra' (Finanzas & Fintech).

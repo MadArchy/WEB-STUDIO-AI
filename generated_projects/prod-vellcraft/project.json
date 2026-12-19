@@ -1,0 +1,26 @@
+{
+  "slug": "prod-vellcraft",
+  "name": "Vellcraft",
+  "project_type": "production_batch_04",
+  "industry": "E-Commerce & Moda",
+  "source_prompt_id": "01-sites__33-vellcraft-style-studio",
+  "references": [
+    {
+      "prompt_id": "01-sites__33-vellcraft-style-studio",
+      "name": "Vellcraft",
+      "category": "E-Commerce & Moda",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__33-vellcraft-style-studio",
+    "archetype": "ecommerce_lookbook"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-vellcraft/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:44:27.536819+00:00"
+}

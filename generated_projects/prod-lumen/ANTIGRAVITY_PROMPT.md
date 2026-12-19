@@ -1,0 +1,1 @@
+Build an original Landing page for 'Lumen' (SaaS & Tecnología) using palette #05060A / #AFDDFF and modules: Display font, UI font, Entrance animations, Interactive transitions, Wordmark, Nav links.

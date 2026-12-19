@@ -1,0 +1,1 @@
+Build an original Landing page for 'Distill' (IA & Automatización) using palette #0F1115 / #EEF0F2 and modules: Prompt: Distill, What it is, Top, Below, The scanner, The counter.

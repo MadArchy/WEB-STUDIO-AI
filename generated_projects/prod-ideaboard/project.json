@@ -1,0 +1,26 @@
+{
+  "slug": "prod-ideaboard",
+  "name": "Ideaboard",
+  "project_type": "production_batch_09",
+  "industry": "Secciones UI",
+  "source_prompt_id": "03-sections__29-ideaboard-axion-about",
+  "references": [
+    {
+      "prompt_id": "03-sections__29-ideaboard-axion-about",
+      "name": "Ideaboard",
+      "category": "Secciones UI",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "03-sections__29-ideaboard-axion-about",
+    "archetype": "ui_component_showcase"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-ideaboard/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:47:36.171226+00:00"
+}

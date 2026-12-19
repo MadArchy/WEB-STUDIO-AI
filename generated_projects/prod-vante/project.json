@@ -1,0 +1,26 @@
+{
+  "slug": "prod-vante",
+  "name": "Vante",
+  "project_type": "production_batch_05",
+  "industry": "Portafolios & Creativos",
+  "source_prompt_id": "01-sites__184-vante-vante-ribbon-hero",
+  "references": [
+    {
+      "prompt_id": "01-sites__184-vante-vante-ribbon-hero",
+      "name": "Vante",
+      "category": "Portafolios & Creativos",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__184-vante-vante-ribbon-hero",
+    "archetype": "portfolio_studio"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-vante/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:45:05.216020+00:00"
+}

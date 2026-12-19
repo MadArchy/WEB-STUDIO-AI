@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kolibrie Studio — Stories That Get Shared</title>
+
+
+<style>
+    :root {
+      --cream: #faf3e4;
+      --ink: #141110;
+      --tomato: #ef4a23;
+      --butter: #ffd46e;
+      --sky: #8fc6e8;
+      --pink: #f6a9c2;
+      --sage: #b9c48a;
+      --night: #141110;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--cream); color: var(--ink); }
+    body { font-family: 'Archivo', system-ui, sans-serif; overflow-x: clip; background: var(--cream); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+    /* Fixed Editorial Nav */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.15rem 1.8rem; pointer-events: none;
+    }
+    .nav > * { pointer-events: auto; }
+    .logo {
+      font-family: 'Yellowtail', cursive;
+      font-size: clamp(2.1rem, 3.4vw, 3.1rem);
+      color: var(--tomato);
+      line-height: 1;
+      transform: rotate(-7deg);
+      display: inline-block;
+    }
+    .nav-pill {
+      display: flex; align-items: center; gap: 1.5rem;
+      background: #fff; padding: 0.7rem 1.4rem; border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(20,17,16,0.08);
+      text-transform: uppercase; font-size: 0.9rem; font-weight: 700; letter-spacing: -0.01em;
+    }
+    .nav-pill a { position: relative; padding-bottom: 2px; }
+    .nav-pill a::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px;
+      background: var(--tomato); transform: scaleX(0); transform-origin: left; transition: transform 0.25s;
+    }
+    .nav-pill a:hover::after { transform: scaleX(1); }
+    .contact-pill {
+      display: inline-flex; align-items: center; gap: 0.55rem;
+      background: #fff; padding: 0.7rem 1.25rem; border-radius: 999px;
+      font-size: 0.9rem; font-weight: 700; text-transform: uppercase;
+      box-shadow: 0 8px 24px rgba(20,17,16,0.08);
+      transition: transform 0.2s, background 0.2s, color 0.2s;
+    }
+    .contact-pill:hover { transform: translateY(-2px); background: var(--tomato); color: #fff; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--tomato); }
+    .contact-pill:hover .dot { background: var(--butter); }
+
+    /* Hero Section */
+    .hero {
+      position: relative; min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      text-align: center; padding: 7rem 2rem 4rem; overflow: hidden;
+    }
+    .hero-bg { position: absolute; inset: 0; z-index: 0; }
+    .hero-bg video { width: 100%; height: 100%; object-fit: cover; }
+    .hero-tint {
+      position: absolute; inset: 0; z-index: 1;
+      background: radial-gradient(circle at 50% 45%, rgba(250,243,228,0.45) 0%, rgba(250,243,228,0.18) 65%, rgba(20,17,16,0.18) 100%);
+    }
+    .hero-content { position: relative; z-index: 3; max-width: 1120px; }
+    .eyebrow {
+      font-family: 'Playfair', Georgia, serif;
+      font-size: clamp(1.3rem, 2.2vw, 2rem); font-weight: 500;
+      letter-spacing: -0.02em; color: var(--ink); margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-size: clamp(3.4rem, 9.2vw, 8.2rem);
+      line-height: 0.84; letter-spacing: -0.025em; text-transform: uppercase; font-weight: 800;
+    }
+    .hero h1 .alt {
+      font-family: 'Playfair', Georgia, serif;
+      font-weight: 300; font-style: italic; text-transform: none; color: var(--tomato);
+      letter-spacing: -0.03em;
+    }
+    .hero-sub {
+      font-family: 'Playfair', Georgia, serif;
+      font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+      max-width: 34rem; margin: 1.8rem auto 2.2rem; line-height: 1.42; color: #2b2421;
+    }
+    .hero-badges { display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap; }
+    .tag-chip {
+      padding: 0.55rem 1.15rem; border-radius: 999px; font-size: 0.85rem; font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    /* Section 2: Latest Drops (Interactive 3D Case Deck) */
+    .drops {
+      padding: 6.5rem 2.2rem; background: var(--cream);
+    }
+    .wrap { max-width: 1220px; margin: 0 auto; }
+    .drops-grid {
+      display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 3.5rem; align-items: center;
+    }
+    .drops h2 {
+      font-size: clamp(2.8rem, 6vw, 5.4rem); line-height: 0.86; text-transform: uppercase; font-weight: 800;
+      margin: 0.6rem 0 1.4rem;
+    }
+    .drops h2 .alt { font-family: 'Playfair', Georgia, serif; font-weight: 300; font-style: italic; color: var(--tomato); text-transform: none; }
+    .drops p { font-family: 'Playfair', Georgia, serif; font-size: 1.2rem; line-height: 1.48; color: #362e2a; max-width: 28rem; }
+    .deck-controls { display: flex; gap: 0.75rem; margin-top: 2rem; flex-wrap: wrap; }
+    .deck-btn {
+      background: var(--ink); color: var(--cream); padding: 0.8rem 1.4rem; border-radius: 999px;
+      font-size: 0.85rem; font-weight: 700; text-transform: uppercase;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .deck-btn:hover { background: var(--tomato); transform: translateY(-2px); }
+
+    .deck-stage { position: relative; min-height: 430px; }
+    .case-card {
+      position: relative; border-radius: 18px; overflow: hidden;
+      background: #fff; box-shadow: 0 28px 60px rgba(20,17,16,0.16);
+      border: 3px solid var(--ink);
+      transition: transform 0.35s cubic-bezier(.2,.8,.2,1);
+    }
+    .case-card img { width: 100%; height: 300px; object-fit: cover; display: block; }
+    .case-meta {
+      padding: 1.35rem 1.5rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    }
+    .case-meta h3 { font-size: 1.6rem; text-transform: uppercase; font-weight: 800; }
+    .case-meta p { font-family: 'Playfair', Georgia, serif; font-size: 1rem; color: #544a45; margin-top: 0.2rem; }
+    .case-pill {
+      background: var(--butter); color: var(--ink); padding: 0.45rem 0.9rem; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 800; text-transform: uppercase; white-space: nowrap;
+    }
+
+    /* Section 3: Meet the Flock (Night Transition) */
+    .flock {
+      background: var(--night); color: var(--cream);
+      padding: 6.5rem 2.2rem 4rem;
+    }
+    .flock-head { text-align: center; max-width: 780px; margin: 0 auto 3.5rem; }
+    .flock-head h2 { font-size: clamp(2.8rem, 6vw, 5.2rem); line-height: 0.88; text-transform: uppercase; font-weight: 800; }
+    .flock-head h2 .alt { font-family: 'Playfair', Georgia, serif; font-weight: 300; font-style: italic; color: var(--butter); text-transform: none; }
+    .flock-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4rem; }
+    .member {
+      position: relative; border-radius: 16px; overflow: hidden;
+      background: #211c1a; border: 1px solid rgba(250,243,228,0.1);
+      padding: 1.4rem; display: flex; flex-direction: column; justify-content: space-between; min-height: 210px;
+      transition: transform 0.25s;
+    }
+    .member:hover { transform: translateY(-5px) rotate(-1deg); }
+    .sticker {
+      font-family: 'Titan One', cursive; font-size: 1.4rem; display: inline-block;
+      padding: 0.3rem 0.85rem; border-radius: 999px; color: var(--ink); width: fit-content;
+    }
+    .m-role { font-family: 'Playfair', Georgia, serif; font-size: 1.05rem; color: rgba(250,243,228,0.78); margin-top: 1rem; }
+    .foot {
+      margin-top: 4.5rem; padding-top: 1.8rem; border-top: 1px solid rgba(250,243,228,0.12);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+    }
+
+    @media (max-width: 900px) {
+      .nav-pill { display: none; }
+      .drops-grid, .flock-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <a href="#top" class="logo">Kolibrie</a>
+    <nav class="nav-pill" aria-label="Main navigation">
+      <a href="#flock">About</a>
+      <a href="#drops">Work</a>
+      <a href="#drops">Services</a>
+    </nav>
+    <a href="#flock" class="contact-pill"><span class="dot"></span> Contact</a>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero-bg">
+      <video autoplay muted loop playsinline poster="assets/hero-poster.jpg">
+        <source src="assets/hero.mp4" type="video/mp4" />
+      </video>
+    </div>
+    <div class="hero-tint"></div>
+    <div class="hero-content">
+      <div class="eyebrow">Short-Form Cinema · Reels · Kinetic Motion</div>
+      <h1>Stories <span class="alt">that</span><br />Get Shared</h1>
+      <p class="hero-sub">
+        A sun-drenched production studio crafting thumb-stopping social films, tactile 35mm campaigns and motion systems for bold consumer brands.
+      </p>
+      <div class="hero-badges">
+        <span class="tag-chip" style="background:var(--tomato);color:#fff;">42M+ Organic Views</span>
+        <span class="tag-chip" style="background:var(--butter);color:var(--ink);">72h Edit Turnaround</span>
+        <span class="tag-chip" style="background:#fff;color:var(--ink);">35mm + Digital Motion</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="drops" id="drops">
+    <div class="wrap drops-grid">
+      <div>
+        <div class="eyebrow" style="color:var(--tomato);">Selected Reels · 2026</div>
+        <h2>Latest <span class="alt">drops</span></h2>
+        <p>
+          Every drop is directed, graded and cut in-house — engineered for the first 1.8 seconds of retention without losing sunlit craft.
+        </p>
+        <div class="deck-controls">
+          <button type="button" class="deck-btn" id="prevDrop">← Prev Drop</button>
+          <button type="button" class="deck-btn" id="nextDrop">Next Drop →</button>
+        </div>
+      </div>
+
+      <div class="deck-stage">
+        <article class="case-card" id="caseCard">
+          <img id="caseImg" src="assets/gallery-1.jpg" alt="Kolibrie featured campaign still" />
+          <div class="case-meta">
+            <div>
+              <h3 id="caseTitle">SOLAR CITRUS TOUR</h3>
+              <p id="caseSub">35mm Mediterranean road-trip reel · 14.2M organic views</p>
+            </div>
+            <span class="case-pill" id="caseTag">01 / 03 · REEL</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="flock" id="flock">
+    <div class="wrap">
+      <div class="flock-head">
+        <div class="eyebrow" style="color:var(--butter);">Small Team · Big Volume</div>
+        <h2>Meet <span class="alt">the</span> Flock</h2>
+      </div>
+      <div class="flock-grid">
+        <div class="member">
+          <span class="sticker" style="background:var(--tomato);color:#fff;">Mateo</span>
+          <p class="m-role">Creative Director &amp; 16mm DP — obsessed with golden-hour shadows.</p>
+        </div>
+        <div class="member">
+          <span class="sticker" style="background:var(--butter);">Nora</span>
+          <p class="m-role">Lead Motion Designer — kinetic typography and tactile frame-by-frame titles.</p>
+        </div>
+        <div class="member">
+          <span class="sticker" style="background:var(--sky);">Soren</span>
+          <p class="m-role">Colorist &amp; Sound Lead — warm Kodak halation and rhythmic foley cuts.</p>
+        </div>
+        <div class="member">
+          <span class="sticker" style="background:var(--pink);">Camila</span>
+          <p class="m-role">Executive Producer — turns wild briefs into 48-hour coastal shoots.</p>
+        </div>
+      </div>
+      <div class="foot">
+        <span class="logo" style="font-size:2.2rem;">Kolibrie</span>
+        <span style="font-family:'Playfair',serif;color:rgba(250,243,228,0.68);">hello@kolibrie.studio · Lisbon &amp; Barcelona</span>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const drops = [
+      { title: 'SOLAR CITRUS TOUR', sub: '35mm Mediterranean road-trip reel · 14.2M organic views', tag: '01 / 03 · REEL', img: 'assets/gallery-1.jpg' },
+      { title: 'BOTANICAL SUMMER', sub: 'Tactile product motion & stop-frame launch · 9.8M views', tag: '02 / 03 · MOTION', img: 'assets/gallery-2.jpg' },
+      { title: 'TERRACOTTA SESSIONS', sub: 'Golden-hour live performance film series · 18.4M views', tag: '03 / 03 · FILM', img: 'assets/hero-poster.jpg' }
+    ];
+    let idx = 0;
+    const renderDrop = () => {
+      const d = drops[idx];
+      const card = document.getElementById('caseCard');
+      card.style.transform = 'rotate(-2deg) scale(0.97)';
+      setTimeout(() => {
+        document.getElementById('caseImg').src = d.img;
+        document.getElementById('caseTitle').textContent = d.title;
+        document.getElementById('caseSub').textContent = d.sub;
+        document.getElementById('caseTag').textContent = d.tag;
+        card.style.transform = 'rotate(0deg) scale(1)';
+      }, 140);
+    };
+    document.getElementById('nextDrop').addEventListener('click', () => { idx = (idx + 1) % drops.length; renderDrop(); });
+    document.getElementById('prevDrop').addEventListener('click', () => { idx = (idx - 1 + drops.length) % drops.length; renderDrop(); });
+  </script>
+</body>
+</html>

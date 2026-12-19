@@ -1,0 +1,1 @@
+Construir sitio web ejecutable para Harborlux — Skyline Residences (Inmobiliaria & Arquitectura). Titular: 'Claim your summit above the harbour.'. Paleta: fondo #05070D, acento #38BDF8. Servicios: Penthouses Dúplex, Sky Amenities & Spa, Asesoría Privada para Inversionistas. Sin dependencias ni medios sin licencia.

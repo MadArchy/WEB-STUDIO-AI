@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Try the Look — KOVA Runway</title>
+
+
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #ffffff; color: #151413; font-family: Helvetica, Arial, sans-serif; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    button, select { font: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+
+    /* Site Header (Shopify Horizon Style) */
+    .site-header {
+      height: 76px; padding: 0 36px; display: flex; align-items: center; gap: 28px;
+      border-bottom: 1px solid #e4e4e4; background: #fff; position: sticky; top: 0; z-index: 40;
+    }
+    .brand { margin-right: auto; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 1.15rem; letter-spacing: 0.14em; }
+    .site-nav { display: flex; gap: 24px; font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 600; }
+    .site-nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .bag-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 10px; font-size: 13px; font-weight: 600; }
+    .bag-count { background: #151413; color: #fff; min-width: 20px; height: 20px; border-radius: 999px; display: grid; place-items: center; font-size: 11px; padding: 0 6px; }
+
+    /* Runway Grid */
+    .runway {
+      display: grid; grid-template-columns: 1.35fr 0.65fr; min-height: calc(100vh - 76px);
+    }
+    .stage-col {
+      position: relative; border-right: 1px solid #e4e4e4; background: #f8f8f7;
+      display: flex; flex-direction: column; justify-content: space-between; padding: 28px 36px;
+    }
+    .stage-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; z-index: 4; }
+    .stage-head h1 { font-size: clamp(1.8rem, 3.2vw, 2.7rem); font-weight: 400; letter-spacing: -0.03em; }
+    .stage-head p { font-size: 13px; color: #66635e; margin-top: 4px; }
+    .look-badge { font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; border: 1px solid #d8d6d2; padding: 6px 12px; background: #fff; }
+
+    .video-wrap {
+      position: relative; margin: 18px 0; border: 1px solid #e4e4e4; background: #fff; overflow: hidden;
+      flex: 1; min-height: 360px; display: flex; align-items: center; justify-content: center;
+    }
+    .video-wrap video { width: 100%; height: 100%; object-fit: cover; }
+    .pin-tag {
+      position: absolute; bottom: 16px; left: 16px; background: rgba(21,20,19,0.88); color: #fff;
+      padding: 8px 14px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+
+    .stage-controls { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .progress-bar { flex: 1; display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; min-width: 180px; }
+    .prog-step { height: 3px; background: #dcdad6; cursor: pointer; transition: background 0.2s; }
+    .prog-step.active { background: #151413; }
+    .ctrl-btns { display: flex; gap: 8px; }
+    .sq-ctrl {
+      width: 40px; height: 40px; border: 1px solid #151413; display: grid; place-items: center;
+      font-size: 14px; transition: background 0.2s, color 0.2s;
+    }
+    .sq-ctrl:hover { background: #151413; color: #fff; }
+
+    /* Right Panel: In This Look */
+    .panel-col {
+      padding: 28px 32px; display: flex; flex-direction: column; justify-content: space-between; background: #fff;
+    }
+    .panel-title { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #66635e; padding-bottom: 14px; border-bottom: 1px solid #e4e4e4; }
+    .pieces { display: flex; flex-direction: column; divide-y: 1px solid #e4e4e4; margin: 12px 0 auto; }
+    .piece {
+      padding: 16px 0; border-bottom: 1px solid #eceae6;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .piece h3 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+    .piece .p-meta { font-size: 13px; color: #66635e; }
+    .piece-ctrl { display: flex; align-items: center; gap: 8px; }
+    .size-sel { border: 1px solid #d4d2ce; padding: 6px 8px; font-size: 12px; background: #fff; }
+    .add-one { width: 32px; height: 32px; border: 1px solid #151413; font-size: 18px; display: grid; place-items: center; }
+    .add-one:hover { background: #151413; color: #fff; }
+
+    .bundle-box { border-top: 1px solid #151413; padding-top: 18px; margin-top: 18px; }
+    .bundle-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
+    .bundle-btn {
+      width: 100%; background: #151413; color: #fff; padding: 15px 20px;
+      font-size: 14px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+      transition: opacity 0.2s;
+    }
+    .bundle-btn:hover { opacity: 0.88; }
+    .toast { margin-top: 10px; font-size: 12px; color: #151413; min-height: 18px; font-weight: 600; }
+
+    @media (max-width: 920px) {
+      .site-header { padding: 0 18px; }
+      .site-nav { display: none; }
+      .runway { grid-template-columns: 1fr; }
+      .stage-col { border-right: none; border-bottom: 1px solid #e4e4e4; padding: 20px 18px; }
+      .panel-col { padding: 20px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a href="./" class="brand">KOVA RUNWAY</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#top">Home</a>
+      <a href="#top">Editorial</a>
+      <a href="#top">Archive</a>
+      <a href="#top" aria-current="page" style="text-decoration:underline;text-underline-offset:4px;">Runway</a>
+    </nav>
+    <button type="button" class="bag-btn" id="openBag">
+      BAG <span class="bag-count" id="bagCount">0</span>
+    </button>
+  </header>
+
+  <main class="runway" id="top">
+    <section class="stage-col">
+      <div class="stage-head">
+        <div>
+          <h1>Try the Look.</h1>
+          <p>Six architectural streetwear silhouettes styled head to toe on a live 3D runway ring.</p>
+        </div>
+        <span class="look-badge" id="lookBadge">LOOK 01 / 06</span>
+      </div>
+
+      <div class="video-wrap">
+        <video id="runwayVid" autoplay muted loop playsinline poster="assets/hero-poster.jpg">
+          <source src="assets/hero.mp4" type="video/mp4" />
+        </video>
+        <div class="pin-tag" id="lookName">01 · MONOLITH HEAVYWEIGHT SET</div>
+      </div>
+
+      <div class="stage-controls">
+        <div class="progress-bar" id="progBar"></div>
+        <div class="ctrl-btns">
+          <button type="button" class="sq-ctrl" id="prevLook" aria-label="Previous look">←</button>
+          <button type="button" class="sq-ctrl" id="pauseLook" aria-label="Pause video">❚❚</button>
+          <button type="button" class="sq-ctrl" id="nextLook" aria-label="Next look">→</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="panel-col">
+      <div>
+        <div class="panel-title">In This Look</div>
+        <div class="pieces" id="pieceList"></div>
+      </div>
+
+      <div class="bundle-box">
+        <div class="bundle-row">
+          <span style="font-size:13px;color:#66635e;">Complete the look (3 pieces)</span>
+          <strong id="bundleTotal" style="font-size:20px;">$540</strong>
+        </div>
+        <button type="button" class="bundle-btn" id="addFullLook">Add full look to bag</button>
+        <div class="toast" id="bagStatus" role="status" aria-live="polite"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    const looks = [
+      { name: '01 · MONOLITH HEAVYWEIGHT SET', pieces: [{ n: 'Boxy Merino Crewneck', p: 185 }, { n: 'Wide Pleated Denim', p: 215 }, { n: 'Sculpted Sole Runner', p: 140 }] },
+      { name: '02 · SLATE STUDIO SHELL', pieces: [{ n: 'Technical Storm Anorak', p: 290 }, { n: 'Relaxed Twill Cargo', p: 195 }, { n: 'Monochrome Low Trainer', p: 155 }] },
+      { name: '03 · RAW CANVAS WORKWEAR', pieces: [{ n: 'Cropped Chore Jacket', p: 240 }, { n: 'Double-Knee Carpenter', p: 180 }, { n: 'Suede Mule', p: 130 }] },
+      { name: '04 · GALLERY KNIT ARCHIVE', pieces: [{ n: 'Brushed Mohair Cardigan', p: 220 }, { n: 'Draped Wool Trouser', p: 230 }, { n: 'Lug Derby Shoe', p: 190 }] },
+      { name: '05 · TRANSIT NYLON KIT', pieces: [{ n: 'Packable Wind Shell', p: 210 }, { n: 'Parachute Track Pant', p: 165 }, { n: 'Trail Knit Sneaker', p: 160 }] },
+      { name: '06 · CHALK MINIMAL UNIFORM', pieces: [{ n: 'Heavy Jersey Hoodie', p: 175 }, { n: 'Balloon Raw Jean', p: 205 }, { n: 'Court Leather Low', p: 150 }] }
+    ];
+    let cur = 0, bag = 0;
+    const progBar = document.getElementById('progBar');
+    looks.forEach((_, i) => {
+      const s = document.createElement('button');
+      s.type = 'button'; s.className = 'prog-step' + (i === 0 ? ' active' : '');
+      s.setAttribute('aria-label', `Look ${i + 1}`);
+      s.addEventListener('click', () => { cur = i; render(); });
+      progBar.appendChild(s);
+    });
+    function render() {
+      const l = looks[cur];
+      document.getElementById('lookBadge').textContent = `LOOK ${String(cur + 1).padStart(2, '0')} / 06`;
+      document.getElementById('lookName').textContent = l.name;
+      progBar.querySelectorAll('.prog-step').forEach((el, i) => el.classList.toggle('active', i === cur));
+      const total = l.pieces.reduce((a, b) => a + b.p, 0);
+      document.getElementById('bundleTotal').textContent = `$${total}`;
+      document.getElementById('pieceList').innerHTML = l.pieces.map((pc) => `
+        <div class="piece">
+          <div><h3>${pc.n}</h3><div class="p-meta">$${pc.p} · Ready to ship</div></div>
+          <div class="piece-ctrl">
+            <select class="size-sel" aria-label="Size"><option>S</option><option selected>M</option><option>L</option></select>
+            <button type="button" class="add-one" onclick="addItems(1, '${pc.n}')">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+    window.addItems = (n, label) => {
+      bag += n;
+      document.getElementById('bagCount').textContent = String(bag);
+      document.getElementById('bagStatus').textContent = `Added ${label} to styling bag (${bag} items).`;
+    };
+    document.getElementById('addFullLook').addEventListener('click', () => addItems(3, looks[cur].name));
+    document.getElementById('nextLook').addEventListener('click', () => { cur = (cur + 1) % looks.length; render(); });
+    document.getElementById('prevLook').addEventListener('click', () => { cur = (cur - 1 + looks.length) % looks.length; render(); });
+    const rv = document.getElementById('runwayVid');
+    document.getElementById('pauseLook').addEventListener('click', (e) => {
+      if (rv.paused) { rv.play(); e.target.textContent = '❚❚'; } else { rv.pause(); e.target.textContent = '▶'; }
+    });
+    render();
+  </script>
+</body>
+</html>

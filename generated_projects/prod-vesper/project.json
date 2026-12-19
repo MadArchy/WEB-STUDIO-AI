@@ -1,0 +1,26 @@
+{
+  "slug": "prod-vesper",
+  "name": "Vesper",
+  "project_type": "production_batch",
+  "industry": "IA & Automatización",
+  "source_prompt_id": "01-sites__272-vesper-agent-wave",
+  "references": [
+    {
+      "prompt_id": "01-sites__272-vesper-agent-wave",
+      "name": "Vesper",
+      "category": "IA & Automatización",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__272-vesper-agent-wave",
+    "resource_type": "Landing page"
+  },
+  "engine_used": "programmatic_composition",
+  "preview_url": "/previews/prod-vesper/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:32:53.635125+00:00"
+}

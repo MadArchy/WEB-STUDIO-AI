@@ -1,0 +1,26 @@
+{
+  "slug": "prod-aperture",
+  "name": "Aperture",
+  "project_type": "production_batch_05",
+  "industry": "E-Commerce & Moda",
+  "source_prompt_id": "01-sites__93-aperture-camera-shop",
+  "references": [
+    {
+      "prompt_id": "01-sites__93-aperture-camera-shop",
+      "name": "Aperture",
+      "category": "E-Commerce & Moda",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__93-aperture-camera-shop",
+    "archetype": "ecommerce_lookbook"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-aperture/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:45:05.566319+00:00"
+}

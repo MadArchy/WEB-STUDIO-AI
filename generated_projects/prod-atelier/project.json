@@ -1,0 +1,26 @@
+{
+  "slug": "prod-atelier",
+  "name": "Atelier",
+  "project_type": "production_batch_09",
+  "industry": "Agencias & Estudios",
+  "source_prompt_id": "01-sites__264-atelier-impact-ventures",
+  "references": [
+    {
+      "prompt_id": "01-sites__264-atelier-impact-ventures",
+      "name": "Atelier",
+      "category": "Agencias & Estudios",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__264-atelier-impact-ventures",
+    "archetype": "portfolio_studio"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-atelier/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:47:36.155226+00:00"
+}

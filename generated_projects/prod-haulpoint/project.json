@@ -1,0 +1,26 @@
+{
+  "slug": "prod-haulpoint",
+  "name": "Haulpoint",
+  "project_type": "production_batch_07",
+  "industry": "Websites & Landing Pages",
+  "source_prompt_id": "01-sites__42-haulpoint-freight-services-hero",
+  "references": [
+    {
+      "prompt_id": "01-sites__42-haulpoint-freight-services-hero",
+      "name": "Haulpoint",
+      "category": "Websites & Landing Pages",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__42-haulpoint-freight-services-hero",
+    "archetype": "saas_bento_product"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-haulpoint/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:46:21.531044+00:00"
+}

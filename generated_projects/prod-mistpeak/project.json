@@ -1,0 +1,26 @@
+{
+  "slug": "prod-mistpeak",
+  "name": "Mistpeak",
+  "project_type": "production_batch_06",
+  "industry": "SaaS & Tecnología",
+  "source_prompt_id": "01-sites__286-mistpeak-growth-decisions",
+  "references": [
+    {
+      "prompt_id": "01-sites__286-mistpeak-growth-decisions",
+      "name": "Mistpeak",
+      "category": "SaaS & Tecnología",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__286-mistpeak-growth-decisions",
+    "archetype": "saas_bento_product"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-mistpeak/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:45:43.820290+00:00"
+}

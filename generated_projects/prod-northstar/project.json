@@ -1,0 +1,26 @@
+{
+  "slug": "prod-northstar",
+  "name": "Northstar",
+  "project_type": "production_batch_06",
+  "industry": "Agencias & Estudios",
+  "source_prompt_id": "01-sites__230-northstar-northstar",
+  "references": [
+    {
+      "prompt_id": "01-sites__230-northstar-northstar",
+      "name": "Northstar",
+      "category": "Agencias & Estudios",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__230-northstar-northstar",
+    "archetype": "portfolio_studio"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-northstar/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:45:43.742290+00:00"
+}

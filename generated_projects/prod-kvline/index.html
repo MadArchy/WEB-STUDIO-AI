@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KV Freight — Every Leg of the Route</title>
+
+
+<style>
+    :root { --ink: #111111; --white: #ffffff; --cobalt: #2f63ff; --muted: #5d6270; --line: #d9dbe0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: var(--white); color: var(--ink); font-family: 'Archivo', sans-serif; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+    .anton { font-family: 'Anton', Impact, sans-serif; text-transform: uppercase; letter-spacing: 0.01em; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+
+    .hero { position: relative; min-height: 100vh; display: flex; align-items: center; padding: 36px 48px; overflow: hidden; }
+    .globe-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+    .globe-bg video { width: 100%; height: 100%; object-fit: cover; }
+
+    .hero-left { position: relative; z-index: 5; max-width: 580px; }
+    .nav-row { display: flex; gap: 20px; font-size: 0.78rem; margin-bottom: 42px; color: var(--ink); }
+    .nav-row a:hover { color: var(--cobalt); }
+    .overline { font-size: 0.82rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cobalt); margin-bottom: 14px; }
+    h1 { font-size: clamp(3.4rem, 7.6vw, 6.8rem); line-height: 0.92; margin-bottom: 22px; }
+    .lead { font-size: 1.06rem; line-height: 1.6; color: var(--muted); max-width: 440px; margin-bottom: 28px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-cob { background: var(--cobalt); color: #fff; padding: 13px 24px; border-radius: 999px; font-size: 0.84rem; font-weight: 500; transition: background 0.2s; }
+    .btn-cob:hover { background: #1f4fe0; }
+    .btn-out { border: 1.5px solid var(--cobalt); color: var(--cobalt); padding: 13px 24px; border-radius: 999px; font-size: 0.84rem; font-weight: 500; }
+
+    .stats-sec { padding: 80px 48px; border-top: 1px solid var(--line); }
+    .wrap { max-width: 1240px; margin: 0 auto; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 32px; }
+    .st-box { border-top: 2px solid var(--line); padding-top: 18px; }
+    .st-num { font-size: clamp(2.4rem, 4.5vw, 4rem); color: var(--cobalt); line-height: 1; }
+    .st-cap { margin-top: 8px; color: var(--muted); font-size: 0.92rem; }
+
+    .srv-sec { background: var(--ink); color: #fff; padding: 80px 48px; }
+    .srv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 32px; }
+    .srv-card { border: 1px solid rgba(255,255,255,0.14); padding: 24px; background: rgba(255,255,255,0.03); }
+    .srv-card h3 { font-size: 1.65rem; margin: 10px 0 8px; }
+    .srv-card p { color: #a7acb8; font-size: 0.92rem; line-height: 1.55; }
+
+    @media (max-width: 900px) {
+      .hero, .stats-sec, .srv-sec { padding: 28px 20px; }
+      .stats-grid, .srv-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <section class="hero" id="top">
+    <div class="globe-bg">
+      <video autoplay muted loop playsinline poster="assets/hero-poster.jpg">
+        <source src="assets/hero.mp4" type="video/mp4" />
+      </video>
+    </div>
+
+    <div class="hero-left">
+      <nav class="nav-row mono">
+        <strong style="color:var(--cobalt);">KV FREIGHT</strong>
+        <a href="#stats">NETWORK</a>
+        <a href="#services">SERVICES</a>
+        <a href="#services">TRACKING</a>
+      </nav>
+      <div class="overline">GLOBAL AIR · OCEAN · ROAD · CUSTOMS</div>
+      <h1 class="anton">EVERY LEG<br />OF THE<br />ROUTE.</h1>
+      <p class="lead">KV runs air, ocean, road and customs brokerage as one synchronized network under one accountable operations desk.</p>
+      <div class="cta-row mono">
+        <a href="#services" class="btn-cob">REQUEST ROUTE QUOTE →</a>
+        <a href="#stats" class="btn-out">LIVE CORRIDORS</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats-sec" id="stats">
+    <div class="wrap">
+      <div class="overline">GLOBAL PERFORMANCE TELEMETRY</div>
+      <h2 class="anton" style="font-size:clamp(2.2rem,4.5vw,3.8rem);">ONE ACCOUNTABLE NETWORK</h2>
+      <div class="stats-grid">
+        <div class="st-box"><div class="st-num anton">142</div><div class="st-cap">Direct ocean &amp; air hub corridors</div></div>
+        <div class="st-box"><div class="st-num anton">99.4%</div><div class="st-cap">On-time customs clearance rate</div></div>
+        <div class="st-box"><div class="st-num anton">18K+</div><div class="st-cap">TEU containers tracked live</div></div>
+        <div class="st-box"><div class="st-num anton">24/7</div><div class="st-cap">Dedicated route control desk</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="srv-sec" id="services">
+    <div class="wrap">
+      <div class="overline" style="color:#6d94ff;">OUR SERVICES</div>
+      <h2 class="anton" style="font-size:clamp(2.4rem,5vw,4.4rem);">MULTIMODAL PRECISION</h2>
+      <div class="srv-grid">
+        <div class="srv-card"><span class="mono" style="color:var(--cobalt);font-size:0.78rem;">01 / OCEAN</span><h3 class="anton">CONTAINER FREIGHT</h3><p>FCL &amp; LCL deep-sea allocations across Rotterdam, Singapore, Shanghai and Los Angeles.</p></div>
+        <div class="srv-card"><span class="mono" style="color:var(--cobalt);font-size:0.78rem;">02 / AIR</span><h3 class="anton">PRIORITY CHARTER</h3><p>Time-critical industrial cargo and cold-chain pharma with tarmac-to-tarmac telemetry.</p></div>
+        <div class="srv-card"><span class="mono" style="color:var(--cobalt);font-size:0.78rem;">03 / CUSTOMS</span><h3 class="anton">AUTOMATED BROKERAGE</h3><p>Pre-arrival digital manifests and tariff compliance across 48 maritime jurisdictions.</p></div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

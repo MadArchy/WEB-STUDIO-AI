@@ -1,0 +1,26 @@
+{
+  "slug": "prod-maren",
+  "name": "Maren",
+  "project_type": "production_batch_09",
+  "industry": "E-Commerce & Moda",
+  "source_prompt_id": "01-sites__203-maren-maren-hero",
+  "references": [
+    {
+      "prompt_id": "01-sites__203-maren-maren-hero",
+      "name": "Maren",
+      "category": "E-Commerce & Moda",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__203-maren-maren-hero",
+    "archetype": "ecommerce_lookbook"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-maren/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:47:36.417688+00:00"
+}

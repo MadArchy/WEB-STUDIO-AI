@@ -1,0 +1,26 @@
+{
+  "slug": "prod-koru",
+  "name": "Koru",
+  "project_type": "production_batch_08",
+  "industry": "Secciones UI",
+  "source_prompt_id": "03-sections__40-koru-koru-tech-footer",
+  "references": [
+    {
+      "prompt_id": "03-sections__40-koru-koru-tech-footer",
+      "name": "Koru",
+      "category": "Secciones UI",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "03-sections__40-koru-koru-tech-footer",
+    "archetype": "ui_component_showcase"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-koru/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:46:59.242229+00:00"
+}

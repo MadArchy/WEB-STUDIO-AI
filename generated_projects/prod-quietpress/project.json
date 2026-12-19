@@ -1,0 +1,26 @@
+{
+  "slug": "prod-quietpress",
+  "name": "Quietpress",
+  "project_type": "production_batch_07",
+  "industry": "Websites & Landing Pages",
+  "source_prompt_id": "01-sites__259-quietpress-audio-showcase",
+  "references": [
+    {
+      "prompt_id": "01-sites__259-quietpress-audio-showcase",
+      "name": "Quietpress",
+      "category": "Websites & Landing Pages",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__259-quietpress-audio-showcase",
+    "archetype": "saas_bento_product"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-quietpress/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:46:21.666602+00:00"
+}

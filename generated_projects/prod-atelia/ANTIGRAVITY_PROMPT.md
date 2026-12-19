@@ -1,0 +1,1 @@
+Build an original Dashboard for 'Atelia' (Dashboards & Apps) using palette #1A120C / #8A7D70 and modules: HERO PROMPT —, Featured window, Tile wall, Pop-out card, Performance rule, Fraunces.

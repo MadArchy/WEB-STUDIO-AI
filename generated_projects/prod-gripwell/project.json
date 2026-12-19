@@ -1,0 +1,26 @@
+{
+  "slug": "prod-gripwell",
+  "name": "Gripwell",
+  "project_type": "production_batch",
+  "industry": "Salud & Bienestar",
+  "source_prompt_id": "01-sites__64-gripwell-prosthetics-hero",
+  "references": [
+    {
+      "prompt_id": "01-sites__64-gripwell-prosthetics-hero",
+      "name": "Gripwell",
+      "category": "Salud & Bienestar",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__64-gripwell-prosthetics-hero",
+    "resource_type": "Hero section"
+  },
+  "engine_used": "ai_ollama",
+  "preview_url": "/previews/prod-gripwell/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:31:15.232870+00:00"
+}

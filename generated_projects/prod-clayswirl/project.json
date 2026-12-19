@@ -1,0 +1,26 @@
+{
+  "slug": "prod-clayswirl",
+  "name": "Clayswirl",
+  "project_type": "production_batch_06",
+  "industry": "Portafolios & Creativos",
+  "source_prompt_id": "01-sites__167-clayswirl-pottery-spiral",
+  "references": [
+    {
+      "prompt_id": "01-sites__167-clayswirl-pottery-spiral",
+      "name": "Clayswirl",
+      "category": "Portafolios & Creativos",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__167-clayswirl-pottery-spiral",
+    "archetype": "portfolio_studio"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-clayswirl/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:45:43.409419+00:00"
+}

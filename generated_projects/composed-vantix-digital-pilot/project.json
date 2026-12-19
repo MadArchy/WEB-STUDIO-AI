@@ -1,0 +1,67 @@
+{
+  "slug": "composed-vantix-digital-pilot",
+  "name": "VANTIX Digital Pilot",
+  "project_type": "design_composer",
+  "industry": "Agencia Digital, Desarrollo Web & Inteligencia Artificial",
+  "source_prompt_id": null,
+  "references": [
+    {
+      "prompt_id": "01-sites__110-alwayzz-subscription-agency",
+      "name": "Alwayzz",
+      "category": "Agencias & Estudios",
+      "traits": [
+        "navbar",
+        "layout"
+      ]
+    },
+    {
+      "prompt_id": "01-sites__223-mainframe-contact-cybernetic",
+      "name": "Mainframe",
+      "category": "Agencias & Estudios",
+      "traits": [
+        "hero",
+        "cards"
+      ]
+    },
+    {
+      "prompt_id": "01-sites__161-tarrow-workwear-store",
+      "name": "Tarrow",
+      "category": "E-Commerce & Moda",
+      "traits": [
+        "typography",
+        "colors"
+      ]
+    },
+    {
+      "prompt_id": "01-sites__264-atelier-impact-ventures",
+      "name": "Atelier",
+      "category": "Agencias & Estudios",
+      "traits": [
+        "services",
+        "galleries"
+      ]
+    },
+    {
+      "prompt_id": "01-sites__287-asterisk-creative-studio",
+      "name": "Asterisk",
+      "category": "Agencias & Estudios",
+      "traits": [
+        "animations",
+        "forms",
+        "footer"
+      ]
+    }
+  ],
+  "company_brief": {
+    "company_name": "VANTIX Digital Pilot",
+    "sector": "Agencia Digital, Desarrollo Web & Inteligencia Artificial",
+    "missing_fields": [
+      "Correo corporativo oficial confirmado",
+      "Teléfono / WhatsApp comercial confirmado"
+    ]
+  },
+  "engine_used": "design_composer_v7_modular",
+  "preview_url": "/previews/composed-vantix-digital-pilot/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T18:14:31.600939+00:00"
+}

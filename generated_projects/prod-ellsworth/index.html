@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Noa Ellsworth</title>
+<meta name="description" content="A point cloud portrait of a botanist, built from 66,000 dots. Move the light." />
+<style>
+  :root {
+    --color-night: #0f110d;
+    --color-paper: #f0e5c8;
+    --color-dots: #c9d4b8;
+    --color-tech: #7fa8a3;
+    --color-muted: #7f8a6a;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--color-night); color: var(--color-paper); }
+  body { font-family: "Segoe UI", system-ui, sans-serif; overflow: hidden; }
+  .page { position: fixed; inset: 0; overflow: hidden; background: var(--color-night); cursor: crosshair; touch-action: none; }
+  .page[data-phase="ready"] { cursor: none; }
+  .page::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .05; filter: invert(1);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.7 0 0 0 -0.6'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .loader { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; transition: opacity .5s .15s; }
+  .page[data-phase="ready"] .loader { opacity: 0; }
+  .ring { position: absolute; width: 220px; height: 220px; left: 50%; top: 50%; transform: translate(-50%, -50%); overflow: visible; }
+  .ring circle { fill: rgba(240, 229, 200, .18); transition: fill .25s, r .25s; }
+  .ring circle[data-on] { fill: var(--color-paper); }
+  .count { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -60%); font-family: Consolas, monospace; font-size: 34px; letter-spacing: .02em; }
+  .dots-label { position: absolute; left: 50%; top: 50%; transform: translate(-50%, 26px); font-family: Consolas, monospace; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; opacity: .5; }
+  .logo, h1, .tag, .hint { position: absolute; margin: 0; opacity: 0; transition: opacity .9s cubic-bezier(.22,1,.36,1), transform .9s cubic-bezier(.22,1,.36,1); }
+  .page[data-phase="ready"] .logo { opacity: .9; }
+  .page[data-phase="ready"] h1, .page[data-phase="ready"] .tag { opacity: 1; transform: translateY(-50%); }
+  .page[data-phase="ready"] .tag { transition-delay: .12s; }
+  .page[data-phase="ready"] .hint { opacity: .45; transform: translate(-50%, 0); transition-delay: .5s; }
+  .logo { top: 20px; left: clamp(20px, 4vw, 64px); font-family: Georgia, "Times New Roman", serif; font-size: 26px; color: inherit; text-decoration: none; }
+  .logo:hover, .logo:focus-visible { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+  h1, .tag { top: 50%; font-size: clamp(17px, 1.6vw, 24px); font-weight: 400; letter-spacing: -.01em; transform: translateY(calc(10px - 50%)); }
+  h1 { left: clamp(20px, 4vw, 64px); }
+  .tag { right: clamp(20px, 4vw, 64px); color: var(--color-muted); }
+  .hint { bottom: 22px; left: 50%; transform: translate(-50%, 10px); font-family: Consolas, monospace; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
+  .pill {
+    position: fixed; bottom: 20px; left: 20px; z-index: 7; background: #fff; color: #111;
+    font-family: Consolas, monospace; font-size: 12px; letter-spacing: .04em; padding: 8px 12px;
+    border-radius: 6px; text-decoration: none; box-shadow: 0 0 0 1px #1111111a, 0 10px 24px -12px #0006;
+    opacity: 0; animation: rise .6s cubic-bezier(.22,1,.36,1) 4s forwards;
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @media (max-width: 700px) {
+    h1, .tag { font-size: 16px; top: 72px; transform: translateY(10px); }
+    .tag { top: 98px; right: auto; left: clamp(20px, 4vw, 64px); max-width: 70%; }
+    .page[data-phase="ready"] h1, .page[data-phase="ready"] .tag { transform: none; }
+    .hint { bottom: 60px; }
+  }
+  @media (max-width: 600px) {
+    .pill { padding: 6px 9px; font-size: 11px; bottom: 12px; left: auto; right: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .logo, h1, .tag, .hint, .loader { transition: none; }
+    .pill { animation: none; opacity: 1; }
+  }
+</style>
+</head>
+<body>
+<main class="page" id="page" data-phase="loading">
+  <canvas id="gl"></canvas>
+  <div class="loader" role="progressbar" aria-label="Loading the dots" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="loader">
+    <svg class="ring" id="ring" viewBox="-110 -110 220 220"></svg>
+    <span class="count" id="count">000</span>
+    <span class="dots-label">66,000 dots</span>
+  </div>
+  <a class="logo" href="./">Noa.</a>
+  <h1>Noa Ellsworth</h1>
+  <p class="tag">Grows quiet things with AI</p>
+  <p class="hint">Move the light</p>
+  <a class="pill" href="#made">How this page was made →</a>
+</main>
+<script>
+(function () {
+  var page = document.getElementById("page");
+  var canvas = document.getElementById("gl");
+  var gl = canvas.getContext("webgl", { antialias: false, alpha: false });
+  var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var ring = document.getElementById("ring");
+  var count = document.getElementById("count");
+  var loader = document.getElementById("loader");
+  for (var i = 0; i < 96; i++) {
+    var a = (i / 96) * Math.PI * 2 - Math.PI / 2;
+    var c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    c.setAttribute("cx", (92 * Math.cos(a)).toFixed(2));
+    c.setAttribute("cy", (92 * Math.sin(a)).toFixed(2));
+    c.setAttribute("r", "1.6");
+    ring.appendChild(c);
+  }
+  function setProgress(p) {
+    var n = Math.round(p * 100);
+    count.textContent = String(n).padStart(3, "0");
+    loader.setAttribute("aria-valuenow", String(n));
+    var circles = ring.children;
+    for (var i = 0; i < 96; i++) {
+      if (i / 96 < p) { circles[i].setAttribute("data-on", ""); circles[i].setAttribute("r", "2.2"); }
+      else { circles[i].removeAttribute("data-on"); circles[i].setAttribute("r", "1.6"); }
+    }
+  }
+    var vs = "attribute vec2 aHome;attribute vec2 aStart;attribute float aRand;attribute float aPart;uniform float uTime;uniform float uAssemble;uniform float uSize;uniform vec2 uHead;uniform vec3 uLight;uniform float uShine;uniform float uGlint;uniform vec2 uFit;varying float vB;varying float vA;varying float vLens;varying float vShine;" +
+    "void main(){float t=clamp((uAssemble-aRand*0.45)/0.55,0.0,1.0);float e=t<0.5?4.0*t*t*t:1.0-pow(-2.0*t+2.0,3.0)/2.0;vec2 home=aHome;float head=smoothstep(-0.15,0.55,home.y);home.x+=uHead.x*(0.25+0.75*head)*0.18;home.y+=uHead.y*head*0.08;vec2 p=mix(aStart,home,e);p+=vec2(sin(aRand*40.0+uTime*0.3),cos(aRand*31.0))*sin(e*3.14159)*0.08;p.y+=sin(uTime*1.4+aRand*60.0)*0.004;vec3 toL=uLight-vec3(home,0.4);float lit=max(toL.z,0.0)/(1.0+dot(toL,toL)*0.32);float key=max(dot(normalize(vec2(-0.4,0.7)), normalize(home+0.001)),0.0);float b=0.55+key*0.28+lit*1.55;float shine=exp(-pow(home.y-home.x*0.5-uShine,2.0)*8.0);b+=shine*1.1;float glint=(aPart>0.5)?smoothstep(0.08,0.0,abs(home.x-uGlint)):0.0;b+=glint*1.1;vB=b;vA=mix(0.75,1.0,e);vLens=aPart>1.5?1.0:0.0;vShine=shine;vec2 clip=vec2(p.x*uFit.x,p.y*uFit.y);gl_Position=vec4(clip,0.0,1.0);gl_PointSize=uSize*(0.55+fract(sin(aRand*91.7)*43758.5)*1.1)*(1.0+shine*0.5);}";
+  var fs = "precision mediump float;varying float vB;varying float vA;varying float vLens;varying float vShine;void main(){vec2 q=gl_PointCoord-0.5;float r=length(q);if(r>0.5)discard;float a=exp(-16.0*r*r)*vA;vec3 ink=vec3(0.788,0.831,0.722);ink=mix(ink,vec3(0.941,0.898,0.784),vShine*0.6);ink=mix(ink,vec3(0.498,0.659,0.639),vLens*0.55);gl_FragColor=vec4(ink*vB*a,a);}";
+  function compile(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; }
+  var prog = gl.createProgram();
+  gl.attachShader(prog, compile(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  var img = new Image();
+  img.src = "assets/bust.png";
+  var fake = 0;
+  var loadTimer = setInterval(function () { fake = Math.min(0.92, fake + 0.04); setProgress(fake); }, 40);
+  img.onload = function () {
+    clearInterval(loadTimer);
+    setProgress(1);
+    var off = document.createElement("canvas");
+    off.width = img.naturalWidth; off.height = img.naturalHeight;
+    var ctx = off.getContext("2d");
+    ctx.drawImage(img, 0, 0);
+    var pix = ctx.getImageData(0, 0, off.width, off.height).data;
+    var candidates = [];
+    for (var y = 0; y < off.height; y += 2) {
+      for (var x = 0; x < off.width; x += 2) {
+        var i = (y * off.width + x) * 4;
+        var lum = pix[i] + pix[i + 1] + pix[i + 2];
+        var bg = Math.abs(pix[i] - 15) + Math.abs(pix[i + 1] - 17) + Math.abs(pix[i + 2] - 13);
+        if (lum < 70 || bg < 28) continue;
+        var part = 0;
+        if (pix[i + 1] > pix[i] + 12 && pix[i + 1] > pix[i + 2]) part = 1;
+        if (pix[i + 1] > 90 && pix[i] < 140 && y < off.height * 0.42 && Math.abs(x - off.width * 0.5) < off.width * 0.22) part = 2;
+        candidates.push({ x: x, y: y, part: part, lum: lum });
+      }
+    }
+    var N = 66000;
+    var homes = new Float32Array(N * 2);
+    var starts = new Float32Array(N * 2);
+    var rands = new Float32Array(N);
+    var parts = new Float32Array(N);
+    for (var n = 0; n < N; n++) {
+      var src = candidates[Math.floor(Math.random() * candidates.length)];
+      var jx = (Math.random() - 0.5) * 2;
+      var jy = (Math.random() - 0.5) * 2;
+      var nx = ((src.x + jx) / off.width) * 2 - 1;
+      var ny = 1 - ((src.y + jy) / off.height) * 2;
+      nx *= Math.min(1, (off.width / off.height) * 0.72);
+      ny = ny * 1.05 - 0.02;
+      homes[n * 2] = nx; homes[n * 2 + 1] = ny;
+      var ang = Math.random() * Math.PI * 2;
+      starts[n * 2] = Math.cos(ang) * 0.22;
+      starts[n * 2 + 1] = Math.sin(ang) * 0.22 - 0.05;
+      rands[n] = Math.random();
+      parts[n] = src.part;
+    }
+    function buf(data, size, name) {
+      var b = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, b);
+      gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+      var loc = gl.getAttribLocation(prog, name);
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 0, 0);
+    }
+    var start = performance.now();
+    var assembleAt = 0;
+    var light = { x: -0.4, y: 0.3 };
+    var target = { x: -0.4, y: 0.3 };
+    var head = { x: 0, y: 0 };
+    var pointerAt = 0;
+    addEventListener("pointermove", function (e) {
+      target.x = (e.clientX / innerWidth) * 2 - 1;
+      target.y = 1 - (e.clientY / innerHeight) * 2;
+      pointerAt = performance.now();
+    });
+    function resize() {
+      var dpr = Math.min(devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(innerWidth * dpr);
+      canvas.height = Math.floor(innerHeight * dpr);
+      gl.viewport(0, 0, canvas.width, canvas.height);
+    }
+    addEventListener("resize", resize);
+    resize();
+    gl.useProgram(prog);
+    buf(homes, 2, "aHome"); buf(starts, 2, "aStart"); buf(rands, 1, "aRand"); buf(parts, 1, "aPart");
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+    function frame(now) {
+      var t = (now - start) / 1000;
+      if (!assembleAt && t > 0.38) assembleAt = now;
+      var assemble = reduced ? 1 : Math.min(1, assembleAt ? (now - assembleAt) / 2600 : 0);
+      if (assemble > 0.55) page.dataset.phase = "ready";
+      var uTime = reduced ? 0 : t;
+      if (performance.now() - pointerAt > 1500) {
+        target.x = 0.45 * Math.sin(t * 0.45);
+        target.y = 0.1 + 0.25 * Math.cos(t * 0.33);
+      }
+      light.x += (target.x - light.x) * 0.08;
+      light.y += (target.y - light.y) * 0.08;
+      var hx = reduced ? 0 : target.x * 0.5;
+      var hy = reduced ? 0 : target.y * 0.18;
+      head.x += (hx - head.x) * 0.06;
+      head.y += (hy - head.y) * 0.06;
+      var shine = 99;
+      if (!reduced && t > 2.34 && t < 4.54) {
+        var s = (t - 2.34) / 2.2;
+        shine = 0.85 - (1 - Math.pow(1 - s, 2)) * 1.8;
+      }
+      var glint = -9;
+      var cycle = (t - 4.6) % 4.2;
+      if (!reduced && t > 4.6 && cycle < 0.9) glint = -0.35 + (cycle / 0.9) * 0.7;
+      gl.clearColor(0.059, 0.067, 0.051, 1);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.uniform1f(gl.getUniformLocation(prog, "uTime"), uTime);
+      gl.uniform1f(gl.getUniformLocation(prog, "uAssemble"), assemble);
+      var desk = 1440 / 900;
+      var view = innerWidth / Math.max(innerHeight, 1);
+      var fit = Math.min(1, Math.max(view / desk, Math.min(0.62, view * 1.2)));
+      gl.uniform2f(gl.getUniformLocation(prog, "uFit"), (innerHeight / Math.max(innerWidth, 1)) * desk * fit, fit);
+      gl.uniform1f(gl.getUniformLocation(prog, "uSize"), Math.max(2.1, 4.6 * fit) * Math.min(devicePixelRatio || 1, 2));
+      gl.uniform2f(gl.getUniformLocation(prog, "uHead"), head.x, head.y);
+      gl.uniform3f(gl.getUniformLocation(prog, "uLight"), light.x, light.y, 0.8);
+      gl.uniform1f(gl.getUniformLocation(prog, "uShine"), shine);
+      gl.uniform1f(gl.getUniformLocation(prog, "uGlint"), glint);
+      gl.drawArrays(gl.POINTS, 0, N);
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  };
+  img.onerror = function () { count.textContent = "Could not load"; };
+})();
+</script>
+</body>
+</html>

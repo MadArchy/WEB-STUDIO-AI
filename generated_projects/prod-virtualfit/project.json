@@ -1,0 +1,26 @@
+{
+  "slug": "prod-virtualfit",
+  "name": "VirtualFit",
+  "project_type": "production_batch_06",
+  "industry": "E-Commerce & Moda",
+  "source_prompt_id": "01-sites__180-virtualfit-virtual-fitting",
+  "references": [
+    {
+      "prompt_id": "01-sites__180-virtualfit-virtual-fitting",
+      "name": "VirtualFit",
+      "category": "E-Commerce & Moda",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__180-virtualfit-virtual-fitting",
+    "archetype": "ecommerce_lookbook"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-virtualfit/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:45:43.395313+00:00"
+}

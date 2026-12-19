@@ -1,0 +1,26 @@
+{
+  "slug": "prod-pixelhop",
+  "name": "Pixelhop",
+  "project_type": "production_batch",
+  "industry": "3D & Experiencias Interactivas",
+  "source_prompt_id": "01-sites__169-pixelhop-glyph-animals",
+  "references": [
+    {
+      "prompt_id": "01-sites__169-pixelhop-glyph-animals",
+      "name": "Pixelhop",
+      "category": "3D & Experiencias Interactivas",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__169-pixelhop-glyph-animals",
+    "resource_type": "Sitio completo"
+  },
+  "engine_used": "programmatic_composition",
+  "preview_url": "/previews/prod-pixelhop/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:10:39.271424+00:00"
+}

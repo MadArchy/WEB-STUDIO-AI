@@ -1,0 +1,26 @@
+{
+  "slug": "prod-honey-lab",
+  "name": "Honey Lab",
+  "project_type": "production_batch_05",
+  "industry": "Restaurantes & Gastronomía",
+  "source_prompt_id": "01-sites__119-honey-lab-honey-lab",
+  "references": [
+    {
+      "prompt_id": "01-sites__119-honey-lab-honey-lab",
+      "name": "Honey Lab",
+      "category": "Restaurantes & Gastronomía",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__119-honey-lab-honey-lab",
+    "archetype": "hospitality_menu"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-honey-lab/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:45:05.880243+00:00"
+}

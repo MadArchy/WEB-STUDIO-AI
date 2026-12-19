@@ -1,0 +1,26 @@
+{
+  "slug": "prod-deepthink",
+  "name": "DeepThink",
+  "project_type": "production_batch_06",
+  "industry": "IA & Automatización",
+  "source_prompt_id": "01-sites__254-deepthink-deepthink",
+  "references": [
+    {
+      "prompt_id": "01-sites__254-deepthink-deepthink",
+      "name": "DeepThink",
+      "category": "IA & Automatización",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__254-deepthink-deepthink",
+    "archetype": "saas_bento_product"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-deepthink/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:45:43.441417+00:00"
+}

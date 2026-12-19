@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Northline Migration — Ten Thousand Miles on Wind</title>
+
+
+<style>
+    :root { --ink: #eeeff2; --silver: #d3d5db; --cool: #9a9ba7; --dark: #1f1d1f; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { min-height: 100vh; background: var(--dark); color: var(--ink); font-family: 'Exo 2', sans-serif; font-weight: 300; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+
+    .scene { position: relative; min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between; padding: 26px 36px; overflow: hidden; }
+    .sky-bg { position: absolute; inset: 0; z-index: 0; }
+    .sky-bg video { width: 100%; height: 100%; object-fit: cover; }
+    .vig { position: absolute; inset: 0; z-index: 1; background: radial-gradient(circle at 50% 48%, rgba(14,13,15,0.08) 0%, rgba(14,13,15,0.78) 100%); }
+
+    .top { position: relative; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .logo { display: flex; align-items: center; gap: 12px; }
+    .word { font-weight: 400; font-size: 0.86rem; letter-spacing: 0.26em; line-height: 1.2; text-transform: uppercase; }
+    .coord { font-weight: 500; font-size: 0.74rem; letter-spacing: 0.2em; color: var(--silver); text-transform: uppercase; }
+
+    .mid { position: relative; z-index: 5; max-width: 760px; margin: auto 0; }
+    .kicker { font-weight: 500; font-size: 0.76rem; letter-spacing: 0.26em; text-transform: uppercase; color: var(--silver); margin-bottom: 14px; }
+    h1 { font-weight: 300; font-size: clamp(2.6rem, 5.8vw, 5.2rem); line-height: 1.04; letter-spacing: -0.02em; margin-bottom: 18px; }
+    .desc { font-size: 1.05rem; line-height: 1.65; color: var(--silver); max-width: 520px; }
+
+    .chapters { position: relative; z-index: 5; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; border-top: 1px solid rgba(238,239,242,0.2); padding-top: 18px; }
+    .ch { text-align: left; padding: 10px 12px; border-left: 2px solid rgba(238,239,242,0.18); opacity: 0.65; transition: all 0.25s; }
+    .ch.active, .ch:hover { opacity: 1; border-left-color: #eeeff2; background: rgba(238,239,242,0.06); }
+    .ch small { display: block; font-weight: 500; font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--cool); }
+    .ch strong { display: block; font-weight: 400; font-size: 0.96rem; margin-top: 4px; }
+
+    @media (max-width: 820px) {
+      .scene { padding: 18px; }
+      .chapters { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="scene">
+    <div class="sky-bg">
+      <video autoplay muted loop playsinline poster="assets/hero-poster.jpg">
+        <source src="assets/hero.mp4" type="video/mp4" />
+      </video>
+    </div>
+    <div class="vig"></div>
+
+    <header class="top">
+      <div class="logo">
+        <svg width="20" height="32" viewBox="0 0 24 38" fill="none" stroke="#eeeff2" stroke-width="1.4">
+          <path d="M12 2C6 10 4 20 12 36C20 20 18 10 12 2ZM12 6V35M12 14L7 11M12 20L17 17M12 26L7 23"/>
+        </svg>
+        <div class="word">NORTHLINE<br />MIGRATION</div>
+      </div>
+      <div class="coord" id="coordTxt">71.29° N · ARCTIC FLYWAY CORRIDOR</div>
+    </header>
+
+    <main class="mid">
+      <div class="kicker" id="kTxt">CHAPTER 01 · AUTUMN VORTEX</div>
+      <h1 id="hTxt">Ten thousand miles on winter wind.</h1>
+      <p class="desc" id="dTxt">Tracking 2,000 snow geese as they lift off the Arctic tundra, riding high-altitude jet streams across frozen lakes toward southern sanctuaries.</p>
+    </main>
+
+    <nav class="chapters" aria-label="Migration chapters">
+      <button type="button" class="ch active" data-c="71.29° N · ARCTIC TUNDRA" data-k="CHAPTER 01 · AUTUMN VORTEX" data-h="Ten thousand miles on winter wind." data-d="Tracking 2,000 snow geese as they lift off the Arctic tundra, riding high-altitude jet streams across frozen lakes toward southern sanctuaries."><small>01 · 0 KM</small><strong>Arctic Departure</strong></button>
+      <button type="button" class="ch" data-c="58.76° N · HUDSON BAY" data-k="CHAPTER 02 · LUNAR NAVIGATION" data-h="Guided by magnetic quiet." data-d="Flocks ascend above overcast cloud decks at night, aligning V-formations by lunar horizon and geomagnetic fields."><small>02 · 2,800 KM</small><strong>Lunar Crossing</strong></button>
+      <button type="button" class="ch" data-c="46.81° N · GREAT LAKES" data-k="CHAPTER 03 · FROZEN DAWN" data-h="Silver mist over black ice." data-d="Brief refueling stops along thawing river basins before the final push ahead of the polar front."><small>03 · 6,400 KM</small><strong>Frozen Dawn</strong></button>
+      <button type="button" class="ch" data-c="34.12° N · SOUTHERN BASIN" data-k="CHAPTER 04 · SANCTUARY" data-h="Arrival before the first frost." data-d="Protected wetland estuaries welcome the flock back until spring winds reverse the compass north."><small>04 · 10,000 KM</small><strong>Southern Sanctuary</strong></button>
+    </nav>
+  </div>
+
+  <script>
+    document.querySelectorAll('.ch').forEach((b) => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('.ch').forEach((x) => x.classList.remove('active'));
+        b.classList.add('active');
+        document.getElementById('coordTxt').textContent = b.dataset.c;
+        document.getElementById('kTxt').textContent = b.dataset.k;
+        document.getElementById('hTxt').textContent = b.dataset.h;
+        document.getElementById('dTxt').textContent = b.dataset.d;
+      });
+    });
+  </script>
+</body>
+</html>

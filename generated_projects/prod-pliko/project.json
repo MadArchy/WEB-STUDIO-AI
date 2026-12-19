@@ -1,0 +1,26 @@
+{
+  "slug": "prod-pliko",
+  "name": "Pliko",
+  "project_type": "production_batch_06",
+  "industry": "E-Commerce & Moda",
+  "source_prompt_id": "01-sites__41-pliko-bike-lineup-configurator",
+  "references": [
+    {
+      "prompt_id": "01-sites__41-pliko-bike-lineup-configurator",
+      "name": "Pliko",
+      "category": "E-Commerce & Moda",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__41-pliko-bike-lineup-configurator",
+    "archetype": "ecommerce_lookbook"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-pliko/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:45:43.270313+00:00"
+}

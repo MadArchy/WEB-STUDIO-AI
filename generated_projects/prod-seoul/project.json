@@ -1,0 +1,26 @@
+{
+  "slug": "prod-seoul",
+  "name": "Seoul",
+  "project_type": "production_batch_05",
+  "industry": "Restaurantes & Gastronomía",
+  "source_prompt_id": "01-sites__135-seoul-seoul-street-menu",
+  "references": [
+    {
+      "prompt_id": "01-sites__135-seoul-seoul-street-menu",
+      "name": "Seoul",
+      "category": "Restaurantes & Gastronomía",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__135-seoul-seoul-street-menu",
+    "archetype": "hospitality_menu"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-seoul/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:45:05.850722+00:00"
+}

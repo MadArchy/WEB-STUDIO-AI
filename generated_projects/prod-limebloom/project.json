@@ -1,0 +1,26 @@
+{
+  "slug": "prod-limebloom",
+  "name": "Limebloom",
+  "project_type": "production_batch",
+  "industry": "Secciones UI",
+  "source_prompt_id": "03-sections__43-limebloom-daisy-wild",
+  "references": [
+    {
+      "prompt_id": "03-sections__43-limebloom-daisy-wild",
+      "name": "Limebloom",
+      "category": "Secciones UI",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "03-sections__43-limebloom-daisy-wild",
+    "resource_type": "Componente UI"
+  },
+  "engine_used": "programmatic_composition",
+  "preview_url": "/previews/prod-limebloom/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:31:42.294266+00:00"
+}

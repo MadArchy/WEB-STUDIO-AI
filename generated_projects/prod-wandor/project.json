@@ -1,0 +1,26 @@
+{
+  "slug": "prod-wandor",
+  "name": "Wandor",
+  "project_type": "production_batch_08",
+  "industry": "Viajes & Hospitalidad",
+  "source_prompt_id": "01-sites__235-wandor-ai-trip-planner",
+  "references": [
+    {
+      "prompt_id": "01-sites__235-wandor-ai-trip-planner",
+      "name": "Wandor",
+      "category": "Viajes & Hospitalidad",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__235-wandor-ai-trip-planner",
+    "archetype": "hospitality_menu"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-wandor/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:46:58.589801+00:00"
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "prod-veyra",
+  "name": "Veyra",
+  "project_type": "production_batch_06",
+  "industry": "Websites & Landing Pages",
+  "source_prompt_id": "01-sites__113-veyra-veyra-electric",
+  "references": [
+    {
+      "prompt_id": "01-sites__113-veyra-veyra-electric",
+      "name": "Veyra",
+      "category": "Websites & Landing Pages",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__113-veyra-veyra-electric",
+    "archetype": "portfolio_studio"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-veyra/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:45:43.650016+00:00"
+}

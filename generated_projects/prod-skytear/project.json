@@ -1,0 +1,26 @@
+{
+  "slug": "prod-skytear",
+  "name": "Skytear",
+  "project_type": "production_batch_06",
+  "industry": "SaaS & Tecnología",
+  "source_prompt_id": "01-sites__86-skytear-sky-tear",
+  "references": [
+    {
+      "prompt_id": "01-sites__86-skytear-sky-tear",
+      "name": "Skytear",
+      "category": "SaaS & Tecnología",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__86-skytear-sky-tear",
+    "archetype": "saas_bento_product"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-skytear/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:45:43.593017+00:00"
+}

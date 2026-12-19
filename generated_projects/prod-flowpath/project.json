@@ -1,0 +1,26 @@
+{
+  "slug": "prod-flowpath",
+  "name": "Flowpath",
+  "project_type": "production_batch_08",
+  "industry": "Salud & Bienestar",
+  "source_prompt_id": "01-sites__303-flowpath-wellbeing-os",
+  "references": [
+    {
+      "prompt_id": "01-sites__303-flowpath-wellbeing-os",
+      "name": "Flowpath",
+      "category": "Salud & Bienestar",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__303-flowpath-wellbeing-os",
+    "archetype": "hospitality_menu"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-flowpath/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:46:59.227709+00:00"
+}

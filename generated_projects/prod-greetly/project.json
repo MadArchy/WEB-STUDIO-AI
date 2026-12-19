@@ -1,0 +1,26 @@
+{
+  "slug": "prod-greetly",
+  "name": "Greetly",
+  "project_type": "production_batch_08",
+  "industry": "Websites & Landing Pages",
+  "source_prompt_id": "01-sites__312-greetly-build-with-us",
+  "references": [
+    {
+      "prompt_id": "01-sites__312-greetly-build-with-us",
+      "name": "Greetly",
+      "category": "Websites & Landing Pages",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__312-greetly-build-with-us",
+    "archetype": "saas_bento_product"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-greetly/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:46:58.615801+00:00"
+}

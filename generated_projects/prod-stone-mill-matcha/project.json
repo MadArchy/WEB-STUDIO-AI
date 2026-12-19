@@ -1,0 +1,26 @@
+{
+  "slug": "prod-stone-mill-matcha",
+  "name": "Stone Mill Matcha",
+  "project_type": "production_batch_04",
+  "industry": "Restaurantes & Gastronomía",
+  "source_prompt_id": "01-sites__90-stone-mill-matcha-stone-mill-matcha",
+  "references": [
+    {
+      "prompt_id": "01-sites__90-stone-mill-matcha-stone-mill-matcha",
+      "name": "Stone Mill Matcha",
+      "category": "Restaurantes & Gastronomía",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__90-stone-mill-matcha-stone-mill-matcha",
+    "archetype": "hospitality_menu"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-stone-mill-matcha/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:44:27.814984+00:00"
+}

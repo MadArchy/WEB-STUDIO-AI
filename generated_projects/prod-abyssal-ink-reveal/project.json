@@ -1,0 +1,26 @@
+{
+  "slug": "prod-abyssal-ink-reveal",
+  "name": "Abyssal Ink Reveal",
+  "project_type": "production_batch_05",
+  "industry": "Agencias & Estudios",
+  "source_prompt_id": "01-sites__59-abyssal-ink-reveal-abyssal-ink-reveal",
+  "references": [
+    {
+      "prompt_id": "01-sites__59-abyssal-ink-reveal-abyssal-ink-reveal",
+      "name": "Abyssal Ink Reveal",
+      "category": "Agencias & Estudios",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__59-abyssal-ink-reveal-abyssal-ink-reveal",
+    "archetype": "portfolio_studio"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-abyssal-ink-reveal/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:45:06.060897+00:00"
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "prod-eclipsio",
+  "name": "Eclipsio",
+  "project_type": "production_batch",
+  "industry": "Portafolios & Creativos",
+  "source_prompt_id": "01-sites__211-eclipsio-eclipsio",
+  "references": [
+    {
+      "prompt_id": "01-sites__211-eclipsio-eclipsio",
+      "name": "Eclipsio",
+      "category": "Portafolios & Creativos",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__211-eclipsio-eclipsio",
+    "resource_type": "Aplicación"
+  },
+  "engine_used": "programmatic_composition",
+  "preview_url": "/previews/prod-eclipsio/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:10:48.136477+00:00"
+}

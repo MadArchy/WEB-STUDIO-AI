@@ -1,0 +1,63 @@
+{
+  "prompt_id": "01-sites__01-emberbun-burger-stack",
+  "project_slug": "demo-ember-bun",
+  "name": "Emberbun",
+  "category": "Restaurantes & Gastronomía",
+  "resource_type": "Sitio completo",
+  "visual_style": [
+    "Dark Luxury"
+  ],
+  "palette": [
+    "#110E09",
+    "#F6EEDC",
+    "#E3B23C",
+    "#17130F"
+  ],
+  "lighting_type": "balanced_studio_contrast",
+  "materials": [
+    "architectural_concrete_oak_linen"
+  ],
+  "perspective": "wide_cinematic_2d",
+  "composition": "full_bleed_hero_overlay",
+  "framing": {
+    "desktop": "16:9 wide with clean typographic safe-zone",
+    "mobile": "4:5 / 9:16 subject-centered crop"
+  },
+  "depth_layers": 3,
+  "camera_movement": "scroll_linked_parallax_glide",
+  "realism_level": "photorealistic_editorial",
+  "cinematic_traits": [
+    "looping_ambient_or_scrub_video",
+    "scroll_driven_narrative"
+  ],
+  "aspect_ratios": [
+    "16:9",
+    "4:3",
+    "9:16"
+  ],
+  "scroll_behavior": "pinned_scroll_scrub",
+  "required_assets": [
+    "photography",
+    "background",
+    "video",
+    "poster",
+    "cinematic_sequence",
+    "product_photo",
+    "icon",
+    "animation",
+    "interactive_effect"
+  ],
+  "technologies_detected": [
+    "HTML5 Canvas",
+    "Lenis Smooth Scroll",
+    "Vanilla HTML/CSS/JS"
+  ],
+  "visual_components": [
+    "Hero",
+    "Carousel / Slider",
+    "Dashboard / Metrics"
+  ],
+  "external_media_mentions_detected": 12,
+  "original_rights_policy": "Prompts originales privados en solo lectura. Todos los activos generados son 100% originales sin hotlinks externos.",
+  "priority_tier": "P2_high_visual_impact"
+}

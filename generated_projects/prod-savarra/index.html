@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SAVARRA — Safari Lodge Investment</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23120c07'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%23c9926a'/%3E%3C/svg%3E" />
+<style>
+:root {
+  --dark: #120c07;
+  --deep: #29190c;
+  --stage: #edd9cf;
+  --cream: #f0e2d4;
+  --ember: #c9926a;
+  --sand: #c09272;
+  --ink: #1c120a;
+  --brown: #3a2618;
+  --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --label: "Krona One", Inter, Arial, sans-serif;
+  --wide: "Syncopate", "Arial Black", Arial, sans-serif;
+  --u: min(calc(100vw / 1440), calc(100vh / 900));
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; background: var(--dark); color: var(--cream); }
+body { background: var(--dark); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.lbl { font-family: var(--label); text-transform: uppercase; letter-spacing: .06em; }
+
+/* Fixed 5-bar sound icon */
+.eq {
+  position: fixed; left: 18px; bottom: 22px; z-index: 40;
+  display: inline-flex; align-items: flex-end; gap: 3px; height: 18px; padding: 4px;
+  color: var(--cream); transition: color .3s ease;
+}
+.eq.dark { color: var(--ink); }
+.eq i { display: block; width: 2px; background: currentColor; animation: eq 1s ease-in-out infinite alternate; }
+.eq i:nth-child(1) { animation-delay: 0s; }
+.eq i:nth-child(2) { animation-delay: -.3s; }
+.eq i:nth-child(3) { animation-delay: -.6s; }
+.eq i:nth-child(4) { animation-delay: -.15s; }
+.eq i:nth-child(5) { animation-delay: -.45s; }
+.eq.off i { animation: none; height: 30%; opacity: .45; }
+@keyframes eq { from { height: 25%; } to { height: 100%; } }
+
+/* Section 1 — Hero (400vh on sand) */
+.hero-scroll-area { position: relative; height: 340vh; background: var(--sand); }
+.hero-w {
+  position: sticky; top: 0; height: 100vh; width: 100%; overflow: hidden; z-index: 2;
+  transform-origin: center center; will-change: transform; background: var(--dark);
+}
+.hero-img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  will-change: transform;
+}
+.hero-s { position: absolute; inset: 0; z-index: 2; will-change: opacity; }
+.hero-s::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to top, rgba(18,12,7,.68) 0%, rgba(18,12,7,.38) 28%, transparent 56%);
+}
+
+.nav {
+  position: absolute; left: 0; right: 0; top: calc(30 * var(--u)); height: calc(40 * var(--u));
+  padding: 0 calc(36 * var(--u)) 0 calc(28 * var(--u));
+  display: flex; align-items: center; justify-content: space-between; z-index: 10;
+}
+.nav-l, .nav-r { display: flex; align-items: center; gap: calc(36 * var(--u)); }
+.nav a { font-size: max(11px, calc(12.5 * var(--u))); transition: opacity .25s; }
+.nav a:hover { opacity: .7; }
+.burger-wrap { display: inline-flex; align-items: center; gap: calc(14 * var(--u)); }
+.burger-box { width: calc(30 * var(--u)); height: calc(15 * var(--u)); border-top: 2px solid var(--cream); border-bottom: 2px solid var(--cream); }
+.nav-logo {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  font-family: var(--wide); font-weight: 700; font-size: max(16px, calc(28 * var(--u)));
+  letter-spacing: .04em; text-transform: uppercase;
+}
+.pill-ember {
+  height: max(32px, calc(35 * var(--u))); padding: 0 calc(22 * var(--u)); border-radius: 999px;
+  background: var(--ember); color: var(--cream); font-size: max(11px, calc(11.5 * var(--u)));
+  display: inline-flex; align-items: center;
+}
+
+.hero-lbl {
+  position: absolute; left: calc(52 * var(--u)); top: calc(132 * var(--u));
+  font-size: max(13px, calc(20 * var(--u))); letter-spacing: .09em; z-index: 6;
+}
+.badge-circle {
+  position: absolute; left: calc(50% - 58 * var(--u)); bottom: max(calc(360 * var(--u)), 195px);
+  width: max(96px, calc(146 * var(--u))); height: max(96px, calc(146 * var(--u)));
+  border-radius: 50%; border: 1.5px solid rgba(240,226,212,.9);
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  font-size: max(11px, calc(11.5 * var(--u))); line-height: 1.35; z-index: 7;
+  backdrop-filter: blur(4px);
+}
+.wordmark-w {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  bottom: max(calc(168 * var(--u)), 86px); width: min(92vw, calc(980 * var(--u)));
+  height: calc(182 * var(--u)); z-index: 6;
+  filter: drop-shadow(0 4px 18px rgba(10,6,3,.58));
+  will-change: transform, opacity;
+}
+.wordmark-w canvas { width: 100%; height: 100%; display: block; }
+
+.info-row {
+  position: absolute; left: calc(425 * var(--u)); right: calc(20 * var(--u)); bottom: calc(46 * var(--u));
+  display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; z-index: 6;
+}
+.info-col { position: relative; padding: 0 12px; }
+.info-col + .info-col::before {
+  content: ""; position: absolute; left: 0; top: -6px; bottom: -6px; width: 1.5px; background: var(--cream);
+}
+.info-col b { display: block; font-size: max(11px, calc(12.5 * var(--u))); font-weight: 600; letter-spacing: .06em; }
+.info-col span { display: block; font-size: max(11px, calc(10 * var(--u))); opacity: .9; margin-top: 4px; letter-spacing: .08em; }
+
+/* Intro slat savanna overlay behind/below shrinking hero */
+.intro-over {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 140vh; z-index: 1; pointer-events: none;
+}
+.intro-over canvas { width: 100%; height: 100%; display: block; }
+
+/* Section 2 — Prologue */
+#prologue {
+  position: relative; min-height: 112vh; background: var(--dark); z-index: 3; overflow: hidden;
+}
+#proSlat { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 1; opacity: 0.72; }
+.quote {
+  position: relative; z-index: 4; margin-left: auto;
+  width: min(90vw, calc(640 * var(--u))); padding: calc(110 * var(--u)) calc(52 * var(--u)) 0 0;
+  font-family: var(--serif); font-weight: 600; text-transform: uppercase;
+  font-size: max(26px, calc(46 * var(--u))); line-height: 1.03; letter-spacing: -.005em;
+  text-align: right; color: var(--cream);
+}
+.quote .qc { opacity: .12; transition: opacity .2s ease; }
+.quote .qc.lit { opacity: 1; }
+.pro-tag {
+  position: absolute; left: 50%; bottom: calc(30 * var(--u)); transform: translateX(-50%);
+  z-index: 4; font-size: max(11px, calc(11.5 * var(--u))); white-space: nowrap;
+}
+.pro-tag::before, .pro-tag::after { content: "• • •"; margin: 0 14px; opacity: .75; }
+
+/* Wavy slat transition strip */
+.band-strip { position: relative; height: 24vh; background: var(--dark); z-index: 4; }
+.band-strip canvas { width: 100%; height: 100%; display: block; }
+
+/* Section 3 — Why Savarra captivates */
+#why { position: relative; height: 240vh; background: var(--stage); color: var(--ink); z-index: 5; }
+.why-sticky { position: sticky; top: 0; height: 100vh; width: 100%; overflow: hidden; }
+#whySlat { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0.25; }
+.why-frame {
+  position: absolute; left: 50%; top: 50%; width: min(100vw, calc(1440 * var(--u))); height: calc(790 * var(--u));
+  transform: translate(-50%, -50%);
+}
+.why-title-block {
+  position: absolute; left: calc(120 * var(--u)); top: calc(340 * var(--u));
+  transform-origin: 40% 60%; will-change: transform; z-index: 4;
+}
+.why-tag { color: var(--brown); font-size: max(11px, calc(11.5 * var(--u))); margin-left: calc(120 * var(--u)); }
+.why-tag::before, .why-tag::after { content: "• • •"; margin: 0 12px; opacity: .75; }
+.why-title-block h2 {
+  margin-top: calc(34 * var(--u)); font-family: var(--serif); font-weight: 600;
+  font-size: max(42px, calc(88 * var(--u))); text-transform: uppercase; line-height: .78; letter-spacing: -.012em;
+}
+.why-title-block h2 .ind { display: block; padding-left: calc(96 * var(--u)); }
+
+.scard {
+  position: absolute; border-radius: 6px; background-size: cover; background-position: center;
+  box-shadow: 0 calc(10 * var(--u)) calc(30 * var(--u)) rgba(60,35,15,.22);
+  will-change: transform, opacity; overflow: hidden;
+}
+.scard .arr {
+  position: absolute; right: 14px; bottom: 14px; width: 34px; height: 34px; border-radius: 50%;
+  border: 1.5px solid #fff; display: grid; place-items: center;
+}
+.scard .arr::after {
+  content: ""; width: 7px; height: 7px; border-top: 1.5px solid #fff; border-right: 1.5px solid #fff;
+  transform: rotate(45deg) translate(-1px, 1px);
+}
+.c1 { left: calc(640 * var(--u)); top: calc(93 * var(--u)); width: calc(408 * var(--u)); height: calc(275 * var(--u)); z-index: 3; background-image: url('assets/images/savarra-safari-veranda.webp'); }
+.c2 { left: calc(1062 * var(--u)); top: calc(143 * var(--u)); width: calc(275 * var(--u)); height: calc(182 * var(--u)); z-index: 2; background-image: url('assets/gallery-1.jpg'); }
+.c3 { left: calc(976 * var(--u)); top: calc(340 * var(--u)); width: calc(409 * var(--u)); height: calc(203 * var(--u)); z-index: 2; background-image: url('assets/gallery-2.jpg'); }
+
+.mag { transition: transform .6s cubic-bezier(.16,1,.3,1); will-change: transform; }
+
+@media (max-width: 991px) {
+  :root { --u: calc(100vw / 390); }
+  .hide-m { display: none !important; }
+  .hero-scroll-area { height: 200vh; }
+  .hero-lbl { left: 20px; top: 86px; }
+  .badge-circle { left: 50%; transform: translateX(-50%); top: 140px; bottom: auto; }
+  .wordmark-w { height: 76px; bottom: 118px; }
+  .info-row { left: 12px; right: 12px; bottom: 26px; }
+  .quote { text-align: left; margin-left: 0; padding: 70px 24px 120px; width: 100%; }
+  #why { height: auto; padding: 70px 20px 80px; }
+  .why-sticky { position: static; height: auto; }
+  .why-frame { position: static; transform: none; width: 100%; height: auto; display: flex; flex-direction: column; gap: 22px; }
+  .why-title-block { position: static; }
+  .why-tag { margin-left: 0; }
+  .why-title-block h2 .ind { padding-left: 28px; }
+  .scard { position: relative; left: auto; top: auto; width: 100%; height: 220px; }
+  .eq { left: auto; right: 16px; }
+}
+</style>
+</head>
+<body id="top">
+<button type="button" class="eq" id="eqBtn" aria-label="Toggle sound"><i></i><i></i><i></i><i></i><i></i></button>
+
+<section class="hero-scroll-area" id="heroArea">
+  <div class="hero-w" id="heroW">
+    <img class="hero-img" id="heroImg" src="assets/images/savarra-safari-veranda.webp" alt="SAVARRA wooden veranda overlooking African acacia at golden sunset" />
+    <video class="hero-img" id="heroVid" muted loop playsinline autoplay preload="auto" poster="assets/images/savarra-safari-veranda.webp">
+      <source src="assets/videos/savarra-safari-veranda.mp4" type="video/mp4" />
+    </video>
+    <div class="hero-s" id="heroS">
+      <header class="nav lbl">
+        <div class="nav-l">
+          <a href="#prologue" class="burger-wrap mag"><span class="burger-box"></span><span>MENU</span></a>
+          <a href="#prologue" class="hide-m">ABOUT</a>
+        </div>
+        <a href="#top" class="nav-logo">SAVARRA</a>
+        <div class="nav-r">
+          <a href="#top" class="hide-m">EN</a>
+          <a href="#prologue" class="pill-ember mag">CONSULTATION</a>
+        </div>
+      </header>
+      <div class="hero-lbl lbl" id="heroLbl">INVESTMENT PROJECT</div>
+      <a href="#prologue" class="badge-circle lbl mag">INVEST IN<br/>SAVARRA</a>
+      <div class="wordmark-w" id="wmWrap"><canvas id="wmCanvas"></canvas></div>
+      <div class="info-row lbl">
+        <div class="info-col"><b>PRIVATE LODGE</b><span>SOUTHERN PLAINS</span></div>
+        <div class="info-col"><b>LONG-TERM VALUE</b><span>SUSTAINABLE STAYS</span></div>
+        <div class="info-col"><b>EXCLUSIVE ACCESS</b><span>LIMITED OWNERSHIP</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="intro-over"><canvas id="introSlat"></canvas></div>
+</section>
+
+<section id="prologue">
+  <canvas id="proSlat"></canvas>
+  <blockquote class="quote" id="quote">WHERE THE PLAINS STRETCH GOLD TO THE EDGE OF THE SKY AND THE NIGHT FIRE GATHERS OLD STORIES, SAVARRA OPENS A DOOR TO THE WILD THAT NEVER CLOSES</blockquote>
+  <div class="pro-tag lbl">PROLOGUE</div>
+</section>
+
+<div class="band-strip"><canvas id="bandCanvas"></canvas></div>
+
+<section id="why">
+  <div class="why-sticky">
+    <canvas id="whySlat"></canvas>
+    <div class="why-frame">
+      <div class="why-title-block" id="whyTitle">
+        <div class="why-tag lbl">UNIQUENESS</div>
+        <h2>WHY SAVARRA<span class="ind">CAPTIVATES</span></h2>
+      </div>
+      <a href="#top" class="scard c1" id="c1" aria-label="Canvas suite"><span class="arr"></span></a>
+      <a href="#top" class="scard c2" id="c2" aria-label="Open-air bath"><span class="arr"></span></a>
+      <a href="#top" class="scard c3" id="c3" aria-label="Fire lounge"><span class="arr"></span></a>
+    </div>
+  </div>
+</section>
+
+<script>
+(() => {
+  const clamp = (v, a=0, b=1) => v < a ? a : v > b ? b : v;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isDesktop = () => innerWidth >= 992;
+
+  // Sound EQ toggle
+  const eqBtn = document.getElementById('eqBtn');
+  eqBtn.addEventListener('click', () => eqBtn.classList.toggle('off'));
+  if (reduced) eqBtn.classList.add('off');
+
+  // Split prologue quote into chars for scroll highlight
+  const qEl = document.getElementById('quote');
+  const qChars = [...qEl.textContent].map(ch => {
+    const s = document.createElement('span');
+    s.className = 'qc'; s.textContent = ch;
+    return s;
+  });
+  qEl.textContent = ''; qChars.forEach(s => qEl.appendChild(s));
+
+  // WebGL 1 Vertical Slat Renderer (exact brightness -> bar width shader)
+  function createSlatRenderer(canvas, fillRgb, bgRgb, bgOpacity, cols, rows, invert) {
+    const gl = canvas.getContext('webgl', { alpha: true, antialias: false, premultipliedAlpha: false });
+    if (!gl) return { upload(){}, draw(){} };
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    const vs = 'attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,1.-(a.y*.5+.5));gl_Position=vec4(a,0.,1.);}';
+    const fs = `precision highp float;
+      uniform sampler2D u_tex;
+      uniform vec2 u_grid;
+      uniform float u_bp, u_wp, u_inv, u_bgOp;
+      uniform vec3 u_fill, u_bg;
+      varying vec2 v;
+      void main(){
+        vec2 ci = floor(v * u_grid);
+        vec2 cc = (ci + 0.5) / u_grid;
+        vec2 loc = fract(v * u_grid);
+        vec4 s = texture2D(u_tex, cc);
+        if (s.a < 0.01) discard;
+        vec3 rgb = s.rgb;
+        float denom = max(0.001, abs(u_wp - u_bp));
+        float lum = (rgb.r + rgb.g + rgb.b) / 3.0;
+        float br = u_inv > 0.5 ? clamp((u_bp - lum*255.0)/denom, 0.0, 1.0) : clamp((lum*255.0 - u_bp)/denom, 0.0, 1.0);
+        float lw = (1.0 - br) * 1.04 - 0.02;
+        if (abs(loc.x - 0.5) < lw * 0.5) {
+          gl_FragColor = vec4(u_fill, 1.0);
+        } else if (u_bgOp > 0.01) {
+          gl_FragColor = vec4(u_bg, u_bgOp);
+        } else {
+          discard;
+        }
+      }`;
+    const mk = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
+    const pr = gl.createProgram();
+    gl.attachShader(pr, mk(gl.VERTEX_SHADER, vs));
+    gl.attachShader(pr, mk(gl.FRAGMENT_SHADER, fs));
+    gl.linkProgram(pr); gl.useProgram(pr);
+    const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+    const a = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+    const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    const u = {
+      grid: gl.getUniformLocation(pr, 'u_grid'),
+      bp: gl.getUniformLocation(pr, 'u_bp'),
+      wp: gl.getUniformLocation(pr, 'u_wp'),
+      inv: gl.getUniformLocation(pr, 'u_inv'),
+      bgOp: gl.getUniformLocation(pr, 'u_bgOp'),
+      fill: gl.getUniformLocation(pr, 'u_fill'),
+      bg: gl.getUniformLocation(pr, 'u_bg'),
+    };
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvas.width = Math.max(1, Math.round(canvas.clientWidth * dpr));
+      canvas.height = Math.max(1, Math.round(canvas.clientHeight * dpr));
+      gl.viewport(0, 0, canvas.width, canvas.height);
+    };
+    resize();
+    new ResizeObserver(resize).observe(canvas);
+    return {
+      upload(src) {
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
+      },
+      draw(bp, wp) {
+        gl.useProgram(pr);
+        gl.clearColor(0, 0, 0, 0);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.uniform2f(u.grid, cols, rows);
+        gl.uniform1f(u.bp, bp);
+        gl.uniform1f(u.wp, wp);
+        gl.uniform1f(u.inv, invert ? 1 : 0);
+        gl.uniform1f(u.bgOp, bgOpacity);
+        gl.uniform3fv(u.fill, fillRgb);
+        gl.uniform3fv(u.bg, bgRgb);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      }
+    };
+  }
+
+  // Build giant SAVARRA slatted wordmark texture (seeded LCG seed 7 + vertical drips)
+  function buildWordmarkTex(cols) {
+    const c = document.createElement('canvas'); c.width = 2400; c.height = 440;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#000'; ctx.fillRect(0, 0, 2400, 440);
+    ctx.save();
+    ctx.fillStyle = '#fff';
+    ctx.font = '700 310px "Syncopate", "Arial Black", Arial, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.scale(1.18, 1.08);
+    ctx.fillText('SAVARRA', 1016, 318);
+    ctx.restore();
+    // Apply column brightness + subtle vertical drips
+    let seed = 7;
+    const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+    const cw = 2400 / cols;
+    const id = ctx.getImageData(0, 0, 2400, 440);
+    const d = id.data;
+    for (let i = 0; i < cols; i++) {
+      const xMid = Math.min(2399, Math.floor((i + 0.5) * cw));
+      let top = -1, bot = -1;
+      for (let y = 0; y < 440; y++) {
+        if (d[(y * 2400 + xMid) * 4] > 120) { if (top < 0) top = y; bot = y; }
+      }
+      if (top >= 0) {
+        const up = Math.round(rand() * rand() * 58);
+        const dn = Math.round(rand() * rand() * 88);
+        const br = Math.round((0.72 + rand() * 0.22) * 255);
+        ctx.fillStyle = `rgb(${br},${br},${br})`;
+        const dw = cw * 0.34;
+        ctx.fillRect(i * cw + (cw - dw) * 0.5, Math.max(0, top - up), dw, up);
+        ctx.fillRect(i * cw + (cw - dw) * 0.5, bot, dw, Math.min(440 - bot, dn));
+      }
+    }
+    return c;
+  }
+
+  const CREAM = [240/255, 226/255, 212/255];
+  const DARK = [18/255, 12/255, 7/255];
+  const SAND = [192/255, 146/255, 114/255];
+  const STAGE = [237/255, 217/255, 207/255];
+  const DEEP = [41/255, 25/255, 12/255];
+
+  const wmCols = isDesktop() ? 220 : 140;
+  const wmSlat = createSlatRenderer(document.getElementById('wmCanvas'), CREAM, DARK, 0, wmCols, 60, true);
+  wmSlat.upload(buildWordmarkTex(wmCols));
+
+  // Wavy band strip texture (seed 11)
+  const bandTex = document.createElement('canvas'); bandTex.width = 600; bandTex.height = 200;
+  const bCtx = bandTex.getContext('2d');
+  let bs = 11;
+  const brand = () => { bs = (bs * 16807) % 2147483647; return (bs - 1) / 2147483646; };
+  for (let i = 0; i < 600; i++) {
+    const lift = 0.5 + 0.3 * Math.sin((i / 600) * 2.2 * Math.PI + 1.3) + brand() * 0.12;
+    const wy = 200 * (0.6 - lift * 0.4);
+    const g = bCtx.createLinearGradient(0, 0, 0, 200);
+    g.addColorStop(0, 'rgb(4,4,4)');
+    g.addColorStop(clamp(wy / 200, 0.05, 0.9), 'rgb(60,60,60)');
+    g.addColorStop(1, 'rgb(255,255,255)');
+    bCtx.fillStyle = g; bCtx.fillRect(i, 0, 1, 200);
+  }
+  const bandSlat = createSlatRenderer(document.getElementById('bandCanvas'), STAGE, DARK, 0, 150, 40, true);
+  bandSlat.upload(bandTex);
+
+  // Savanna silhouette slat renderers
+  const introSlat = createSlatRenderer(document.getElementById('introSlat'), DARK, SAND, 1, 160, 90, true);
+  const proSlat = createSlatRenderer(document.getElementById('proSlat'), CREAM, DARK, 0, 170, 100, true);
+  const whySlat = createSlatRenderer(document.getElementById('whySlat'), DEEP, STAGE, 0, 160, 100, true);
+  const silImg = new Image();
+  let silReady = false;
+  silImg.onload = () => {
+    silReady = true;
+    introSlat.upload(silImg); proSlat.upload(silImg); whySlat.upload(silImg);
+  };
+  silImg.src = 'assets/images/savarra-slat-silhouettes.webp';
+
+  // Magnetic buttons
+  if (matchMedia('(hover: hover)').matches && !reduced) {
+    document.querySelectorAll('.mag').forEach(el => {
+      el.addEventListener('mousemove', e => {
+        const r = el.getBoundingClientRect();
+        const dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
+        const dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
+        el.style.transform = `translate3d(${(dx * r.width * 0.18).toFixed(1)}px, ${(dy * r.height * 0.18).toFixed(1)}px, 0) rotate(${(dx * 4).toFixed(2)}deg)`;
+      });
+      el.addEventListener('mouseleave', () => { el.style.transform = ''; });
+    });
+  }
+
+  const heroArea = document.getElementById('heroArea');
+  const heroW = document.getElementById('heroW');
+  const heroImg = document.getElementById('heroImg');
+  const heroVid = document.getElementById('heroVid');
+  heroVid.play().catch(() => {});
+  const heroS = document.getElementById('heroS');
+  const wmWrap = document.getElementById('wmWrap');
+  const heroLbl = document.getElementById('heroLbl');
+  const proSec = document.getElementById('prologue');
+  const whySec = document.getElementById('why');
+  const whyTitle = document.getElementById('whyTitle');
+  const cards = [document.getElementById('c1'), document.getElementById('c2'), document.getElementById('c3')];
+  const cardSeeds = [
+    { rot: -8, y: 60 },
+    { rot: 7, y: 85 },
+    { rot: -6, y: 110 }
+  ];
+
+  const t0 = performance.now();
+  function frame(now) {
+    // Wordmark load-in (1.6s, delay 0.15s)
+    const elapsed = (now - t0) / 1000;
+    const wmP = reduced ? 1 : 1 - Math.pow(1 - clamp((elapsed - 0.15) / 1.4), 3);
+    wmSlat.draw(255, 255.5 * (1 - wmP));
+    bandSlat.draw(255, 10);
+
+    // Hero scroll choreography
+    const hr = heroArea.getBoundingClientRect();
+    const hProg = clamp(-hr.top / Math.max(1, heroArea.offsetHeight - innerHeight));
+    const heroScale = `scale(${(1 + hProg * 0.18).toFixed(4)})`;
+    heroImg.style.transform = heroScale;
+    heroVid.style.transform = heroScale;
+    const wp = clamp(hProg / 0.5);
+    wmWrap.style.transform = `translateX(-50%) translateY(${(-wp * 90).toFixed(1)}%) scale(${(1 - wp * 0.5).toFixed(3)})`;
+    wmWrap.style.opacity = String(1 - wp);
+    heroLbl.style.opacity = String(1 - wp);
+
+    const sp = clamp((hProg - 0.62) / 0.38);
+    const sMin = isDesktop() ? 0.3 : 0.55;
+    heroW.style.transform = `scale(${(1 - sp * (1 - sMin)).toFixed(4)})`;
+    heroW.style.borderRadius = (sp * 16).toFixed(1) + 'px';
+    heroS.style.opacity = String(1 - clamp(sp / 0.35));
+
+    // Prologue quote char-by-char highlight
+    const pr = proSec.getBoundingClientRect();
+    const qProg = clamp((innerHeight * 0.78 - pr.top) / (proSec.offsetHeight * 0.65));
+    const litCount = Math.floor(qProg * qChars.length);
+    for (let i = 0; i < qChars.length; i++) {
+      qChars[i].classList.toggle('lit', reduced || i < litCount);
+    }
+
+    // Why section
+    const wr = whySec.getBoundingClientRect();
+    eqBtn.classList.toggle('dark', wr.top < innerHeight * 0.5 && wr.bottom > 0);
+    if (silReady) {
+      introSlat.draw(210, 20 + sp * 40);
+      proSlat.draw(210, 25);
+      const wDraw = clamp((innerHeight * 0.85 - wr.top) / (innerHeight * 1.1));
+      whySlat.draw(240, 255 - wDraw * 225);
+    }
+
+    if (isDesktop()) {
+      const wProg = clamp(-wr.top / Math.max(1, whySec.offsetHeight - innerHeight));
+      const tScale = 1 - Math.pow(1 - clamp(wProg / 0.28), 3);
+      whyTitle.style.transform = `scale(${(0.35 + tScale * 0.65).toFixed(3)})`;
+      cards.forEach((c, i) => {
+        const cp = 1 - Math.pow(1 - clamp((wProg - i * 0.22) / 0.42), 3);
+        const cs = cardSeeds[i];
+        c.style.transform = `translate3d(${((1 - cp) * 460).toFixed(1)}px, ${((1 - cp) * cs.y).toFixed(1)}px, 0) rotate(${((1 - cp) * cs.rot).toFixed(2)}deg)`;
+        c.style.opacity = String(clamp(cp * 1.8));
+      });
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

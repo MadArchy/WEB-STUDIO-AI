@@ -7,6 +7,7 @@ import {
   Database,
   FileUp,
   FolderKanban,
+  KeyRound,
   Layers,
   Sparkles,
   Wand2,
@@ -19,6 +20,7 @@ import { ImportModal } from './components/ImportModal';
 import { LibraryView } from './components/LibraryView';
 import { ProductionView } from './components/ProductionView';
 import { ProjectsView } from './components/ProjectsView';
+import { ProvidersView } from './components/ProvidersView';
 import { StudioEditorView } from './components/StudioEditorView';
 import type {
   HealthResponse,
@@ -27,7 +29,7 @@ import type {
   SelectedReference,
 } from './types';
 
-type Tab = 'library' | 'design_composer' | 'production' | 'composer' | 'editor' | 'projects';
+type Tab = 'library' | 'design_composer' | 'production' | 'composer' | 'editor' | 'projects' | 'providers';
 
 export default function App() {
   const [tab, setTab] = useState<Tab>('library');
@@ -228,6 +230,17 @@ export default function App() {
             >
               <FolderKanban className="h-3.5 w-3.5" /> Proyectos ({projects.length})
             </button>
+            <button
+              type="button"
+              onClick={() => setTab('providers')}
+              className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold transition ${
+                tab === 'providers'
+                  ? 'bg-amber-400/15 text-amber-200 ring-1 ring-amber-400/30'
+                  : 'text-slate-300 hover:bg-white/5 hover:text-white'
+              }`}
+            >
+              <KeyRound className="h-3.5 w-3.5" /> APIs IA
+            </button>
           </nav>
 
           <div className="flex items-center gap-2">
@@ -360,6 +373,14 @@ export default function App() {
             projects={projects}
             onOpenInEditor={handleOpenInEditor}
             onOpenImport={() => setShowImport(true)}
+          />
+        )}
+
+        {phase === 'ready' && tab === 'providers' && (
+          <ProvidersView
+            health={health}
+            projects={projects}
+            onOpenInEditor={handleOpenInEditor}
           />
         )}
       </main>

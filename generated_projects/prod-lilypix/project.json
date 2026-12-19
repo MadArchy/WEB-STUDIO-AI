@@ -1,0 +1,26 @@
+{
+  "slug": "prod-lilypix",
+  "name": "Lilypix",
+  "project_type": "production_batch_07",
+  "industry": "IA & Automatización",
+  "source_prompt_id": "01-sites__289-lilypix-orbit-flora",
+  "references": [
+    {
+      "prompt_id": "01-sites__289-lilypix-orbit-flora",
+      "name": "Lilypix",
+      "category": "IA & Automatización",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__289-lilypix-orbit-flora",
+    "archetype": "saas_bento_product"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-lilypix/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:46:21.151555+00:00"
+}

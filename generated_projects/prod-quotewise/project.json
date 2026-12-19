@@ -1,0 +1,26 @@
+{
+  "slug": "prod-quotewise",
+  "name": "Quotewise",
+  "project_type": "production_batch_09",
+  "industry": "Secciones UI",
+  "source_prompt_id": "03-sections__07-quotewise-price-calculator",
+  "references": [
+    {
+      "prompt_id": "03-sections__07-quotewise-price-calculator",
+      "name": "Quotewise",
+      "category": "Secciones UI",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "03-sections__07-quotewise-price-calculator",
+    "archetype": "ui_component_showcase"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-quotewise/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:47:36.560237+00:00"
+}

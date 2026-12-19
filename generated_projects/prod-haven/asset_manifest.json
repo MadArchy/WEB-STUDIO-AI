@@ -1,0 +1,181 @@
+{
+  "schema_version": "1.0",
+  "project_slug": "prod-haven",
+  "source_prompt_id": "02-dashboards-apps__04-haven-smart-home",
+  "generated_at": "2026-12-18T19:21:27.291055+00:00",
+  "total_assets": 5,
+  "total_bytes": 1126727,
+  "before_after": {
+    "before_thumbnail": "/thumbnails/prod-haven-before.png",
+    "after_thumbnail": "/thumbnails/prod-haven.png",
+    "before_poster": "assets/posters/before-snapshot.webp",
+    "after_poster": "assets/posters/after-snapshot.webp",
+    "before_ok": true,
+    "after_ok": true,
+    "after_console_errors": [],
+    "after_page_errors": [],
+    "after_viewports": {
+      "desktop": {
+        "width": 1440,
+        "height": 900,
+        "overflow_x": false,
+        "scroll_height": 900,
+        "interactive_elements": 7,
+        "title": "HAVEN â€” Spatial Smart-Home Dashboard"
+      },
+      "tablet": {
+        "width": 768,
+        "height": 1024,
+        "overflow_x": false,
+        "scroll_height": 1024,
+        "interactive_elements": 7,
+        "title": "HAVEN â€” Spatial Smart-Home Dashboard"
+      },
+      "mobile": {
+        "width": 390,
+        "height": 844,
+        "overflow_x": false,
+        "scroll_height": 981,
+        "interactive_elements": 7,
+        "title": "HAVEN â€” Spatial Smart-Home Dashboard"
+      }
+    },
+    "version_saved": 3,
+    "quality_status": "pending_human_review",
+    "after_mobile_poster": "assets/posters/after-mobile.webp",
+    "pilot_v2_revalidation": {
+      "ok": true,
+      "console_errors": [],
+      "viewports": {
+        "desktop": {
+          "width": 1440,
+          "height": 900,
+          "overflow_x": false,
+          "scroll_height": 900,
+          "interactive_elements": 7,
+          "title": "HAVEN â€” Spatial Smart-Home Dashboard"
+        },
+        "tablet": {
+          "width": 768,
+          "height": 1024,
+          "overflow_x": false,
+          "scroll_height": 1024,
+          "interactive_elements": 7,
+          "title": "HAVEN â€” Spatial Smart-Home Dashboard"
+        },
+        "mobile": {
+          "width": 390,
+          "height": 844,
+          "overflow_x": false,
+          "scroll_height": 981,
+          "interactive_elements": 7,
+          "title": "HAVEN â€” Spatial Smart-Home Dashboard"
+        }
+      }
+    }
+  },
+  "assets": [
+    {
+      "id": "prod-haven-living-img",
+      "source_prompt_id": "02-dashboards-apps__04-haven-smart-home",
+      "project_slug": "prod-haven",
+      "asset_type": "background",
+      "generation_prompt": "Sunlit modern Scandinavian living room with boucle sofa and oak flooring",
+      "engine_used": "ai_image_gen+pillow_webp",
+      "model_used": "session_image_gen_v1",
+      "resolution": "1280x720",
+      "duration_sec": 0.0,
+      "size_bytes": 153554,
+      "format": "WEBP",
+      "local_path": "assets/images/haven-living-room.webp",
+      "provenance_and_rights": "Original generado localmente para Web Studio AI (uso comercial interno autorizado, 0 activos de terceros)",
+      "integration_status": "integrated",
+      "quality_status": "pending_human_review",
+      "created_at": "2026-12-18T19:18:26.345531+00:00",
+      "updated_at": "2026-12-18T19:21:23.791907+00:00",
+      "hardware_metrics": {}
+    },
+    {
+      "id": "prod-haven-bedroom-img",
+      "source_prompt_id": "02-dashboards-apps__04-haven-smart-home",
+      "project_slug": "prod-haven",
+      "asset_type": "photography",
+      "generation_prompt": "High-corner serene Scandinavian natural linen bedroom camera feed",
+      "engine_used": "ai_image_gen+pillow_webp",
+      "model_used": "session_image_gen_v1",
+      "resolution": "1280x720",
+      "duration_sec": 0.0,
+      "size_bytes": 88846,
+      "format": "WEBP",
+      "local_path": "assets/images/haven-bedroom.webp",
+      "provenance_and_rights": "Original generado localmente para Web Studio AI (uso comercial interno autorizado, 0 activos de terceros)",
+      "integration_status": "integrated",
+      "quality_status": "pending_human_review",
+      "created_at": "2026-12-18T19:18:26.355528+00:00",
+      "updated_at": "2026-12-18T19:21:23.803498+00:00",
+      "hardware_metrics": {}
+    },
+    {
+      "id": "prod-haven-kitchen-img",
+      "source_prompt_id": "02-dashboards-apps__04-haven-smart-home",
+      "project_slug": "prod-haven",
+      "asset_type": "photography",
+      "generation_prompt": "High-corner sunlit Scandinavian travertine and oak kitchen camera feed",
+      "engine_used": "ai_image_gen+pillow_webp",
+      "model_used": "session_image_gen_v1",
+      "resolution": "1280x720",
+      "duration_sec": 0.0,
+      "size_bytes": 102182,
+      "format": "WEBP",
+      "local_path": "assets/images/haven-kitchen.webp",
+      "provenance_and_rights": "Original generado localmente para Web Studio AI (uso comercial interno autorizado, 0 activos de terceros)",
+      "integration_status": "integrated",
+      "quality_status": "pending_human_review",
+      "created_at": "2026-12-18T19:18:26.350531+00:00",
+      "updated_at": "2026-12-18T19:21:23.797729+00:00",
+      "hardware_metrics": {}
+    },
+    {
+      "id": "prod-haven-room-poster",
+      "source_prompt_id": "02-dashboards-apps__04-haven-smart-home",
+      "project_slug": "prod-haven",
+      "asset_type": "poster",
+      "generation_prompt": "Local WebP poster for Haven ambient living room video",
+      "engine_used": "pillow_webp",
+      "model_used": "webp_method6",
+      "resolution": "1280x720",
+      "duration_sec": 0.0,
+      "size_bytes": 138218,
+      "format": "WEBP",
+      "local_path": "assets/posters/haven-living-room-poster.webp",
+      "provenance_and_rights": "Original generado localmente para Web Studio AI (uso comercial interno autorizado, 0 activos de terceros)",
+      "integration_status": "integrated",
+      "quality_status": "pending_human_review",
+      "created_at": "2026-12-18T19:18:26.364531+00:00",
+      "updated_at": "2026-12-18T19:21:23.813593+00:00",
+      "hardware_metrics": {}
+    },
+    {
+      "id": "prod-haven-room-video",
+      "source_prompt_id": "02-dashboards-apps__04-haven-smart-home",
+      "project_slug": "prod-haven",
+      "asset_type": "video",
+      "generation_prompt": "Ambient sunlit Scandinavian living room gentle camera glide loop",
+      "engine_used": "ffmpeg_8.1_libx264_vp9",
+      "model_used": "ambient_pan_v1",
+      "resolution": "1280x720",
+      "duration_sec": 6.0,
+      "size_bytes": 643927,
+      "format": "MP4",
+      "local_path": "assets/videos/haven-living-room.mp4",
+      "provenance_and_rights": "Original generado localmente para Web Studio AI (uso comercial interno autorizado, 0 activos de terceros)",
+      "integration_status": "integrated",
+      "quality_status": "pending_human_review",
+      "created_at": "2026-12-18T19:18:26.360531+00:00",
+      "updated_at": "2026-12-18T19:21:23.808498+00:00",
+      "hardware_metrics": {
+        "duration_ms": 1995
+      }
+    }
+  ]
+}

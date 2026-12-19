@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="data:," />
+<title>Cross-Border — Interactive Dashboard</title>
+<style>
+  :root { --bg:#1A1A1A; --surface:#0B0F1A; --accent:#2A2A2A; --text:#F8FAFC; --muted:#94A3B8; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:Inter,system-ui,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; overflow-x:hidden; }
+  .shell { display:grid; grid-template-columns:240px 1fr; min-height:100vh; }
+  aside { background:rgba(11,15,26,0.92); border-right:1px solid rgba(255,255,255,0.08); padding:24px 18px; display:flex; flex-direction:column; gap:18px; }
+  .brand { font-size:16px; font-weight:800; letter-spacing:-0.02em; display:flex; align-items:center; gap:10px; }
+  .dot { width:10px; height:10px; border-radius:50%; background:var(--accent); box-shadow:0 0 14px var(--accent); }
+  .nav-list { display:flex; flex-direction:column; gap:6px; }
+  .nav-btn { text-align:left; background:transparent; border:1px solid transparent; color:var(--muted); padding:10px 12px; border-radius:10px; cursor:pointer; font-size:13px; transition:0.2s; }
+  .nav-btn.active, .nav-btn:hover { background:rgba(255,255,255,0.05); color:#fff; border-color:rgba(255,255,255,0.1); }
+  main { padding:24px 28px; display:flex; flex-direction:column; gap:20px; max-width:100%; overflow:hidden; }
+  header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; border-bottom:1px solid rgba(255,255,255,0.08); padding-bottom:16px; }
+  .subtitle { font-size:13px; color:var(--muted); margin-top:4px; max-width:640px; }
+  .controls { display:flex; flex-wrap:wrap; gap:8px; }
+  .tf-btn { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); color:#cbd5e1; padding:7px 12px; border-radius:9px; font-size:12px; cursor:pointer; }
+  .tf-btn.active { background:var(--accent); color:#05060A; font-weight:700; border-color:transparent; }
+  .kpis { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+  .kpi { background:rgba(11,15,26,0.85); border:1px solid rgba(255,255,255,0.08); border-radius:16px; padding:16px; display:flex; flex-direction:column; gap:6px; }
+  .kpi-label { font-size:12px; color:var(--muted); }
+  .kpi-val { font-size:24px; font-weight:800; letter-spacing:-0.03em; }
+  .kpi-delta { font-size:11px; color:var(--accent); font-family:monospace; }
+  .grid-2 { display:grid; grid-template-columns:1.5fr 1fr; gap:16px; }
+  .card { background:rgba(11,15,26,0.85); border:1px solid rgba(255,255,255,0.08); border-radius:18px; padding:18px; }
+  .card h2 { font-size:14px; font-weight:700; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; }
+  canvas { width:100%; height:220px; display:block; border-radius:12px; background:rgba(0,0,0,0.28); }
+  .table-wrap { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:12px; }
+  th, td { text-align:left; padding:10px 8px; border-bottom:1px solid rgba(255,255,255,0.06); }
+  th { color:var(--muted); font-weight:600; }
+  .pill { background:rgba(34,211,238,0.12); color:var(--accent); padding:3px 8px; border-radius:99px; font-size:11px; }
+  .mono { font-family:monospace; color:#cbd5e1; }
+  .search { width:100%; background:rgba(0,0,0,0.35); border:1px solid rgba(255,255,255,0.1); color:#fff; padding:8px 10px; border-radius:9px; font-size:12px; margin-bottom:10px; }
+  @media (max-width:980px) { .shell { grid-template-columns:1fr; } aside { border-right:none; border-bottom:1px solid rgba(255,255,255,0.08); } .nav-list { flex-direction:row; flex-wrap:wrap; } .kpis { grid-template-columns:repeat(2,minmax(0,1fr)); } .grid-2 { grid-template-columns:1fr; } }
+  @media (max-width:520px) { main { padding:16px; } .kpis { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside>
+    <div class="brand"><span class="dot"></span><span>Cross-Border</span></div>
+    <p style="font-size:11px;color:#64748b;font-family:monospace;">Dashboards &amp; Apps · Dashboard</p>
+    <nav class="nav-list"><button type="button" class="nav-btn active" data-tab="0">Structure</button><button type="button" class="nav-btn " data-tab="1">Fonts</button><button type="button" class="nav-btn " data-tab="2">SECTION 1: Hero</button><button type="button" class="nav-btn " data-tab="3">SECTION 2: Info Card</button><button type="button" class="nav-btn " data-tab="4">SECTION 3: Contact Us</button></nav>
+  </aside>
+  <main>
+    <header>
+      <div>
+        <h1 style="font-size:22px;font-weight:800;">Cross-Border Command Center</h1>
+        <p class="subtitle">AI-powered website for world shipping, moving cargo on time.</p>
+      </div>
+      <div class="controls" role="group" aria-label="Timeframe">
+        <button type="button" class="tf-btn active" data-tf="24h">24H</button>
+        <button type="button" class="tf-btn" data-tf="7d">7D</button>
+        <button type="button" class="tf-btn" data-tf="30d">30D</button>
+      </div>
+    </header>
+    <section class="kpis"><div class="kpi"><span class="kpi-label">Template Type</span>
+        <strong class="kpi-val" data-base="AI Website Template">AI Website Template</strong>
+        <span class="kpi-delta">+12.4% vs prev</span></div><div class="kpi"><span class="kpi-label">Category</span>
+        <strong class="kpi-val" data-base="Dashboards &amp; Apps">Dashboards &amp; Apps</strong>
+        <span class="kpi-delta">+12.4% vs prev</span></div><div class="kpi"><span class="kpi-label">Focus</span>
+        <strong class="kpi-val" data-base="World Shipping">World Shipping</strong>
+        <span class="kpi-delta">+12.4% vs prev</span></div><div class="kpi"><span class="kpi-label">Call to Action</span>
+        <strong class="kpi-val" data-base="Contact Button">Contact Button</strong>
+        <span class="kpi-delta">+12.4% vs prev</span></div></section>
+    <section class="grid-2">
+      <div class="card">
+        <h2><span>Real-Time Telemetry Stream</span><span class="mono" id="tfLabel">Window: 24H</span></h2>
+        <canvas id="chart" width="640" height="220"></canvas>
+      </div>
+      <div class="card">
+        <h2><span>Active Modules</span></h2>
+        <input type="search" id="filterInput" class="search" placeholder="Filter modules..." aria-label="Filter modules" />
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Module</th><th>Status</th><th>Score</th><th>Latency</th></tr></thead>
+            <tbody id="modTable"><tr data-status="active">
+        <td><strong>Structure</strong></td>
+        <td><span class="pill">Operational</span></td>
+        <td class="mono">92%</td>
+        <td class="mono">14 ms</td>
+        </tr><tr data-status="review">
+        <td><strong>Fonts</strong></td>
+        <td><span class="pill">Monitoring</span></td>
+        <td class="mono">93%</td>
+        <td class="mono">17 ms</td>
+        </tr><tr data-status="active">
+        <td><strong>SECTION 1: Hero</strong></td>
+        <td><span class="pill">Operational</span></td>
+        <td class="mono">94%</td>
+        <td class="mono">20 ms</td>
+        </tr><tr data-status="review">
+        <td><strong>SECTION 2: Info Card</strong></td>
+        <td><span class="pill">Monitoring</span></td>
+        <td class="mono">95%</td>
+        <td class="mono">23 ms</td>
+        </tr><tr data-status="active">
+        <td><strong>SECTION 3: Contact Us</strong></td>
+        <td><span class="pill">Operational</span></td>
+        <td class="mono">96%</td>
+        <td class="mono">26 ms</td>
+        </tr><tr data-status="review">
+        <td><strong>Animation System</strong></td>
+        <td><span class="pill">Monitoring</span></td>
+        <td class="mono">97%</td>
+        <td class="mono">29 ms</td>
+        </tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+  const series = {
+    '24h': [38, 44, 41, 56, 62, 59, 71, 68, 79, 85, 81, 92],
+    '7d':  [52, 49, 61, 65, 72, 69, 75, 82, 79, 88, 91, 95],
+    '30d': [29, 36, 42, 48, 53, 61, 66, 70, 77, 83, 89, 96]
+  };
+  const canvas = document.getElementById('chart');
+  const ctx = canvas.getContext('2d');
+  const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#22D3EE';
+
+  function drawChart(tf) {
+    const pts = series[tf] || series['24h'];
+    const w = canvas.width, h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+    ctx.strokeStyle = 'rgba(255,255,255,0.07)';
+    for (let y = 30; y < h; y += 45) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+    const step = (w - 40) / (pts.length - 1);
+    ctx.beginPath();
+    pts.forEach((v, i) => {
+      const x = 20 + i * step;
+      const y = h - 22 - (v / 100) * (h - 44);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    });
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    pts.forEach((v, i) => {
+      const x = 20 + i * step;
+      const y = h - 22 - (v / 100) * (h - 44);
+      ctx.fillStyle = accent;
+      ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2); ctx.fill();
+    });
+  }
+  drawChart('24h');
+
+  document.querySelectorAll('.tf-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tf-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const tf = btn.dataset.tf;
+      document.getElementById('tfLabel').textContent = 'Window: ' + tf.toUpperCase();
+      drawChart(tf);
+    });
+  });
+
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+
+  document.getElementById('filterInput').addEventListener('input', (e) => {
+    const q = e.target.value.toLowerCase();
+    document.querySelectorAll('#modTable tr').forEach(tr => {
+      tr.style.display = tr.textContent.toLowerCase().includes(q) ? '' : 'none';
+    });
+  });
+</script>
+</body>
+</html>

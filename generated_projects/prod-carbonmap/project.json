@@ -1,0 +1,26 @@
+{
+  "slug": "prod-carbonmap",
+  "name": "Carbonmap",
+  "project_type": "production_batch_07",
+  "industry": "3D & Experiencias Interactivas",
+  "source_prompt_id": "01-sites__76-carbonmap-halden-stories",
+  "references": [
+    {
+      "prompt_id": "01-sites__76-carbonmap-halden-stories",
+      "name": "Carbonmap",
+      "category": "3D & Experiencias Interactivas",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__76-carbonmap-halden-stories",
+    "archetype": "interactive_3d_stage"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-carbonmap/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:46:21.249895+00:00"
+}

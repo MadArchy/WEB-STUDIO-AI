@@ -1,0 +1,26 @@
+{
+  "slug": "prod-mindwood",
+  "name": "Mindwood",
+  "project_type": "production_batch_09",
+  "industry": "Salud & Bienestar",
+  "source_prompt_id": "01-sites__202-mindwood-mindora-hero",
+  "references": [
+    {
+      "prompt_id": "01-sites__202-mindwood-mindora-hero",
+      "name": "Mindwood",
+      "category": "Salud & Bienestar",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__202-mindwood-mindora-hero",
+    "archetype": "hospitality_menu"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-mindwood/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:47:36.349689+00:00"
+}

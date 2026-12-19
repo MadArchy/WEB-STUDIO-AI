@@ -1,0 +1,26 @@
+{
+  "slug": "prod-palomar",
+  "name": "Palomar",
+  "project_type": "production_batch_07",
+  "industry": "IA & Automatización",
+  "source_prompt_id": "01-sites__293-palomar-palomar-labs",
+  "references": [
+    {
+      "prompt_id": "01-sites__293-palomar-palomar-labs",
+      "name": "Palomar",
+      "category": "IA & Automatización",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__293-palomar-palomar-labs",
+    "archetype": "saas_bento_product"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-palomar/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:46:21.549045+00:00"
+}

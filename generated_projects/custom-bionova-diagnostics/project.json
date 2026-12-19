@@ -1,0 +1,138 @@
+{
+  "slug": "custom-bionova-diagnostics",
+  "name": "BioNova Diagnostics",
+  "project_type": "custom_company",
+  "industry": "Tecnología & SoftwareSalud & Biotecnología",
+  "source_prompt_id": null,
+  "references": [
+    {
+      "prompt_id": "01-sites__01-emberbun-burger-stack",
+      "name": "Emberbun",
+      "category": "Restaurantes & Gastronomía",
+      "traits": [
+        "cover",
+        "colors",
+        "overall_style"
+      ],
+      "colors": [
+        "#110E09",
+        "#F6EEDC",
+        "#E3B23C",
+        "#17130F"
+      ],
+      "style": [
+        "Dark Luxury"
+      ],
+      "animations": [
+        "Scroll-Scrubbing",
+        "3D / WebGL Motion",
+        "Stagger Reveal"
+      ]
+    },
+    {
+      "prompt_id": "01-sites__09-autoforge-car-configurator",
+      "name": "Autoforge",
+      "category": "Websites & Landing Pages",
+      "traits": [
+        "cover",
+        "colors",
+        "overall_style"
+      ],
+      "colors": [
+        "#080606",
+        "#F2EEED",
+        "#070505",
+        "#2A2525",
+        "#342C2C",
+        "#A89C9C"
+      ],
+      "style": [
+        "Dark Luxury",
+        "3D Interactive",
+        "Editorial",
+        "Clean Light"
+      ],
+      "animations": [
+        "3D / WebGL Motion",
+        "Stagger Reveal",
+        "Hover Micro-interactions"
+      ]
+    },
+    {
+      "prompt_id": "01-sites__158-emberleaf-tea-blends",
+      "name": "Emberleaf",
+      "category": "Restaurantes & Gastronomía",
+      "traits": [
+        "cover",
+        "colors",
+        "overall_style"
+      ],
+      "colors": [
+        "#5A2E1F",
+        "#C8653F",
+        "#FBEEE3",
+        "#F0C9AE",
+        "#E9A17C",
+        "#F4D2BB"
+      ],
+      "style": [
+        "3D Interactive",
+        "Editorial",
+        "Clean Light"
+      ],
+      "animations": [
+        "Scroll-Scrubbing",
+        "3D / WebGL Motion",
+        "Stagger Reveal"
+      ]
+    }
+  ],
+  "company_brief": {
+    "company_name": "BioNova Diagnostics",
+    "industry": "Tecnología & SoftwareSalud & Biotecnología",
+    "tagline": "Diagnóstico genómico de precisión en tiempo real",
+    "description": "Laboratorio clínico de nueva generación especializado en secuenciación rápida, telemedicina hospitalaria y analítica predictiva.",
+    "services": [
+      "Arquitectura Digital",
+      "Automatización con IA",
+      "Experiencias Web Interactivas"
+    ],
+    "contact_email": "contacto@empresa.com",
+    "contact_phone": "+57 300 000 0000",
+    "primary_color": "#05060A",
+    "accent_color": "#22D3EE",
+    "language": "es",
+    "engine": "antigravity_local",
+    "ollama_model": null,
+    "references": [
+      {
+        "prompt_id": "01-sites__01-emberbun-burger-stack",
+        "traits": [
+          "cover",
+          "colors",
+          "overall_style"
+        ]
+      },
+      {
+        "prompt_id": "01-sites__09-autoforge-car-configurator",
+        "traits": [
+          "cover",
+          "colors",
+          "overall_style"
+        ]
+      },
+      {
+        "prompt_id": "01-sites__158-emberleaf-tea-blends",
+        "traits": [
+          "cover",
+          "colors",
+          "overall_style"
+        ]
+      }
+    ]
+  },
+  "engine_used": "antigravity_local",
+  "preview_url": "/previews/custom-bionova-diagnostics/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T15:31:55.100104+00:00"
+}

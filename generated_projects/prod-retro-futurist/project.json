@@ -1,0 +1,26 @@
+{
+  "slug": "prod-retro-futurist",
+  "name": "Retro-Futurist",
+  "project_type": "production_batch_08",
+  "industry": "Agencias & Estudios",
+  "source_prompt_id": "01-sites__275-retro-futurist-retro-futurist",
+  "references": [
+    {
+      "prompt_id": "01-sites__275-retro-futurist-retro-futurist",
+      "name": "Retro-Futurist",
+      "category": "Agencias & Estudios",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__275-retro-futurist-retro-futurist",
+    "archetype": "portfolio_studio"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-retro-futurist/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:46:58.840530+00:00"
+}

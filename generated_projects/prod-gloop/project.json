@@ -1,0 +1,26 @@
+{
+  "slug": "prod-gloop",
+  "name": "Gloop",
+  "project_type": "production_batch_05",
+  "industry": "E-Commerce & Moda",
+  "source_prompt_id": "01-sites__139-gloop-art-toys",
+  "references": [
+    {
+      "prompt_id": "01-sites__139-gloop-art-toys",
+      "name": "Gloop",
+      "category": "E-Commerce & Moda",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__139-gloop-art-toys",
+    "archetype": "ecommerce_lookbook"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-gloop/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:45:05.501318+00:00"
+}

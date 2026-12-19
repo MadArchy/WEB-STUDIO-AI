@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Facet — Designed in Glass · Real-Time Material Studio</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #050507;
+      color: #e4e4ea;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #stage {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: default;
+      user-select: none;
+    }
+
+    /* Definitions view ("Real-time glass, in five terms.") revealed after shatter */
+    #paperView {
+      position: fixed;
+      inset: 0;
+      z-index: 12;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    #paperView.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .paper-col {
+      position: absolute;
+      left: 32.4%;
+      width: 34.5%;
+      top: 50%;
+      transform: translateY(-48%);
+    }
+    .paper-col h2 {
+      font-size: clamp(1.2rem, 1.55vw, 1.9rem);
+      font-weight: 600;
+      letter-spacing: -0.022em;
+      color: #ffffff;
+      margin-bottom: clamp(14px, 1.4vw, 24px);
+    }
+    .paper-terms {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(10px, 1.05vw, 18px);
+    }
+    .paper-terms p {
+      font-size: clamp(0.76rem, 0.78vw, 0.96rem);
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.62);
+    }
+    .paper-terms strong {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    /* Accessible interactive overlay mirrors key controls for keyboard/screen readers */
+    .sr-controls {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      color: rgba(228, 228, 234, 0.42);
+      letter-spacing: 0.04em;
+      pointer-events: none;
+    }
+    .sr-controls span {
+      background: rgba(18, 18, 24, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* Studio drawer toast */
+    #studioToast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 30;
+      background: rgba(20, 21, 26, 0.9);
+      border: 1px solid rgba(54, 214, 126, 0.45);
+      color: #e4f8ed;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      backdrop-filter: blur(12px);
+      transform: translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.35s cubic-bezier(0.16,1,0.3,1), opacity 0.35s ease;
+    }
+    #studioToast.show { transform: translateY(0); opacity: 1; }
+
+    @media (max-width: 820px) {
+      .paper-col {
+        position: relative;
+        left: auto;
+        top: auto;
+        transform: none;
+        width: 100%;
+        max-width: 440px;
+        margin-top: 72px;
+      }
+      .sr-controls { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stage" aria-label="Facet interactive 3D smoked-glass shards hero"></canvas>
+
+  <!-- Five-terms view revealed when shards shatter -->
+  <section id="paperView" aria-hidden="true">
+    <div class="paper-col">
+      <h2>Real-time glass, in five terms.</h2>
+      <div class="paper-terms">
+        <p><strong>Iridescence</strong> — Thin-film interference across the clearcoat splits grazing reflections into shifting emerald and violet bands as each bevel tilts toward the light.</p>
+        <p><strong>Index of refraction</strong> — Controls how strongly light bends entering smoked borosilicate, setting rim contrast and internal edge thickness across cut seams.</p>
+        <p><strong>Dispersion</strong> — Separates RGB wavelengths along high-angle facets via <code>KHR_materials_dispersion</code>, giving fractured edges their subtle chromatic halo.</p>
+        <p><strong>Transmission</strong> — Governs how much studio light passes through the dark volume versus scattering back from the charcoal core.</p>
+        <p><strong>Roughness</strong> — Balances satin face reflections against razor-crisp specular highlights along the chamfered 3-segment bevels.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="sr-controls">
+    <span>Move pointer to tilt &amp; lift glass shards · Click “Read paper →” to shatter · GLB geometry linked</span>
+  </div>
+  <div id="studioToast" role="status" aria-live="polite"></div>
+
+  <!-- Local GLB metadata bridge (100% offline, CSP-safe) -->
+  <script src="assets/models/facet-smoked-shards.js"></script>
+  <script>
+    (function () {
+      const canvas = document.getElementById('stage');
+      const ctx = canvas.getContext('2d');
+      const paperView = document.getElementById('paperView');
+      const toast = document.getElementById('studioToast');
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      let W = window.innerWidth;
+      let H = window.innerHeight;
+      let DPR = Math.min(window.devicePixelRatio || 1, 2);
+
+      // Offscreen high-DPI canvases holding the exact printed panel & nav textures
+      const panelTex = document.createElement('canvas');
+      const panelCtx = panelTex.getContext('2d');
+      const navTex = document.createElement('canvas');
+      const navCtx = navTex.getContext('2d');
+
+      // Layout geometry metrics
+      let block = { x: 0, y: 0, w: 0, h: 0, navH: 0, gap: 14, panelY: 0, panelH: 0, S: 1 };
+      let hitRects = { openBtn: null, readPaper: null, navLinks: [], signIn: null };
+
+      // Pointer & animation state
+      const pointer = { x: W * 0.5, y: H * 0.5, nx: 0, ny: 0, active: false, glow: 0 };
+      const tilt = { rx: 0, ry: 0 };
+      let hoveredId = -1;
+      let hoveredBtn = ''; // 'open' | 'paper' | 'back' | 'signin' | ''
+
+      // Mode: 'intro' | 'live' | 'shattering' | 'paper' | 'reassembling'
+      let mode = reduced ? 'live' : 'intro';
+      let modeTime = 0;
+
+      // 6 pieces: 0 = Nav slab, 1..5 = Cells A, B, C, D, E
+      const pieces = Array.from({ length: 6 }, (_, i) => ({
+        id: i,
+        lift: 0,
+        liftV: 0,
+        tipX: 0,
+        tipY: 0,
+        irid: 0.55,
+        // Shatter physics parameters
+        stagger: i === 0 ? 0 : 0.032 * i,
+        vx: (i === 0 ? 0 : (i - 3) * 260) + (Math.sin(i * 4.1) * 140),
+        vy: i === 0 ? -240 : 120 + (i % 2) * 160,
+        vz: 460 + (i * 68),
+        rotSpeed: (i % 2 === 0 ? 1 : -1) * (2.1 + i * 0.25),
+      }));
+
+      // Back sliver state
+      const sliver = { scale: 0, hover: false, rect: null };
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => toast.classList.remove('show'), 2400);
+      }
+
+      function computeLayout() {
+        W = window.innerWidth;
+        H = window.innerHeight;
+        DPR = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(W * DPR);
+        canvas.height = Math.round(H * DPR);
+        canvas.style.width = W + 'px';
+        canvas.style.height = H + 'px';
+
+        const mobile = W < 760;
+        const mx = mobile ? 16 : W * 0.055;
+        const my = mobile ? 16 : H * 0.085;
+        block.x = mx;
+        block.y = my;
+        block.w = W - mx * 2;
+        block.h = H - my * 2;
+        block.navH = Math.max(48, block.h * 0.108);
+        block.gap = mobile ? 10 : 14;
+        block.panelY = block.y + block.navH + block.gap;
+        block.panelH = block.h - block.navH - block.gap;
+        block.S = block.w / 1730;
+
+        renderPrintedTextures();
+      }
+
+      function drawRoundRectPath(c, x, y, w, h, r) {
+        const rr = Math.min(r, w / 2, h / 2);
+        c.beginPath();
+        c.moveTo(x + rr, y);
+        c.arcTo(x + w, y, x + w, y + h, rr);
+        c.arcTo(x + w, y + h, x, y + h, rr);
+        c.arcTo(x, y + h, x, y, rr);
+        c.arcTo(x, y, x + w, y, rr);
+        c.closePath();
+      }
+
+      function renderPrintedTextures() {
+        const scale = Math.max(1.5, DPR);
+        // 1) Nav slab texture
+        navTex.width = Math.max(2, Math.round(block.w * scale));
+        navTex.height = Math.max(2, Math.round(block.navH * scale));
+        navCtx.setTransform(scale, 0, 0, scale, 0, 0);
+        navCtx.clearRect(0, 0, block.w, block.navH);
+
+        const padX = Math.max(18, 34 * block.S);
+        const cy = block.navH * 0.5;
+        // Brand square mark + Facet
+        const ms = Math.max(16, 20 * block.S);
+        navCtx.strokeStyle = 'rgba(236, 236, 244, 0.9)';
+        navCtx.lineWidth = 1.6;
+        drawRoundRectPath(navCtx, padX, cy - ms / 2, ms, ms, 4);
+        navCtx.stroke();
+        navCtx.beginPath();
+        navCtx.moveTo(padX + 4, cy + ms / 2 - 4);
+        navCtx.lineTo(padX + ms - 4, cy - ms / 2 + 4);
+        navCtx.stroke();
+
+        navCtx.fillStyle = '#f2f2f6';
+        navCtx.font = `600 ${Math.max(13, 16 * block.S)}px Inter, system-ui, sans-serif`;
+        navCtx.textBaseline = 'middle';
+        navCtx.fillText('Facet', padX + ms + 11, cy + 0.5);
+
+        // Center nav links
+        const links = ['Studio', 'Materials', 'Pricing'];
+        const linkFont = `500 ${Math.max(11.5, 14 * block.S)}px Inter, system-ui, sans-serif`;
+        navCtx.font = linkFont;
+        const linkGap = Math.max(18, 34 * block.S);
+        const widths = links.map((l) => navCtx.measureText(l).width);
+        const totalLW = widths.reduce((a, b) => a + b, 0) + linkGap * (links.length - 1);
+        let lx = (block.w - totalLW) * 0.5;
+        hitRects.navLinks = [];
+        if (block.w > 460) {
+          links.forEach((l, idx) => {
+            navCtx.fillStyle = 'rgba(255,255,255,0.66)';
+            navCtx.fillText(l, lx, cy + 0.5);
+            hitRects.navLinks.push({ label: l, x: block.x + lx - 6, y: block.y + 8, w: widths[idx] + 12, h: block.navH - 16 });
+            lx += widths[idx] + linkGap;
+          });
+        }
+
+        // Sign in right
+        const signTxt = 'Sign in';
+        const sw = navCtx.measureText(signTxt).width;
+        navCtx.fillStyle = hoveredBtn === 'signin' ? '#ffffff' : 'rgba(255,255,255,0.78)';
+        navCtx.fillText(signTxt, block.w - padX - sw, cy + 0.5);
+        hitRects.signIn = { x: block.x + block.w - padX - sw - 8, y: block.y + 8, w: sw + 16, h: block.navH - 16 };
+
+        // 2) Main Panel content printed directly onto the glass shards
+        panelTex.width = Math.max(2, Math.round(block.w * scale));
+        panelTex.height = Math.max(2, Math.round(block.panelH * scale));
+        panelCtx.setTransform(scale, 0, 0, scale, 0, 0);
+        panelCtx.clearRect(0, 0, block.w, block.panelH);
+
+        const px = Math.max(24, block.w * 0.068);
+        const eyY = block.panelH * 0.155;
+
+        // Eyebrow
+        panelCtx.fillStyle = 'rgba(255,255,255,0.40)';
+        panelCtx.font = `500 ${Math.max(9.5, 13 * block.S)}px Inter, system-ui, sans-serif`;
+        panelCtx.textBaseline = 'top';
+        const eyebrow = 'R E A L - T I M E   M A T E R I A L   S T U D I O';
+        panelCtx.fillText(eyebrow, px, eyY);
+
+        // Giant headline "Designed / in glass." printed across the cuts!
+        const headSize = Math.max(38, Math.min(block.w * 0.078, block.panelH * 0.195));
+        const headY = eyY + Math.max(24, headSize * 0.34);
+        const hGrad = panelCtx.createLinearGradient(0, headY, 0, headY + headSize * 2.1);
+        hGrad.addColorStop(0, '#ededf2');
+        hGrad.addColorStop(1, '#b6b6c2');
+        panelCtx.fillStyle = hGrad;
+        panelCtx.font = `500 ${headSize}px Inter, system-ui, sans-serif`;
+        panelCtx.fillText('Designed', px, headY);
+        panelCtx.fillText('in glass.', px, headY + headSize * 0.97);
+
+        // Subtitle
+        const subSize = Math.max(12.5, Math.min(18, 19 * block.S));
+        const subY = headY + headSize * 2.15;
+        panelCtx.fillStyle = 'rgba(255,255,255,0.58)';
+        panelCtx.font = `400 ${subSize}px Inter, system-ui, sans-serif`;
+        panelCtx.fillText('Author dispersion, transmission, and refraction in the browser.', px, subY);
+        panelCtx.fillText('Live previews, real materials.', px, subY + subSize * 1.48);
+
+        // CTA row: "Open studio" pill (turns #36d67e green on hover!) + "Read paper ->"
+        const btnY = subY + subSize * 3.4;
+        const btnW = Math.max(114, 146 * block.S);
+        const btnH = Math.max(36, 46 * block.S);
+        const isOpenHover = hoveredBtn === 'open';
+        panelCtx.fillStyle = isOpenHover ? '#36d67e' : '#ececf2';
+        drawRoundRectPath(panelCtx, px, btnY, btnW, btnH, 7);
+        panelCtx.fill();
+        panelCtx.fillStyle = '#09090d';
+        panelCtx.font = `600 ${Math.max(12, 14.5 * block.S)}px Inter, system-ui, sans-serif`;
+        panelCtx.textBaseline = 'middle';
+        const openTxt = 'Open studio';
+        const ow = panelCtx.measureText(openTxt).width;
+        panelCtx.fillText(openTxt, px + (btnW - ow) / 2, btnY + btnH / 2 + 0.5);
+        hitRects.openBtn = { x: block.x + px, y: block.panelY + btnY, w: btnW, h: btnH };
+
+        // Read paper -> link
+        const rpX = px + btnW + Math.max(18, 28 * block.S);
+        const rpTxt = 'Read paper →';
+        panelCtx.font = `500 ${Math.max(12, 15 * block.S)}px Inter, system-ui, sans-serif`;
+        const rpw = panelCtx.measureText(rpTxt).width;
+        const isPaperHover = hoveredBtn === 'paper';
+        panelCtx.fillStyle = isPaperHover ? '#ffffff' : 'rgba(255,255,255,0.82)';
+        panelCtx.fillText(rpTxt, rpX, btnY + btnH / 2 + 0.5);
+        if (isPaperHover) {
+          panelCtx.strokeStyle = 'rgba(255,255,255,0.85)';
+          panelCtx.lineWidth = 1.2;
+          panelCtx.beginPath();
+          panelCtx.moveTo(rpX, btnY + btnH / 2 + 10);
+          panelCtx.lineTo(rpX + rpw, btnY + btnH / 2 + 10);
+          panelCtx.stroke();
+        }
+        hitRects.readPaper = { x: block.x + rpX - 8, y: block.panelY + btnY - 4, w: rpw + 16, h: btnH + 8 };
+
+        // Footer micro-marks printed on the bottom shards
+        const footSize = Math.max(9.5, 12.5 * block.S);
+        panelCtx.font = `500 ${footSize}px ui-monospace, Consolas, monospace`;
+        panelCtx.fillStyle = 'rgba(255,255,255,0.36)';
+        panelCtx.textBaseline = 'bottom';
+        panelCtx.fillText('© Facet Lab', px, block.panelH - Math.max(18, 28 * block.S));
+        const rightMark = 'KHR_materials_dispersion';
+        const rmw = panelCtx.measureText(rightMark).width;
+        panelCtx.fillText(rightMark, block.w - px - rmw, block.panelH - Math.max(18, 28 * block.S));
+      }
+
+      // Compute the 5 breathing cut polygons (exact prompt normalized cells)
+      function getPanelCells(tSec) {
+        const dr = reduced ? 0 : 1;
+        // Edge points & junctions with slow sine drift (10-20s) + cursor push
+        const pnX = (pointer.x - block.x) / Math.max(1, block.w);
+        const pnY = (pointer.y - block.panelY) / Math.max(1, block.panelH);
+
+        function pushPt(x, y, canY) {
+          if (!pointer.active || mode !== 'live') return [x, y];
+          const dx = x - pnX;
+          const dy = y - pnY;
+          const d = Math.hypot(dx, dy);
+          if (d < 0.55 && d > 0.001) {
+            const f = (1 - d / 0.55) * 0.042;
+            return [x + (dx / d) * f, canY ? y + (dy / d) * f : y];
+          }
+          return [x, y];
+        }
+
+        const tAB = pushPt(0.22 + dr * 0.025 * Math.sin(tSec * 0.42), 0, false);
+        const tBC = pushPt(0.515 + dr * 0.028 * Math.sin(tSec * 0.35 + 1.4), 0, false);
+        const tCE = pushPt(0.84 + dr * 0.024 * Math.cos(tSec * 0.38 + 2.1), 0, false);
+        const bAD = pushPt(0.34 + dr * 0.026 * Math.cos(tSec * 0.33 + 0.7), 1, false);
+        const bDE = pushPt(0.865 + dr * 0.022 * Math.sin(tSec * 0.45 + 3.0), 1, false);
+
+        const J0 = pushPt(0.385 + dr * 0.028 * Math.sin(tSec * 0.51 + 0.5), 0.72 + dr * 0.042 * Math.cos(tSec * 0.41), true);
+        const J1 = pushPt(0.48 + dr * 0.03 * Math.cos(tSec * 0.47 + 1.9), 0.62 + dr * 0.045 * Math.sin(tSec * 0.39 + 1.1), true);
+        const J2 = pushPt(0.716 + dr * 0.028 * Math.sin(tSec * 0.44 + 2.7), 0.49 + dr * 0.046 * Math.cos(tSec * 0.36 + 2.4), true);
+
+        const TL = [0, 0], TR = [1, 0], BR = [1, 1], BL = [0, 1];
+        const normCells = [
+          [TL, tAB, J0, bAD, BL],       // A (hero)
+          [tAB, tBC, J1, J0],           // B
+          [tBC, tCE, J2, J1],           // C
+          [J0, J1, J2, bDE, bAD],       // D
+          [tCE, TR, BR, bDE, J2],       // E
+        ];
+
+        return normCells.map((poly) =>
+          poly.map(([nx, ny]) => [block.x + nx * block.w, block.panelY + ny * block.panelH])
+        );
+      }
+
+      // Inset polygon inward by `insetPx` to form crisp 14px black glass seams
+      function insetPolygon(pts, insetPx) {
+        let cx = 0, cy = 0;
+        pts.forEach(([x, y]) => { cx += x; cy += y; });
+        cx /= pts.length;
+        cy /= pts.length;
+        return pts.map(([x, y]) => {
+          const dx = x - cx;
+          const dy = y - cy;
+          const len = Math.hypot(dx, dy) || 1;
+          const shrink = Math.min(insetPx / len, 0.25);
+          return [x - dx * shrink, y - dy * shrink];
+        });
+      }
+
+      // Trace rounded polygon path
+      function traceRoundedPoly(c, pts, radius) {
+        const n = pts.length;
+        c.beginPath();
+        for (let i = 0; i < n; i++) {
+          const prev = pts[(i - 1 + n) % n];
+          const curr = pts[i];
+          const next = pts[(i + 1) % n];
+          const v1x = prev[0] - curr[0], v1y = prev[1] - curr[1];
+          const v2x = next[0] - curr[0], v2y = next[1] - curr[1];
+          const l1 = Math.hypot(v1x, v1y) || 1;
+          const l2 = Math.hypot(v2x, v2y) || 1;
+          const r = Math.min(radius, l1 * 0.35, l2 * 0.35);
+          const p1x = curr[0] + (v1x / l1) * r;
+          const p1y = curr[1] + (v1y / l1) * r;
+          const p2x = curr[0] + (v2x / l2) * r;
+          const p2y = curr[1] + (v2y / l2) * r;
+          if (i === 0) c.moveTo(p1x, p1y);
+          else c.lineTo(p1x, p1y);
+          c.quadraticCurveTo(curr[0], curr[1], p2x, p2y);
+        }
+        c.closePath();
+      }
+
+      function pointInPoly(px, py, pts) {
+        let inside = false;
+        for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+          const xi = pts[i][0], yi = pts[i][1];
+          const xj = pts[j][0], yj = pts[j][1];
+          const inter = ((yi > py) !== (yj > py)) && (px < (xj - xi) * (py - yi) / (yj - yi + 1e-9) + xi);
+          if (inter) inside = !inside;
+        }
+        return inside;
+      }
+
+      function easeInCubic(t) { return t * t * t; }
+      function easeOutBack(t) {
+        const c1 = 1.70158, c3 = c1 + 1;
+        return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+      }
+
+      function drawShard(piece, polyPts, texCanvas, texOriginX, texOriginY, texW, texH, tSec) {
+        let cx = 0, cy = 0;
+        polyPts.forEach(([x, y]) => { cx += x; cy += y; });
+        cx /= polyPts.length;
+        cy /= polyPts.length;
+
+        // Compute flight transform for intro / shatter / reassemble
+        let flyX = 0, flyY = 0, flyScale = 1, flyRot = 0, alpha = 1;
+        if (mode === 'shattering' || mode === 'paper') {
+          const p = Math.max(0, Math.min(1, (modeTime - piece.stagger) / 0.72));
+          const e = easeInCubic(p);
+          flyX = piece.vx * e;
+          flyY = piece.vy * e + 380 * e * e;
+          flyScale = 1 + 0.58 * e;
+          flyRot = piece.rotSpeed * e;
+          alpha = Math.max(0, 1 - Math.max(0, (p - 0.55) / 0.45));
+        } else if (mode === 'reassembling' || mode === 'intro') {
+          const dur = mode === 'intro' ? 0.85 : 0.72;
+          const p = Math.max(0, Math.min(1, (modeTime - piece.stagger) / dur));
+          const inv = 1 - easeOutBack(p);
+          flyX = piece.vx * inv * 0.75;
+          flyY = (piece.vy * 0.75 + 240) * inv;
+          flyScale = 1 + 0.35 * Math.max(0, inv);
+          flyRot = piece.rotSpeed * 0.65 * inv;
+          alpha = Math.min(1, p * 2.2);
+        }
+        if (alpha <= 0.01) return;
+
+        // Global tilt + hovered spring lift
+        const liftScale = 1 + piece.lift * 0.042;
+        const globalShiftX = tilt.ry * 22 + piece.tipX * 14;
+        const globalShiftY = tilt.rx * 18 + piece.tipY * 14 - piece.lift * 12;
+
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.translate(cx + flyX + globalShiftX, cy + flyY + globalShiftY);
+        ctx.rotate(flyRot + piece.tipX * 0.025);
+        ctx.scale(flyScale * liftScale, flyScale * liftScale);
+        ctx.translate(-cx, -cy);
+
+        const cornerR = Math.max(8, 18 * block.S);
+        const depth = Math.max(7, 13 * block.S) + piece.lift * 7;
+
+        // 1) Thick 3D smoked-glass extrusion wall (offset down-right + ambient drop shadow)
+        ctx.save();
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.85)';
+        ctx.shadowBlur = 24 + piece.lift * 26;
+        ctx.shadowOffsetX = 6 + tilt.ry * 10;
+        ctx.shadowOffsetY = 14 + piece.lift * 18;
+        const wallPts = polyPts.map(([x, y]) => [x + depth * 0.55 - tilt.ry * 6, y + depth]);
+        traceRoundedPoly(ctx, wallPts, cornerR);
+        const wallGrad = ctx.createLinearGradient(cx - 200, cy - 120, cx + 220, cy + 200);
+        wallGrad.addColorStop(0, '#2a2b36');
+        wallGrad.addColorStop(0.5, '#121218');
+        wallGrad.addColorStop(1, '#2f2940');
+        ctx.fillStyle = wallGrad;
+        ctx.fill();
+        ctx.restore();
+
+        // 2) Main glass face fill (dark charcoal with studio reflection gradient)
+        traceRoundedPoly(ctx, polyPts, cornerR);
+        const faceGrad = ctx.createLinearGradient(
+          block.x,
+          block.y,
+          block.x + block.w,
+          block.y + block.h
+        );
+        const iridBoost = (piece.irid - 0.55) * 1.5;
+        faceGrad.addColorStop(0, `rgba(${34 + iridBoost * 24}, ${35 + iridBoost * 34}, ${44 + iridBoost * 38}, 0.96)`);
+        faceGrad.addColorStop(0.45, 'rgba(20, 20, 25, 0.97)');
+        faceGrad.addColorStop(1, `rgba(${28 + iridBoost * 30}, ${24 + iridBoost * 16}, ${36 + iridBoost * 42}, 0.96)`);
+        ctx.fillStyle = faceGrad;
+        ctx.fill();
+
+        // 3) Clip inside shard face to draw studio sheen, lavender cursor glow, AND printed content!
+        ctx.save();
+        ctx.clip();
+
+        // Subtle iridescent sheen sweep (green/violet when hovered/tilted)
+        const sheenAngle = tSec * 0.35 + piece.id * 1.1 + tilt.ry * 1.8;
+        const sx = cx + Math.cos(sheenAngle) * 260;
+        const sy = cy + Math.sin(sheenAngle) * 160;
+        const sheen = ctx.createRadialGradient(sx, sy, 10, sx, sy, Math.max(240, block.w * 0.42));
+        const greenA = 0.06 + iridBoost * 0.14;
+        const violetA = 0.07 + iridBoost * 0.16;
+        sheen.addColorStop(0, `rgba(110, 240, 195, ${greenA.toFixed(3)})`);
+        sheen.addColorStop(0.45, `rgba(155, 128, 255, ${violetA.toFixed(3)})`);
+        sheen.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = sheen;
+        ctx.fillRect(block.x - 40, block.y - 40, block.w + 80, block.h + 80);
+
+        // Soft lavender cursor emission glow (`vec3(.42,.37,.62)`)
+        if (pointer.glow > 0.01 && mode === 'live') {
+          const rad = Math.max(180, 320 * block.S);
+          const cg = ctx.createRadialGradient(pointer.x, pointer.y, 4, pointer.x, pointer.y, rad);
+          cg.addColorStop(0, `rgba(148, 132, 224, ${(0.24 * pointer.glow).toFixed(3)})`);
+          cg.addColorStop(0.55, `rgba(107, 94, 158, ${(0.1 * pointer.glow).toFixed(3)})`);
+          cg.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          ctx.fillStyle = cg;
+          ctx.fillRect(block.x - 40, block.y - 40, block.w + 80, block.h + 80);
+        }
+
+        // Printed content texture riding on this shard!
+        ctx.drawImage(texCanvas, texOriginX, texOriginY, texW, texH);
+        ctx.restore();
+
+        // 4) Razor-bright iridescent bevel rim hairline
+        traceRoundedPoly(ctx, polyPts, cornerR);
+        const rimGrad = ctx.createLinearGradient(cx - 220, cy - 180, cx + 220, cy + 180);
+        const rimBright = hoveredId === piece.id ? 0.92 : 0.46;
+        rimGrad.addColorStop(0, `rgba(225, 240, 255, ${rimBright})`);
+        rimGrad.addColorStop(0.35, `rgba(116, 232, 198, ${(rimBright * 0.72).toFixed(2)})`);
+        rimGrad.addColorStop(0.68, `rgba(176, 148, 255, ${(rimBright * 0.85).toFixed(2)})`);
+        rimGrad.addColorStop(1, `rgba(255, 255, 255, ${(rimBright * 0.35).toFixed(2)})`);
+        ctx.strokeStyle = rimGrad;
+        ctx.lineWidth = hoveredId === piece.id ? 1.8 : 1.15;
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      function drawBackSliver(tSec) {
+        if (sliver.scale <= 0.01) return;
+        const pts = [
+          [W * 0.147, H * 0.243],
+          [W * 0.252, H * 0.169],
+          [W * 0.287, H * 0.277],
+          [W * 0.151, H * 0.258],
+        ];
+        // Responsive fallback on narrow screens
+        const finalPts = W < 820
+          ? [[24, 24], [156, 20], [166, 62], [26, 58]]
+          : pts;
+
+        let cx = 0, cy = 0;
+        finalPts.forEach(([x, y]) => { cx += x; cy += y; });
+        cx /= 4; cy /= 4;
+        sliver.rect = { pts: finalPts, cx, cy };
+
+        const wobble = reduced ? 0 : Math.sin(tSec * 2.1) * 0.035;
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(wobble + (sliver.hover ? 0.04 : 0));
+        ctx.scale(sliver.scale * (sliver.hover ? 1.06 : 1), sliver.scale * (sliver.hover ? 1.06 : 1));
+        ctx.translate(-cx, -cy);
+
+        // Extrusion shadow
+        const extPts = finalPts.map(([x, y]) => [x + 5, y + 9]);
+        traceRoundedPoly(ctx, extPts, 10);
+        ctx.fillStyle = '#181822';
+        ctx.fill();
+
+        // Main dark glass sliver
+        traceRoundedPoly(ctx, finalPts, 10);
+        const sg = ctx.createLinearGradient(cx - 80, cy - 40, cx + 80, cy + 40);
+        sg.addColorStop(0, '#2a2936');
+        sg.addColorStop(1, '#14141a');
+        ctx.fillStyle = sg;
+        ctx.fill();
+
+        ctx.strokeStyle = sliver.hover ? 'rgba(185, 171, 255, 0.9)' : 'rgba(220, 224, 255, 0.5)';
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+
+        ctx.fillStyle = sliver.hover ? '#b9abff' : '#ffffff';
+        ctx.font = `500 ${Math.max(12, Math.min(16, W * 0.0085))}px Inter, system-ui, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('← Back', cx, cy + 1);
+        ctx.restore();
+      }
+
+      function triggerShatter() {
+        if (mode !== 'live') return;
+        mode = 'shattering';
+        modeTime = 0;
+        hoveredId = -1;
+        hoveredBtn = '';
+        canvas.style.cursor = 'default';
+      }
+
+      function triggerReassemble() {
+        if (mode !== 'paper' && mode !== 'shattering') return;
+        mode = 'reassembling';
+        modeTime = 0;
+        paperView.classList.remove('visible');
+        paperView.setAttribute('aria-hidden', 'true');
+      }
+
+      function inRect(x, y, r) {
+        return r && x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h;
+      }
+
+      let latestCells = [];
+
+      canvas.addEventListener('pointermove', (e) => {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+        pointer.nx = (e.clientX / W) * 2 - 1;
+        pointer.ny = (e.clientY / H) * 2 - 1;
+        pointer.active = true;
+
+        if (mode === 'paper') {
+          sliver.hover = Boolean(sliver.rect && pointInPoly(e.clientX, e.clientY, sliver.rect.pts));
+          canvas.style.cursor = sliver.hover ? 'pointer' : 'default';
+          return;
+        }
+        if (mode !== 'live') return;
+
+        // Check button hover states
+        let nextBtn = '';
+        if (inRect(e.clientX, e.clientY, hitRects.openBtn)) nextBtn = 'open';
+        else if (inRect(e.clientX, e.clientY, hitRects.readPaper)) nextBtn = 'paper';
+        else if (inRect(e.clientX, e.clientY, hitRects.signIn)) nextBtn = 'signin';
+        else if (hitRects.navLinks.some((r) => inRect(e.clientX, e.clientY, r))) nextBtn = 'nav';
+
+        if (nextBtn !== hoveredBtn) {
+          hoveredBtn = nextBtn;
+          renderPrintedTextures();
+        }
+        canvas.style.cursor = nextBtn ? 'pointer' : 'default';
+
+        // Raycast which shard is under pointer
+        hoveredId = -1;
+        if (e.clientX >= block.x && e.clientX <= block.x + block.w && e.clientY >= block.y && e.clientY <= block.y + block.navH) {
+          hoveredId = 0;
+        } else {
+          for (let i = 0; i < latestCells.length; i++) {
+            if (pointInPoly(e.clientX, e.clientY, latestCells[i])) {
+              hoveredId = i + 1;
+              break;
+            }
+          }
+        }
+      });
+
+      window.addEventListener('pointerleave', () => {
+        pointer.active = false;
+        hoveredId = -1;
+        sliver.hover = false;
+      });
+
+      canvas.addEventListener('click', (e) => {
+        if (mode === 'paper') {
+          if (sliver.rect && pointInPoly(e.clientX, e.clientY, sliver.rect.pts)) {
+            triggerReassemble();
+          }
+          return;
+        }
+        if (mode !== 'live') return;
+        if (inRect(e.clientX, e.clientY, hitRects.readPaper)) {
+          triggerShatter();
+        } else if (inRect(e.clientX, e.clientY, hitRects.openBtn)) {
+          showToast('Facet Material Studio · KHR_materials_dispersion preset active');
+        } else if (inRect(e.clientX, e.clientY, hitRects.signIn)) {
+          showToast('Facet Lab workspace · local GLB geometry verified');
+        } else {
+          const navHit = hitRects.navLinks.find((r) => inRect(e.clientX, e.clientY, r));
+          if (navHit) showToast('Facet · ' + navHit.label + ' view ready');
+        }
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && mode === 'paper') triggerReassemble();
+      });
+
+      let lastTs = performance.now();
+      function frame(now) {
+        const dt = Math.min(0.05, (now - lastTs) / 1000);
+        lastTs = now;
+        const tSec = now / 1000;
+
+        modeTime += dt;
+        if (mode === 'intro' && modeTime >= 1.05) mode = 'live';
+        if (mode === 'shattering') {
+          if (modeTime >= 0.28 && !paperView.classList.contains('visible')) {
+            paperView.classList.add('visible');
+            paperView.setAttribute('aria-hidden', 'false');
+          }
+          if (modeTime >= 0.92) mode = 'paper';
+        }
+        if (mode === 'reassembling' && modeTime >= 0.92) mode = 'live';
+
+        // Smooth tilt & pointer glow
+        const targetRy = pointer.active && mode === 'live' ? pointer.nx * 0.65 - 0.08 : 0;
+        const targetRx = pointer.active && mode === 'live' ? -pointer.ny * 0.55 + 0.06 : 0;
+        const smooth = 1 - Math.exp(-dt / 0.26);
+        tilt.ry += (targetRy - tilt.ry) * smooth;
+        tilt.rx += (targetRx - tilt.rx) * smooth;
+        pointer.glow += ((pointer.active && mode === 'live' ? 1 : 0) - pointer.glow) * (1 - Math.exp(-dt / 0.2));
+
+        // Back sliver grow/shrink
+        const sliverTarget = (mode === 'paper' || (mode === 'shattering' && modeTime > 0.3)) ? 1 : 0;
+        sliver.scale += (sliverTarget - sliver.scale) * (1 - Math.exp(-dt / 0.14));
+
+        // Spring physics per shard (k=170, c=19)
+        pieces.forEach((p) => {
+          const targetLift = (mode === 'live' && hoveredId === p.id) ? 1 : 0;
+          const acc = 170 * (targetLift - p.lift) - 19 * p.liftV;
+          p.liftV += acc * dt;
+          p.lift += p.liftV * dt;
+          const targetIrid = targetLift ? 1.0 : 0.55;
+          p.irid += (targetIrid - p.irid) * (1 - Math.exp(-dt / 0.18));
+          const tx = targetLift ? pointer.nx * 0.7 : 0;
+          const ty = targetLift ? pointer.ny * 0.7 : 0;
+          p.tipX += (tx - p.tipX) * (1 - Math.exp(-dt / 0.16));
+          p.tipY += (ty - p.tipY) * (1 - Math.exp(-dt / 0.16));
+        });
+
+        // Clear to #050507 + subtle ambient top-left studio glow
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+        ctx.fillStyle = '#050507';
+        ctx.fillRect(0, 0, W, H);
+
+        const keyLight = ctx.createRadialGradient(W * 0.18, H * 0.12, 20, W * 0.28, H * 0.28, Math.max(W, H) * 0.75);
+        keyLight.addColorStop(0, 'rgba(135, 165, 235, 0.085)');
+        keyLight.addColorStop(0.5, 'rgba(72, 58, 128, 0.035)');
+        keyLight.addColorStop(1, 'rgba(5, 5, 7, 0)');
+        ctx.fillStyle = keyLight;
+        ctx.fillRect(0, 0, W, H);
+
+        // Compute cells & draw Nav + 5 Shards (hovered piece drawn last so it rises cleanly on top!)
+        const rawCells = getPanelCells(tSec);
+        const insetGap = Math.max(4.5, 7 * block.S);
+        latestCells = rawCells.map((pts) => insetPolygon(pts, insetGap));
+
+        const navPoly = [
+          [block.x, block.y],
+          [block.x + block.w, block.y],
+          [block.x + block.w, block.y + block.navH],
+          [block.x, block.y + block.navH],
+        ];
+
+        const drawOrder = [0, 1, 2, 3, 4, 5].sort((a, b) => (a === hoveredId ? 1 : b === hoveredId ? -1 : a - b));
+        drawOrder.forEach((id) => {
+          if (id === 0) {
+            drawShard(pieces[0], navPoly, navTex, block.x, block.y, block.w, block.navH, tSec);
+          } else {
+            drawShard(pieces[id], latestCells[id - 1], panelTex, block.x, block.panelY, block.w, block.panelH, tSec);
+          }
+        });
+
+        drawBackSliver(tSec);
+        requestAnimationFrame(frame);
+      }
+
+      window.addEventListener('resize', computeLayout);
+      computeLayout();
+      requestAnimationFrame(frame);
+    })();
+  </script>
+</body>
+</html>

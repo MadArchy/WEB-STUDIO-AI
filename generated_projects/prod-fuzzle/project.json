@@ -1,0 +1,26 @@
+{
+  "slug": "prod-fuzzle",
+  "name": "Fuzzle",
+  "project_type": "production_batch_04",
+  "industry": "Agencias & Estudios",
+  "source_prompt_id": "01-sites__271-fuzzle-playful-idea",
+  "references": [
+    {
+      "prompt_id": "01-sites__271-fuzzle-playful-idea",
+      "name": "Fuzzle",
+      "category": "Agencias & Estudios",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__271-fuzzle-playful-idea",
+    "archetype": "portfolio_studio"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-fuzzle/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:44:27.426680+00:00"
+}

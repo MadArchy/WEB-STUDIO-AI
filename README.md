@@ -18,7 +18,7 @@ cd frontend
 npm install
 ```
 
-La biblioteca de prompts se lee desde `WEB_STUDIO_PROMPTS_ROOT`. Si no se define, el valor local es `c:\Users\user\Desktop\set de paginas web\prompts`.
+La biblioteca de prompts se lee desde `WEB_STUDIO_PROMPTS_ROOT`. Si no se define, el estudio usa la carpeta `prompts` de este repositorio.
 
 ## Ejecución
 

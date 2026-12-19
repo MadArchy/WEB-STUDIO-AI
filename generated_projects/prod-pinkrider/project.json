@@ -1,0 +1,26 @@
+{
+  "slug": "prod-pinkrider",
+  "name": "Pinkrider",
+  "project_type": "production_batch_06",
+  "industry": "Portafolios & Creativos",
+  "source_prompt_id": "01-sites__181-pinkrider-pink-rider",
+  "references": [
+    {
+      "prompt_id": "01-sites__181-pinkrider-pink-rider",
+      "name": "Pinkrider",
+      "category": "Portafolios & Creativos",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__181-pinkrider-pink-rider",
+    "archetype": "portfolio_studio"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-pinkrider/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:45:43.635015+00:00"
+}

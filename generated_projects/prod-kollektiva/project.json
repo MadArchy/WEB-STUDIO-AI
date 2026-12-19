@@ -1,0 +1,26 @@
+{
+  "slug": "prod-kollektiva",
+  "name": "Kollektiva",
+  "project_type": "production_batch_07",
+  "industry": "Agencias & Estudios",
+  "source_prompt_id": "01-sites__300-kollektiva-talent-collective",
+  "references": [
+    {
+      "prompt_id": "01-sites__300-kollektiva-talent-collective",
+      "name": "Kollektiva",
+      "category": "Agencias & Estudios",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__300-kollektiva-talent-collective",
+    "archetype": "portfolio_studio"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-kollektiva/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:46:21.121554+00:00"
+}

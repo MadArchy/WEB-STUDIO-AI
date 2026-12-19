@@ -1,0 +1,1 @@
+Build an original Aplicación for 'Eclipsio' (Portafolios & Creativos) using palette #05060A / #BCBCBE and modules: Prompt: Eclipsio hero, Scene, Plate, Motion, Rule, Scaling.

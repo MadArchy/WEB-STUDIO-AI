@@ -1,0 +1,26 @@
+{
+  "slug": "prod-grilled",
+  "name": "Grilled",
+  "project_type": "production_batch_07",
+  "industry": "Portafolios & Creativos",
+  "source_prompt_id": "01-sites__63-grilled-digital-director",
+  "references": [
+    {
+      "prompt_id": "01-sites__63-grilled-digital-director",
+      "name": "Grilled",
+      "category": "Portafolios & Creativos",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__63-grilled-digital-director",
+    "archetype": "portfolio_studio"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-grilled/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:46:21.232319+00:00"
+}

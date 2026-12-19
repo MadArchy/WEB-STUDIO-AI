@@ -1,0 +1,26 @@
+{
+  "slug": "prod-nectarline",
+  "name": "Nectarline",
+  "project_type": "production_batch",
+  "industry": "SaaS & Tecnología",
+  "source_prompt_id": "01-sites__51-nectarline-crystal-koi",
+  "references": [
+    {
+      "prompt_id": "01-sites__51-nectarline-crystal-koi",
+      "name": "Nectarline",
+      "category": "SaaS & Tecnología",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__51-nectarline-crystal-koi",
+    "resource_type": "Landing page"
+  },
+  "engine_used": "programmatic_composition",
+  "preview_url": "/previews/prod-nectarline/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:09:14.284894+00:00"
+}

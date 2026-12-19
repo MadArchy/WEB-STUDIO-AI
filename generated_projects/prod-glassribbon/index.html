@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="data:," />
+<title>Glassribbon — Componente UI</title>
+<style>
+  :root { --bg:#05060A; --accent:#0B0F1A; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:Inter,system-ui,sans-serif; background:var(--bg); color:#fff; min-height:100vh; overflow-x:hidden; }
+  .wrap { max-width:1180px; margin:0 auto; padding:32px 20px 64px; }
+  .top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:36px; }
+  .tag { font-family:monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.12em; color:var(--accent); background:rgba(255,255,255,0.05); padding:6px 12px; border-radius:99px; border:1px solid rgba(255,255,255,0.1); }
+  .hero { position:relative; border-radius:28px; padding:52px 36px; border:1px solid rgba(255,255,255,0.1); background:radial-gradient(circle at 80% 20%, #0B0F1A26, transparent 55%), #0B0F1A; overflow:hidden; }
+  h1 { font-size:clamp(2rem,4.5vw,3.8rem); line-height:1.05; letter-spacing:-0.03em; max-width:760px; }
+  .lead { margin-top:16px; max-width:620px; color:#94a3b8; font-size:15px; line-height:1.65; }
+  .actions { margin-top:26px; display:flex; flex-wrap:wrap; gap:10px; }
+  .btn { padding:11px 20px; border-radius:12px; font-weight:700; font-size:13px; border:1px solid rgba(255,255,255,0.14); background:rgba(255,255,255,0.06); color:#fff; cursor:pointer; transition:0.2s; }
+  .btn.primary { background:var(--accent); color:#05060A; border-color:transparent; }
+  .btn:hover { transform:translateY(-1px); }
+  .grid { margin-top:28px; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+  .tile { background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.09); border-radius:18px; padding:20px; transition:0.25s; cursor:pointer; }
+  .tile.selected, .tile:hover { border-color:var(--accent); background:rgba(255,255,255,0.06); }
+  .badge { font-family:monospace; font-size:11px; color:var(--accent); }
+  .tile h3 { margin-top:10px; font-size:15px; }
+  .tile p { margin-top:8px; font-size:12px; color:#94a3b8; line-height:1.5; }
+  @media (max-width:900px) { .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media (max-width:540px) { .hero { padding:28px 20px; } .grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span class="tag">Componente UI · Secciones UI</span>
+    <span class="tag" id="modeBadge">Variant: Interactive Glass</span>
+  </div>
+  <section class="hero">
+    <h1>Glassribbon</h1>
+    <p class="lead">Sección UI interactiva gratuita #57 de la librería Sections de MotionSites.ai (`liquid-glass-cta`).</p>
+    <div class="actions">
+      <button type="button" class="btn primary" id="toggleVariant">Switch Visual Variant</button>
+      <button type="button" class="btn" id="pulseBtn">Trigger Micro-Interaction</button>
+    </div>
+    <div class="grid"><div class="tile" data-idx="0">
+        <span class="badge">01</span>
+        <h3>FONTS</h3>
+        <p>(Texto Íntegro Original)</p>
+        </div><div class="tile" data-idx="1">
+        <span class="badge">02</span>
+        <h3>LIQUID GLASS CSS</h3>
+        <p>FONTS (import in index.css or HTML head)</p>
+        </div><div class="tile" data-idx="2">
+        <span class="badge">03</span>
+        <h3>DEPENDENCIES</h3>
+        <p>Headings: `Instrument Serif` italic -- Tailwind class `font-heading`</p>
+        </div><div class="tile" data-idx="3">
+        <span class="badge">04</span>
+        <h3>HLS VIDEO URL</h3>
+        <p>Body: `Barlow` -- Tailwind class `font-body`</p>
+        </div></div>
+  </section>
+</div>
+<script>
+  const variants = ['Interactive Glass', 'High-Contrast Studio', 'Minimalist Grid'];
+  let idx = 0;
+  document.getElementById('toggleVariant').addEventListener('click', () => {
+    idx = (idx + 1) % variants.length;
+    document.getElementById('modeBadge').textContent = 'Variant: ' + variants[idx];
+  });
+  document.querySelectorAll('.tile').forEach(t => {
+    t.addEventListener('click', () => {
+      document.querySelectorAll('.tile').forEach(x => x.classList.remove('selected'));
+      t.classList.add('selected');
+    });
+  });
+  document.getElementById('pulseBtn').addEventListener('click', () => {
+    const tiles = document.querySelectorAll('.tile');
+    tiles.forEach((t, i) => setTimeout(() => t.classList.toggle('selected'), i * 80));
+  });
+</script>
+</body>
+</html>

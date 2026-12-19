@@ -1,0 +1,39 @@
+{
+  "slug": "demo-nightward",
+  "name": "Nightward — Cloud Defense SaaS",
+  "project_type": "catalog_demo",
+  "industry": "SaaS & Tecnología",
+  "source_prompt_id": "01-sites__10-nightward-velvet-shield-landing",
+  "references": [
+    {
+      "prompt_id": "01-sites__10-nightward-velvet-shield-landing",
+      "name": "Nightward — Cloud Defense SaaS",
+      "traits": [
+        "cover",
+        "colors",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "slug": "demo-nightward",
+    "source_prompt_id": "01-sites__10-nightward-velvet-shield-landing",
+    "name": "Nightward — Cloud Defense SaaS",
+    "industry": "SaaS & Tecnología",
+    "tagline": "Calm defence for high-velocity teams.",
+    "description": "Plataforma empresarial de ciberseguridad en la nube con monitoreo continuo, cumplimiento automático y arquitectura zero-trust.",
+    "services": [
+      "Detección en Tiempo Real",
+      "Cumplimiento SOC2 / ISO",
+      "Respuesta Automatizada 24/7"
+    ],
+    "accent": "#22D3EE",
+    "bg": "#05060A",
+    "surface": "#0B0F1A",
+    "theme_variant": "hex"
+  },
+  "engine_used": "antigravity_local",
+  "preview_url": "/previews/demo-nightward/index.html",
+  "thumbnail_url": "/thumbnails/demo-nightward.png",
+  "updated_at": "2026-12-18T15:26:31.122272+00:00"
+}

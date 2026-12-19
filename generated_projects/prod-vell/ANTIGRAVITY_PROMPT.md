@@ -1,0 +1,1 @@
+Build an original Landing page for 'Vell' (3D & Experiencias Interactivas) using palette #16191F / #737B86 and modules: Maison Vell — Runway Depth Lookbook, One number drives everything, Depth is a table, Two sprite sheets, Layers scale, Drag is direct.

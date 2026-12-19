@@ -1,0 +1,1 @@
+Build an original Hero section for 'Aethera' (Agencias & Estudios) using palette #000000 / #6F6F6F and modules: Overview, Core Architecture, Interactive Modules, Analytics.

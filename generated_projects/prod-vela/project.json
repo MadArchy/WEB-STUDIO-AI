@@ -1,0 +1,26 @@
+{
+  "slug": "prod-vela",
+  "name": "Vela",
+  "project_type": "production_batch",
+  "industry": "Secciones UI",
+  "source_prompt_id": "03-sections__50-vela-vela-ul",
+  "references": [
+    {
+      "prompt_id": "03-sections__50-vela-vela-ul",
+      "name": "Vela",
+      "category": "Secciones UI",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "03-sections__50-vela-vela-ul",
+    "resource_type": "Hero section"
+  },
+  "engine_used": "ai_ollama",
+  "preview_url": "/previews/prod-vela/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T15:42:52.597783+00:00"
+}

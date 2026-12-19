@@ -1,0 +1,1 @@
+Build an original Dashboard for 'Aurora' (Dashboards & Apps) using palette #1A1A1A / #22D3EE and modules: Background Video, CRITICAL, Hero Content Container, Animations, Brand/Logo, Heading Block.

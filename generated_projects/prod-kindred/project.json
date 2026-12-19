@@ -1,0 +1,26 @@
+{
+  "slug": "prod-kindred",
+  "name": "Kindred",
+  "project_type": "production_batch_06",
+  "industry": "Websites & Landing Pages",
+  "source_prompt_id": "01-sites__32-kindred-kindred-dots-hero",
+  "references": [
+    {
+      "prompt_id": "01-sites__32-kindred-kindred-dots-hero",
+      "name": "Kindred",
+      "category": "Websites & Landing Pages",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__32-kindred-kindred-dots-hero",
+    "archetype": "saas_bento_product"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-kindred/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:45:43.772291+00:00"
+}

@@ -1,0 +1,1 @@
+Build original Landing page (hospitality_menu) for 'Blendy' (Restaurantes & Gastronomía).

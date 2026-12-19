@@ -1,0 +1,26 @@
+{
+  "slug": "prod-gelatolab",
+  "name": "Gelatolab",
+  "project_type": "production_batch_05",
+  "industry": "Restaurantes & Gastronomía",
+  "source_prompt_id": "01-sites__160-gelatolab-gelato-shop",
+  "references": [
+    {
+      "prompt_id": "01-sites__160-gelatolab-gelato-shop",
+      "name": "Gelatolab",
+      "category": "Restaurantes & Gastronomía",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__160-gelatolab-gelato-shop",
+    "archetype": "hospitality_menu"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-gelatolab/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:45:05.625883+00:00"
+}

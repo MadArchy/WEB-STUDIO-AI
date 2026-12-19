@@ -1,0 +1,26 @@
+{
+  "slug": "prod-equilibrium",
+  "name": "Equilibrium",
+  "project_type": "production_batch_08",
+  "industry": "Salud & Bienestar",
+  "source_prompt_id": "01-sites__278-equilibrium-equilibrium",
+  "references": [
+    {
+      "prompt_id": "01-sites__278-equilibrium-equilibrium",
+      "name": "Equilibrium",
+      "category": "Salud & Bienestar",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__278-equilibrium-equilibrium",
+    "archetype": "hospitality_menu"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-equilibrium/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:46:59.301803+00:00"
+}

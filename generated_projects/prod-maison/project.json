@@ -1,0 +1,26 @@
+{
+  "slug": "prod-maison",
+  "name": "Maison",
+  "project_type": "production_batch",
+  "industry": "E-Commerce & Moda",
+  "source_prompt_id": "01-sites__40-maison-outfit-builder",
+  "references": [
+    {
+      "prompt_id": "01-sites__40-maison-outfit-builder",
+      "name": "Maison",
+      "category": "E-Commerce & Moda",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__40-maison-outfit-builder",
+    "resource_type": "Landing page"
+  },
+  "engine_used": "programmatic_composition",
+  "preview_url": "/previews/prod-maison/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:09:45.224565+00:00"
+}

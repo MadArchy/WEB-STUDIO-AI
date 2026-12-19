@@ -1,0 +1,26 @@
+{
+  "slug": "prod-shadeorb",
+  "name": "Shadeorb",
+  "project_type": "production_batch_04",
+  "industry": "E-Commerce & Moda",
+  "source_prompt_id": "01-sites__105-shadeorb-lens-grid",
+  "references": [
+    {
+      "prompt_id": "01-sites__105-shadeorb-lens-grid",
+      "name": "Shadeorb",
+      "category": "E-Commerce & Moda",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__105-shadeorb-lens-grid",
+    "archetype": "ecommerce_lookbook"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-shadeorb/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:44:28.078606+00:00"
+}

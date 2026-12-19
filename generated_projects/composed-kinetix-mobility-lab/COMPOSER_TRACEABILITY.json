@@ -1,0 +1,435 @@
+{
+  "slug": "composed-kinetix-mobility-lab",
+  "generated_at": "2026-12-18T18:07:17.305473+00:00",
+  "duration_ms": 14,
+  "engine_used": "design_composer_v7_modular",
+  "selected_references": [
+    {
+      "slug": "prod-ostrel",
+      "name": "Ostrel",
+      "category": "Finanzas & Fintech",
+      "quality_status": "visually_approved_auto"
+    },
+    {
+      "slug": "prod-vela",
+      "name": "Vela",
+      "category": "Secciones UI",
+      "quality_status": "visually_approved_auto"
+    },
+    {
+      "slug": "prod-tarrow",
+      "name": "Tarrow",
+      "category": "E-Commerce & Moda",
+      "quality_status": "visually_approved_auto"
+    },
+    {
+      "slug": "prod-trylook",
+      "name": "Trylook",
+      "category": "E-Commerce & Moda",
+      "quality_status": "visually_approved_auto"
+    },
+    {
+      "slug": "prod-medusa",
+      "name": "Medusa",
+      "category": "3D & Experiencias Interactivas",
+      "quality_status": "visually_approved_auto"
+    }
+  ],
+  "component_trace": {
+    "navbar": {
+      "slot": "navbar",
+      "extraction_status": "extracted_from_code",
+      "origin_slug": "prod-ostrel",
+      "origin_name": "Ostrel",
+      "summary": "Barra de navegación sticky con backdrop-filter",
+      "css_dependencies": [
+        "header",
+        ".nav",
+        "backdrop-filter"
+      ],
+      "js_dependencies": [
+        "none"
+      ],
+      "snippet_preview": "header.sticky + brand + links/controls"
+    },
+    "hero": {
+      "slot": "hero",
+      "extraction_status": "extracted_from_code",
+      "origin_slug": "prod-vela",
+      "origin_name": "Vela",
+      "summary": "Portada ejecutable detectada ('Vela')",
+      "css_dependencies": [
+        ".hero",
+        "clamp() display typography",
+        "radial-gradient"
+      ],
+      "js_dependencies": [
+        "none"
+      ],
+      "snippet_preview": "<h1>Vela</h1>"
+    },
+    "typography": {
+      "slot": "typography",
+      "extraction_status": "extracted_from_code",
+      "origin_slug": "prod-tarrow",
+      "origin_name": "Tarrow",
+      "summary": "Fuentes extraídas: Inter,system-ui,sans-serif, Georgia, 'Playfair Display', serif",
+      "css_dependencies": [
+        "font-family",
+        "letter-spacing",
+        "clamp()"
+      ],
+      "js_dependencies": [],
+      "snippet_preview": "Inter,system-ui,sans-serif"
+    },
+    "colors": {
+      "slot": "colors",
+      "extraction_status": "extracted_from_code",
+      "origin_slug": "prod-tarrow",
+      "origin_name": "Tarrow",
+      "summary": "Tema Claro: bg=#E4E1E2, surface=#FFFFFF, accent=#CAC2B6",
+      "css_dependencies": [
+        ":root --bg",
+        "--surface",
+        "--accent",
+        "--text",
+        "--muted"
+      ],
+      "js_dependencies": [],
+      "snippet_preview": "--bg:#E4E1E2; --surface:#FFFFFF; --accent:#CAC2B6; --text:#0F172A;"
+    },
+    "layout": {
+      "slot": "layout",
+      "extraction_status": "extracted_from_code",
+      "origin_slug": "prod-ostrel",
+      "origin_name": "Ostrel",
+      "summary": "Arquitectura CSS Grid responsive multi-breakpoint",
+      "css_dependencies": [
+        "display:grid",
+        "@media responsive breakpoints"
+      ],
+      "js_dependencies": [],
+      "snippet_preview": "grid-template-columns + responsive media queries"
+    },
+    "services": {
+      "slot": "services",
+      "extraction_status": "extracted_from_code",
+      "origin_slug": "prod-trylook",
+      "origin_name": "Trylook",
+      "summary": "Bloque de servicios / capacidades estructurado",
+      "css_dependencies": [
+        ".grid",
+        ".card",
+        ".bento"
+      ],
+      "js_dependencies": [
+        "none"
+      ],
+      "snippet_preview": ""
+    },
+    "cards": {
+      "slot": "cards",
+      "extraction_status": "extracted_from_code",
+      "origin_slug": "prod-vela",
+      "origin_name": "Vela",
+      "summary": "Tarjetas interactivas con hover y bordes translúcidos",
+      "css_dependencies": [
+        ".card/.prod/.bcard/.case",
+        "border-radius",
+        "hover transform"
+      ],
+      "js_dependencies": [
+        "card-selection"
+      ],
+      "snippet_preview": ""
+    },
+    "galleries": {
+      "slot": "galleries",
+      "extraction_status": "extracted_from_code",
+      "origin_slug": "prod-trylook",
+      "origin_name": "Trylook",
+      "summary": "Galería / showcase de catálogo o casos con filtros",
+      "css_dependencies": [
+        ".grid-ec/.asym/.bento",
+        "aspect-ratio/swatch"
+      ],
+      "js_dependencies": [
+        "none"
+      ],
+      "snippet_preview": ""
+    },
+    "forms": {
+      "slot": "forms",
+      "extraction_status": "requires_new_implementation",
+      "origin_slug": "prod-medusa",
+      "origin_name": "Medusa",
+      "summary": "Sin formulario en el origen; requiere implementación original",
+      "css_dependencies": [],
+      "js_dependencies": [],
+      "snippet_preview": ""
+    },
+    "animations": {
+      "slot": "animations",
+      "extraction_status": "extracted_from_code",
+      "origin_slug": "prod-medusa",
+      "origin_name": "Medusa",
+      "summary": "Animación Canvas/CSS detectada (modo: orbital)",
+      "css_dependencies": [
+        "transition",
+        "backdrop-filter"
+      ],
+      "js_dependencies": [
+        "requestAnimationFrame"
+      ],
+      "snippet_preview": "canvas_motion=orbital"
+    },
+    "footer": {
+      "slot": "footer",
+      "extraction_status": "extracted_from_code",
+      "origin_slug": "prod-medusa",
+      "origin_name": "Medusa",
+      "summary": "Pie de página estructurado detectado",
+      "css_dependencies": [
+        "footer",
+        "border-top"
+      ],
+      "js_dependencies": [],
+      "snippet_preview": ""
+    }
+  },
+  "compatibility_issues": [
+    "Incompatibilidad de polaridad cromática: mezcla de referencias en tema claro y tema oscuro.",
+    "El componente 'forms' no existe en 'Medusa'."
+  ],
+  "compatibility_resolutions": [
+    "Sistema visual unificado sobre polaridad 'Claro' heredada de 'Tarrow' mediante tokens CSS :root normalizados.",
+    "El módulo 'forms' se generará como implementación original adaptada al sistema visual unificado."
+  ],
+  "specialized_media_refs": [],
+  "visual_state": {
+    "company_name": "Kinetix Mobility Lab",
+    "tagline": "Infraestructura inteligente y telemetría para flotas eléctricas urbanas",
+    "sector": "Movilidad Eléctrica & Telemetría",
+    "description": "Kinetix Mobility Lab diseña estaciones modulares de carga rápida, gestión predictiva de baterías y software SCADA para operadores de transporte sostenible.",
+    "services": [
+      "Estaciones de Carga Rápida DC",
+      "Telemetría Predictiva de Baterías",
+      "Optimización de Rutas y Demanda Energética",
+      "Mantenimiento Conectado 24/7"
+    ],
+    "products": [
+      "Kinetix ChargeHub 180kW",
+      "Kinetix FleetOS Telemetry",
+      "Módulo BESS Urbano 500kWh"
+    ],
+    "cta_label": "Agendar Demostración Técnica",
+    "cta_href": "#contacto",
+    "logo_data_uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwNjA5MTMiLz48cGF0aCBkPSJNMTggNDZMMzIgMTZsMTQgMzBNMjQgMzZoMTYiIHN0cm9rZT0iIzEwQjk4MSIgc3Ryb2tlLXdpZHRoPSI0IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=",
+    "contact_email": "ingenieria@kinetix-mobility.example",
+    "contact_phone": "",
+    "missing_fields": [
+      "Teléfono / WhatsApp oficial de operaciones"
+    ],
+    "section_order": [
+      "hero",
+      "gallery",
+      "services",
+      "references",
+      "contact"
+    ],
+    "animation_level": "cinematic",
+    "tokens": {
+      "bg": "#060913",
+      "surface": "#0D1424",
+      "accent": "#10B981",
+      "text": "#F8FAFC",
+      "muted": "#B8C5D9",
+      "is_light": false,
+      "heading_font": "Inter,system-ui,sans-serif",
+      "body_font": "Inter, system-ui, sans-serif",
+      "canvas_mode": "orbital"
+    },
+    "component_trace": {
+      "navbar": {
+        "slot": "navbar",
+        "extraction_status": "extracted_from_code",
+        "origin_slug": "prod-ostrel",
+        "origin_name": "Ostrel",
+        "summary": "Barra de navegación sticky con backdrop-filter",
+        "css_dependencies": [
+          "header",
+          ".nav",
+          "backdrop-filter"
+        ],
+        "js_dependencies": [
+          "none"
+        ],
+        "snippet_preview": "header.sticky + brand + links/controls"
+      },
+      "hero": {
+        "slot": "hero",
+        "extraction_status": "extracted_from_code",
+        "origin_slug": "prod-vela",
+        "origin_name": "Vela",
+        "summary": "Portada ejecutable detectada ('Vela')",
+        "css_dependencies": [
+          ".hero",
+          "clamp() display typography",
+          "radial-gradient"
+        ],
+        "js_dependencies": [
+          "none"
+        ],
+        "snippet_preview": "<h1>Vela</h1>"
+      },
+      "typography": {
+        "slot": "typography",
+        "extraction_status": "extracted_from_code",
+        "origin_slug": "prod-tarrow",
+        "origin_name": "Tarrow",
+        "summary": "Fuentes extraídas: Inter,system-ui,sans-serif, Georgia, 'Playfair Display', serif",
+        "css_dependencies": [
+          "font-family",
+          "letter-spacing",
+          "clamp()"
+        ],
+        "js_dependencies": [],
+        "snippet_preview": "Inter,system-ui,sans-serif"
+      },
+      "colors": {
+        "slot": "colors",
+        "extraction_status": "extracted_from_code",
+        "origin_slug": "prod-tarrow",
+        "origin_name": "Tarrow",
+        "summary": "Tema Claro: bg=#E4E1E2, surface=#FFFFFF, accent=#CAC2B6",
+        "css_dependencies": [
+          ":root --bg",
+          "--surface",
+          "--accent",
+          "--text",
+          "--muted"
+        ],
+        "js_dependencies": [],
+        "snippet_preview": "--bg:#E4E1E2; --surface:#FFFFFF; --accent:#CAC2B6; --text:#0F172A;"
+      },
+      "layout": {
+        "slot": "layout",
+        "extraction_status": "extracted_from_code",
+        "origin_slug": "prod-ostrel",
+        "origin_name": "Ostrel",
+        "summary": "Arquitectura CSS Grid responsive multi-breakpoint",
+        "css_dependencies": [
+          "display:grid",
+          "@media responsive breakpoints"
+        ],
+        "js_dependencies": [],
+        "snippet_preview": "grid-template-columns + responsive media queries"
+      },
+      "services": {
+        "slot": "services",
+        "extraction_status": "extracted_from_code",
+        "origin_slug": "prod-trylook",
+        "origin_name": "Trylook",
+        "summary": "Bloque de servicios / capacidades estructurado",
+        "css_dependencies": [
+          ".grid",
+          ".card",
+          ".bento"
+        ],
+        "js_dependencies": [
+          "none"
+        ],
+        "snippet_preview": ""
+      },
+      "cards": {
+        "slot": "cards",
+        "extraction_status": "extracted_from_code",
+        "origin_slug": "prod-vela",
+        "origin_name": "Vela",
+        "summary": "Tarjetas interactivas con hover y bordes translúcidos",
+        "css_dependencies": [
+          ".card/.prod/.bcard/.case",
+          "border-radius",
+          "hover transform"
+        ],
+        "js_dependencies": [
+          "card-selection"
+        ],
+        "snippet_preview": ""
+      },
+      "galleries": {
+        "slot": "galleries",
+        "extraction_status": "extracted_from_code",
+        "origin_slug": "prod-trylook",
+        "origin_name": "Trylook",
+        "summary": "Galería / showcase de catálogo o casos con filtros",
+        "css_dependencies": [
+          ".grid-ec/.asym/.bento",
+          "aspect-ratio/swatch"
+        ],
+        "js_dependencies": [
+          "none"
+        ],
+        "snippet_preview": ""
+      },
+      "forms": {
+        "slot": "forms",
+        "extraction_status": "requires_new_implementation",
+        "origin_slug": "prod-medusa",
+        "origin_name": "Medusa",
+        "summary": "Sin formulario en el origen; requiere implementación original",
+        "css_dependencies": [],
+        "js_dependencies": [],
+        "snippet_preview": ""
+      },
+      "animations": {
+        "slot": "animations",
+        "extraction_status": "extracted_from_code",
+        "origin_slug": "prod-medusa",
+        "origin_name": "Medusa",
+        "summary": "Animación Canvas/CSS detectada (modo: orbital)",
+        "css_dependencies": [
+          "transition",
+          "backdrop-filter"
+        ],
+        "js_dependencies": [
+          "requestAnimationFrame"
+        ],
+        "snippet_preview": "canvas_motion=orbital"
+      },
+      "footer": {
+        "slot": "footer",
+        "extraction_status": "extracted_from_code",
+        "origin_slug": "prod-medusa",
+        "origin_name": "Medusa",
+        "summary": "Pie de página estructurado detectado",
+        "css_dependencies": [
+          "footer",
+          "border-top"
+        ],
+        "js_dependencies": [],
+        "snippet_preview": ""
+      }
+    },
+    "reference_slugs": [
+      "prod-ostrel",
+      "prod-vela",
+      "prod-tarrow",
+      "prod-trylook",
+      "prod-medusa"
+    ],
+    "component_map": {
+      "navbar": "prod-ostrel",
+      "layout": "prod-ostrel",
+      "hero": "prod-vela",
+      "cards": "prod-vela",
+      "typography": "prod-tarrow",
+      "colors": "prod-tarrow",
+      "services": "prod-trylook",
+      "galleries": "prod-trylook",
+      "animations": "prod-medusa",
+      "forms": "prod-medusa",
+      "footer": "prod-medusa"
+    }
+  }
+}

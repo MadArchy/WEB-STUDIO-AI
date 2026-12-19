@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NOVA AGENT — Thinking Machines</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23efece6'/%3E%3Crect x='7' y='7' width='18' height='18' rx='4' fill='none' stroke='%23ff5a5f' stroke-width='2'/%3E%3C/svg%3E" />
+<style>
+  :root { --paper:#efece6; --ink:#141414; --dim:rgba(20,20,20,.5); --line:rgba(20,20,20,.09); --grad:conic-gradient(from 200deg,#ffb347,#ff8a3d 18%,#ff5a5f 34%,#ff3d8b 50%,#ff5a5f 66%,#ff8a3d 82%,#ffb347); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { background:var(--paper); color:var(--ink); }
+  body { font-family:"Segoe UI", Arial, sans-serif; }
+  .mono { font-family:Consolas, "Courier New", monospace; text-transform:uppercase; letter-spacing:.05em; }
+  canvas#stage { position:fixed; inset:0; width:100%; height:100%; z-index:0; }
+  .guides { position:fixed; inset:0; pointer-events:none; z-index:1; }
+  .guides i { position:absolute; top:0; bottom:0; width:1px; background:var(--line); }
+  .guides i:nth-child(1) { left:17%; } .guides i:nth-child(2) { left:50%; } .guides i:nth-child(3) { left:83%; }
+  .topbar { position:fixed; top:0; left:0; right:0; height:30px; z-index:6; display:flex; align-items:center; justify-content:center; font-size:11px; background:var(--paper); transition:transform .5s cubic-bezier(.6,0,.2,1); }
+  .topbar.off { transform:translateY(-100%); }
+  .topbar button { position:absolute; right:14px; border:0; background:none; font-size:16px; cursor:pointer; }
+  nav { position:fixed; top:30px; left:0; right:0; height:52px; z-index:5; display:grid; grid-template-columns:17% 1fr 12% 17%; align-items:center; background:rgba(239,236,230,.86); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); transition:top .35s; }
+  nav.up { top:0; }
+  .logo { display:flex; align-items:center; gap:8px; padding-left:16px; font-size:18px; }
+  .mark { width:27px; height:27px; border-radius:7px; border:2px solid transparent; background:linear-gradient(var(--paper),var(--paper)) padding-box, var(--grad) border-box; position:relative; }
+  .mark::before, .mark::after { content:""; position:absolute; top:10px; width:4px; height:4px; border-radius:50%; background:#141414; }
+  .mark::before { left:6px; } .mark::after { right:6px; }
+  .menu { display:flex; gap:18px; justify-content:center; font-size:11px; }
+  .pad { text-align:center; font-size:11px; border-left:1px solid var(--line); border-right:1px solid var(--line); height:100%; display:grid; place-items:center; }
+  .launch { justify-self:center; height:30px; padding:0 12px; background:transparent; border:1px solid #141414; font:inherit; font-size:11px; cursor:pointer; }
+  .rail { position:fixed; right:18px; top:50%; transform:translateY(-50%); height:270px; z-index:4; display:flex; flex-direction:column; align-items:center; gap:8px; }
+  .rail b { width:4px; height:4px; border-radius:50%; background:#141414; opacity:.35; }
+  .rail .lab { position:absolute; left:-78px; font-size:11px; transition:top .7s; }
+  section { position:relative; z-index:2; min-height:100vh; }
+  .rv { opacity:0; transform:translateY(26px); transition:opacity 1s cubic-bezier(.2,.7,.2,1), transform 1s cubic-bezier(.2,.7,.2,1); }
+  .rv.in { opacity:1; transform:none; }
+  .prompt { position:absolute; left:17%; top:30%; width:24.4%; }
+  .tabq { width:42px; height:42px; display:grid; place-items:center; font-family:Georgia, serif; font-size:28px; border:1px solid #141414; }
+  .box { margin-top:8px; border:1px solid #141414; padding:12px; min-height:74px; font-size:11px; line-height:1.45; position:relative; }
+  .caret { display:inline-block; width:6px; height:11px; background:#141414; animation:blink 1s steps(1) infinite; vertical-align:middle; }
+  @keyframes blink { 50% { opacity:0; } }
+  .next { margin-top:8px; color:var(--dim); font-size:11px; }
+  .feats { position:absolute; right:17%; top:38%; width:23%; text-align:right; }
+  .feats div { height:21px; border-top:1px solid var(--line); display:flex; align-items:center; justify-content:flex-end; gap:8px; font-size:11px; }
+  .feats i { width:5px; height:5px; border-radius:50%; background:#141414; }
+  .hero-copy { position:absolute; left:16px; bottom:8%; }
+  .hero-copy small { font-size:12px; }
+  .word { display:inline-block; margin-top:8px; padding:4px 10px; font-size:clamp(42px,5.25vw,92px); line-height:.95; border:2px solid transparent; background:linear-gradient(var(--paper),var(--paper)) padding-box, linear-gradient(90deg,#ff8a3d,#ff3d8b) border-box; }
+  .word.cut { clip-path:polygon(0 0,100% 0,100% 72%,88% 100%,0 100%); }
+  .sub { position:absolute; left:calc(62% + 18px); bottom:3.6%; font-size:14.5px; max-width:280px; }
+  .scroll { position:absolute; right:18px; bottom:28px; font-size:11px; }
+  .scroll span { display:inline-block; animation:bob 2s ease-in-out infinite; }
+  @keyframes bob { 50% { transform:translateY(4px); } }
+  .rule { position:absolute; left:50%; right:0; bottom:14%; height:1px; background:var(--line); }
+  .tabs { position:absolute; left:17%; top:14%; display:flex; overflow:hidden; width:70%; }
+  .tab { min-width:33vw; display:flex; align-items:center; gap:12px; height:74px; opacity:.14; transition:transform .9s cubic-bezier(.65,0,.2,1), opacity .4s; }
+  .tab.on { opacity:1; outline:1px solid #141414; }
+  .tab b { width:68px; font-size:28px; }
+  .gate { position:absolute; left:16px; bottom:10%; }
+  .gate span { display:inline-block; border:1px solid #141414; border-radius:999px; padding:4px 12px; margin-top:8px; font-size:clamp(30px,3.05vw,54px); }
+  .revhead { position:absolute; left:17%; right:17%; top:16%; height:60px; border-bottom:1px solid var(--line); display:flex; align-items:center; gap:12px; }
+  .avatar { width:56px; height:56px; background:#d9cfc3; display:grid; place-items:center; }
+  .quote { position:absolute; left:17%; top:26%; width:23vw; font-size:clamp(20px,2.3vw,40px); line-height:1.19; }
+  .try { display:inline-block; margin-top:16px; padding-left:12px; border-left:1px solid #141414; font-size:14px; }
+  .arrows { position:absolute; left:17%; bottom:12%; display:flex; gap:16px; }
+  .arrows button { border:0; background:none; font-size:22px; cursor:pointer; }
+  .ghost { position:absolute; left:86%; top:30%; width:12%; opacity:.1; font-size:22px; }
+  footer { height:30vh; display:grid; place-items:center; position:relative; z-index:2; }
+  @media (max-width:900px) {
+    .guides, .menu, .pad, .rail, .feats, .ghost { display:none; }
+    nav { grid-template-columns:1fr auto; padding-right:12px; }
+    .prompt { left:16px; right:16px; width:auto; top:18%; }
+    .hero-copy, .sub, .quote, .gate { left:16px; }
+    .hero-copy { bottom:16%; right:16px; }
+    .word { font-size:42px; background:linear-gradient(rgba(239,236,230,.92), rgba(239,236,230,.92)) padding-box, linear-gradient(90deg,#ff8a3d,#ff3d8b) border-box; }
+    .sub { left:16px; right:78px; bottom:7%; max-width:none; background:rgba(239,236,230,.88); }
+    .quote, .gate span, .hero-copy small { background:rgba(239,236,230,.88); }
+    .scroll { right:16px; }
+    .quote { width:auto; right:16px; }
+  }
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+<div class="guides"><i></i><i></i><i></i></div>
+<div class="topbar mono" id="topbar"><span><b>New:</b> Nova Agent V1 Is Here - The Home for On-chain AI Agents ↗</span><button type="button" id="closeBar" aria-label="Close">×</button></div>
+<nav id="nav">
+  <div class="logo"><span class="mark"></span>NOVA AGENT</div>
+  <div class="menu mono"><span>Solutions▾</span><span>Pricing</span><span>Learn▾</span><span>$NOVA▾</span><span>Community▾</span><span>Contact us</span></div>
+  <div class="pad mono">Nova Pad ↗</div>
+  <button class="launch mono" type="button">•• LAUNCH NOVA</button>
+</nav>
+<div class="rail" id="rail"><span class="lab mono" id="railLab">INTRO</span><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><span class="mono" style="margin-top:auto;font-size:11px">≡ MENU</span></div>
+
+<section id="intro">
+  <div class="prompt rv">
+    <div class="tabq">“</div>
+    <div class="box mono"><span id="typed"></span><i class="caret"></i></div>
+    <div class="next mono" id="nextPrompt"></div>
+  </div>
+  <div class="feats mono rv">
+    <div><i></i>DEVELOPMENT</div>
+    <div><i></i>MARKET ANALYSIS</div>
+    <div><i></i>AI TRADING</div>
+    <div style="color:var(--dim)"><i></i>AND MUCH MORE</div>
+  </div>
+  <div class="hero-copy rv">
+    <small class="mono">UNLEASH THE POWER OF</small><br />
+    <div class="word cut">Thinking</div><br />
+    <div class="word">Machines</div>
+  </div>
+  <p class="sub rv">Your personal expert in all crypto &amp; blockchain related topics.</p>
+  <div class="scroll mono">SCROLL <span>↓</span></div>
+  <div class="rule"></div>
+</section>
+
+<section id="product">
+  <div class="tabs" id="tabs"></div>
+  <div class="gate rv"><div class="mono">··</div><span>Your Gateway</span><br /><span>To Web3 AI</span></div>
+</section>
+
+<section id="reviews">
+  <div class="revhead rv">
+    <span class="mono">TSTMNL</span><span class="mono">[ 01 ]</span>
+    <div class="avatar" aria-hidden="true"><svg width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" fill="#c8b8a4"/><circle cx="18" cy="13" r="6" fill="#3a332c"/><path d="M8 32c2-8 18-8 20 0" fill="#3a332c"/></svg></div>
+    <div><b id="revName">Ilan Brooks</b><div class="mono" id="revRole" style="color:var(--dim);font-size:11px">Founder of Halden Capital</div></div>
+  </div>
+  <blockquote class="quote rv" id="revQuote">“Smart contract auditing has always been a bottleneck for our startups, Nova Agent solves this problem in seconds.</blockquote>
+  <div class="try">Try for yourself (Click Here)</div>
+  <div class="arrows"><button type="button" id="prev">←</button><button type="button" id="next">→</button></div>
+  <div class="ghost" id="ghost"></div>
+</section>
+<footer class="mono">NOVA AGENT · 2026</footer>
+<script>
+(() => {
+  const prompts = [
+    "Create a smart contract for a token named NOVA on Ethereum.",
+    "Explain what a smart contract does in simple terms.",
+    "Audit this contract for reentrancy vulnerabilities.",
+    "What is the market sentiment on BTC today?"
+  ];
+  const typed = document.getElementById("typed");
+  const nextPrompt = document.getElementById("nextPrompt");
+  let pi = 0, ci = 0, mode = "type";
+  function tickType() {
+    const text = prompts[pi];
+    nextPrompt.textContent = prompts[(pi + 1) % prompts.length];
+    if (mode === "type") {
+      ci++;
+      typed.textContent = text.slice(0, ci);
+      if (ci >= text.length) { mode = "hold"; setTimeout(tickType, 2600); return; }
+      setTimeout(tickType, 38);
+    } else if (mode === "hold") {
+      mode = "delete"; tickType();
+    } else {
+      ci = Math.max(0, ci - 2);
+      typed.textContent = text.slice(0, ci);
+      if (ci === 0) { pi = (pi + 1) % prompts.length; mode = "type"; setTimeout(tickType, 250); return; }
+      setTimeout(tickType, 14);
+    }
+  }
+  tickType();
+
+  const labels = ["AI Chatbot","NFT Generator","Smart-contract generator","Blockchain & market analytics","AI Trading assistant","Code auditor","Chart & technical analysis","Crypto news AI","Smart-contract auditor","AI Chatbot"];
+  const tabs = document.getElementById("tabs");
+  labels.forEach((label, i) => {
+    const el = document.createElement("div");
+    el.className = "tab mono" + (i === 0 ? " on" : "");
+    el.innerHTML = `<b>${String(i + 1).padStart(2, "0")}</b><span>${label}</span>`;
+    tabs.appendChild(el);
+  });
+  let tab = 0;
+  setInterval(() => {
+    tab = (tab + 1) % labels.length;
+    [...tabs.children].forEach((el, i) => {
+      el.classList.toggle("on", i === tab);
+      el.style.transform = `translateX(${-tab * 33}vw)`;
+      el.style.opacity = i < tab ? "0" : "";
+    });
+  }, 2400);
+
+  const reviews = [
+    ["Ilan Brooks", "Founder of Halden Capital", "“Smart contract auditing has always been a bottleneck for our startups, Nova Agent solves this problem in seconds."],
+    ["Rhea Okafor", "Co-founder of Tessel Network", "Nova Agent is a vital asset for Web3 investors, simplifying the research process effortlessly."],
+    ["Mara Elling", "CTO at Northline Labs", "“The fastest way we have found to go from an idea to a deployable token contract."]
+  ];
+  let ri = 0;
+  function showReview(n) {
+    ri = (n + reviews.length) % reviews.length;
+    const block = document.getElementById("revQuote");
+    block.style.opacity = 0;
+    setTimeout(() => {
+      document.getElementById("revName").textContent = reviews[ri][0];
+      document.getElementById("revRole").textContent = reviews[ri][1];
+      block.textContent = reviews[ri][2];
+      document.getElementById("ghost").textContent = reviews[(ri + 1) % reviews.length][2];
+      block.style.opacity = 1;
+    }, 220);
+  }
+  document.getElementById("next").onclick = () => showReview(ri + 1);
+  document.getElementById("prev").onclick = () => showReview(ri - 1);
+  showReview(0);
+
+  const topbar = document.getElementById("topbar");
+  const nav = document.getElementById("nav");
+  document.getElementById("closeBar").onclick = () => { topbar.classList.add("off"); nav.classList.add("up"); };
+  addEventListener("scroll", () => {
+    if (scrollY > 40) { topbar.classList.add("off"); nav.classList.add("up"); }
+  }, { passive: true });
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => { if (en.isIntersecting) en.target.classList.add("in"); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll(".rv").forEach((el) => io.observe(el));
+  const lab = document.getElementById("railLab");
+  const sections = [["intro", "INTRO", "8%"], ["product", "PRODUCT", "36%"], ["reviews", "REVIEWS", "64%"]];
+  const sio = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (en.isIntersecting && en.intersectionRatio > 0.5) {
+        const hit = sections.find((s) => s[0] === en.target.id);
+        if (hit) { lab.textContent = hit[1]; lab.style.top = hit[2]; }
+      }
+    });
+  }, { threshold: 0.5 });
+  sections.forEach((s) => sio.observe(document.getElementById(s[0])));
+
+  const canvas = document.getElementById("stage");
+  const gl = canvas.getContext("webgl", { alpha: true, antialias: true });
+  const vs = `attribute vec3 a; uniform mat4 u; uniform mat4 v; uniform mat4 p; varying vec3 n; void main(){ gl_Position = p * v * u * vec4(a,1.0); n = a; }`;
+  const fs = `precision mediump float; uniform vec3 c; uniform float e; varying vec3 n; void main(){ float l = 0.55 + 0.45 * max(dot(normalize(n), normalize(vec3(-0.3,0.8,0.6))), 0.0); gl_FragColor = vec4(c * l + e, 1.0); }`;
+  function sh(t, s) { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog); gl.useProgram(prog);
+  const cube = new Float32Array([
+    -1,-1,1, 1,-1,1, 1,1,1, -1,-1,1, 1,1,1, -1,1,1,
+    -1,-1,-1, -1,1,-1, 1,1,-1, -1,-1,-1, 1,1,-1, 1,-1,-1,
+    -1,1,-1, -1,1,1, 1,1,1, -1,1,-1, 1,1,1, 1,1,-1,
+    -1,-1,-1, 1,-1,-1, 1,-1,1, -1,-1,-1, 1,-1,1, -1,-1,1,
+    1,-1,-1, 1,1,-1, 1,1,1, 1,-1,-1, 1,1,1, 1,-1,1,
+    -1,-1,-1, -1,-1,1, -1,1,1, -1,-1,-1, -1,1,1, -1,1,-1
+  ]);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, cube, gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, "a");
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc, 3, gl.FLOAT, false, 0, 0);
+  const uM = gl.getUniformLocation(prog, "u");
+  const uV = gl.getUniformLocation(prog, "v");
+  const uP = gl.getUniformLocation(prog, "p");
+  const uC = gl.getUniformLocation(prog, "c");
+  const uE = gl.getUniformLocation(prog, "e");
+  gl.enable(gl.DEPTH_TEST);
+  function ident() { return new Float32Array([1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1]); }
+  function mul(a, b) {
+    const o = new Float32Array(16);
+    for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) o[j * 4 + i] = a[i] * b[j * 4] + a[4 + i] * b[j * 4 + 1] + a[8 + i] * b[j * 4 + 2] + a[12 + i] * b[j * 4 + 3];
+    return o;
+  }
+  function trs(x, y, z, sx, sy, sz, rx, ry, rz) {
+    const cx = Math.cos(rx), sxr = Math.sin(rx), cy = Math.cos(ry), syr = Math.sin(ry), cz = Math.cos(rz), szr = Math.sin(rz);
+    const r = mul(mul(
+      new Float32Array([cy,0,-syr,0, 0,1,0,0, syr,0,cy,0, 0,0,0,1]),
+      new Float32Array([1,0,0,0, 0,cx,sxr,0, 0,-sxr,cx,0, 0,0,0,1])
+    ), new Float32Array([cz,szr,0,0, -szr,cz,0,0, 0,0,1,0, 0,0,0,1]));
+    r[0] *= sx; r[1] *= sx; r[2] *= sx; r[4] *= sy; r[5] *= sy; r[6] *= sy; r[8] *= sz; r[9] *= sz; r[10] *= sz;
+    r[12] = x; r[13] = y; r[14] = z;
+    return r;
+  }
+  function persp(fovy, aspect, near, far) {
+    const f = 1 / Math.tan(fovy / 2), nf = 1 / (near - far);
+    return new Float32Array([f / aspect,0,0,0, 0,f,0,0, 0,0,(far + near) * nf,-1, 0,0,2 * far * near * nf,0]);
+  }
+  function look(ex, ey, ez, tx, ty, tz) {
+    let zx = ex - tx, zy = ey - ty, zz = ez - tz;
+    let zl = Math.hypot(zx, zy, zz); zx /= zl; zy /= zl; zz /= zl;
+    let xx = zz, xy = 0, xz = -zx; let xl = Math.hypot(xx, xy, xz) || 1; xx /= xl; xy /= xl; xz /= xl;
+    const yx = zy * xz - zz * xy, yy = zz * xx - zx * xz, yz = zx * xy - zy * xx;
+    return new Float32Array([xx,yx,zx,0, xy,yy,zy,0, xz,yz,zz,0, -(xx * ex + xy * ey + xz * ez), -(yx * ex + yy * ey + yz * ez), -(zx * ex + zy * ey + zz * ez), 1]);
+  }
+  function box(x, y, z, sx, sy, sz, color, emit, rx, ry, rz) {
+    gl.uniformMatrix4fv(uM, false, trs(x, y, z, sx, sy, sz, rx || 0, ry || 0, rz || 0));
+    gl.uniform3fv(uC, color);
+    gl.uniform1f(uE, emit || 0);
+    gl.drawArrays(gl.TRIANGLES, 0, 36);
+  }
+  let px = 0, py = 0, sp = 0;
+  addEventListener("pointermove", (e) => { px = (e.clientX / innerWidth) * 2 - 1; py = (e.clientY / innerHeight) * 2 - 1; });
+  function resize() {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = Math.round(innerWidth * dpr);
+    canvas.height = Math.round(innerHeight * dpr);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+  }
+  resize(); addEventListener("resize", resize);
+  const shell = [0.93, 0.92, 0.90], light = [0.97, 0.96, 0.95], dark = [0.11, 0.11, 0.12], ped = [0.16, 0.16, 0.16];
+  function frame(now) {
+    const t = now / 1000;
+    const target = Math.max(0, Math.min(2, scrollY / innerHeight));
+    sp += (target - sp) * 0.08;
+    const p = sp;
+    const close = Math.min(1, p);
+    const camZ = (11.6 + (6.9 - 11.6) * close) * (innerWidth < 900 ? 1.25 : 1);
+    const camY = 1.1 + (1.95 - 1.1) * close;
+    const lookY = 0.55 + (1.72 - 0.55) * close;
+    gl.clearColor(0.937, 0.925, 0.902, 1);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.uniformMatrix4fv(uP, false, persp(30 * Math.PI / 180, innerWidth / innerHeight, 0.1, 40));
+    gl.uniformMatrix4fv(uV, false, look(px * 0.25, camY - py * 0.1, camZ, 0, lookY, 0));
+    const yaw = -0.42 + 0.22 * close + px * 0.12;
+    const bob = Math.sin(t * 1.4) * 0.02;
+    box(0, -2.22, 0, 0.85, 0.8, 0.85, ped, 0);
+    box(0, -0.7 + bob, 0, 0.61, 0.56, 0.46, shell, 0, 0, yaw, 0);
+    box(0, -0.15 + bob, 0.42, 0.5, 0.08, 0.08, light, 0, 0, yaw, 0);
+    box(-0.22, -0.55 + bob, 0.48, 0.05, 0.05, 0.04, [1, 0.54, 0.24], 0.4);
+    box(0, -0.55 + bob, 0.48, 0.05, 0.05, 0.04, [1, 0.35, 0.37], 0.4);
+    box(0.22, -0.55 + bob, 0.48, 0.05, 0.05, 0.04, [1, 0.24, 0.55], 0.4);
+    const headYaw = (-0.6 + 0.54 * close) + px * 0.45;
+    const headPitch = 0.16 - 0.12 * close + py * 0.18 + Math.sin(t * 0.9) * 0.02;
+    const headRoll = 0.22 * (1 - close);
+    const hy = 0.55 + bob;
+    function headPart(lx, ly, lz, sx, sy, sz, color, emit) {
+      const cy = Math.cos(yaw + headYaw), syr = Math.sin(yaw + headYaw);
+      const cx = Math.cos(headPitch), sxr = Math.sin(headPitch);
+      const cz = Math.cos(headRoll), szr = Math.sin(headRoll);
+      const x1 = lx * cz - ly * szr, y1 = lx * szr + ly * cz, z1 = lz;
+      const y2 = y1 * cx - z1 * sxr, z2 = y1 * sxr + z1 * cx;
+      const x3 = x1 * cy + z2 * syr, z3 = -x1 * syr + z2 * cy;
+      box(x3, hy + y2, z3, sx, sy, sz, color, emit, headPitch, yaw + headYaw, headRoll);
+    }
+    headPart(0, 0, 0, 0.75, 0.71, 0.65, shell, 0);
+    headPart(0, 0, 0.66, 0.56, 0.52, 0.04, [1, 0.45, 0.35], 0.18);
+    headPart(0, 0, 0.70, 0.44, 0.40, 0.03, [0.05, 0.05, 0.06], 0);
+    const quote = Math.min(2, scrollY / innerHeight) > 1.55;
+    if (!quote) {
+      const blink = (Math.sin(t * 1.7) > 0.96) ? 0.08 : 0.16;
+      headPart(-0.16, 0.04, 0.74, 0.09, blink, 0.02, [1, 1, 1], 0.85);
+      headPart(0.16, 0.02, 0.74, 0.09, blink, 0.02, [1, 1, 1], 0.85);
+    } else {
+      headPart(-0.07, 0.02, 0.75, 0.05, 0.12, 0.02, [1, 1, 1], 0.9);
+      headPart(-0.02, -0.06, 0.75, 0.04, 0.05, 0.02, [1, 1, 1], 0.9);
+      headPart(0.08, 0.02, 0.75, 0.05, 0.12, 0.02, [1, 1, 1], 0.9);
+      headPart(0.13, -0.06, 0.75, 0.04, 0.05, 0.02, [1, 1, 1], 0.9);
+    }
+    box(-0.95, -0.35 + bob, 0, 0.16, 0.34, 0.16, shell, 0, Math.sin(t * 1.4) * 0.05, yaw, 0.16);
+    box(0.95, -0.35 + bob, 0, 0.16, 0.34, 0.16, shell, 0, Math.sin(t * 1.4 + 1) * 0.05, yaw, -0.16);
+    box(-0.38, -1.55 + bob, 0, 0.18, 0.38, 0.18, shell, 0);
+    box(0.38, -1.55 + bob, 0, 0.18, 0.38, 0.18, shell, 0);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

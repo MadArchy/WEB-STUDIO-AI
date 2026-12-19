@@ -1,0 +1,26 @@
+{
+  "slug": "prod-aurai",
+  "name": "Aurai",
+  "project_type": "production_batch_09",
+  "industry": "Salud & Bienestar",
+  "source_prompt_id": "01-sites__298-aurai-wellness-hero",
+  "references": [
+    {
+      "prompt_id": "01-sites__298-aurai-wellness-hero",
+      "name": "Aurai",
+      "category": "Salud & Bienestar",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__298-aurai-wellness-hero",
+    "archetype": "hospitality_menu"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-aurai/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:47:36.108675+00:00"
+}

@@ -1,0 +1,1 @@
+Build an original Componente UI for 'Glassribbon' (Secciones UI) using palette #05060A / #0B0F1A and modules: FONTS, LIQUID GLASS CSS, DEPENDENCIES, HLS VIDEO URL, EXACT COMPONENT CODE, SECTION STRUCTURE BREAKDOWN.

@@ -1,0 +1,26 @@
+{
+  "slug": "prod-offcut",
+  "name": "Offcut",
+  "project_type": "production_batch",
+  "industry": "E-Commerce & Moda",
+  "source_prompt_id": "01-sites__94-offcut-clothing-rail",
+  "references": [
+    {
+      "prompt_id": "01-sites__94-offcut-clothing-rail",
+      "name": "Offcut",
+      "category": "E-Commerce & Moda",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__94-offcut-clothing-rail",
+    "resource_type": "Landing page"
+  },
+  "engine_used": "programmatic_composition",
+  "preview_url": "/previews/prod-offcut/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:09:51.030049+00:00"
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "prod-pixelpop",
+  "name": "Pixelpop",
+  "project_type": "production_batch_07",
+  "industry": "Secciones UI",
+  "source_prompt_id": "03-sections__25-pixelpop-pixel-grid-hover",
+  "references": [
+    {
+      "prompt_id": "03-sections__25-pixelpop-pixel-grid-hover",
+      "name": "Pixelpop",
+      "category": "Secciones UI",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "03-sections__25-pixelpop-pixel-grid-hover",
+    "archetype": "ui_component_showcase"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-pixelpop/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:46:21.299895+00:00"
+}

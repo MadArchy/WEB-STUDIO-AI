@@ -1,0 +1,188 @@
+{
+  "slug": "custom-aethergrid-energy",
+  "name": "AetherGrid Energy",
+  "project_type": "custom_company",
+  "industry": "Tecnología & SoftwareEnergía & Tecnología Climática",
+  "source_prompt_id": null,
+  "references": [
+    {
+      "prompt_id": "01-sites__75-drift-adhd-planner",
+      "name": "Drift",
+      "category": "SaaS & Tecnología",
+      "traits": [
+        "overall_style",
+        "layout",
+        "navigation",
+        "animations"
+      ],
+      "colors": [
+        "#F6E4CF",
+        "#321C04",
+        "#FFF9F2",
+        "#D9C4AA",
+        "#CEBA9E",
+        "#1F1003"
+      ],
+      "style": [
+        "Liquid Glass",
+        "Dark Luxury",
+        "Editorial",
+        "Clean Light"
+      ],
+      "animations": [
+        "Stagger Reveal",
+        "Hover Micro-interactions"
+      ]
+    },
+    {
+      "prompt_id": "01-sites__313-portal-portal",
+      "name": "Portal",
+      "category": "SaaS & Tecnología",
+      "traits": [
+        "overall_style",
+        "layout",
+        "cover",
+        "navigation",
+        "animations"
+      ],
+      "colors": [
+        "#192837",
+        "#7342E2",
+        "#F2F2EE",
+        "#CFC8C5"
+      ],
+      "style": [
+        "Liquid Glass",
+        "Dark Luxury",
+        "Editorial"
+      ],
+      "animations": [
+        "Stagger Reveal",
+        "Hover Micro-interactions"
+      ]
+    },
+    {
+      "prompt_id": "01-sites__225-lithos-interactive-discovery",
+      "name": "Lithos",
+      "category": "SaaS & Tecnología",
+      "traits": [
+        "overall_style",
+        "layout",
+        "cover",
+        "navigation",
+        "animations"
+      ],
+      "colors": [
+        "#E8702A",
+        "#D2611F",
+        "#FFFFFF"
+      ],
+      "style": [
+        "Liquid Glass",
+        "Dark Luxury",
+        "Editorial",
+        "Minimalist",
+        "Futuristic / AI",
+        "Clean Light"
+      ],
+      "animations": [
+        "Cursor-Tracking",
+        "3D / WebGL Motion",
+        "Stagger Reveal",
+        "Hover Micro-interactions"
+      ]
+    },
+    {
+      "prompt_id": "01-sites__256-nexora-nexora-hero",
+      "name": "Nexora",
+      "category": "SaaS & Tecnología",
+      "traits": [
+        "overall_style",
+        "layout",
+        "cover",
+        "navigation",
+        "animations"
+      ],
+      "colors": [
+        "#05060A",
+        "#0B0F1A",
+        "#22D3EE",
+        "#FFFFFF"
+      ],
+      "style": [
+        "Liquid Glass",
+        "Dark Luxury",
+        "Editorial"
+      ],
+      "animations": [
+        "Hover Micro-interactions"
+      ]
+    }
+  ],
+  "company_brief": {
+    "company_name": "AetherGrid Energy",
+    "industry": "Tecnología & SoftwareEnergía & Tecnología Climática",
+    "tagline": "",
+    "description": "Plataforma de microredes solares inteligentes, almacenamiento industrial BESS y telemetría energética en tiempo real para reducir costos operativos.",
+    "services": [
+      "Arquitectura Digital",
+      "Automatización con IAMicroredes Solares BESS",
+      "Telemetría Energética IA",
+      "Auditoría de Eficiencia IEC 61850",
+      "Mantenimiento Predictivo 24/7",
+      "Experiencias Web Interactivas"
+    ],
+    "contact_email": "contacto@empresa.com",
+    "contact_phone": "+57 300 000 0000",
+    "primary_color": "#05060A",
+    "accent_color": "#22D3EE",
+    "language": "es",
+    "engine": "ollama",
+    "ollama_model": "gemma4:e2b",
+    "references": [
+      {
+        "prompt_id": "01-sites__75-drift-adhd-planner",
+        "traits": [
+          "overall_style",
+          "layout",
+          "navigation",
+          "animations"
+        ]
+      },
+      {
+        "prompt_id": "01-sites__313-portal-portal",
+        "traits": [
+          "overall_style",
+          "layout",
+          "cover",
+          "navigation",
+          "animations"
+        ]
+      },
+      {
+        "prompt_id": "01-sites__225-lithos-interactive-discovery",
+        "traits": [
+          "overall_style",
+          "layout",
+          "cover",
+          "navigation",
+          "animations"
+        ]
+      },
+      {
+        "prompt_id": "01-sites__256-nexora-nexora-hero",
+        "traits": [
+          "overall_style",
+          "layout",
+          "cover",
+          "navigation",
+          "animations"
+        ]
+      }
+    ]
+  },
+  "engine_used": "ollama:gemma4:e2b+antigravity_local",
+  "preview_url": "/previews/custom-aethergrid-energy/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T15:46:05.698832+00:00"
+}

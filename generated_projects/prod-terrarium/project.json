@@ -1,0 +1,26 @@
+{
+  "slug": "prod-terrarium",
+  "name": "Terrarium",
+  "project_type": "production_batch_07",
+  "industry": "Agencias & Estudios",
+  "source_prompt_id": "01-sites__229-terrarium-digital-experiences",
+  "references": [
+    {
+      "prompt_id": "01-sites__229-terrarium-digital-experiences",
+      "name": "Terrarium",
+      "category": "Agencias & Estudios",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__229-terrarium-digital-experiences",
+    "archetype": "portfolio_studio"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-terrarium/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:46:21.217176+00:00"
+}

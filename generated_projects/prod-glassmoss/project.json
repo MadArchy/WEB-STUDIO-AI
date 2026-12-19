@@ -1,0 +1,26 @@
+{
+  "slug": "prod-glassmoss",
+  "name": "Glassmoss",
+  "project_type": "production_batch_08",
+  "industry": "Portafolios & Creativos",
+  "source_prompt_id": "01-sites__236-glassmoss-organic-odyssey",
+  "references": [
+    {
+      "prompt_id": "01-sites__236-glassmoss-organic-odyssey",
+      "name": "Glassmoss",
+      "category": "Portafolios & Creativos",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__236-glassmoss-organic-odyssey",
+    "archetype": "portfolio_studio"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-glassmoss/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:46:59.285804+00:00"
+}

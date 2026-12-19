@@ -1,0 +1,26 @@
+{
+  "slug": "prod-berrybell",
+  "name": "Berrybell",
+  "project_type": "production_batch_06",
+  "industry": "Restaurantes & Gastronomía",
+  "source_prompt_id": "01-sites__138-berrybell-parfait-builder",
+  "references": [
+    {
+      "prompt_id": "01-sites__138-berrybell-parfait-builder",
+      "name": "Berrybell",
+      "category": "Restaurantes & Gastronomía",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__138-berrybell-parfait-builder",
+    "archetype": "hospitality_menu"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-berrybell/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:45:43.233122+00:00"
+}

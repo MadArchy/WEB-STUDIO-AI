@@ -1,0 +1,26 @@
+{
+  "slug": "prod-sakura",
+  "name": "Sakura",
+  "project_type": "production_batch_05",
+  "industry": "3D & Experiencias Interactivas",
+  "source_prompt_id": "01-sites__39-sakura-sakura-qr",
+  "references": [
+    {
+      "prompt_id": "01-sites__39-sakura-sakura-qr",
+      "name": "Sakura",
+      "category": "3D & Experiencias Interactivas",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__39-sakura-sakura-qr",
+    "archetype": "interactive_3d_stage"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-sakura/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:45:05.801723+00:00"
+}

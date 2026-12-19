@@ -1,0 +1,1 @@
+Build an original Aplicación for 'Rustring' (Agencias & Estudios) using palette #1E0A00 / #C2410C and modules: Prompt: MK Consulting legal studio hero, Media, Wall, Ring, Rule, Frame and scaling.

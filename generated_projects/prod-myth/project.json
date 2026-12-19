@@ -1,0 +1,26 @@
+{
+  "slug": "prod-myth",
+  "name": "Myth",
+  "project_type": "production_batch",
+  "industry": "3D & Experiencias Interactivas",
+  "source_prompt_id": "01-sites__81-myth-phoenix-ignis",
+  "references": [
+    {
+      "prompt_id": "01-sites__81-myth-phoenix-ignis",
+      "name": "Myth",
+      "category": "3D & Experiencias Interactivas",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__81-myth-phoenix-ignis",
+    "resource_type": "Sitio completo"
+  },
+  "engine_used": "ai_ollama",
+  "preview_url": "/previews/prod-myth/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:32:02.230628+00:00"
+}

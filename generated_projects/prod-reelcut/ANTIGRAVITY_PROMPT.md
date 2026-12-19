@@ -1,0 +1,1 @@
+Build an original Landing page for 'Reelcut' (SaaS & Tecnología) using palette #111418 / #F4F7FB and modules: Glaze —, Hero, Logo ticker, Timeline, Scaling unit, Pills.

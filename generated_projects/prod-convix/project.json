@@ -1,0 +1,26 @@
+{
+  "slug": "prod-convix",
+  "name": "Convix",
+  "project_type": "production_batch_08",
+  "industry": "SaaS & Tecnología",
+  "source_prompt_id": "01-sites__249-convix-convix-software-hero",
+  "references": [
+    {
+      "prompt_id": "01-sites__249-convix-convix-software-hero",
+      "name": "Convix",
+      "category": "SaaS & Tecnología",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__249-convix-convix-software-hero",
+    "archetype": "saas_bento_product"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-convix/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:46:58.951017+00:00"
+}

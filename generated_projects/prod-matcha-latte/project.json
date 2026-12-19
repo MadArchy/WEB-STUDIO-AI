@@ -1,0 +1,26 @@
+{
+  "slug": "prod-matcha-latte",
+  "name": "Matcha Latte",
+  "project_type": "production_batch_05",
+  "industry": "Restaurantes & Gastronomía",
+  "source_prompt_id": "01-sites__21-matcha-latte-cookie-tin",
+  "references": [
+    {
+      "prompt_id": "01-sites__21-matcha-latte-cookie-tin",
+      "name": "Matcha Latte",
+      "category": "Restaurantes & Gastronomía",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__21-matcha-latte-cookie-tin",
+    "archetype": "hospitality_menu"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-matcha-latte/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:45:05.483317+00:00"
+}

@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AERIS Sky Homes — Endless Dive</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d1420'/%3E%3Ctext x='8' y='12' text-anchor='middle' font-size='10' fill='white' font-family='serif'%3EA%3C/text%3E%3C/svg%3E" />
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 100%; height: 100%; overflow: hidden; background: #0d1420; color: #fff;
+  font-family: Poppins, Inter, system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased; user-select: none; touch-action: none;
+  cursor: grab;
+}
+body.dragging { cursor: grabbing; }
+
+#stage { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
+
+/* Soft legibility shades */
+.shade-top { position: fixed; left: 0; right: 0; top: 0; height: 24%; z-index: 2; pointer-events: none; background: linear-gradient(180deg, rgba(8,14,26,.42) 0%, transparent 100%); }
+.shade-bot { position: fixed; left: 0; right: 0; bottom: 0; height: 44%; z-index: 2; pointer-events: none; background: linear-gradient(0deg, rgba(6,10,20,.62) 0%, transparent 100%); }
+
+/* Loader */
+.loader {
+  position: fixed; inset: 0; z-index: 40; background: #0d1420;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+.loader.done { opacity: 0; visibility: hidden; pointer-events: none; }
+.loader-mark { font-family: Marcellus, Georgia, serif; font-size: 40px; letter-spacing: 0.2em; }
+.loader-bar { width: 160px; height: 1px; background: rgba(255,255,255,0.2); overflow: hidden; }
+.loader-bar i { display: block; height: 100%; width: 0%; background: #fff; transition: width 0.25s ease; }
+
+/* Reveal stagger */
+.rv { opacity: 0; transform: translateY(16px); transition: opacity 0.8s cubic-bezier(.16,1,.3,1), transform 0.8s cubic-bezier(.16,1,.3,1); transition-delay: var(--d, 0s); }
+body.ready .rv { opacity: 1; transform: none; }
+
+/* Navigation */
+header.nav {
+  position: fixed; left: 0; right: 0; top: 0; z-index: 10;
+  padding: 30px 6.5vw 0; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  pointer-events: none;
+}
+.nav-col { display: flex; align-items: center; gap: clamp(18px, 3vw, 52px); pointer-events: auto; }
+.nav-col.right { justify-content: flex-end; }
+.nav-col a {
+  position: relative; color: #fff; text-decoration: none; font-size: 13px; font-weight: 500;
+  padding-bottom: 4px; cursor: pointer;
+}
+.nav-col a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: #fff;
+  transform: scaleX(0); transform-origin: right; transition: transform 0.5s cubic-bezier(.77,0,.18,1);
+}
+.nav-col a:hover::after { transform: scaleX(1); transform-origin: left; }
+
+.wordmark { text-align: center; pointer-events: auto; cursor: pointer; }
+.wordmark .main { font-family: Marcellus, Georgia, serif; font-size: clamp(30px, 3.1vw, 46px); letter-spacing: 0.2em; line-height: 1; }
+.wordmark .sub { font-size: 10px; font-weight: 600; letter-spacing: 0.42em; margin-top: 6px; opacity: 0.9; }
+
+/* Bottom-left chapter & headline */
+.hero-copy {
+  position: fixed; left: 4.2vw; bottom: clamp(26px, 5.4vh, 56px); z-index: 10; pointer-events: none;
+}
+.chapter-row {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 14px;
+  font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.28em;
+  transition: opacity 0.35s ease;
+}
+.chapter-row .hair { width: 28px; height: 1px; background: rgba(255,255,255,0.85); }
+.chapter-row.fade { opacity: 0; }
+.headline {
+  font-size: clamp(44px, 6.1vw, 104px); font-weight: 700; line-height: 0.98;
+  letter-spacing: -0.035em; text-shadow: 0 2px 30px rgba(0,0,0,.22);
+}
+.hl-row { display: block; overflow: hidden; padding-bottom: 0.06em; }
+.hl-row span {
+  display: block; transition: transform 0.8s cubic-bezier(.77,0,.18,1);
+}
+.hl-row.out span { transform: translateY(-110%); }
+.hl-row.below span { transform: translateY(110%); transition: none; }
+
+/* Two white cards bottom-right */
+.cards {
+  position: fixed; right: 4.2vw; bottom: clamp(26px, 5.4vh, 56px); z-index: 10;
+  display: flex; gap: 16px; align-items: stretch; pointer-events: auto;
+}
+.wcard {
+  background: #fff; color: #121418; border-radius: 20px;
+  box-shadow: 0 20px 50px -18px rgba(0,0,0,.45);
+  transition: transform 0.3s ease; cursor: pointer;
+}
+.wcard:hover { transform: translateY(-4px); }
+.next-card {
+  min-width: 280px; padding: 12px 14px; display: flex; align-items: center; gap: 14px; position: relative;
+}
+.next-thumb { width: 96px; height: 74px; border-radius: 13px; object-fit: cover; flex-shrink: 0; }
+.next-meta { min-width: 0; padding-right: 22px; transition: opacity 0.2s ease; }
+.next-meta .k { font-size: 10px; font-weight: 600; letter-spacing: 0.22em; color: #9aa1ad; }
+.next-meta .t { font-size: 15px; font-weight: 600; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.next-meta .l { font-size: 11px; color: #6b7280; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.next-arrow {
+  position: absolute; right: 12px; top: 12px; width: 24px; height: 24px; border-radius: 50%;
+  background: #121418; color: #fff; display: grid; place-items: center; font-size: 12px;
+  transition: transform 0.25s ease;
+}
+.next-card:hover .next-arrow { transform: translateX(3px); }
+
+.alt-card { padding: 16px 22px; display: flex; flex-direction: column; justify-content: center; min-width: 138px; cursor: default; }
+.alt-num { font-size: 34px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+.alt-num small { font-size: 15px; font-weight: 500; margin-left: 3px; color: #6b7280; }
+.alt-lbl { font-size: 12px; color: #8b93a1; margin-top: 6px; }
+
+/* Right-edge 0-240m height ruler */
+.ruler {
+  position: fixed; right: 2.1vw; top: 18vh; bottom: 30vh; z-index: 10; pointer-events: none;
+  display: flex; align-items: stretch;
+}
+.ruler-line { position: relative; width: 1px; background: rgba(255,255,255,0.55); }
+.ruler-tick {
+  position: absolute; right: 0; height: 1px; background: rgba(255,255,255,0.55);
+}
+.ruler-tick.major { width: 12px; }
+.ruler-tick.minor { width: 6px; opacity: 0.5; }
+.ruler-lbl {
+  position: absolute; right: 18px; transform: translateY(-50%);
+  font-size: 10px; font-weight: 600; color: rgba(255,255,255,0.72); white-space: nowrap;
+}
+.ruler-dot {
+  position: absolute; left: 50%; width: 11px; height: 11px; border-radius: 50%;
+  background: #fff; transform: translate(-50%, -50%);
+  box-shadow: 0 0 12px rgba(255,220,168,0.95), 0 0 4px #fff;
+}
+
+/* Scroll hint */
+.hint {
+  position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); z-index: 10;
+  display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+.hint.gone { opacity: 0; }
+.hint-mouse { width: 16px; height: 26px; border: 1.5px solid rgba(255,255,255,0.85); border-radius: 10px; position: relative; }
+.hint-mouse::after {
+  content: ""; position: absolute; left: 50%; top: 5px; width: 2px; height: 5px;
+  background: #fff; border-radius: 2px; transform: translateX(-50%);
+  animation: hdrop 1.6s ease-in-out infinite;
+}
+@keyframes hdrop { 0% { opacity: 1; transform: translate(-50%, 0); } 80% { opacity: 0; transform: translate(-50%, 9px); } 100% { opacity: 0; } }
+.hint span { font-size: 11px; font-weight: 600; letter-spacing: 0.3em; }
+
+@media (max-width: 980px) { .hint { display: none; } }
+@media (max-width: 760px) {
+  .nav-col, .ruler, .next-arrow { display: none; }
+  header.nav { grid-template-columns: 1fr; }
+  .hero-copy { left: 20px; bottom: 150px; }
+  .headline { font-size: 12vw; }
+  .cards { left: 20px; right: 20px; bottom: 20px; gap: 10px; }
+  .next-card { min-width: 0; flex: 1; padding: 10px; gap: 10px; }
+  .next-thumb { width: 64px; height: 52px; }
+  .next-meta { padding-right: 0; }
+  .alt-card { min-width: 96px; padding: 12px 14px; }
+  .alt-num { font-size: 26px; }
+}
+</style>
+</head>
+<body>
+<div class="loader" id="loader">
+  <div class="loader-mark">AERIS</div>
+  <div class="loader-bar"><i id="loaderFill"></i></div>
+</div>
+<canvas id="stage"></canvas>
+<div class="shade-top"></div>
+<div class="shade-bot"></div>
+
+<header class="nav rv" style="--d:.15s">
+  <div class="nav-col">
+    <a href="#sky" data-jump="0">Find Your Sky</a>
+    <a href="#touch" data-jump="2">Get in Touch</a>
+  </div>
+  <div class="wordmark" id="wmToggle" title="Click or press Space to pause/resume drift">
+    <div class="main">AERIS</div>
+    <div class="sub">SKY HOMES</div>
+  </div>
+  <div class="nav-col right">
+    <a href="#global" data-jump="4">Global Residences</a>
+    <a href="#projects" data-jump="6">View Projects</a>
+  </div>
+</header>
+
+<section class="hero-copy rv" style="--d:.30s">
+  <div class="chapter-row" id="chapRow"><span class="hair"></span><span id="chapLbl">01 · The Tower</span></div>
+  <h1 class="headline">
+    <span class="hl-row" id="hl0"><span>Fall Into</span></span>
+    <span class="hl-row" id="hl1"><span>the Sky</span></span>
+  </h1>
+</section>
+
+<div class="cards rv" style="--d:.45s">
+  <div class="wcard next-card" id="nextCard" role="button" tabindex="0" aria-label="Dive to next space">
+    <img class="next-thumb" id="nextThumb" src="assets/images/aeris-sky-lounge.webp" alt="" />
+    <div class="next-meta" id="nextMeta">
+      <div class="k">NEXT</div>
+      <div class="t" id="nextTitle">Sky Lounge</div>
+      <div class="l" id="nextLine">Double-aspect living</div>
+    </div>
+    <div class="next-arrow">→</div>
+  </div>
+  <div class="wcard alt-card">
+    <div class="alt-num"><span id="altVal">212</span><small>m</small></div>
+    <div class="alt-lbl">above sea level</div>
+  </div>
+</div>
+
+<div class="ruler rv" id="ruler" style="--d:.60s" aria-hidden="true">
+  <div class="ruler-line" id="rulerLine"><div class="ruler-dot" id="rulerDot"></div></div>
+</div>
+
+<div class="hint rv" id="hint" style="--d:.55s">
+  <div class="hint-mouse"></div>
+  <span>SCROLL TO DIVE IN</span>
+</div>
+
+<script>
+(() => {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const PLATES = [
+    { src: 'assets/images/aeris-rooftop-sky.webp', title: 'Infinity Pool', line: 'Heated, 25 m, level 52', h: 212, chap: 0, water: true },
+    { src: 'assets/images/aeris-sky-lounge.webp', title: 'Sky Lounge', line: 'Double-aspect living', h: 212, chap: 0 },
+    { src: 'assets/images/aeris-hilltop-villa.webp', title: 'Hilltop Estate', line: 'Cypress-lined drive', h: 96, chap: 1 },
+    { src: 'assets/images/aeris-sky-lounge.webp', title: 'Garden Salon', line: 'Vaulted plaster ceiling', h: 42, chap: 2 },
+    { src: 'assets/images/aeris-water-pavilion.webp', title: 'Pavilion Lounge', line: 'Timber and linen', h: 3, chap: 3, water: true },
+    { src: 'assets/images/aeris-rooftop-sky.webp', title: 'The Crown', line: 'Rooftop terrace, level 52', h: 234, chap: 0, water: true },
+  ];
+  const CHAPTERS = [
+    { lbl: '01 · The Tower', lines: ['Fall Into', 'the Sky'] },
+    { lbl: '02 · The Hills', lines: ['Follow', 'the Light'] },
+    { lbl: '03 · The Villa', lines: ['Every Door', 'Stands Open'] },
+    { lbl: '04 · The Shore', lines: ['Arrive at', 'the Water'] },
+  ];
+  const N = PLATES.length;
+  const mod = (n, m) => ((n % m) + m) % m;
+  const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+
+  // Build 0-240m height ruler ticks (every 10m, labels every 60m)
+  const rulerLine = document.getElementById('rulerLine');
+  for (let m = 0; m <= 240; m += 10) {
+    const pct = (1 - m / 240) * 100;
+    const major = m % 60 === 0;
+    const tk = document.createElement('div');
+    tk.className = 'ruler-tick ' + (major ? 'major' : 'minor');
+    tk.style.top = pct + '%';
+    rulerLine.appendChild(tk);
+    if (major) {
+      const lb = document.createElement('div');
+      lb.className = 'ruler-lbl';
+      lb.style.top = pct + '%';
+      lb.textContent = m + ' m';
+      rulerLine.appendChild(lb);
+    }
+  }
+
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d', { alpha: false });
+  const loader = document.getElementById('loader');
+  const loaderFill = document.getElementById('loaderFill');
+  const chapRow = document.getElementById('chapRow');
+  const chapLbl = document.getElementById('chapLbl');
+  const hl0 = document.getElementById('hl0'), hl1 = document.getElementById('hl1');
+  const nextCard = document.getElementById('nextCard');
+  const nextThumb = document.getElementById('nextThumb');
+  const nextMeta = document.getElementById('nextMeta');
+  const nextTitle = document.getElementById('nextTitle');
+  const nextLine = document.getElementById('nextLine');
+  const altVal = document.getElementById('altVal');
+  const rulerDot = document.getElementById('rulerDot');
+  const hint = document.getElementById('hint');
+
+  // Preload unique local images
+  const uniqueSrcs = [...new Set(PLATES.map(p => p.src))];
+  const imgMap = new Map();
+  let loaded = 0;
+  uniqueSrcs.forEach(src => {
+    const im = new Image();
+    im.onload = im.onerror = () => {
+      loaded++;
+      loaderFill.style.width = (loaded / uniqueSrcs.length * 100) + '%';
+      if (loaded === uniqueSrcs.length) {
+        setTimeout(() => { loader.classList.add('done'); document.body.classList.add('ready'); }, 180);
+      }
+    };
+    im.src = src;
+    imgMap.set(src, im);
+  });
+
+  // Offscreen masked canvas for soft feathered nested picture edges
+  const maskCanvas = document.createElement('canvas');
+  maskCanvas.width = 256; maskCanvas.height = 256;
+
+  let W = innerWidth, H = innerHeight, dpr = 1;
+  function resize() {
+    W = innerWidth; H = innerHeight;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  // Physics state
+  let T = 0.1;
+  let driftDir = 1;
+  let paused = reduced;
+  const DRIFT_MAG = 0.085;
+  let speed = paused ? 0 : DRIFT_MAG;
+  let lastChap = 0, lastNext = 1, swapping = false;
+
+  function dismissHint() { hint.classList.add('gone'); }
+  function push(dv) {
+    dismissHint();
+    if (Math.abs(dv) > 0.02) driftDir = dv >= 0 ? 1 : -1;
+    speed = clamp(speed + dv, -3.2, 3.2);
+  }
+
+  window.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    let dy = e.deltaY;
+    if (e.deltaMode === 1) dy *= 32;
+    else if (e.deltaMode === 2) dy *= innerHeight;
+    push(clamp(dy, -240, 240) * 0.0022);
+  }, { passive: false });
+
+  let dragY = null;
+  window.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('a, .wcard, .wordmark')) return;
+    dragY = e.clientY;
+    document.body.classList.add('dragging');
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (dragY === null) return;
+    const dy = dragY - e.clientY;
+    dragY = e.clientY;
+    push(dy * 0.008);
+  });
+  window.addEventListener('pointerup', () => { dragY = null; document.body.classList.remove('dragging'); });
+  window.addEventListener('pointercancel', () => { dragY = null; document.body.classList.remove('dragging'); });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); push(0.9); }
+    else if (e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); push(-0.9); }
+    else if (e.key === ' ') { e.preventDefault(); paused = !paused; if (paused) speed = 0; }
+  });
+  document.getElementById('wmToggle').addEventListener('click', () => { paused = !paused; if (paused) speed = 0; });
+  nextCard.addEventListener('click', () => push(1.5));
+  document.querySelectorAll('.nav-col a').forEach(a => a.addEventListener('click', (e) => {
+    e.preventDefault();
+    push(1.8);
+  }));
+
+  function swapChapter(chIdx) {
+    if (swapping) return;
+    swapping = true;
+    const ch = CHAPTERS[chIdx];
+    chapRow.classList.add('fade');
+    hl0.classList.add('out');
+    setTimeout(() => hl1.classList.add('out'), 60);
+    setTimeout(() => {
+      hl0.classList.remove('out'); hl0.classList.add('below');
+      hl1.classList.remove('out'); hl1.classList.add('below');
+      hl0.firstElementChild.textContent = ch.lines[0];
+      hl1.firstElementChild.textContent = ch.lines[1];
+      chapLbl.textContent = ch.lbl;
+      void hl0.offsetWidth;
+      hl0.classList.remove('below');
+      setTimeout(() => hl1.classList.remove('below'), 60);
+      chapRow.classList.remove('fade');
+      swapping = false;
+    }, 620);
+  }
+
+  function drawCoverSquare(im, cx, cy, side, alpha) {
+    if (!im || !im.complete || !im.naturalWidth || side < 2) return;
+    const iw = im.naturalWidth, ih = im.naturalHeight;
+    const s = Math.min(iw, ih);
+    const sx = (iw - s) * 0.5, sy = (ih - s) * 0.5;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    // Soft concentric rounded portal clip for seamless nested transition
+    ctx.beginPath();
+    const rad = Math.max(0, side * 0.04 * (1 - clamp((side - Math.max(W, H) * 0.7) / (Math.max(W, H) * 0.4), 0, 1)));
+    ctx.roundRect(cx - side * 0.5, cy - side * 0.5, side, side, rad);
+    ctx.clip();
+    ctx.drawImage(im, sx, sy, s, s, cx - side * 0.5, cy - side * 0.5, side, side);
+    ctx.restore();
+  }
+
+  const smoothstep = (e0, e1, x) => { const t = clamp((x - e0) / (e1 - e0), 0, 1); return t * t * (3 - 2 * t); };
+
+  let prev = performance.now();
+  function frame(now) {
+    const dt = Math.min(0.05, Math.max(0, (now - prev) / 1000));
+    prev = now;
+    const target = paused ? 0 : driftDir * DRIFT_MAG;
+    const rate = Math.abs(speed) > Math.abs(target) ? 1.6 : 0.8;
+    speed += (target - speed) * (1 - Math.exp(-dt * rate));
+    T += speed * dt;
+
+    const k = Math.floor(T);
+    const f = T - k;
+    const baseSide = Math.max(W, H);
+    const cx = W * 0.5, cy = H * 0.5;
+    const scaleK = Math.pow(2, f);
+
+    ctx.fillStyle = '#0d1420';
+    ctx.fillRect(0, 0, W, H);
+
+    // Draw k, k+1, k+2 concentric ring (every inner plate expands seamlessly into full frame)
+    const p0 = PLATES[mod(k, N)];
+    const p1 = PLATES[mod(k + 1, N)];
+    const p2 = PLATES[mod(k + 2, N)];
+    drawCoverSquare(imgMap.get(p0.src), cx, cy, baseSide * scaleK, 1);
+    const a1 = smoothstep(0.38, 0.96, f);
+    drawCoverSquare(imgMap.get(p1.src), cx, cy, baseSide * scaleK * 0.5, a1);
+    const a2 = smoothstep(0.76, 1.0, f) * 0.55;
+    drawCoverSquare(imgMap.get(p2.src), cx, cy, baseSide * scaleK * 0.25, a2);
+
+    // Smooth height readout & ruler dot
+    const hNow = p0.h + (p1.h - p0.h) * f;
+    altVal.textContent = String(Math.round(hNow));
+    rulerDot.style.top = ((1 - clamp(hNow / 240, 0, 1)) * 100).toFixed(2) + '%';
+
+    // Update chapter headline only when chapter changes
+    const activePlate = f > 0.65 ? p1 : p0;
+    if (activePlate.chap !== lastChap) {
+      lastChap = activePlate.chap;
+      swapChapter(activePlate.chap);
+    }
+
+    // Update NEXT card when next plate changes
+    const nextIdx = mod(k + (f > 0.65 ? 2 : 1), N);
+    if (nextIdx !== lastNext) {
+      lastNext = nextIdx;
+      const np = PLATES[nextIdx];
+      nextMeta.style.opacity = '0';
+      setTimeout(() => {
+        nextThumb.src = np.src;
+        nextTitle.textContent = np.title;
+        nextLine.textContent = np.line;
+        nextMeta.style.opacity = '1';
+      }, 150);
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

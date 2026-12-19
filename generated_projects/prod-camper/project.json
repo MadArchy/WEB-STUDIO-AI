@@ -1,0 +1,26 @@
+{
+  "slug": "prod-camper",
+  "name": "Camper",
+  "project_type": "production_batch_07",
+  "industry": "Viajes & Hospitalidad",
+  "source_prompt_id": "01-sites__267-camper-camper-overnight",
+  "references": [
+    {
+      "prompt_id": "01-sites__267-camper-camper-overnight",
+      "name": "Camper",
+      "category": "Viajes & Hospitalidad",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__267-camper-camper-overnight",
+    "archetype": "hospitality_menu"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-camper/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:46:21.135555+00:00"
+}

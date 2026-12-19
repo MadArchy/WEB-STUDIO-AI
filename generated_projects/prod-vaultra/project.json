@@ -1,0 +1,26 @@
+{
+  "slug": "prod-vaultra",
+  "name": "Vaultra",
+  "project_type": "production_batch_09",
+  "industry": "Finanzas & Fintech",
+  "source_prompt_id": "01-sites__206-vaultra-vaultra-hero",
+  "references": [
+    {
+      "prompt_id": "01-sites__206-vaultra-vaultra-hero",
+      "name": "Vaultra",
+      "category": "Finanzas & Fintech",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__206-vaultra-vaultra-hero",
+    "archetype": "ui_component_showcase"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-vaultra/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:47:36.632816+00:00"
+}

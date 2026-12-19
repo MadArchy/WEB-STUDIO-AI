@@ -1,0 +1,152 @@
+{
+  "project_slug": "vl-consulting-partners-modular",
+  "company_name": "VL Consulting Partners",
+  "generated_at": "2026-12-18T17:21:44.336240+00:00",
+  "total_duration_ms": 10453,
+  "engine_used": "ollama:gemma4:e2b+modular_assembler_v4",
+  "modular_architecture": [
+    "01_design_system.css",
+    "02_navigation.html",
+    "03_hero.html",
+    "04_services.html",
+    "05_catalog.html",
+    "06_gallery.html",
+    "07_animations.js",
+    "08_forms.html",
+    "09_footer.html",
+    "10_integrations.js"
+  ],
+  "ai_generated_blocks": [
+    {
+      "module": "03_hero.html",
+      "purpose": "Redacción ejecutiva de kicker, titular y subtítulo",
+      "model": "gemma4:e2b",
+      "ok": true,
+      "duration_ms": 8742,
+      "eval_tokens": 62,
+      "tokens_per_sec": 72.0,
+      "output": {
+        "hero_kicker": "Auditoría, impuestos y estrategia",
+        "hero_headline": "Asesoría integral para su crecimiento empresarial sostenible",
+        "hero_subheadline": "VL Consulting Partners garantiza integridad, confianza y crecimiento a través de auditoría, impuestos y cumplimiento normativo experto."
+      }
+    },
+    {
+      "module": "08_forms.html + 06_gallery.html",
+      "purpose": "Bloque de metodología en 3 pasos y llamado a la acción ejecutivo",
+      "model": "gemma4:e2b",
+      "ok": true,
+      "duration_ms": 1711,
+      "eval_tokens": 104,
+      "tokens_per_sec": 70.9,
+      "output": {
+        "cta_title": "Asesoría integral para su éxito empresarial",
+        "cta_body": "Ofrecemos consultoría experta en auditoría, impuestos y cumplimiento normativo para optimizar sus operaciones.",
+        "process_steps": [
+          {
+            "title": "Consultoría Empresarial",
+            "desc": "Análisis estratégico de su negocio."
+          },
+          {
+            "title": "Auditoría Financiera",
+            "desc": "Revisión exhaustiva de sus cuentas."
+          },
+          {
+            "title": "Cumplimiento Normativo",
+            "desc": "Garantía de adhesión a la legislación."
+          }
+        ]
+      }
+    }
+  ],
+  "reused_components": [
+    "Liquid Glass Sticky Header & Mobile Drawer",
+    "Accessible Detail Modal (ESC + aria-modal)",
+    "IntersectionObserver Reveal + prefers-reduced-motion",
+    "Executive Consultation Form with aria-live validation"
+  ],
+  "programmatic_code": [
+    "10-module deterministic assembler (index.html)",
+    "Procedural HTML5 Canvas architectural geometry (zero external media)",
+    "Publication category filtering & strict data-governance guard"
+  ],
+  "templates_used": [
+    "Executive Dark Navy & Gold Design Tokens (#070B14 / #0E1525 / #C8A96A / #38BDF8)"
+  ],
+  "selected_references": [
+    {
+      "prompt_id": "01-sites__151-ostrel-finance-hand",
+      "name": "Ostrel",
+      "category": "Finanzas & Fintech",
+      "resource_type": "Landing page",
+      "traits": [
+        "overall_style",
+        "layout",
+        "cover",
+        "navigation",
+        "animations"
+      ],
+      "justification": "Similitud semántica 66% (nomic-embed-text:latest) · Coincide directamente con el sector 'Finanzas & Fintech' · Stack compatible: HTML5 Canvas"
+    },
+    {
+      "prompt_id": "01-sites__123-trustflow-trustflow",
+      "name": "TrustFlow",
+      "category": "Finanzas & Fintech",
+      "resource_type": "Landing page",
+      "traits": [
+        "overall_style",
+        "layout",
+        "cover",
+        "navigation",
+        "animations"
+      ],
+      "justification": "Similitud semántica 67% (nomic-embed-text:latest) · Coincide directamente con el sector 'Finanzas & Fintech' · Stack compatible: Tailwind CSS, HTML5 Canvas"
+    },
+    {
+      "prompt_id": "01-sites__65-stratum-monolith-hero",
+      "name": "Stratum",
+      "category": "Inmobiliaria & Arquitectura",
+      "resource_type": "Landing page",
+      "traits": [
+        "overall_style",
+        "layout",
+        "cover",
+        "navigation",
+        "animations"
+      ],
+      "justification": "Similitud semántica 68% (nomic-embed-text:latest) · Stack compatible: HTML5 Canvas, Vanilla HTML/CSS/JS · Incluye componentes clave: Navbar, Hero"
+    },
+    {
+      "prompt_id": "01-sites__246-orbis-orbis-nft-landing",
+      "name": "Orbis",
+      "category": "Finanzas & Fintech",
+      "resource_type": "Landing page",
+      "traits": [
+        "overall_style",
+        "layout",
+        "cover",
+        "navigation",
+        "animations"
+      ],
+      "justification": "Similitud semántica 64% (nomic-embed-text:latest) · Coincide directamente con el sector 'Finanzas & Fintech' · Stack compatible: Tailwind CSS"
+    },
+    {
+      "prompt_id": "03-sections__54-falcon-autonomous-ops",
+      "name": "Falcon",
+      "category": "Secciones UI",
+      "resource_type": "Componente UI",
+      "traits": [
+        "overall_style",
+        "layout",
+        "navigation",
+        "animations"
+      ],
+      "justification": "Similitud semántica 70% (nomic-embed-text:latest) · Stack compatible: HTML5 Canvas, Vanilla HTML/CSS/JS · Incluye componentes clave: Hero, Footer"
+    }
+  ],
+  "transformations": [
+    "Contenido 100% real de VL Consulting Partners (site-config.json + 3 publicaciones)",
+    "Política estricta de no invención de contactos no confirmados",
+    "Cero hotlinks o medios externos sin licencia"
+  ]
+}

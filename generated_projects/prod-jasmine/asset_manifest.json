@@ -1,0 +1,147 @@
+{
+  "schema_version": "1.0",
+  "project_slug": "prod-jasmine",
+  "source_prompt_id": "01-sites__137-jasmine-jasmine-cream-scroll",
+  "generated_at": "2026-12-18T20:40:43.941996+00:00",
+  "total_assets": 5,
+  "total_bytes": 382433,
+  "before_after": {
+    "before_poster": "assets/posters/before-snapshot.webp",
+    "after_poster": "assets/posters/after-snapshot.webp",
+    "after_mobile_poster": "assets/posters/after-mobile.webp",
+    "after_ok": true,
+    "after_console_errors": [],
+    "after_viewports": {
+      "desktop": {
+        "width": 1440,
+        "height": 900,
+        "overflow_x": false,
+        "scroll_height": 8100,
+        "interactive_elements": 11,
+        "title": "LUMÃ‰ â€” Jasmine Hand Cream"
+      },
+      "tablet": {
+        "width": 768,
+        "height": 1024,
+        "overflow_x": false,
+        "scroll_height": 9981,
+        "interactive_elements": 11,
+        "title": "LUMÃ‰ â€” Jasmine Hand Cream"
+      },
+      "mobile": {
+        "width": 390,
+        "height": 844,
+        "overflow_x": false,
+        "scroll_height": 7880,
+        "interactive_elements": 11,
+        "title": "LUMÃ‰ â€” Jasmine Hand Cream"
+      }
+    }
+  },
+  "assets": [
+    {
+      "id": "prod-jasmine-hero-img",
+      "source_prompt_id": "01-sites__137-jasmine-jasmine-cream-scroll",
+      "project_slug": "prod-jasmine",
+      "asset_type": "background",
+      "generation_prompt": "Matte alabaster jasmine hand cream tube in concentric water ripples beside fresh white jasmine blossom",
+      "engine_used": "session_image_gen+pillow_webp",
+      "model_used": "session_image_gen_v1",
+      "resolution": "1280x720",
+      "duration_sec": 0.0,
+      "size_bytes": 32636,
+      "format": "WEBP",
+      "local_path": "assets/images/jasmine-botanical-cream.webp",
+      "provenance_and_rights": "Original generado localmente para Web Studio AI (uso comercial interno autorizado, 0 activos de terceros)",
+      "integration_status": "integrated",
+      "quality_status": "pending_human_review",
+      "created_at": "2026-12-18T19:42:07.482808+00:00",
+      "updated_at": "2026-12-18T19:42:07.482808+00:00",
+      "hardware_metrics": {
+        "duration_ms": 219
+      }
+    },
+    {
+      "id": "jasmine-macro-drop",
+      "source_prompt_id": "prod-jasmine",
+      "project_slug": "prod-jasmine",
+      "asset_type": "image",
+      "generation_prompt": "LUME extreme macro pearl-white jasmine cream drop on hydrated dewy skin",
+      "engine_used": "session_image_gen",
+      "model_used": "fidelity_v3_2b",
+      "resolution": "1280x720",
+      "duration_sec": 0.0,
+      "size_bytes": 66814,
+      "format": "WEBP",
+      "local_path": "assets/images/jasmine-macro-drop.webp",
+      "provenance_and_rights": "Original generado localmente para Web Studio AI (uso comercial interno autorizado, 0 activos de terceros)",
+      "integration_status": "integrated",
+      "quality_status": "pending_human_review",
+      "created_at": "2026-12-18T20:34:26.634187+00:00",
+      "updated_at": "2026-12-18T20:34:26.634187+00:00",
+      "hardware_metrics": {}
+    },
+    {
+      "id": "prod-jasmine-hero-mob",
+      "source_prompt_id": "01-sites__137-jasmine-jasmine-cream-scroll",
+      "project_slug": "prod-jasmine",
+      "asset_type": "image",
+      "generation_prompt": "Mobile 4:5 editorial crop — Matte alabaster jasmine hand cream tube in concentric water ripples beside fresh white jasmine blossom",
+      "engine_used": "pillow_webp",
+      "model_used": "webp_method6",
+      "resolution": "576x720",
+      "duration_sec": 0.0,
+      "size_bytes": 9660,
+      "format": "WEBP",
+      "local_path": "assets/images/jasmine-botanical-cream-mobile.webp",
+      "provenance_and_rights": "Original generado localmente para Web Studio AI (uso comercial interno autorizado, 0 activos de terceros)",
+      "integration_status": "integrated",
+      "quality_status": "pending_human_review",
+      "created_at": "2026-12-18T19:42:07.489807+00:00",
+      "updated_at": "2026-12-18T19:42:07.489807+00:00",
+      "hardware_metrics": {}
+    },
+    {
+      "id": "prod-jasmine-hero-poster",
+      "source_prompt_id": "01-sites__137-jasmine-jasmine-cream-scroll",
+      "project_slug": "prod-jasmine",
+      "asset_type": "poster",
+      "generation_prompt": "Local WebP video poster for prod-jasmine",
+      "engine_used": "pillow_webp",
+      "model_used": "webp_method6",
+      "resolution": "1280x720",
+      "duration_sec": 0.0,
+      "size_bytes": 30138,
+      "format": "WEBP",
+      "local_path": "assets/posters/jasmine-botanical-cream-poster.webp",
+      "provenance_and_rights": "Original generado localmente para Web Studio AI (uso comercial interno autorizado, 0 activos de terceros)",
+      "integration_status": "integrated",
+      "quality_status": "pending_human_review",
+      "created_at": "2026-12-18T19:42:09.013198+00:00",
+      "updated_at": "2026-12-18T19:42:09.013198+00:00",
+      "hardware_metrics": {}
+    },
+    {
+      "id": "prod-jasmine-hero-video",
+      "source_prompt_id": "01-sites__137-jasmine-jasmine-cream-scroll",
+      "project_slug": "prod-jasmine",
+      "asset_type": "video",
+      "generation_prompt": "Cinematic ambient_pan motion loop — Matte alabaster jasmine hand cream tube in concentric water ripples beside fresh white jasmine blossom",
+      "engine_used": "ffmpeg_8.1_libx264_vp9",
+      "model_used": "ambient_pan_v2",
+      "resolution": "1280x720",
+      "duration_sec": 6.0,
+      "size_bytes": 243185,
+      "format": "MP4",
+      "local_path": "assets/videos/jasmine-botanical-cream.mp4",
+      "provenance_and_rights": "Original generado localmente para Web Studio AI (uso comercial interno autorizado, 0 activos de terceros)",
+      "integration_status": "integrated",
+      "quality_status": "pending_human_review",
+      "created_at": "2026-12-18T19:42:09.008196+00:00",
+      "updated_at": "2026-12-18T19:42:09.008196+00:00",
+      "hardware_metrics": {
+        "duration_ms": 1501
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "prod-vortx",
+  "name": "Vortx",
+  "project_type": "production_batch_07",
+  "industry": "SaaS & Tecnología",
+  "source_prompt_id": "01-sites__252-vortx-innovation-lab",
+  "references": [
+    {
+      "prompt_id": "01-sites__252-vortx-innovation-lab",
+      "name": "Vortx",
+      "category": "SaaS & Tecnología",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__252-vortx-innovation-lab",
+    "archetype": "saas_bento_product"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-vortx/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:46:21.697702+00:00"
+}

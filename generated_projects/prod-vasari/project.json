@@ -1,0 +1,26 @@
+{
+  "slug": "prod-vasari",
+  "name": "Vasari",
+  "project_type": "production_batch_05",
+  "industry": "Portafolios & Creativos",
+  "source_prompt_id": "01-sites__16-vasari-vhs-archive",
+  "references": [
+    {
+      "prompt_id": "01-sites__16-vasari-vhs-archive",
+      "name": "Vasari",
+      "category": "Portafolios & Creativos",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__16-vasari-vhs-archive",
+    "archetype": "portfolio_studio"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-vasari/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:45:05.675883+00:00"
+}

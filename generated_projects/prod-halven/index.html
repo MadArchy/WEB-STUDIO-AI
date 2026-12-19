@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>HalvenMotos | Ride Out</title>
+<meta name="description" content="HalvenMotos superbikes in four satin pearl paints: magenta satin, deep sapphire, cocoa copper and violet pearl." />
+<link rel="icon" href="data:," />
+<style>
+:root { --u: 1px; --ink: #1d222b; --muted: #4b4f57; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  overflow: hidden; color: var(--ink); background: #782956;
+  font-family: "Segoe UI", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased; text-size-adjust: 100%;
+}
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+svg { display: block; }
+.hero {
+  position: relative; width: 100%; height: 100vh; height: 100svh;
+  overflow: hidden; isolation: isolate;
+}
+.dots, .word, canvas, .drag { position: absolute; inset: 0; }
+.dots { z-index: 0; pointer-events: none; }
+.word { z-index: 1; pointer-events: none; user-select: none; }
+.word svg { width: 100%; height: 100%; overflow: visible; }
+canvas { z-index: 2; width: 100%; height: 100%; pointer-events: none; }
+.drag { z-index: 3; cursor: grab; touch-action: pan-y; user-select: none; }
+.drag.grabbing { cursor: grabbing; }
+header {
+  position: absolute; top: 0; left: 0; right: 0; z-index: 4;
+  height: calc(72 * var(--u)); pointer-events: none;
+}
+header button { pointer-events: auto; }
+.menu {
+  position: absolute; left: calc(31.5 * var(--u)); top: calc(15.5 * var(--u));
+  width: max(30px, calc(40 * var(--u))); height: max(30px, calc(40 * var(--u)));
+  border-radius: 50%; background: #fff; display: grid; place-items: center; color: #1d222b;
+}
+.menu svg { width: max(10px, calc(12 * var(--u))); height: max(8px, calc(10 * var(--u))); }
+.logo {
+  position: absolute; left: 50%; top: calc(35.8 * var(--u));
+  transform: translate(-50%, -50%); margin-left: calc(-1.5 * var(--u));
+  color: #fff; font-weight: 400; font-size: max(15px, calc(22.2 * var(--u)));
+  letter-spacing: .032em; line-height: 1; white-space: nowrap;
+}
+.logo sup { font-size: .72em; line-height: 0; vertical-align: .38em; letter-spacing: 0; }
+.contact {
+  position: absolute; right: calc(40 * var(--u)); top: calc(17 * var(--u));
+  width: max(92px, calc(127 * var(--u))); height: max(28px, calc(39 * var(--u)));
+  border-radius: 99px; background: #fff; color: #1d222b;
+  font-weight: 540; font-size: max(11px, calc(12.6 * var(--u))); letter-spacing: .024em; white-space: nowrap;
+}
+.arrow {
+  position: absolute; z-index: 5; width: 36px; height: 36px; border-radius: 50%;
+  background: #ffe100; color: #16140a; display: grid; place-items: center;
+  transform: translate(-50%, -50%);
+}
+.arrow::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; }
+.arrow svg { width: 40%; height: 40%; }
+.panel {
+  position: absolute; left: 50%; z-index: 4; transform: translateX(-50%);
+  background: rgba(246,246,246,.94); color: var(--ink);
+  width: min(calc(100% - 48px), max(calc(1313 * var(--u)), 880px));
+  bottom: calc(29 * var(--u));
+  padding: calc(16 * var(--u)) calc(29 * var(--u)) calc(13.5 * var(--u)) calc(32 * var(--u));
+  border-radius: max(12px, calc(17 * var(--u)));
+}
+.panel:focus-visible, .panel button:focus-visible { outline-color: #1d222b; }
+.head { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: max(24px, calc(30 * var(--u))); }
+.head h2 { font-size: max(13px, calc(18 * var(--u))); font-weight: 435; letter-spacing: -.013em; line-height: 1; }
+.specs-btn {
+  width: max(100px, calc(135 * var(--u))); height: max(24px, calc(30 * var(--u)));
+  border-radius: 99px; background: #fff; box-shadow: 0 2px 8px rgba(20,20,30,.07);
+  font-weight: 530; font-size: max(11px, calc(12.5 * var(--u))); letter-spacing: .006em;
+}
+.list {
+  list-style: none; margin-top: calc(20 * var(--u));
+  display: grid; grid-template-columns:
+    minmax(max-content, 186fr) minmax(max-content, 223fr) minmax(max-content, 223fr)
+    minmax(max-content, 212fr) minmax(max-content, 229fr) minmax(max-content, 176fr);
+}
+.item {
+  position: relative; display: grid; grid-template-columns: max(15px, calc(18 * var(--u))) max-content;
+  align-items: center; column-gap: calc(15 * var(--u));
+  padding: calc(2 * var(--u)) calc(6 * var(--u)) calc(2 * var(--u)) calc(47 * var(--u));
+}
+.item + .item::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: rgba(29,34,43,.11);
+}
+.item:first-child { padding-left: calc(3 * var(--u)); }
+.item svg { width: 100%; height: auto; fill: none; stroke: currentColor; stroke-width: 1.55; stroke-linecap: round; stroke-linejoin: round; }
+.item dt { color: var(--muted); font-weight: 400; font-size: max(11px, calc(12.9 * var(--u))); letter-spacing: -.02em; white-space: nowrap; line-height: 1.2; }
+.item dd { margin-top: calc(7.5 * var(--u)); font-weight: 560; font-size: max(11.5px, calc(14.5 * var(--u))); letter-spacing: .008em; white-space: nowrap; line-height: 1.2; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.hero.pending .word, .hero.pending canvas, .hero.pending header, .hero.pending .arrow, .hero.pending .panel { opacity: 0; }
+@media (max-width: 899px), (max-height: 500px) {
+  header { height: 56px; }
+  .menu { left: 14px; top: 9px; width: 32px; height: 32px; }
+  .logo { top: 25px; font-size: 16px; margin-left: 0; }
+  .contact { right: 14px; top: 10px; width: 98px; height: 30px; font-size: 11.5px; }
+  .panel { width: min(calc(100% - 20px), 960px); bottom: 8px; padding: 6px 10px 7px; border-radius: 12px; }
+  .head { height: 26px; }
+  .head h2 { font-size: 13px; }
+  .specs-btn { width: 100px; height: 24px; font-size: 11px; }
+  .list { margin-top: 4px; grid-template-columns: repeat(6, minmax(max-content, 1fr)); }
+  .item { grid-template-columns: 15px max-content; column-gap: 6px; padding: 1px 4px 1px 9px; }
+  .item dt { font-size: 11px; }
+  .item dd { font-size: 11.5px; margin-top: 1px; }
+}
+@media (max-width: 839px) and (min-aspect-ratio: 6/5) {
+  .list { grid-template-columns: repeat(3, minmax(max-content, 1fr)); row-gap: 3px; }
+  .item:nth-child(3n+1)::before { display: none; }
+}
+@media (max-aspect-ratio: 6/5) {
+  header { height: 58px; }
+  .menu { left: 16px; top: 13px; width: 34px; height: 34px; }
+  .logo { top: 30px; font-size: 17px; }
+  .contact { right: 16px; top: 14px; width: 98px; height: 32px; }
+  .panel { width: calc(100% - 20px); bottom: max(10px, env(safe-area-inset-bottom)); padding: 10px 12px 11px; border-radius: 14px; }
+  .head { height: 30px; }
+  .head h2 { font-size: 15px; }
+  .specs-btn { width: 108px; height: 28px; font-size: 11.5px; }
+  .list { margin-top: 7px; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 7px; }
+  .item { grid-template-columns: 16px max-content; column-gap: 8px; padding: 1px 2px 1px 12px; }
+  .item:nth-child(odd)::before { display: none; }
+  .item dt { font-size: 11.5px; }
+  .item dd { font-size: 13px; margin-top: 2px; }
+}
+@media (max-width: 359px) and (max-aspect-ratio: 6/5) {
+  .menu { left: 10px; }
+  .logo { font-size: 14px; letter-spacing: .01em; }
+  .contact { right: 10px; width: 86px; font-size: 11px; }
+  .item { padding-left: 8px; column-gap: 6px; }
+  .item dt { font-size: 11px; letter-spacing: 0; }
+}
+</style>
+</head>
+<body>
+<main class="hero pending" id="hero" aria-roledescription="carousel" aria-label="HalvenMotos paint colours">
+  <div class="dots" id="dots" aria-hidden="true"></div>
+  <h1 class="word" id="word">
+    <span class="sr">Ride out</span>
+    <svg viewBox="0 0 1357 198.5" preserveAspectRatio="none" aria-hidden="true">
+      <text id="wordFallback" x="0" y="178" fill="#fff" font-family="Segoe UI, Arial, sans-serif" font-size="168" font-weight="600" letter-spacing="8">RIDE OUT</text>
+    </svg>
+  </h1>
+  <canvas id="cv" aria-hidden="true"></canvas>
+  <div class="drag" id="drag" aria-hidden="true"></div>
+  <header>
+    <button class="menu" type="button" aria-label="Menu">
+      <svg viewBox="0 0 12 10" aria-hidden="true"><path d="M0 1.2h12M0 5h12M0 8.8h12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+    </button>
+    <p class="logo">HalvenMotos<sup>®</sup></p>
+    <button class="contact" type="button">Contact Now</button>
+  </header>
+  <button class="arrow" id="prev" type="button" aria-label="Previous colour">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M15 8H1.6M7 2.4 1.4 8 7 13.6"/></svg>
+  </button>
+  <button class="arrow" id="next" type="button" aria-label="Next colour">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 8h13.4M9 2.4 14.6 8 9 13.6"/></svg>
+  </button>
+  <section class="panel" id="panel" aria-labelledby="specTitle">
+    <div class="head">
+      <h2 id="specTitle">Bike Spec Details</h2>
+      <button class="specs-btn" type="button">View Full Specs</button>
+    </div>
+    <ul class="list">
+      <li class="item"><svg viewBox="0 0 20 22" aria-hidden="true"><path d="M10 20.5S2 13.4 2 8.6a8 8 0 0 1 16 0c0 4.8-8 11.9-8 11.9z"/><path d="M10 13.6s-4.2-2.2-4.2-5.2a4.2 4.2 0 0 1 8.4 0c0 3-4.2 5.2-4.2 5.2z"/><circle cx="10" cy="8.5" r=".9"/></svg><dl><dt>Range (per tank)</dt><dd>310 km</dd></dl></li>
+      <li class="item"><svg viewBox="0 0 20 22" aria-hidden="true"><path d="M10 11.5V2.8a8.7 8.7 0 1 1-6.6 3z"/></svg><dl><dt>Top Speed</dt><dd>299 km/h</dd></dl></li>
+      <li class="item"><svg viewBox="0 0 20 22" aria-hidden="true"><path d="M7.2 2h7.3l-2.4 6.6h5.2L6.8 20.4l2.1-7.8H3.3z"/></svg><dl><dt>Acceleration</dt><dd>2.9 seconds</dd></dl></li>
+      <li class="item"><svg viewBox="0 0 20 22" aria-hidden="true"><circle cx="10" cy="11" r="2"/><path d="M10 9C6 7 6.2 2.6 9.4 2.4c3.4-.2 3.5 4 .6 6.6zM12 11c2-4 6.4-3.8 6.6-.6.2 3.4-4 3.5-6.6.6zM10 13c4 2 3.8 6.4.6 6.6-3.4.2-3.5-4-.6-6.6zM8 11c-2 4-6.4 3.8-6.6.6C1.2 8.2 5.4 8.1 8 11z"/></svg><dl><dt>Cooling</dt><dd>Liquid</dd></dl></li>
+      <li class="item"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="m8.6 14.4-6-7.3 4.6-3.8 3.8 4.6 3.8-4.6 4.6 3.8-6 7.3M4.5 9.4l4.6-3.8M17.5 9.4l-4.6-3.8"/><circle cx="11" cy="15.8" r="3.6"/><circle cx="11" cy="15.8" r=".9"/></svg><dl><dt>Engine Layout</dt><dd>1200 cc V4</dd></dl></li>
+      <li class="item"><svg viewBox="0 0 20 22" aria-hidden="true"><path d="M5.4 12.2V5.6A3.6 3.6 0 0 1 9 2h2a3.6 3.6 0 0 1 3.6 3.6v6.6"/><path d="M5.4 12.2h9.2l2 3.2a1.5 1.5 0 0 1-1.3 2.3H4.7a1.5 1.5 0 0 1-1.3-2.3zM7.4 17.7v2.6M12.6 17.7v2.6"/></svg><dl><dt>Seat Capacity</dt><dd>2 seats</dd></dl></li>
+    </ul>
+  </section>
+  <p class="sr" id="live" aria-live="polite"></p>
+</main>
+<script>
+(() => {
+  const SLIDES = [
+    { name: "Magenta satin", color: [120, 41, 86], src: "assets/images/halven-magenta.webp" },
+    { name: "Deep sapphire", color: [3, 56, 120], src: "assets/images/halven-sapphire.webp" },
+    { name: "Cocoa copper", color: [89, 52, 41], src: "assets/images/halven-copper.webp" },
+    { name: "Violet pearl", color: [91, 68, 167], src: "assets/images/halven-violet.webp" },
+  ];
+  const ROWS = [0, 70, 120, 200, 248, 300, 380, 450, 530, 610, 700, 810];
+  const AMT = [-0.34, -0.26, -0.20, -0.08, 0, 0.08, 0.21, 0.36, 0.53, 0.66, 0.755, 0.82];
+  const hero = document.getElementById("hero");
+  const canvas = document.getElementById("cv");
+  const word = document.getElementById("word");
+  const dots = document.getElementById("dots");
+  const panel = document.getElementById("panel");
+  const prevBtn = document.getElementById("prev");
+  const nextBtn = document.getElementById("next");
+  const dragEl = document.getElementById("drag");
+  const live = document.getElementById("live");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+
+  const ctx = canvas.getContext("2d");
+  const images = SLIDES.map(() => null);
+  let W = 1, H = 1, dpr = 1;
+  let tier = "wide", u = 1, ox = 0, oy = 0;
+  let bikeCX = 710, bikeCY = 427, bikeW = 762, ground = 628, step = 776;
+  let wordBox = { x: 22.5, y: 159, w: 1357, h: 198.5 };
+  let pos = 0, settled = true, move = null, queued = null;
+  let autoTimer = 0, hold = false, hidden = document.hidden;
+  let drag = null;
+
+  const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
+  const mod = (n, m) => ((n % m) + m) % m;
+  function bez(x1, y1, x2, y2) {
+    const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx;
+    const cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+    const sample = (t, a, b, c) => ((a * t + b) * t + c) * t;
+    return (x) => {
+      let t = x;
+      for (let i = 0; i < 24; i++) {
+        const xx = sample(t, ax, bx, cx) - x;
+        const dx = (3 * ax * t + 2 * bx) * t + cx;
+        if (Math.abs(xx) < 1e-5 || Math.abs(dx) < 1e-6) break;
+        t -= xx / dx;
+      }
+      return sample(clamp(t, 0, 1), ay, by, cy);
+    };
+  }
+  const ease = bez(0.51, 0, 0, 0.98);
+  function easeInv(y) {
+    let lo = 0, hi = 1;
+    for (let i = 0; i < 24; i++) {
+      const mid = (lo + hi) / 2;
+      if (ease(mid) < y) lo = mid; else hi = mid;
+    }
+    return (lo + hi) / 2;
+  }
+  function mixColor(a, b, t) {
+    return a.map((c, i) => c + (b[i] - c) * t);
+  }
+  function stopColor(rgb, t) {
+    if (t < 0) return rgb.map((c) => Math.round(c * (1 + t)));
+    return rgb.map((c) => Math.round(c + (255 - c) * t));
+  }
+  function rowToY(row, wordTop, bikeGround) {
+    const anchors = [[0, 0], [159, wordTop], [628, bikeGround], [810, H]];
+    for (let i = 0; i < anchors.length - 1; i++) {
+      const [r0, y0] = anchors[i], [r1, y1] = anchors[i + 1];
+      if (row <= r1) return y0 + (y1 - y0) * ((row - r0) / (r1 - r0 || 1));
+    }
+    return H;
+  }
+  function paintBackground() {
+    const i = Math.floor(pos);
+    const f = pos - i;
+    const rgb = mixColor(SLIDES[mod(i, 4)].color, SLIDES[mod(i + 1, 4)].color, f);
+    const stops = ROWS.map((row, k) => {
+      const c = stopColor(rgb, AMT[k]);
+      const y = clamp(rowToY(row, wordBox.y, ground), 0, H);
+      return `${`rgb(${c.join(",")})`} ${y}px`;
+    });
+    hero.style.background = `linear-gradient(180deg, ${stops.join(", ")})`;
+    const s = bikeW / 762;
+    const tw = Math.max(22, 45.4 * s), th = Math.max(20, 41 * s);
+    dots.style.height = (wordBox.y + 0.75 * wordBox.h) + "px";
+    dots.style.backgroundImage = `radial-gradient(circle, rgba(255,255,255,.29) 0 1.15px, transparent 1.75px)`;
+    dots.style.backgroundSize = `${tw}px ${th}px`;
+    const px = ((W / 2 - tw / 2) % tw + tw) % tw;
+    dots.style.backgroundPosition = `${px}px ${31 * s - th / 2}px`;
+    dots.style.webkitMaskImage = "linear-gradient(#000 25%, transparent)";
+    dots.style.maskImage = "linear-gradient(#000 25%, transparent)";
+  }
+  function layout() {
+    W = hero.clientWidth; H = hero.clientHeight;
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    const aspect = W / H;
+    tier = aspect < 1.2 ? "tall" : (H <= 500 || W < 900 ? "short" : "wide");
+    hero.classList.toggle("cols-3", (tier === "tall" && W >= 560) || (tier === "short" && W < 840));
+    if (tier === "wide") u = Math.min(W / 1440, H / 810);
+    else u = 1;
+    hero.style.setProperty("--u", u + "px");
+    const panelTop = panel.offsetTop;
+    if (tier === "wide") {
+      ox = W / 2 - 720 * u; oy = (H - 810 * u) * 0.5;
+      const room = panelTop - 8 - (oy + 628 * u);
+      if (room < 0) oy += room;
+      const mapX = (x) => ox + x * u, mapY = (y) => oy + y * u;
+      wordBox = { x: mapX(22.5), y: mapY(159), w: 1357 * u, h: 198.5 * u };
+      bikeCX = mapX(710); bikeCY = mapY(427); bikeW = 762 * u; ground = mapY(628); step = 776 * u;
+      placeArrow(prevBtn, mapX(229), mapY(433), Math.max(28, 36 * u));
+      placeArrow(nextBtn, mapX(1197.5), mapY(433), Math.max(28, 36 * u));
+    } else if (tier === "short") {
+      const navBottom = 46, band = panelTop - 46;
+      u = Math.min(W / 1440, (band - 10) / 478);
+      oy = 46 + (band - 478 * u) / 2 - 150 * u;
+      ox = W / 2 - 720 * u;
+      const mapX = (x) => ox + x * u, mapY = (y) => oy + y * u;
+      wordBox = { x: mapX(22.5), y: mapY(159), w: 1357 * u, h: 198.5 * u };
+      bikeCX = mapX(710); bikeCY = mapY(427); bikeW = 762 * u; ground = mapY(628); step = 776 * u;
+      placeArrow(prevBtn, mapX(229), mapY(433), Math.max(28, 36 * u));
+      placeArrow(nextBtn, mapX(1197.5), mapY(433), Math.max(28, 36 * u));
+    } else {
+      const tablet = W >= 580 && H >= 900;
+      const navBottom = tablet ? 84 : 58;
+      const band = panelTop - navBottom;
+      const wordK = (W - 14) / 1357;
+      const bw = 0.92 * W;
+      const overlap = 0.34 * 198.5 * wordK;
+      const bikeH = 0.527 * bw;
+      const d = tablet ? 54 : (H >= 720 ? 44 : 38);
+      const gap = 12 + d;
+      const k = Math.min(1, (band - 16 - gap) / (overlap + bikeH));
+      const top = navBottom + (band - (overlap + bikeH) * k - gap) / 2;
+      wordBox = { x: (W - 1357 * wordK * k) / 2, y: top, w: 1357 * wordK * k, h: 198.5 * wordK * k };
+      bikeW = bw * k;
+      bikeCX = W / 2;
+      bikeCY = top + overlap * k + bikeH * k / 2;
+      ground = top + (overlap + bikeH) * k;
+      step = W / 2 - 0.022 * W + (bikeW * 0.596774) / 2;
+      placeArrow(prevBtn, W / 2 - 0.85 * d, ground + 12 + d / 2, d);
+      placeArrow(nextBtn, W / 2 + 0.85 * d, ground + 12 + d / 2, d);
+    }
+    word.style.left = wordBox.x + "px";
+    word.style.top = wordBox.y + "px";
+    word.style.width = wordBox.w + "px";
+    word.style.height = wordBox.h + "px";
+    word.style.right = "auto"; word.style.bottom = "auto";
+    draw();
+  }
+  function placeArrow(btn, x, y, d) {
+    btn.style.left = x + "px"; btn.style.top = y + "px";
+    btn.style.width = d + "px"; btn.style.height = d + "px";
+  }
+  function drawBike(img, cx, cy, width, sigma) {
+    if (!img) return;
+    const q = (width * 1.28) / img.width;
+    const dw = img.width * q, dh = img.height * q;
+    const x = cx - dw / 2, y = cy - dh / 2 - width * 0.12;
+    if (x > W + 20 || x + dw < -20) return;
+    ctx.save();
+    if (sigma > 0.4) ctx.filter = `blur(${sigma}px)`;
+    ctx.globalAlpha = 1;
+    ctx.drawImage(img, x, y, dw, dh);
+    ctx.restore();
+    // contact shadow
+    ctx.save();
+    ctx.globalAlpha = sigma > 1 ? 0.12 : 0.28;
+    ctx.fillStyle = "#0a070a";
+    ctx.beginPath();
+    ctx.ellipse(cx, y + dh * 0.90, width * 0.26, Math.max(5, width * 0.016), 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+  function draw() {
+    paintBackground();
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    const nearest = Math.round(pos);
+    const reach = Math.ceil((W / 2 + 0.4 * bikeW) / step) + 1;
+    const items = [];
+    for (let i = nearest - reach; i <= nearest + reach; i++) {
+      const o = i - pos;
+      const t = Math.min(1, Math.abs(o));
+      const s = 1 + (0.596774 - 1) * t;
+      items.push({ i, o, t, s, cx: bikeCX + o * step });
+    }
+    items.sort((a, b) => Math.abs(b.o) - Math.abs(a.o));
+    for (const it of items) {
+      const img = images[mod(it.i, 4)];
+      const w = bikeW * it.s;
+      const cy = bikeCY - (1 - it.s) * bikeW * 0.02;
+      drawBike(img, it.cx, cy, w, 4.5 * (bikeW / 762) * it.t);
+    }
+  }
+  function startMove(from, to, startedAt) {
+    if (reduce.matches) { pos = to; settled = true; move = null; draw(); scheduleAuto(); return; }
+    settled = false;
+    move = { from, to, start: startedAt || performance.now() };
+    requestAnimationFrame(tickMove);
+  }
+  function tickMove(now) {
+    if (!move) return;
+    const x = clamp((now - move.start) / 1400, 0, 1);
+    pos = move.from + (move.to - move.from) * ease(x);
+    draw();
+    if (x < 1) requestAnimationFrame(tickMove);
+    else {
+      pos = move.to; move = null; settled = true; draw();
+      if (queued != null) { const q = queued; queued = null; stepBy(q, false); }
+      else scheduleAuto();
+    }
+  }
+  function stepBy(dir, announce) {
+    if (!settled) { queued = dir; return; }
+    const from = Math.round(pos);
+    startMove(from, from + dir);
+    if (announce) live.textContent = SLIDES[mod(from + dir, 4)].name;
+    restartAuto();
+  }
+  function scheduleAuto() {
+    clearTimeout(autoTimer);
+    if (reduce.matches || hold || hidden || !settled) return;
+    autoTimer = setTimeout(() => { if (settled) startMove(Math.round(pos), Math.round(pos) + 1); }, 2000);
+  }
+  function restartAuto() { clearTimeout(autoTimer); scheduleAuto(); }
+
+  prevBtn.addEventListener("click", () => { if (!drag || !drag.active) stepBy(-1, true); });
+  nextBtn.addEventListener("click", () => { if (!drag || !drag.active) stepBy(1, true); });
+
+  dragEl.addEventListener("pointerdown", (e) => {
+    if (e.button && e.button !== 0) return;
+    dragEl.setPointerCapture(e.pointerId);
+    hold = true; clearTimeout(autoTimer);
+    const dest = move ? move.to : Math.round(pos);
+    move = null;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, start: pos, active: false, dest, samples: [{ t: performance.now(), x: e.clientX }] };
+    dragEl.classList.add("grabbing");
+  });
+  dragEl.addEventListener("pointermove", (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.active) {
+      if (Math.hypot(dx, dy) < 5) return;
+      if (Math.abs(dx) <= Math.abs(dy)) return;
+      drag.active = true;
+    }
+    pos = drag.start - dx / step;
+    const now = performance.now();
+    drag.samples.push({ t: now, x: e.clientX });
+    drag.samples = drag.samples.filter((s) => now - s.t <= 90);
+    draw();
+  });
+  function endDrag(e) {
+    if (!drag || (e && e.pointerId !== drag.id)) return;
+    dragEl.classList.remove("grabbing");
+    hold = false;
+    const d = drag; drag = null;
+    if (!d.active) {
+      startMove(pos, d.dest);
+      return;
+    }
+    const last = d.samples[d.samples.length - 1];
+    const first = d.samples[0];
+    const speed = last && first && last.t !== first.t ? (last.x - first.x) / (last.t - first.t) : 0;
+    let target = Math.round(pos);
+    if (Math.abs(speed) > 0.45 && !(e && e.type === "pointercancel")) {
+      target = speed < 0 ? Math.ceil(pos) : Math.floor(pos);
+      if (target === Math.round(pos) && Math.abs(pos - target) < 0.02) target += speed < 0 ? 1 : -1;
+    }
+    const dir = Math.sign(target - pos) || 1;
+    const remaining = Math.min(1, Math.abs(target - pos));
+    const start = performance.now() - easeInv(1 - remaining) * 1400;
+    startMove(target - dir, target, start);
+    live.textContent = SLIDES[mod(target, 4)].name;
+    restartAuto();
+  }
+  dragEl.addEventListener("pointerup", endDrag);
+  dragEl.addEventListener("pointercancel", endDrag);
+  dragEl.addEventListener("lostpointercapture", endDrag);
+
+  document.addEventListener("visibilitychange", () => { hidden = document.hidden; if (!hidden) restartAuto(); else clearTimeout(autoTimer); });
+  document.addEventListener("focusin", () => { if (document.querySelector(":focus-visible")) { hold = true; clearTimeout(autoTimer); } });
+  document.addEventListener("focusout", () => setTimeout(() => { hold = false; restartAuto(); }, 0));
+  reduce.addEventListener("change", () => restartAuto());
+  new ResizeObserver(layout).observe(hero);
+
+  let loaded = 0;
+  SLIDES.forEach((s, i) => {
+    const img = new Image();
+    img.onload = () => { images[i] = img; loaded++; if (loaded === 4) reveal(); else draw(); };
+    img.onerror = () => { loaded++; if (loaded === 4) reveal(); };
+    img.src = s.src;
+  });
+  let revealed = false;
+  function reveal() {
+    if (revealed) return;
+    revealed = true;
+    hero.classList.remove("pending");
+    layout();
+    if (!reduce.matches) {
+      const els = [word, canvas, hero.querySelector("header"), prevBtn, nextBtn, panel];
+      const delays = [0, 60, 120, 150, 150, 150];
+      els.forEach((el, i) => el.animate(
+        [{ opacity: 0, translate: "0 16px" }, { opacity: 1, translate: "0 0" }],
+        { duration: 850, delay: delays[i], easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" }
+      ));
+    }
+    setTimeout(() => scheduleAuto(), 700);
+  }
+  setTimeout(reveal, 6000);
+  layout();
+})();
+</script>
+</body>
+</html>

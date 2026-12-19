@@ -1,0 +1,26 @@
+{
+  "slug": "prod-vale",
+  "name": "Vale",
+  "project_type": "production_batch_04",
+  "industry": "Portafolios & Creativos",
+  "source_prompt_id": "01-sites__273-vale-nature-portfolio",
+  "references": [
+    {
+      "prompt_id": "01-sites__273-vale-nature-portfolio",
+      "name": "Vale",
+      "category": "Portafolios & Creativos",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__273-vale-nature-portfolio",
+    "archetype": "portfolio_studio"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-vale/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:44:27.487681+00:00"
+}

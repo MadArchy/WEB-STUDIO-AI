@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Design World — Explore New Ideas</title>
+<link rel="icon" href="data:," />
+<style>
+  :root { --bg: #000; --fg: #fff; --pad-x: clamp(20px, 6.95vw, 120px); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #000; color: #fff; font-family: "Segoe UI", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  .hero { position: relative; width: 100%; height: 100vh; height: 100svh; min-height: 520px; overflow: hidden; background: #000; }
+  #scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+  #scene.dragging { cursor: grabbing; }
+  .ui { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+  .ui a, .ui button { pointer-events: auto; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .nav { position: absolute; top: clamp(24px, 4.7vh, 40px); left: var(--pad-x); right: var(--pad-x); display: flex; align-items: center; justify-content: space-between; }
+  .logo { display: flex; align-items: center; gap: 8px; color: #fff; text-decoration: none; font-size: 15px; letter-spacing: -.01em; }
+  .logo-mark { width: 20px; height: 40px; background: #fff; border-radius: 0 20px 20px 0; }
+  .logo b { font-weight: 700; } .logo span { font-weight: 400; }
+  .nav-links { display: flex; gap: clamp(20px, 4.1vw, 60px); list-style: none; }
+  .nav-links a { color: #fff; text-decoration: none; font-size: 15px; font-weight: 500; position: relative; }
+  .nav-links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .35s ease; }
+  .nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
+  .arrows { position: absolute; top: 18.9%; left: 76.7%; display: flex; gap: 32px; transform: translate(-19px, -50%); }
+  .arrow { width: 38px; height: 38px; border-radius: 50%; border: 2.5px solid #fff; background: transparent; color: #fff; display: grid; place-items: center; cursor: pointer; transition: background .25s, color .25s; }
+  .arrow svg { width: 18px; height: 18px; }
+  .arrow:hover { background: #fff; color: #000; }
+  .dots { position: absolute; right: calc(var(--pad-x) - 7px); top: 49.4%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 33px; }
+  .dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #fff; background: #fff; cursor: pointer; transition: background .25s; }
+  .dot.active { background: transparent; }
+  .tagline { position: absolute; left: var(--pad-x); bottom: clamp(40px, 7.5vh, 70px); font-size: clamp(24px, 2.65vw, 44px); line-height: 1.2; font-weight: 300; letter-spacing: -.01em; }
+  .tagline strong { font-weight: 700; display: block; }
+  .cta-row { position: absolute; left: 45.6%; right: -1vw; top: 88.7%; transform: translateY(-50%); display: flex; align-items: center; }
+  .cta { flex: none; padding: 0 15px; height: 48px; display: inline-flex; align-items: center; border: 1.5px solid rgba(255,255,255,.85); border-radius: 6px; background: rgba(0,0,0,.15); color: #fff; font-size: 14px; text-decoration: none; transition: background .25s, color .25s; }
+  .cta:hover { background: #fff; color: #000; }
+  .cta-line { flex: 1; height: 1.5px; background: rgba(255,255,255,.8); min-width: 40px; }
+  .count { flex: none; font-size: clamp(140px, 19.8vw, 360px); font-weight: 400; line-height: 1; letter-spacing: -.02em; color: transparent; -webkit-text-stroke: 1.5px rgba(255,255,255,.9); transform: translateY(6%); user-select: none; }
+  @media (max-width: 900px), (max-aspect-ratio: 1/1) {
+    .arrows { left: auto; right: var(--pad-x); top: 15%; transform: translateY(-50%); gap: 14px; }
+    .tagline { bottom: clamp(150px, 20vh, 220px); }
+    .cta-row { left: var(--pad-x); right: -3vw; top: auto; bottom: 24px; transform: none; }
+    .count { font-size: clamp(120px, 22vw, 200px); }
+  }
+  @media (max-width: 640px) {
+    .nav-links { gap: 16px; }
+    .nav-links a, .logo { font-size: 13px; }
+    .dots { gap: 20px; right: 16px; }
+    .dot { width: 10px; height: 10px; }
+    .cta-row { right: -8vw; }
+    .count { font-size: 120px; }
+  }
+  @media (max-width: 420px) { .nav-links li:nth-child(2) { display: none; } }
+</style>
+</head>
+<body>
+<section class="hero" id="hero">
+  <canvas id="scene" aria-label="Rotatable glass cube. Drag to rotate."></canvas>
+  <div class="ui">
+    <h1 class="sr-only">Explore New Ideas</h1>
+    <header class="nav">
+      <a href="./" class="logo"><i class="logo-mark"></i><b>Design</b><span>World</span></a>
+      <ul class="nav-links"><li><a href="./">Home</a></li><li><a href="./">Portfolio</a></li><li><a href="./">Contact Us</a></li></ul>
+    </header>
+    <div class="arrows">
+      <button class="arrow" id="prev" type="button" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+      <button class="arrow" id="next" type="button" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
+    <nav class="dots" aria-label="Slides">
+      <button class="dot" type="button" aria-label="Slide 1"></button>
+      <button class="dot active" type="button" aria-label="Slide 2"></button>
+      <button class="dot" type="button" aria-label="Slide 3"></button>
+    </nav>
+    <p class="tagline">Let's Build the<br />Future of <strong>Design.</strong></p>
+    <div class="cta-row">
+      <a href="./" class="cta">Explore Now</a>
+      <span class="cta-line"></span>
+      <span class="count" aria-hidden="true">07</span>
+    </div>
+  </div>
+</section>
+<script>
+(function () {
+  var canvas = document.getElementById("scene");
+  var gl = canvas.getContext("webgl", { antialias: true, alpha: false });
+  if (!gl) return;
+  function shader(type, src) {
+    var s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
+  }
+  function program(vs, fs) {
+    var p = gl.createProgram();
+    gl.attachShader(p, shader(gl.VERTEX_SHADER, vs));
+    gl.attachShader(p, shader(gl.FRAGMENT_SHADER, fs));
+    gl.linkProgram(p);
+    return p;
+  }
+  var bgProg = program(
+    "attribute vec2 a; varying vec2 v; void main(){ v=a*0.5+0.5; gl_Position=vec4(a,0.0,1.0); }",
+    "precision mediump float; varying vec2 v; uniform sampler2D uTex; void main(){ gl_FragColor=texture2D(uTex, vec2(v.x, 1.0-v.y)); }"
+  );
+  var cubeProg = program(
+    "attribute vec3 aPos; attribute vec3 aN; uniform mat4 uMVP; uniform mat4 uMV; uniform mat3 uN; varying vec3 vN; varying vec3 vEye; void main(){ vec4 mv=uMV*vec4(aPos,1.0); vN=normalize(uN*aN); vEye=normalize(mv.xyz); gl_Position=uMVP*vec4(aPos,1.0); }",
+    "precision mediump float; varying vec3 vN; varying vec3 vEye; uniform sampler2D uTex; uniform vec2 uRes; uniform float uBack; uniform float uPower;" +
+    "void main(){ vec2 uv=gl_FragCoord.xy/uRes; vec3 n=normalize(vN); if(uBack>0.5) n=-n; vec3 eye=normalize(vEye);" +
+    "vec3 col=vec3(0.0); float ior[6]; ior[0]=1.15; ior[1]=1.16; ior[2]=1.18; ior[3]=1.22; ior[4]=1.22; ior[5]=1.22;" +
+    "for(int i=0;i<8;i++){ float slide=float(i)/8.0*0.045;" +
+    "vec3 rR=refract(eye,n,1.0/ior[0]); vec3 rY=refract(eye,n,1.0/ior[1]); vec3 rG=refract(eye,n,1.0/ior[2]); vec3 rC=refract(eye,n,1.0/ior[3]); vec3 rB=refract(eye,n,1.0/ior[4]); vec3 rP=refract(eye,n,1.0/ior[5]);" +
+    "float k=uPower+slide; vec2 o=vec2(1.0,-1.0);" +
+    "float r=texture2D(uTex, uv+rR.xy*k*0.5*o).r*0.5;" +
+    "vec3 yS=texture2D(uTex, uv+rY.xy*k*0.5*o).rgb; float y=(yS.r*2.0+yS.g*2.0-yS.b)/6.0;" +
+    "float g=texture2D(uTex, uv+rG.xy*(k+slide)*0.5*o).g*0.5;" +
+    "vec3 cS=texture2D(uTex, uv+rC.xy*(k+slide*1.5)*0.5*o).rgb; float c=(cS.g*2.0+cS.b*2.0-cS.r)/6.0;" +
+    "float b=texture2D(uTex, uv+rB.xy*(k+slide*2.0)*0.5*o).b*0.5;" +
+    "vec3 pS=texture2D(uTex, uv+rP.xy*k*0.5*o).rgb; float p=(pS.b*2.0+pS.r*2.0-pS.g)/6.0;" +
+    "col += vec3(r+(2.0*p+2.0*y-c)/3.0, g+(2.0*y+2.0*c-p)/3.0, b+(2.0*c+2.0*p-y)/3.0); }" +
+    "col/=8.0; float luma=dot(col, vec3(0.2125,0.7154,0.0721)); col=mix(vec3(luma), col, 1.08);" +
+    "vec3 L=normalize(vec3(-1.0,1.0,1.0)); vec3 H=normalize(L-eye); float spec=pow(max(dot(n,H),0.0),90.0)+max(0.0,dot(n,L))*0.02;" +
+    "vec3 L2=normalize(vec3(1.0,1.0,-1.0)); vec3 H2=normalize(L2-eye); spec += 0.6*(pow(max(dot(n,H2),0.0),54.0)+max(0.0,dot(n,L2))*0.01);" +
+    "col += spec*(uBack>0.5?0.35:1.0); float f=pow(1.0+dot(eye,n),5.0); col=mix(col, vec3(1.0), f*(uBack>0.5?0.25:0.55)); col+=vec3(0.004,0.005,0.007); gl_FragColor=vec4(col,1.0); }"
+  );
+
+  function ident() { return new Float32Array([1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1]); }
+  function mul(a, b) {
+    var o = new Float32Array(16);
+    for (var c = 0; c < 4; c++) for (var r = 0; r < 4; r++) o[c*4+r] = a[r]*b[c*4] + a[4+r]*b[c*4+1] + a[8+r]*b[c*4+2] + a[12+r]*b[c*4+3];
+    return o;
+  }
+  function persp(fovy, aspect, near, far) {
+    var f = 1 / Math.tan(fovy / 2), nf = 1 / (near - far);
+    return new Float32Array([f/aspect,0,0,0, 0,f,0,0, 0,0,(far+near)*nf,-1, 0,0,2*far*near*nf,0]);
+  }
+  function translate(x, y, z) { var m = ident(); m[12]=x; m[13]=y; m[14]=z; return m; }
+  function scale(s) { var m = ident(); m[0]=m[5]=m[10]=s; return m; }
+  function rotAxis(axis, ang) {
+    var x=axis[0], y=axis[1], z=axis[2], c=Math.cos(ang), s=Math.sin(ang), t=1-c;
+    return new Float32Array([t*x*x+c, t*x*y+s*z, t*x*z-s*y, 0, t*x*y-s*z, t*y*y+c, t*y*z+s*x, 0, t*x*z+s*y, t*y*z-s*x, t*z*z+c, 0, 0,0,0,1]);
+  }
+  function normalMat(mv) {
+    return new Float32Array([mv[0], mv[1], mv[2], mv[4], mv[5], mv[6], mv[8], mv[9], mv[10]]);
+  }
+
+  function roundedBox() {
+    var pos = [], nrm = [], idx = [];
+    var radius = 0.12, half = 0.5 - radius, seg = 8;
+    function addFace(origin, u, v, normal) {
+      var base = pos.length / 3;
+      for (var i = 0; i <= seg; i++) for (var j = 0; j <= seg; j++) {
+        var su = (i / seg) * 2 - 1, sv = (j / seg) * 2 - 1;
+        var p = [origin[0] + u[0]*su + v[0]*sv, origin[1] + u[1]*su + v[1]*sv, origin[2] + u[2]*su + v[2]*sv];
+        var q = [Math.max(-half, Math.min(half, p[0])), Math.max(-half, Math.min(half, p[1])), Math.max(-half, Math.min(half, p[2]))];
+        var d = [p[0]-q[0], p[1]-q[1], p[2]-q[2]];
+        var len = Math.hypot(d[0], d[1], d[2]) || 1;
+        pos.push(q[0] + d[0]/len*radius, q[1] + d[1]/len*radius, q[2] + d[2]/len*radius);
+        nrm.push(d[0]/len, d[1]/len, d[2]/len);
+      }
+      for (var i = 0; i < seg; i++) for (var j = 0; j < seg; j++) {
+        var a = base + i*(seg+1) + j, b = a + seg + 1;
+        idx.push(a, b, a+1, b, b+1, a+1);
+      }
+    }
+    var h = 0.5;
+    addFace([0,0,h], [h,0,0], [0,h,0], [0,0,1]);
+    addFace([0,0,-h], [-h,0,0], [0,h,0], [0,0,-1]);
+    addFace([h,0,0], [0,0,-h], [0,h,0], [1,0,0]);
+    addFace([-h,0,0], [0,0,h], [0,h,0], [-1,0,0]);
+    addFace([0,h,0], [h,0,0], [0,0,-h], [0,1,0]);
+    addFace([0,-h,0], [h,0,0], [0,0,h], [0,-1,0]);
+    return { pos: new Float32Array(pos), nrm: new Float32Array(nrm), idx: new Uint16Array(idx) };
+  }
+
+  var mesh = roundedBox();
+  function buf(data, target) { var b = gl.createBuffer(); gl.bindBuffer(target, b); gl.bufferData(target, data, gl.STATIC_DRAW); return b; }
+  var posB = buf(mesh.pos, gl.ARRAY_BUFFER);
+  var nrmB = buf(mesh.nrm, gl.ARRAY_BUFFER);
+  var idxB = buf(mesh.idx, gl.ELEMENT_ARRAY_BUFFER);
+  var quad = buf(new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.ARRAY_BUFFER);
+
+  var headline = document.createElement("canvas");
+  var hctx = headline.getContext("2d");
+  var tex = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, tex);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+
+  var rot = mul(rotAxis([0,0,1], 0.18), mul(rotAxis([0,1,0], 0.62), rotAxis([1,0,0], -0.42)));
+  var vel = { x: 0, y: 0 };
+  var dragging = false, lx = 0, ly = 0, lastMove = 0, releasedAt = 0;
+  var spinLeft = 0;
+  var idle = 1;
+  var W = 1, H = 1, dpr = 1;
+
+  function drawHeadline() {
+    var mobile = W < 768 || W / H < 1;
+    var fs = Math.min(H * 0.21, W * (mobile ? 0.21 : 0.118));
+    hctx.font = "800 " + fs + "px Segoe UI, Arial, sans-serif";
+    var lines = ["Explore", "New", "Ideas"];
+    var widest = Math.max.apply(null, lines.map(function (t) { return hctx.measureText(t).width; }));
+    var limit = W * (mobile ? 0.9 : 0.5);
+    if (widest > limit) fs *= limit / widest;
+    headline.width = Math.floor(W * dpr);
+    headline.height = Math.floor(H * dpr);
+    hctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    hctx.fillStyle = "#000";
+    hctx.fillRect(0, 0, W, H);
+    hctx.fillStyle = "#e9e9e9";
+    hctx.font = "800 " + fs + "px Segoe UI, Arial, sans-serif";
+    hctx.textAlign = "center";
+    hctx.textBaseline = "alphabetic";
+    var cx = W * (mobile ? 0.5 : 0.505);
+    var cy = H * (mobile ? 0.45 : 0.468);
+    var gap = fs * 1.07, cap = fs * 0.7;
+    for (var i = 0; i < 3; i++) hctx.fillText(lines[i], cx, cy + cap / 2 + (i - 1) * gap);
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, headline);
+  }
+
+  function layout() {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    canvas.width = Math.floor(W * dpr);
+    canvas.height = Math.floor(H * dpr);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    drawHeadline();
+  }
+  addEventListener("resize", layout);
+  layout();
+
+  canvas.addEventListener("pointerdown", function (e) {
+    dragging = true; lx = e.clientX; ly = e.clientY; vel.x = 0; vel.y = 0; spinLeft = 0;
+    canvas.classList.add("dragging"); canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener("pointermove", function (e) {
+    if (!dragging) return;
+    var dx = (e.clientX - lx) * 0.008, dy = (e.clientY - ly) * 0.008;
+    rot = mul(rotAxis([0,1,0], dx), mul(rotAxis([1,0,0], dy), rot));
+    vel.x = dx; vel.y = dy; lx = e.clientX; ly = e.clientY; lastMove = performance.now(); idle = 0;
+  });
+  function endDrag() { if (!dragging) return; dragging = false; releasedAt = performance.now(); canvas.classList.remove("dragging"); }
+  canvas.addEventListener("pointerup", endDrag);
+  canvas.addEventListener("pointercancel", endDrag);
+
+  function spin(dir) { spinLeft += dir * Math.PI / 2; vel.x = 0; vel.y = 0; idle = 0; releasedAt = performance.now(); }
+  document.getElementById("prev").addEventListener("click", function () { spin(-1); });
+  document.getElementById("next").addEventListener("click", function () { spin(1); });
+  document.querySelectorAll(".dot").forEach(function (dot) {
+    dot.addEventListener("click", function () {
+      document.querySelectorAll(".dot").forEach(function (d) { d.classList.remove("active"); });
+      dot.classList.add("active");
+    });
+  });
+
+  var prev = performance.now();
+  function frame(now) {
+    var dt = Math.min(0.05, (now - prev) / 1000); prev = now;
+    if (!dragging) {
+      if (Math.abs(spinLeft) > 0.0005) {
+        var step = spinLeft * Math.min(1, 0.09 * dt * 60);
+        rot = mul(rotAxis([0,1,0], step), rot);
+        spinLeft -= step;
+      } else {
+        var damp = Math.pow(0.94, dt * 60);
+        vel.x *= damp; vel.y *= damp;
+        rot = mul(rotAxis([0,1,0], vel.x), mul(rotAxis([1,0,0], vel.y), rot));
+        if (now - releasedAt > 600) idle = Math.min(1, idle + dt);
+        rot = mul(rotAxis([0,1,0], 0.0035 * idle * dt * 60), mul(rotAxis([1,0,0], 0.0012 * idle * dt * 60), rot));
+      }
+    }
+    var mobile = W < 768 || W / H < 1;
+    var aspect = W / H;
+    var proj = persp(30 * Math.PI / 180, aspect, 0.1, 100);
+    var view = translate(0, 0, -10);
+    var visH = 2 * Math.tan(15 * Math.PI / 180) * 10;
+    var visW = visH * aspect;
+    var sx = mobile ? 0.5 : 0.517, sy = mobile ? 0.45 : 0.488;
+    var px = Math.min(H * 0.44, W * (mobile ? 0.45 : 0.29));
+    var sc = (px / H) * visH;
+    var model = mul(translate((sx - 0.5) * visW, (0.5 - sy) * visH, 0), mul(scale(sc), rot));
+    var mv = mul(view, model);
+    var mvp = mul(proj, mv);
+
+    gl.clearColor(0, 0, 0, 1);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.disable(gl.DEPTH_TEST);
+    gl.useProgram(bgProg);
+    gl.bindBuffer(gl.ARRAY_BUFFER, quad);
+    var loc = gl.getAttribLocation(bgProg, "a");
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.uniform1i(gl.getUniformLocation(bgProg, "uTex"), 0);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+
+    gl.enable(gl.DEPTH_TEST);
+    gl.useProgram(cubeProg);
+    gl.bindBuffer(gl.ARRAY_BUFFER, posB);
+    var pLoc = gl.getAttribLocation(cubeProg, "aPos");
+    gl.enableVertexAttribArray(pLoc);
+    gl.vertexAttribPointer(pLoc, 3, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, nrmB);
+    var nLoc = gl.getAttribLocation(cubeProg, "aN");
+    gl.enableVertexAttribArray(nLoc);
+    gl.vertexAttribPointer(nLoc, 3, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idxB);
+    gl.uniformMatrix4fv(gl.getUniformLocation(cubeProg, "uMVP"), false, mvp);
+    gl.uniformMatrix4fv(gl.getUniformLocation(cubeProg, "uMV"), false, mv);
+    gl.uniformMatrix3fv(gl.getUniformLocation(cubeProg, "uN"), false, normalMat(mv));
+    gl.uniform2f(gl.getUniformLocation(cubeProg, "uRes"), canvas.width, canvas.height);
+    gl.uniform1i(gl.getUniformLocation(cubeProg, "uTex"), 0);
+    gl.enable(gl.CULL_FACE);
+    gl.cullFace(gl.FRONT);
+    gl.uniform1f(gl.getUniformLocation(cubeProg, "uBack"), 1);
+    gl.uniform1f(gl.getUniformLocation(cubeProg, "uPower"), 0.22);
+    gl.drawElements(gl.TRIANGLES, mesh.idx.length, gl.UNSIGNED_SHORT, 0);
+    gl.cullFace(gl.BACK);
+    gl.uniform1f(gl.getUniformLocation(cubeProg, "uBack"), 0);
+    gl.uniform1f(gl.getUniformLocation(cubeProg, "uPower"), 0.30);
+    gl.drawElements(gl.TRIANGLES, mesh.idx.length, gl.UNSIGNED_SHORT, 0);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+Build an original Landing page for 'Olla' (E-Commerce & Moda) using palette #16193A / #E9E7DF and modules: HERO PROMPT —, Logo, Links group, Search button, Hover underline, Chevron.

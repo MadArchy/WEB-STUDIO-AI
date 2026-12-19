@@ -1,0 +1,1 @@
+Build an original Hero section for 'Lume' (Secciones UI) using palette #101010 / #EEF0D0 and modules: Instrument Serif 400, Inter 400 / 500 / 600, Hero video, Video reveal, Button hover, Button press.

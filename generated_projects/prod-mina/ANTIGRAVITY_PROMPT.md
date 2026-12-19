@@ -1,0 +1,1 @@
+Build an original Landing page for 'Mina' (Portafolios & Creativos) using palette #0C0C0C / #646973 and modules: Overview, Core Architecture, Interactive Modules, Analytics.

@@ -1,0 +1,26 @@
+{
+  "slug": "prod-halora",
+  "name": "Halora",
+  "project_type": "production_batch_09",
+  "industry": "E-Commerce & Moda",
+  "source_prompt_id": "01-sites__204-halora-halora",
+  "references": [
+    {
+      "prompt_id": "01-sites__204-halora-halora",
+      "name": "Halora",
+      "category": "E-Commerce & Moda",
+      "traits": [
+        "overall_style",
+        "layout"
+      ]
+    }
+  ],
+  "company_brief": {
+    "source_prompt": "01-sites__204-halora-halora",
+    "archetype": "ecommerce_lookbook"
+  },
+  "engine_used": "programmatic_archetype_v6",
+  "preview_url": "/previews/prod-halora/index.html",
+  "thumbnail_url": null,
+  "updated_at": "2026-12-18T17:47:36.224499+00:00"
+}

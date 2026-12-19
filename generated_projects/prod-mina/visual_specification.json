@@ -1,0 +1,77 @@
+{
+  "prompt_id": "01-sites__08-mina-living-portrait-hero",
+  "project_slug": "prod-mina",
+  "name": "Mina",
+  "category": "Portafolios & Creativos",
+  "resource_type": "Landing page",
+  "visual_style": [
+    "Dark Luxury",
+    "3D Interactive",
+    "Editorial",
+    "Minimalist",
+    "Clean Light"
+  ],
+  "palette": [
+    "#0C0C0C",
+    "#646973",
+    "#BBCCD7",
+    "#D7E2EA",
+    "#FFFFFF",
+    "#18011F"
+  ],
+  "lighting_type": "balanced_studio_contrast",
+  "materials": [
+    "matte_digital_surface"
+  ],
+  "perspective": "3d_perspective_spatial",
+  "composition": "full_bleed_hero_overlay",
+  "framing": {
+    "desktop": "16:9 wide with clean typographic safe-zone",
+    "mobile": "4:5 / 9:16 subject-centered crop"
+  },
+  "depth_layers": 3,
+  "camera_movement": "orbital_turntable_360",
+  "realism_level": "photorealistic_editorial",
+  "cinematic_traits": [
+    "looping_ambient_or_scrub_video"
+  ],
+  "aspect_ratios": [
+    "16:9",
+    "4:3",
+    "9:16"
+  ],
+  "scroll_behavior": "pinned_scroll_scrub",
+  "required_assets": [
+    "photography",
+    "background",
+    "texture",
+    "model_3d",
+    "video",
+    "poster",
+    "cinematic_sequence",
+    "product_photo",
+    "icon",
+    "animation",
+    "interactive_effect"
+  ],
+  "technologies_detected": [
+    "React",
+    "TypeScript",
+    "Tailwind CSS",
+    "Three.js / WebGL",
+    "HTML5 Canvas",
+    "Framer Motion",
+    "Vite",
+    "Lucide Icons"
+  ],
+  "visual_components": [
+    "Navbar",
+    "Hero",
+    "Carousel / Slider",
+    "Testimonials",
+    "Form / Auth"
+  ],
+  "external_media_mentions_detected": 37,
+  "original_rights_policy": "Prompts originales privados en solo lectura. Todos los activos generados son 100% originales sin hotlinks externos.",
+  "priority_tier": "P2_human_review"
+}

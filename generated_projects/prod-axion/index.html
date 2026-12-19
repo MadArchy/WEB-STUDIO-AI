@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Axion Studio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23111827'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='white' font-size='11' font-family='Arial'%3EAX%3C/text%3E%3C/svg%3E" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #EFEFEF; color: #111827; font-family: system-ui, "Segoe UI", sans-serif; }
+  .wrap { max-width: 1440px; margin: 0 auto; }
+  .hero { position: relative; min-height: 100vh; background: #EFEFEF; display: flex; flex-direction: column; }
+  #shader { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+  .hero-inner { position: relative; z-index: 2; display: flex; flex-direction: column; flex: 1; min-height: 100vh; }
+  .navpad { padding: 8px; }
+  @media (min-width: 640px) { .navpad { padding: 12px; } }
+  .nav { display: flex; align-items: center; justify-content: space-between; background: #fff; border-radius: 999px; padding: 5px; }
+  .nav-left { display: flex; align-items: center; gap: 18px; }
+  .mark { width: 36px; height: 36px; border-radius: 50%; background: #111827; color: #fff; display: grid; place-items: center; font-size: 10px; font-weight: 700; letter-spacing: -0.02em; }
+  .nav a { color: #111827; text-decoration: none; font-size: 14px; }
+  .nav a:hover { color: #6b7280; }
+  .links { display: none; gap: 24px; }
+  .nav-right { display: none; align-items: center; gap: 16px; color: #4b5563; font-size: 13px; }
+  .q1 { display: none; }
+  .cta { display: flex; align-items: center; gap: 10px; background: #111827; color: #fff; border-radius: 999px; padding: 8px 8px 8px 20px; text-decoration: none; font-size: 13px; font-weight: 500; }
+  .roll { height: 20px; overflow: hidden; min-width: max-content; }
+  .roll span { display: block; height: 20px; line-height: 20px; white-space: nowrap; transition: transform .5s cubic-bezier(.25,.1,.25,1); }
+  .cta:hover .roll span, .orange:hover .roll span, .about-btn:hover .roll span { transform: translateY(-50%); }
+  .arrow { width: 24px; height: 24px; border-radius: 50%; background: #fff; color: #111827; display: grid; place-items: center; transition: transform .5s cubic-bezier(.25,.1,.25,1); }
+  .cta:hover .arrow, .orange:hover .arrow, .about-btn:hover .arrow, .sheet a:hover .arrow { transform: rotate(-45deg); }
+  .menu { display: flex; border: 0; background: #111827; color: #fff; border-radius: 999px; padding: 10px 16px; font: inherit; }
+  .hero-copy { margin-top: auto; padding: 0 20px 56px; }
+  .hero-copy small { display: block; font-size: 13px; letter-spacing: .04em; margin-bottom: 20px; }
+  h1 { font-size: clamp(1.75rem, 7vw, 4.2rem); font-weight: 500; line-height: 1.08; letter-spacing: -0.03em; }
+  h1 br { display: none; }
+  h1 .sp { display: inline; }
+  .cta-row { display: flex; flex-direction: column; gap: 16px; margin-top: 32px; }
+  .orange { display: inline-flex; align-items: center; gap: 12px; width: fit-content; background: #F26522; color: #fff; border-radius: 999px; padding: 8px 8px 8px 20px; text-decoration: none; font-size: 13px; }
+  .orange:hover { background: #e05a1a; }
+  .orange .arrow { width: 28px; height: 28px; color: #F26522; }
+  .partner { display: inline-flex; align-items: center; gap: 8px; width: fit-content; background: #fff; border-radius: 4px; padding: 8px 10px; box-shadow: 0 2px 8px rgba(0,0,0,.08); font-size: 13px; font-weight: 500; }
+  .partner svg { width: 20px; height: 20px; color: #E8704E; }
+  .featured { background: #111827; color: #fff; font-size: 10px; padding: 2px 6px; border-radius: 4px; }
+  .about { background: #fff; padding: 64px 0 48px; }
+  .badge { display: flex; align-items: center; gap: 12px; padding: 0 20px; margin-bottom: 24px; }
+  .num { width: 24px; height: 24px; border-radius: 50%; background: #111827; color: #fff; display: grid; place-items: center; font-size: 11px; font-weight: 600; }
+  .pill { border: 1px solid #e5e7eb; border-radius: 999px; padding: 4px 12px; font-size: 12px; font-weight: 500; }
+  .about h2, .cases h2 { padding: 0 20px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.12; }
+  .about h2 { font-size: clamp(1.5rem, 4vw, 3.2rem); margin-bottom: 48px; }
+  .about-stack { padding: 0 20px; display: grid; gap: 24px; }
+  .about-stack p { font-size: 15px; line-height: 1.6; font-weight: 500; }
+  .about-btn { display: inline-flex; align-items: center; gap: 12px; width: fit-content; margin-top: 18px; background: #F26522; color: #fff; border-radius: 999px; padding: 8px 8px 8px 20px; text-decoration: none; font-size: 13px; }
+  .about-btn .arrow { width: 28px; height: 28px; color: #F26522; }
+  .shots { display: flex; flex-direction: column; gap: 16px; }
+  .shots img { width: 100%; object-fit: cover; border-radius: 12px; display: block; }
+  .shots .sm { aspect-ratio: 438 / 346; }
+  .shots .lg { aspect-ratio: 900 / 600; }
+  .about-desk { display: none; }
+  .cases { background: #F5F5F5; padding: 64px 0; }
+  .cases .pill { border-color: #d1d5db; }
+  .cases h2 { font-size: clamp(1.75rem, 7vw, 4.2rem); line-height: 1.08; letter-spacing: -0.03em; margin-bottom: 40px; }
+  .grid { display: grid; gap: 20px; padding: 0 20px; }
+  .card video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .media { position: relative; border-radius: 16px; overflow: hidden; cursor: pointer; }
+  .media.narr { aspect-ratio: 329 / 246; background: #1a1d2e; }
+  .media.lum { aspect-ratio: 1; background: #6b6b6b; }
+  .chip { position: absolute; left: 16px; bottom: 16px; height: 36px; width: 36px; border-radius: 999px; display: flex; align-items: center; overflow: hidden; transition: width .3s ease-in-out; }
+  .chip.light { background: #fff; color: #111827; }
+  .chip.dark { background: #111827; color: #fff; }
+  .card:hover .chip.light { width: 148px; }
+  .card:hover .chip.dark { width: 168px; }
+  .chip span { opacity: 0; white-space: nowrap; font-size: 13px; font-weight: 500; margin-left: 12px; transition: opacity .3s .1s; }
+  .card:hover .chip span { opacity: 1; }
+  .chip i { position: absolute; right: 11px; display: grid; }
+  .chip.light i { transform: rotate(-45deg); transition: transform .3s; }
+  .card:hover .chip.light i { transform: none; }
+  .chip.dark i { transform: rotate(-45deg); transition: transform .3s; }
+  .card:hover .chip.dark i { transform: none; }
+  .card p { margin-top: 16px; color: #4b5563; font-size: 13px; line-height: 1.6; }
+  .card h3 { margin-top: 4px; font-size: 14px; }
+  .overlay { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.6); opacity: 0; pointer-events: none; transition: opacity .4s; }
+  .overlay.on { opacity: 1; pointer-events: auto; }
+  .sheet { position: absolute; left: 12px; right: 12px; bottom: 12px; background: #fff; border-radius: 16px; padding: 22px; transform: translateY(110%); transition: transform .5s cubic-bezier(.32,.72,0,1); }
+  .overlay.on .sheet { transform: none; }
+  .sheet a { display: block; font-size: 28px; font-weight: 500; color: #111827; text-decoration: none; margin: 8px 0; }
+  .sheet .start { margin-top: 16px; display: flex; align-items: center; justify-content: space-between; background: #111827; color: #fff; border-radius: 999px; padding: 12px 16px; }
+  .clockline { display: inline-flex; align-items: center; gap: 6px; }
+  @media (min-width: 640px) {
+    .mark { width: 40px; height: 40px; font-size: 11px; }
+    h1 { font-size: clamp(2.5rem, 5vw, 4.2rem); }
+    h1 br { display: block; }
+    h1 .sp { display: none; }
+    .hero-copy { padding: 0 32px 64px; }
+    .cta-row { flex-direction: row; align-items: center; gap: 20px; margin-top: 48px; }
+    .about, .cases { padding-top: 80px; }
+    .shots { flex-direction: row; }
+    .shots .sm { width: 45%; }
+    .shots .lg { width: 55%; }
+  }
+  @media (min-width: 768px) {
+    .links, .nav-right { display: flex; }
+    .menu { display: none; }
+    .grid { grid-template-columns: 1fr 1fr; gap: 24px; }
+  }
+  @media (min-width: 1024px) {
+    .q1 { display: inline; }
+    .hero-copy { padding: 0 48px 80px; }
+    .about { padding: 128px 0 96px; }
+    .about h2, .badge, .cases h2, .grid { padding-left: 48px; padding-right: 48px; }
+    .about-stack { display: none; }
+    .about-desk { display: grid; grid-template-columns: 26% 1fr 48%; align-items: end; gap: 24px; padding: 0 48px; }
+    .about-desk .center { align-self: start; display: flex; justify-content: flex-end; }
+    .about-desk p { font-size: 16px; line-height: 1.65; white-space: nowrap; font-weight: 500; }
+    .about-desk img { width: 100%; border-radius: 16px; object-fit: cover; }
+    .cases { padding: 112px 0; }
+  }
+</style>
+</head>
+<body>
+<section class="hero">
+  <canvas id="shader" aria-hidden="true"></canvas>
+  <div class="hero-inner wrap">
+    <div class="navpad">
+      <nav class="nav">
+        <div class="nav-left">
+          <div class="mark">AX</div>
+          <div class="links">
+            <a href="#projects">Projects</a>
+            <a href="#studio">Studio</a>
+            <a href="#journal">Journal</a>
+            <a href="#connect">Connect</a>
+          </div>
+        </div>
+        <div class="nav-right">
+          <span class="q1">Taking on projects for Q1 2026</span>
+          <span class="clockline"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><span id="clock">00:00 in London</span></span>
+          <a class="cta" href="#connect"><span class="roll"><span>Book a strategy call</span><span>Book a strategy call</span></span><span class="arrow">→</span></a>
+        </div>
+        <button class="menu" id="menuBtn" type="button">Menu</button>
+      </nav>
+    </div>
+    <div class="hero-copy">
+      <small>Axion Studio</small>
+      <h1>We craft digital experiences<br /><span class="sp"> </span>for brands ready to dominate<br /><span class="sp"> </span>their category online.</h1>
+      <div class="cta-row">
+        <a class="orange" href="#projects"><span class="roll"><span>Start a project</span><span>Start a project</span></span><span class="arrow">→</span></a>
+        <div class="partner">
+          <svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d="m19.6 66.5 19.7-11 .3-1-.3-.5h-1l-3.3-.2-11.2-.3L14 53l-9.5-.5-2.4-.5L0 49l.2-1.5 2-1.3 2.9.2 6.3.5 9.5.6 6.9.4L38 49.1h1.6l.2-.7-.5-.4-.4-.4L29 41l-10.6-7-5.6-4.1-3-2-1.5-2-.6-4.2 2.7-3 3.7.3.9.2 3.7 2.9 8 6.1L37 36l1.5 1.2.6-.4.1-.3-.7-1.1L33 25l-6-10.4-2.7-4.3-.7-2.6c-.3-1-.4-2-.4-3l3-4.2L28 0l4.2.6L33.8 2l2.6 6 4.1 9.3L47 29.9l2 3.8 1 3.4.3 1h.7v-.5l.5-7.2 1-8.7 1-11.2.3-3.2 1.6-3.8 3-2L61 2.6l2 2.9-.3 1.8-1.1 7.7L59 27.1l-1.5 8.2h.9l1-1.1 4.1-5.4 6.9-8.6 3-3.5L77 13l2.3-1.8h4.3l3.1 4.7-1.4 4.9-4.4 5.6-3.7 4.7-5.3 7.1-3.2 5.7.3.4h.7l12-2.6 6.4-1.1 7.6-1.3 3.5 1.6.4 1.6-1.4 3.4-8.2 2-9.6 2-14.3 3.3-.2.1.2.3 6.4.6 2.8.2h6.8l12.6 1 3.3 2 1.9 2.7-.3 2-5.1 2.6-6.8-1.6-16-3.8-5.4-1.3h-.8v.4l4.6 4.5 8.3 7.5L89 80.1l.5 2.4-1.3 2-1.4-.2-9.2-7-3.6-3-8-6.8h-.5v.7l1.8 2.7 9.8 14.7.5 4.5-.7 1.4-2.6 1-2.7-.6-5.8-8-6-9-4.7-8.2-.5.4-2.9 30.2-1.3 1.5-3 1.2-2.5-2-1.4-3 1.4-6.2 1.6-8 1.3-6.4 1.2-7.9.7-2.6v-.2H49L43 72l-9 12.3-7.2 7.6-1.7.7-3-1.5.3-2.8L24 86l10-12.8 6-7.9 4-4.6-.1-.5h-.3L17.2 77.4l-4.7.6-2-2 .2-3 1-1 8-5.5Z"/></svg>
+          Certified Partner <span class="featured">Featured</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="studio">
+  <div class="wrap">
+    <div class="badge"><span class="num">1</span><span class="pill">Introducing Axion</span></div>
+    <h2>Strategy-led creatives, delivering<br />results in digital and beyond.</h2>
+    <div class="about-stack">
+      <div>
+        <p>Through research, creative thinking and iteration we help growing brands realize their digital full potential.</p>
+        <a class="about-btn" href="#connect"><span class="roll"><span>About our studio</span><span>About our studio</span></span><span class="arrow">→</span></a>
+      </div>
+      <div class="shots">
+        <img class="sm" src="assets/images/axion-studio-small.jpg" alt="Axion studio workspace" />
+        <img class="lg" src="assets/images/axion-studio-large.jpg" alt="Axion team at work" />
+      </div>
+    </div>
+    <div class="about-desk">
+      <img class="sm" src="assets/images/axion-studio-small.jpg" alt="Axion studio workspace" style="aspect-ratio:438/346" />
+      <div class="center">
+        <div>
+          <p>Through research, creative thinking<br />and iteration we help growing brands<br />realize their digital full potential.</p>
+          <a class="about-btn" href="#connect"><span class="roll"><span>About our studio</span><span>About our studio</span></span><span class="arrow">→</span></a>
+        </div>
+      </div>
+      <img src="assets/images/axion-studio-large.jpg" alt="Axion team at work" style="aspect-ratio:3/2" />
+    </div>
+  </div>
+</section>
+
+<section class="cases" id="projects">
+  <div class="wrap">
+    <div class="badge"><span class="num">2</span><span class="pill">Featured client work</span></div>
+    <h2>Our projects</h2>
+    <div class="grid">
+      <article class="card">
+        <div class="media narr">
+          <video src="assets/videos/axion-narrativ.mp4" autoplay muted loop playsinline></video>
+          <div class="chip light"><span>Learn more</span><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.2 1.2"/><path d="M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.2-1.2"/></svg></i></div>
+        </div>
+        <p>Winner of Site of the Month 2025 - an interactive 3D showcase driving record engagement</p>
+        <h3>Narrativ</h3>
+      </article>
+      <article class="card">
+        <div class="media lum">
+          <video src="assets/videos/axion-luminar.mp4" autoplay muted loop playsinline></video>
+          <div class="chip dark"><span>View case study</span><i>→</i></div>
+        </div>
+        <p>Transforming a dated platform into a conversion-focused brand experience</p>
+        <h3>Luminar</h3>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="overlay" id="overlay">
+  <div class="sheet">
+    <p id="sheetClock" style="color:#4b5563;font-size:13px;margin-bottom:12px">00:00 in London</p>
+    <a href="#projects">Projects</a>
+    <a href="#studio">Studio</a>
+    <a href="#journal">Journal</a>
+    <a href="#connect">Connect</a>
+    <a class="start" href="#connect">Start a project <span>→</span></a>
+  </div>
+</div>
+<script>
+(() => {
+  const clock = document.getElementById("clock");
+  const sheetClock = document.getElementById("sheetClock");
+  function tick() {
+    const t = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date());
+    clock.textContent = t + " in London";
+    sheetClock.textContent = t + " in London";
+  }
+  tick();
+  setInterval(tick, 1000);
+  const overlay = document.getElementById("overlay");
+  const btn = document.getElementById("menuBtn");
+  btn.addEventListener("click", () => {
+    const on = !overlay.classList.contains("on");
+    overlay.classList.toggle("on", on);
+    btn.textContent = on ? "Close" : "Menu";
+  });
+  overlay.addEventListener("click", (e) => {
+    if (e.target === overlay || e.target.closest("a")) {
+      overlay.classList.remove("on");
+      btn.textContent = "Menu";
+    }
+  });
+
+  const canvas = document.getElementById("shader");
+  const ctx = canvas.getContext("2d");
+  let mx = 0.5, my = 0.5;
+  addEventListener("pointermove", (e) => { mx = e.clientX / innerWidth; my = e.clientY / innerHeight; });
+  function resize() {
+    canvas.width = innerWidth;
+    canvas.height = innerHeight;
+  }
+  resize();
+  addEventListener("resize", resize);
+  function frame(now) {
+    const t = now / 1000;
+    const w = canvas.width, h = canvas.height;
+    ctx.fillStyle = "#EFEFEF";
+    ctx.fillRect(0, 0, w, h);
+    for (let i = 0; i < 7; i++) {
+      const x = w * (0.15 + 0.12 * i + Math.sin(t * 0.15 + i) * 0.04);
+      const y = h * (0.2 + Math.cos(t * 0.12 + i * 0.7) * 0.18);
+      const g = ctx.createRadialGradient(x, y, 10, x, y, 220);
+      g.addColorStop(0, "rgba(255,255,255,.55)");
+      g.addColorStop(1, "rgba(240,240,240,0)");
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+    }
+    const cx = mx * w, cy = my * h;
+    const flow = ctx.createRadialGradient(cx, cy, 10, cx, cy, 280);
+    flow.addColorStop(0, "rgba(255,95,3,.16)");
+    flow.addColorStop(1, "rgba(255,95,3,0)");
+    ctx.fillStyle = flow;
+    ctx.fillRect(0, 0, w, h);
+    ctx.save();
+    ctx.globalAlpha = 0.08;
+    ctx.strokeStyle = "#ffffff";
+    const shift = Math.sin(t * 0.15) * 8;
+    for (let x = -40; x < w + 40; x += 18) {
+      ctx.beginPath();
+      ctx.moveTo(x + shift, 0);
+      ctx.lineTo(x + shift + Math.sin(t + x * 0.01) * 6, h);
+      ctx.stroke();
+    }
+    ctx.restore();
+    ctx.save();
+    ctx.globalAlpha = 0.05;
+    for (let i = 0; i < 180; i++) {
+      const x = (i * 97 + t * 40) % w;
+      const y = (i * 53 + t * 17) % h;
+      ctx.fillStyle = i % 2 ? "#fff" : "#111";
+      ctx.fillRect(x, y, 1.4, 1.4);
+    }
+    ctx.restore();
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

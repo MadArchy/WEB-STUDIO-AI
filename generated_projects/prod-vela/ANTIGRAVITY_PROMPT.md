@@ -1,0 +1,1 @@
+Build an original Hero section for 'Vela' (Secciones UI) using palette #16120C / #F7F5F2 and modules: Overview, Core Architecture, Interactive Modules, Analytics.

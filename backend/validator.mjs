@@ -8,19 +8,25 @@ const puppeteer = require('C:\\Users\\user\\.gemini\\antigravity\\brain\\ba602a1
 const CHROME_PATH = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const url = process.argv[2];
 const thumbPath = process.argv[3];
+const mobileThumbPath = process.argv[4] || '';
 
 if (!url || !thumbPath) {
-  console.error(JSON.stringify({ ok: false, error: 'Usage: node validator.mjs <url> <thumbPath>' }));
+  console.error(JSON.stringify({ ok: false, error: 'Usage: node validator.mjs <url> <thumbPath> [mobileThumbPath]' }));
   process.exit(1);
 }
 
 fs.mkdirSync(path.dirname(thumbPath), { recursive: true });
+if (mobileThumbPath) {
+  fs.mkdirSync(path.dirname(mobileThumbPath), { recursive: true });
+}
 
 const result = {
   ok: true,
   url,
   thumbnail_path: thumbPath,
   thumbnail_bytes: 0,
+  mobile_thumbnail_path: mobileThumbPath || null,
+  mobile_thumbnail_bytes: 0,
   console_errors: [],
   page_errors: [],
   viewports: {},
@@ -29,7 +35,14 @@ const result = {
 const browser = await puppeteer.launch({
   executablePath: CHROME_PATH,
   headless: true,
-  args: ['--no-sandbox', '--disable-setuid-sandbox', '--window-size=1440,900'],
+  args: [
+    '--no-sandbox',
+    '--disable-setuid-sandbox',
+    '--window-size=1440,900',
+    '--use-gl=angle',
+    '--use-angle=swiftshader',
+    '--enable-unsafe-swiftshader',
+  ],
 });
 
 try {
@@ -60,6 +73,10 @@ try {
       title: document.title || '',
     }));
     result.viewports[name] = { width: w, height: h, ...metrics };
+    if (name === 'mobile' && mobileThumbPath) {
+      await page.screenshot({ path: mobileThumbPath, type: 'png' });
+      result.mobile_thumbnail_bytes = fs.statSync(mobileThumbPath).size;
+    }
   }
 
   result.ok =
