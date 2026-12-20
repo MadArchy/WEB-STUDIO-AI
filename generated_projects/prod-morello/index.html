@@ -1,48 +1,179 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><link rel="icon" href="data:,"/><title>Morello — Restaurantes &amp; Gastronomía</title><style>
-:root{--bg:#00B140;--surface:#0B0F1A;--accent:#2A0F0D;--text:#F8FAFC;--muted:#94A3B8;--border:rgba(255,255,255,0.09);}
-*{box-sizing:border-box;margin:0;padding:0;overflow-wrap:anywhere;}
-body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.55;}
-header{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px);background:rgba(5,6,10,0.84);border-bottom:1px solid var(--border);}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px;}
-.nav{display:flex;align-items:center;justify-content:space-between;min-height:66px;gap:12px;}
-.brand{font-family:'Inter Tight', Inter, system-ui, sans-serif;font-weight:800;font-size:18px;letter-spacing:-0.02em;}
-.btn{background:var(--accent);color:#05060A;border:none;padding:9px 16px;border-radius:10px;font-weight:700;font-size:12px;cursor:pointer;text-decoration:none;}
-.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border);padding:8px 14px;border-radius:10px;font-size:12px;cursor:pointer;}
-.btn-ghost.active{background:var(--accent);color:#05060A;border-color:transparent;font-weight:700;}
-.eyebrow{font-family:monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);}
-h1{font-family:'Inter Tight', Inter, system-ui, sans-serif;font-size:clamp(2rem,4.2vw,3.6rem);line-height:1.06;letter-spacing:-0.03em;}
-.lead{color:var(--muted);font-size:15px;margin-top:12px;max-width:640px;}
-footer{border-top:1px solid var(--border);padding:26px 20px;margin-top:48px;text-align:center;font-size:12px;color:var(--muted);}
-.hero-h{padding:60px 0 36px;text-align:center;max-width:780px;margin:0 auto;}
-.tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-bottom:24px;}
-.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
-.mcard{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:22px;}
-.mcard h3{font-family:'Inter Tight', Inter, system-ui, sans-serif;font-size:18px;margin-top:6px;}
-.mcard p{font-size:13px;color:var(--muted);margin-top:8px;}
-.book{margin-top:36px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;}
-@media(max-width:680px){.mgrid{grid-template-columns:1fr;}}
-</style></head><body>
-<header><div class="wrap nav"><span class="brand">Morello</span><a class="btn" href="#reserve">Reserve</a></div></header>
-<main class="wrap">
-  <section class="hero-h"><span class="eyebrow">Restaurantes &amp; Gastronomía · Signature Experience</span><h1 style="margin-top:10px;">Morello</h1><p class="lead" style="margin:14px auto 0;">Free AI website template. A clean, cream chocolate site with a hollow chocolate shell floating in the middle beside the elegant words &quot;Break the Ordinary.&quot;.</p></section>
-  <div class="tabs"><button type="button" class="btn-ghost active" data-t="all">All Offerings</button><button type="button" class="btn-ghost" data-t="a">Signature</button><button type="button" class="btn-ghost" data-t="b">Curated</button><button type="button" class="btn-ghost" data-t="c">Private</button></div>
-  <section class="mgrid"><article class="mcard" data-tab="a">
-            <span class="eyebrow">01</span><h3>Morello House — Cherry Chocolate Scr</h3>
-            <p>(Texto Íntegro Original)</p></article><article class="mcard" data-tab="a">
-            <span class="eyebrow">02</span><h3>Lenis 1</h3>
-            <p>Morello House — Cherry Chocolate Scroll Story: exact recreation brief</p></article><article class="mcard" data-tab="b">
-            <span class="eyebrow">03</span><h3>mp4box 0</h3>
-            <p>1. The solid bar breaks open into a hollow shell (load intro).</p></article><article class="mcard" data-tab="b">
-            <span class="eyebrow">04</span><h3>URL</h3>
-            <p>2. Kirsch cherries and dark syrup pour in.</p></article><article class="mcard" data-tab="c">
-            <span class="eyebrow">05</span><h3>Format</h3>
-            <p>3. Chocolate curls fall on top.</p></article><article class="mcard" data-tab="c">
-            <span class="eyebrow">06</span><h3>Content</h3>
-            <p>4. A chocolate lid drops on and seals it.</p></article></section>
-  <section id="reserve" class="book"><div><strong style="font-family:'Inter Tight', Inter, system-ui, sans-serif;font-size:18px;">Plan your experience with Morello</strong><p style="font-size:13px;color:var(--muted);">Instant confirmation in preview mode.</p></div><button type="button" class="btn" id="resBtn">Request Reservation</button></section>
-</main>
-<footer>Morello · Hospitality &amp; Experience Archetype</footer>
-<script>
-document.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-t]').forEach(x=>x.classList.remove('active'));b.classList.add('active');const t=b.dataset.t;document.querySelectorAll('.mcard').forEach(c=>c.style.display=(t==='all'||c.dataset.tab===t)?'':'none');}));
-document.getElementById('resBtn').onclick=e=>{e.target.textContent='Request Prepared ✓';};
-</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Morello House — Chocolate & Kirsch</title>
+  <meta name="description" content="Morello House. Scroll to break a cherry chocolate bar.">
+  <style>
+    :root { --ink: #2A0F0D; --cream: #F2E8DA; --light: #F6EADB; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: var(--cream); color: var(--ink); font-family: "Segoe UI", Georgia, serif; }
+    body { overflow-x: hidden; }
+    #spacer { width: 1px; height: 500vh; }
+    .layer { position: fixed; inset: 0; }
+    #bgs { z-index: 0; }
+    .bg { position: absolute; inset: 0; }
+    .bg1 { background: radial-gradient(70% 70% at 42% 48%, #F7EFE4 0%, #F2E8DA 55%, #EADCC8 100%); }
+    .bg2 { background: radial-gradient(70% 70% at 42% 52%, #9A3234 0%, #8E2A2C 55%, #7A2224 100%); }
+    .bg3 { background: radial-gradient(70% 70% at 42% 48%, #FBF6EE 0%, #F8F1E7 55%, #EFE3D2 100%); }
+    .bg4 { background: radial-gradient(75% 75% at 40% 55%, #2A120D 0%, #1A0807 60%, #120504 100%); }
+    #shadow { z-index: 1; pointer-events: none; }
+    #shadow i { position: absolute; left: 18vw; top: 68vh; width: 28vw; height: 6vh; background: radial-gradient(ellipse, rgba(42,15,13,.28), transparent 70%); }
+    canvas { position: fixed; inset: 0; z-index: 2; width: 100%; height: 100%; pointer-events: none; }
+    video { position: fixed; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+    #texts { z-index: 3; pointer-events: none; }
+    .panel { position: absolute; inset: 0; }
+    .panel h1 { position: absolute; left: 58vw; top: 28vh; font-weight: 400; font-size: clamp(32px, 5vw, 72px); line-height: 1.11; letter-spacing: -.008em; text-transform: uppercase; max-width: 8ch; }
+    .copy { position: absolute; left: clamp(20px, 3vw, 43px); bottom: 12vh; max-width: 380px; pointer-events: auto; }
+    .copy p { font-family: "Segoe UI", sans-serif; font-size: clamp(15px, 1.3vw, 18.5px); line-height: 1.62; }
+    .pill { display: inline-flex; margin-top: 24px; height: 48px; padding: 0 28px; align-items: center; border: 1.5px solid currentColor; border-radius: 999px; font-family: "Segoe UI", sans-serif; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; font-size: 13px; color: inherit; text-decoration: none; background: transparent; }
+    .pill.fill { background: #8E2A2C; color: #F8EDE3; border-color: #8E2A2C; }
+    nav { position: fixed; z-index: 5; top: 0; left: 0; right: 0; height: 74px; background: #F2E8DA; color: var(--ink); display: flex; align-items: center; justify-content: space-between; padding: 0 28px; font-family: "Segoe UI", sans-serif; }
+    nav.dark { background: #1A0807; color: var(--light); }
+    nav.red { background: #8E2A2C; color: var(--light); }
+    .logo { position: absolute; left: 50%; transform: translateX(-50%); text-align: center; }
+    .logo strong { display: block; font-size: 22px; font-weight: 400; letter-spacing: -.005em; }
+    .logo span { display: block; font-size: 9.5px; letter-spacing: .34em; margin-top: 4px; font-family: "Segoe UI", sans-serif; }
+    .links { display: flex; gap: 22px; font-size: 15px; }
+    .links a { color: inherit; text-decoration: none; }
+    .dash { position: fixed; z-index: 4; left: 50%; bottom: 28px; transform: translateX(-50%); display: flex; gap: 12px; }
+    .dash i { width: 28px; height: 2px; background: currentColor; opacity: .25; }
+    .dash i.on { opacity: 1; }
+    body.tone-red, body.tone-dark { color: var(--light); }
+    @media (max-width: 800px) {
+      .links { display: none; }
+      .panel h1 { left: 8vw; top: 16vh; max-width: 12ch; }
+      .copy { bottom: 8vh; right: 8vw; }
+      #shadow i { left: 28vw; width: 44vw; }
+    }
+  </style>
+</head>
+<body>
+  <div id="spacer"></div>
+  <div class="layer" id="bgs">
+    <div class="bg bg1" id="bg1"></div>
+    <div class="bg bg2" id="bg2"></div>
+    <div class="bg bg3" id="bg3"></div>
+    <div class="bg bg4" id="bg4"></div>
+  </div>
+  <div class="layer" id="shadow"><i></i></div>
+  <video id="clip" muted playsinline preload="auto"></video>
+  <canvas id="gl"></canvas>
+  <div class="layer" id="texts">
+    <section class="panel" id="t1">
+      <h1>Break the Ordinary.</h1>
+      <div class="copy"><p>A milk chocolate bar, closed and quiet, waiting for the first crack.</p><a class="pill" href="#t2">Shop the bar</a></div>
+    </section>
+    <section class="panel" id="t2">
+      <h1>Kirsch Inside.</h1>
+      <div class="copy"><p>The shell opens. Morello cherries and dark syrup settle into the hollow.</p><a class="pill" href="#t3">See the fill</a></div>
+    </section>
+    <section class="panel" id="t3">
+      <h1>Sealed Again.</h1>
+      <div class="copy"><p>Chocolate curls fall, a lid drops, and the bar looks whole once more.</p><a class="pill fill" href="#t4">Watch it land</a></div>
+    </section>
+    <section class="panel" id="t4">
+      <h1>Snap and Share.</h1>
+      <div class="copy"><p>The bar lands on slate and breaks in two. The cherries are the proof.</p><a class="pill" href="#t1">Back to the start</a></div>
+    </section>
+  </div>
+  <nav id="nav">
+    <div class="links"><a href="#t1">Shop</a><a href="#t2">Cellar</a><a href="#t3">Inside</a><a href="#t4">Story</a></div>
+    <div class="logo"><strong>MORELLO HOUSE</strong><span>CHOCOLATE & KIRSCH</span></div>
+    <div class="links"><a href="#t1">Home</a><a href="#t3">Gifts</a><a href="#t4">Visit</a></div>
+  </nav>
+  <div class="dash" id="dash"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+  <script>
+    (function () {
+      const canvas = document.getElementById("gl");
+      const ctx = canvas.getContext("2d");
+      const video = document.getElementById("clip");
+      const stills = ["bar-solid", "bar-shell", "bar-filled", "bar-curls", "bar-sealed", "bar-plate", "bar-crack"].map((name) => {
+        const img = new Image();
+        img.src = "assets/" + name + ".jpg";
+        return img;
+      });
+      let videoReady = false;
+      video.src = "assets/story.mp4";
+      video.addEventListener("loadeddata", () => { videoReady = video.videoWidth > 0; draw(); });
+      video.addEventListener("error", () => { videoReady = false; });
+      video.addEventListener("seeked", draw);
+
+      const panels = [...document.querySelectorAll(".panel")];
+      const bgs = [...document.querySelectorAll(".bg")];
+      function progress() {
+        const max = document.getElementById("spacer").offsetHeight - innerHeight;
+        return Math.min(1, Math.max(0, scrollY / Math.max(1, max)));
+      }
+      function resize() {
+        const dpr = Math.min(devicePixelRatio || 1, 2);
+        canvas.width = Math.round(innerWidth * dpr);
+        canvas.height = Math.round(innerHeight * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        draw();
+      }
+      function key(source, sw, sh) {
+        const off = document.createElement("canvas");
+        off.width = sw; off.height = sh;
+        const g = off.getContext("2d");
+        g.drawImage(source, 0, 0, sw, sh);
+        const data = g.getImageData(0, 0, sw, sh);
+        const p = data.data;
+        for (let i = 0; i < p.length; i += 4) {
+          const r = p[i], gv = p[i + 1], b = p[i + 2];
+          if (gv > 80 && gv > r * 1.12 && gv > b * 1.12) {
+            const dist = Math.min(1, (gv - Math.max(r, b)) / 70);
+            p[i + 3] = Math.round(p[i + 3] * (1 - dist));
+          }
+        }
+        g.putImageData(data, 0, 0);
+        return off;
+      }
+      function paint(keyed) {
+        const mobile = innerWidth < 800;
+        const scale = Math.min((mobile ? innerWidth * 0.78 : innerWidth * 0.42) / keyed.width, innerHeight * 0.72 / keyed.height);
+        const w = keyed.width * scale, h = keyed.height * scale;
+        const x = mobile ? (innerWidth - w) / 2 : innerWidth * 0.22 - w / 2;
+        const y = (innerHeight - h) / 2 + 10;
+        ctx.drawImage(keyed, x, y, w, h);
+      }
+      function draw() {
+        const t = progress();
+        const slide = Math.min(3, t * 4);
+        const section = Math.min(3, Math.floor(slide + 0.001));
+        panels.forEach((panel, i) => {
+          const y = (i - slide) * innerHeight;
+          panel.style.transform = "translate3d(0," + y + "px,0)";
+          panel.style.visibility = Math.abs(i - slide) > 1.2 ? "hidden" : "visible";
+        });
+        bgs.forEach((bg, i) => {
+          const y = (i - slide) * innerHeight;
+          bg.style.transform = "translate3d(0," + y + "px,0)";
+        });
+        const nav = document.getElementById("nav");
+        nav.classList.toggle("red", section === 1);
+        nav.classList.toggle("dark", section >= 3);
+        document.body.classList.toggle("tone-red", section === 1);
+        document.body.classList.toggle("tone-dark", section >= 3);
+        [...document.querySelectorAll("#dash i")].forEach((bar, i) => bar.classList.toggle("on", i === Math.min(4, Math.floor(t * 5))));
+
+        ctx.clearRect(0, 0, innerWidth, innerHeight);
+        if (videoReady && video.duration) {
+          const target = t * Math.max(0, video.duration - 0.05);
+          if (Math.abs(video.currentTime - target) > 0.05) video.currentTime = target;
+          if (video.readyState >= 2) paint(key(video, video.videoWidth, video.videoHeight));
+        } else {
+          const idx = Math.min(stills.length - 1, Math.floor(t * stills.length));
+          const img = stills[idx];
+          if (img.complete && img.naturalWidth) paint(key(img, img.naturalWidth, img.naturalHeight));
+        }
+      }
+      stills.forEach((img) => img.addEventListener("load", draw));
+      addEventListener("scroll", draw, { passive: true });
+      addEventListener("resize", resize);
+      resize();
+    })();
+  </script>
+</body>
+</html>

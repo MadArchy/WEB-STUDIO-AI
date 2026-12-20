@@ -1,36 +1,92 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><link rel="icon" href="data:,"/><title>Neonllama — SaaS Platform</title><style>
-:root{--bg:#010103;--surface:#0B0F1A;--accent:#8E7F94;--text:#F8FAFC;--muted:#94A3B8;--border:rgba(255,255,255,0.09);}
-*{box-sizing:border-box;margin:0;padding:0;overflow-wrap:anywhere;}
-body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.55;}
-header{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px);background:rgba(5,6,10,0.84);border-bottom:1px solid var(--border);}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px;}
-.nav{display:flex;align-items:center;justify-content:space-between;min-height:66px;gap:12px;}
-.brand{font-family:Georgia, 'Playfair Display', serif;font-weight:800;font-size:18px;letter-spacing:-0.02em;}
-.btn{background:var(--accent);color:#05060A;border:none;padding:9px 16px;border-radius:10px;font-weight:700;font-size:12px;cursor:pointer;text-decoration:none;}
-.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border);padding:8px 14px;border-radius:10px;font-size:12px;cursor:pointer;}
-.btn-ghost.active{background:var(--accent);color:#05060A;border-color:transparent;font-weight:700;}
-.eyebrow{font-family:monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);}
-h1{font-family:Georgia, 'Playfair Display', serif;font-size:clamp(2rem,4.2vw,3.6rem);line-height:1.06;letter-spacing:-0.03em;}
-.lead{color:var(--muted);font-size:15px;margin-top:12px;max-width:640px;}
-footer{border-top:1px solid var(--border);padding:26px 20px;margin-top:48px;text-align:center;font-size:12px;color:var(--muted);}
-.hero-s{padding:54px 0 30px;display:grid;grid-template-columns:1.2fr 0.8fr;gap:24px;align-items:center;}
-.pcard{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:24px;}
-.price{font-family:Georgia, 'Playfair Display', serif;font-size:38px;font-weight:800;margin:10px 0;color:var(--accent);}
-.bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:24px 0 40px;}
-.bcard{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:22px;}
-.bcard.span2{grid-column:span 2;background:radial-gradient(circle at 80% 20%,#8E7F9422,transparent 55%),var(--surface);}
-.bcard h3{font-family:Georgia, 'Playfair Display', serif;font-size:17px;margin-top:6px;}
-.bcard p{font-size:13px;color:var(--muted);margin-top:8px;}
-@media(max-width:860px){.hero-s{grid-template-columns:1fr;}.bento{grid-template-columns:repeat(2,minmax(0,1fr));}.bcard.span2{grid-column:span 2;}}
-@media(max-width:560px){.bento{grid-template-columns:1fr;}.bcard.span2{grid-column:span 1;}}
-</style></head><body>
-<header><div class="wrap nav"><span class="brand">Neonllama</span><div style="display:flex;gap:8px;"><button type="button" class="btn-ghost active" id="mBtn">Monthly</button><button type="button" class="btn-ghost" id="yBtn">Annual -20%</button></div></div></header>
-<main class="wrap"><section class="hero-s"><div><span class="eyebrow">IA &amp; Automatización · SaaS Bento</span><h1 style="margin-top:10px;">Neonllama</h1><p class="lead">Free AI website template. A playful, dark website for a brain science tech brand, with a llama in a glowing VR headset and tweed jacket in hot pink.</p></div>
-<div class="pcard"><span class="eyebrow">PRO TIER</span><div class="price" id="pVal">$49<span style="font-size:14px;color:var(--muted);">/mo</span></div><p style="font-size:13px;color:var(--muted);">Full interactive modules, API telemetry and SLA.</p><button type="button" class="btn" style="margin-top:14px;width:100%;" id="startBtn">Start Workspace</button></div></section>
-<section class="bento"><article class="bcard span2"><span class="eyebrow">01</span><h3>Fonts &amp; External Assets</h3><p>(Texto Íntegro Original)</p></article><article class="bcard "><span class="eyebrow">02</span><h3>Primary font</h3><p>Fonts &amp; External Assets</p></article><article class="bcard "><span class="eyebrow">03</span><h3>Display font</h3><p>Primary font:** &quot;Space Mono&quot; (all weights: 400, 700, italic) from Google Fonts</p></article><article class="bcard "><span class="eyebrow">04</span><h3>Icons</h3><p>Display font (background watermark only):** &quot;Anton SC&quot; from Google Fonts</p></article><article class="bcard "><span class="eyebrow">05</span><h3>All Tailwind</h3><p>All Tailwind `fontFamily` keys** (`sans`, `serif`, `mono`) are overridden to `&quot;Space Mono&quot;, monospace`</p></article></section></main>
-<footer>Neonllama · SaaS Bento Archetype · Zero external unlicensed media</footer>
-<script>
-document.getElementById('mBtn').onclick=e=>{e.target.classList.add('active');document.getElementById('yBtn').classList.remove('active');document.getElementById('pVal').innerHTML='$49<span style="font-size:14px;color:var(--muted);">/mo</span>';};
-document.getElementById('yBtn').onclick=e=>{e.target.classList.add('active');document.getElementById('mBtn').classList.remove('active');document.getElementById('pVal').innerHTML='$39<span style="font-size:14px;color:var(--muted);">/mo</span>';};
-document.getElementById('startBtn').onclick=e=>{e.target.textContent='Workspace Ready ✓';};
-</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SynapseX — Brain and Body</title>
+  <meta name="description" content="SynapseX maps neural pathways, cognitive load, and physiological state into one adaptive layer.">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #000; color: #fff; font-family: "Consolas", "Courier New", monospace; }
+    video, .still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .hero, .band { position: relative; min-height: 100vh; overflow: hidden; }
+    .dots { position: absolute; inset: 0; background-image: radial-gradient(#fff 1px, transparent 1px); background-size: 24px 24px; opacity: .05; pointer-events: none; }
+    .mark { position: absolute; left: 0; right: 0; top: 46%; text-align: center; font-family: Impact, "Arial Black", sans-serif; font-size: clamp(64px, 18vw, 220px); letter-spacing: -.04em; color: rgba(142,127,148,.18); pointer-events: none; }
+    nav { position: fixed; z-index: 20; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 18px 24px; }
+    .logo { letter-spacing: .18em; font-size: 13px; }
+    .navlinks { display: flex; gap: 18px; font-size: 12px; }
+    .navlinks a { color: #fff; text-decoration: none; }
+    .hero-copy { position: absolute; left: 24px; right: 24px; bottom: 36px; display: flex; justify-content: space-between; gap: 24px; align-items: end; }
+    h1 { font-weight: 300; font-size: clamp(40px, 8vw, 92px); line-height: .95; letter-spacing: -.03em; }
+    .right { text-align: right; }
+    p { max-width: 34ch; color: rgba(255,255,255,.62); font-size: 14px; line-height: 1.5; margin-top: 12px; }
+    .band .copy { position: relative; z-index: 2; padding: 18vh 8vw; max-width: 640px; }
+    .band h2 { font-size: clamp(32px, 5vw, 64px); font-weight: 400; margin-bottom: 12px; }
+    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 0 8vw 12vh; position: relative; z-index: 2; }
+    .metrics div { border-top: 1px solid rgba(255,255,255,.2); padding-top: 12px; }
+    .metrics b { display: block; font-size: 28px; font-weight: 400; }
+    footer { padding: 28px 24px; color: rgba(255,255,255,.5); font-size: 12px; }
+    @media (max-width: 760px) {
+      .navlinks { display: none; }
+      .hero-copy { flex-direction: column; align-items: start; }
+      .right { text-align: left; }
+      .metrics { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <span class="logo">SYNAPSEX</span>
+    <div class="navlinks"><a href="#neural">Neural</a><a href="#metrics">Metrics</a><a href="#metrics">Download</a></div>
+  </nav>
+  <section class="hero" id="hero">
+    <img class="still" src="assets/hero.png" alt="">
+    <video id="scrub" muted playsinline preload="auto" src="assets/hero.mp4"></video>
+    <div class="dots"></div>
+    <div class="mark">TRANSCENDENCE</div>
+    <div class="hero-copy">
+      <div>
+        <h1>Brain<br>And Body</h1>
+        <p>Built at the intersection of neuroscience and artificial intelligence. SynapseX continuously maps neural pathways, cognitive load, and physiological states into a single adaptive intelligence layer.</p>
+      </div>
+      <h1 class="right">One<br>Network</h1>
+    </div>
+  </section>
+  <section class="band" id="neural">
+    <img class="still" src="assets/neural.png" alt="">
+    <video muted playsinline autoplay loop src="assets/neural.mp4"></video>
+    <div class="dots"></div>
+    <div class="copy">
+      <h2>The map stays live.</h2>
+      <p>Move across the hero and the llama follows the pointer. The network underneath keeps reading the room.</p>
+    </div>
+  </section>
+  <section class="band" id="metrics">
+    <img class="still" src="assets/metrics.png" alt="">
+    <video muted playsinline autoplay loop src="assets/metrics.mp4"></video>
+    <div class="dots"></div>
+    <div class="copy"><h2>Measured, then adapted.</h2></div>
+    <div class="metrics">
+      <div><b>12 ms</b>signal to layer</div>
+      <div><b>4</b>body channels</div>
+      <div><b>1</b>shared model</div>
+    </div>
+  </section>
+  <footer>SynapseX · neural interface</footer>
+  <script>
+    (function () {
+      const video = document.getElementById("scrub");
+      video.pause();
+      function scrub(clientX) {
+        if (!video.duration) return;
+        const t = Math.min(1, Math.max(0, clientX / innerWidth));
+        const target = t * Math.max(0, video.duration - 0.05);
+        if (Math.abs(video.currentTime - target) > 0.04) video.currentTime = target;
+      }
+      addEventListener("pointermove", (e) => scrub(e.clientX));
+      video.addEventListener("loadeddata", () => { video.style.opacity = "1"; });
+      video.addEventListener("error", () => { video.style.display = "none"; });
+    })();
+  </script>
+</body>
+</html>

@@ -1,60 +1,251 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><link rel="icon" href="data:,"/><title>Mons — Boutique</title><style>
-:root{--bg:#111012;--surface:#0B0F1A;--accent:#9AA0A6;--text:#F8FAFC;--muted:#94A3B8;--border:rgba(255,255,255,0.09);}
-*{box-sizing:border-box;margin:0;padding:0;overflow-wrap:anywhere;}
-body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.55;}
-header{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px);background:rgba(5,6,10,0.84);border-bottom:1px solid var(--border);}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px;}
-.nav{display:flex;align-items:center;justify-content:space-between;min-height:66px;gap:12px;}
-.brand{font-family:'Inter Tight', Inter, system-ui, sans-serif;font-weight:800;font-size:18px;letter-spacing:-0.02em;}
-.btn{background:var(--accent);color:#05060A;border:none;padding:9px 16px;border-radius:10px;font-weight:700;font-size:12px;cursor:pointer;text-decoration:none;}
-.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border);padding:8px 14px;border-radius:10px;font-size:12px;cursor:pointer;}
-.btn-ghost.active{background:var(--accent);color:#05060A;border-color:transparent;font-weight:700;}
-.eyebrow{font-family:monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);}
-h1{font-family:'Inter Tight', Inter, system-ui, sans-serif;font-size:clamp(2rem,4.2vw,3.6rem);line-height:1.06;letter-spacing:-0.03em;}
-.lead{color:var(--muted);font-size:15px;margin-top:12px;max-width:640px;}
-footer{border-top:1px solid var(--border);padding:26px 20px;margin-top:48px;text-align:center;font-size:12px;color:var(--muted);}
-.hero-ec{padding:48px 0 28px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;}
-.filters{display:flex;flex-wrap:wrap;gap:8px;}
-.grid-ec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:12px 0 40px;}
-.prod{background:var(--surface);border:1px solid var(--border);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;}
-.swatch{height:160px;padding:14px;display:flex;align-items:flex-end;font-family:monospace;font-size:12px;color:var(--accent);}
-.pbody{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1;}
-.pbody h3{font-family:'Inter Tight', Inter, system-ui, sans-serif;font-size:16px;}
-.pbody p{font-size:12px;color:var(--muted);flex:1;}
-.pfoot{display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--border);}
-@media(max-width:860px){.grid-ec{grid-template-columns:repeat(2,minmax(0,1fr));}}
-@media(max-width:540px){.grid-ec{grid-template-columns:1fr;}}
-</style></head><body>
-<header><div class="wrap nav"><span class="brand">Mons</span><div class="filters"><button type="button" class="btn-ghost active" data-f="all">All</button><button type="button" class="btn-ghost" data-f="new">New Drop</button><button type="button" class="btn-ghost" data-f="core">Core</button></div><button type="button" class="btn" id="bagBtn">Bag (<span id="bagCnt">0</span>)</button></div></header>
-<main class="wrap"><section class="hero-ec"><div><span class="eyebrow">E-Commerce &amp; Moda · E-Commerce Lookbook</span><h1>Mons</h1><p class="lead">Free AI website template. A bold outdoor gear site with a person in a white rain jacket and goggles standing in front of huge black &quot;MONS&quot; letters and red…</p></div></section>
-<section class="grid-ec"><article class="prod" data-col="new">
-            <div class="swatch" style="background:linear-gradient(135deg,#9AA0A61e,#0B0F1A);"><span>01</span></div>
-            <div class="pbody"><h3>MONS — Unmask Trail Hero: full rec</h3>
-            <p>(Texto Íntegro Original)</p>
-            <div class="pfoot"><strong>$120</strong><button type="button" class="btn add-bag">+ Add</button></div></div></article><article class="prod" data-col="new">
-            <div class="swatch" style="background:linear-gradient(135deg,#9AA0A628,#0B0F1A);"><span>02</span></div>
-            <div class="pbody"><h3>Top-right arm</h3>
-            <p>MONS — Unmask Trail Hero: full recreation brief</p>
-            <div class="pfoot"><strong>$155</strong><button type="button" class="btn add-bag">+ Add</button></div></div></article><article class="prod" data-col="new">
-            <div class="swatch" style="background:linear-gradient(135deg,#9AA0A632,#0B0F1A);"><span>03</span></div>
-            <div class="pbody"><h3>Left chevron</h3>
-            <p>1. Media (use these exact URLs)</p>
-            <div class="pfoot"><strong>$190</strong><button type="button" class="btn add-bag">+ Add</button></div></div></article><article class="prod" data-col="core">
-            <div class="swatch" style="background:linear-gradient(135deg,#9AA0A63c,#0B0F1A);"><span>04</span></div>
-            <div class="pbody"><h3>Logo</h3>
-            <p>The `&lt;img&gt;` alt text is &quot;Model in a hooded rain shell, smoked visor and face mask, with a black</p>
-            <div class="pfoot"><strong>$225</strong><button type="button" class="btn add-bag">+ Add</button></div></div></article><article class="prod" data-col="core">
-            <div class="swatch" style="background:linear-gradient(135deg,#9AA0A646,#0B0F1A);"><span>05</span></div>
-            <div class="pbody"><h3>Nav</h3>
-            <p>3. Head and colour tokens</p>
-            <div class="pfoot"><strong>$260</strong><button type="button" class="btn add-bag">+ Add</button></div></div></article><article class="prod" data-col="core">
-            <div class="swatch" style="background:linear-gradient(135deg,#9AA0A650,#0B0F1A);"><span>06</span></div>
-            <div class="pbody"><h3>Tip</h3>
-            <p>`&lt;html lang=&quot;en&quot; class=&quot;js-anim&quot;&gt;`, viewport `width=device-width, initial-scale=1, viewport-fit</p>
-            <div class="pfoot"><strong>$295</strong><button type="button" class="btn add-bag">+ Add</button></div></div></article></section></main>
-<footer>Mons · Original E-Commerce Archetype · Zero external unlicensed media</footer>
-<script>
-let cnt=0;
-document.querySelectorAll('.add-bag').forEach(b=>b.addEventListener('click',()=>{cnt++;document.getElementById('bagCnt').textContent=cnt;b.textContent='Added ✓';setTimeout(()=>b.textContent='+ Add',900);}));
-document.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-f]').forEach(x=>x.classList.remove('active'));b.classList.add('active');const f=b.dataset.f;document.querySelectorAll('.prod').forEach(p=>p.style.display=(f==='all'||p.dataset.col===f)?'':'none');}));
-</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MONS — Field System 08</title>
+  <meta name="description" content="MONS rain shell system. Hover to unmask.">
+  <style>
+    :root { --bg: #E6E8EA; --mid: #4D4A4E; --ink: #111012; --red: #E0313F; --panel: #1B1C1F; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; overflow: hidden; background: var(--bg); color: var(--ink); font-family: "Segoe UI", system-ui, sans-serif; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+    #stage { position: fixed; inset: 0; overflow: hidden; touch-action: none; cursor: crosshair; }
+    .tex { position: absolute; inset: -24px; opacity: .45; pointer-events: none; background:
+      repeating-radial-gradient(circle at 50% 46%, transparent 0 18px, rgba(154,160,166,.28) 19px 20px);
+      mask-image: radial-gradient(ellipse 48% 58% at 50% 46%, transparent 35%, #000 80%); }
+    .wm { position: absolute; left: 4vw; right: 4vw; top: 11vh; text-align: center; font-weight: 900; font-size: clamp(72px, 22vw, 280px); letter-spacing: -.04em; line-height: .8; color: var(--ink); z-index: 1; user-select: none; }
+    .chev { position: absolute; z-index: 0; background: var(--red); }
+    .chev.tr { width: 42vw; height: 18vh; right: -6vw; top: 8vh; transform: skewX(-28deg); }
+    .chev.l { width: 16vw; height: 22vh; left: -4vw; bottom: 8vh; clip-path: polygon(0 30%, 55% 30%, 100% 50%, 55% 70%, 0 70%, 28% 50%); }
+    canvas { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; }
+    .logo { position: absolute; z-index: 5; left: max(16px, 2.6vw); top: max(14px, 2.2vh); width: 62px; height: 24px; background: var(--panel); clip-path: polygon(0 0, calc(100% - 5px) 0, 100% 5px, 100% 100%, 5px 100%, 0 calc(100% - 5px)); display: flex; align-items: center; justify-content: center; gap: 3px; }
+    .logo i { width: 5px; height: 9px; background: var(--red); transform: skewX(-20deg); }
+    .nav { position: absolute; z-index: 5; left: 50%; top: max(12px, 1.8vh); transform: translateX(-50%); display: flex; gap: clamp(18px, 3vw, 44px); padding: 7px 22px; border: 1px solid rgba(17,16,18,.16); border-radius: 0 0 8px 8px; background: rgba(240,241,242,.55); backdrop-filter: blur(8px); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+    .nav a { color: inherit; text-decoration: none; }
+    .nav a:hover { color: var(--red); }
+    .tags { position: absolute; z-index: 5; left: 18vw; top: 44vh; display: grid; gap: 10px; }
+    .tag { background: var(--red); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; height: 22px; padding: 0 .64em; display: inline-flex; align-items: center; clip-path: polygon(0 0, calc(100% - 5px) 0, 100% 5px, 100% 100%, 5px 100%, 0 calc(100% - 5px)); }
+    .card { position: absolute; z-index: 5; right: max(16px, 2.8vw); bottom: max(16px, 6vh); width: min(435px, calc(100vw - 32px)); padding: 28px 24px 40px 32px; background: rgba(236,238,240,.55); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,.85); clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px); }
+    .card .eye { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--mid); margin-bottom: 10px; }
+    .card h1 { font-size: clamp(17px, 2.3vw, 33px); line-height: 1.09; letter-spacing: -.025em; font-weight: 600; }
+    .hint { position: absolute; z-index: 5; left: max(16px, 2.6vw); bottom: max(16px, 5vh); background: var(--panel); color: #E9EAEC; padding: 16px 20px 16px 48px; clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; line-height: 1.7; }
+    .hint::before { content: ""; position: absolute; left: 8px; top: 8px; bottom: 8px; width: 10px; background: repeating-linear-gradient(-45deg, #E9EAEC 0 2px, transparent 2px 5px); }
+    .spec { position: fixed; z-index: 8; width: 260px; background: var(--panel); color: #E9EAEC; padding: 16px 18px; clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px); display: none; }
+    .spec.open { display: block; }
+    .spec h2 { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 10px; }
+    .spec h2::before { content: ""; display: inline-block; width: 8px; height: 8px; background: var(--red); margin-right: 8px; }
+    .spec p { font-size: 11px; letter-spacing: .04em; text-transform: uppercase; padding: 7px 0; border-top: 1px solid rgba(255,255,255,.12); }
+    .spec button { position: absolute; right: 10px; top: 8px; color: #E9EAEC; }
+    .loader { position: fixed; inset: 0; z-index: 20; background: #111012; color: #E9EAEC; display: grid; place-items: center; letter-spacing: .3em; font-size: 18px; transition: opacity .4s, visibility .4s; }
+    .loader.done { opacity: 0; visibility: hidden; }
+    @media (max-width: 760px) {
+      .nav { left: auto; right: 16px; transform: none; border-radius: 8px; }
+      .tags { display: none; }
+      .card { left: 16px; right: 16px; width: auto; bottom: auto; top: 64px; }
+      .hint { display: none; }
+      .wm { top: 28vh; font-size: 28vw; }
+    }
+  </style>
+</head>
+<body>
+  <div class="loader" id="loader">MONS</div>
+  <div id="stage" aria-label="MONS rain shell hero">
+    <div class="tex" id="tex"></div>
+    <div class="chev tr" id="chevTR"></div>
+    <div class="chev l" id="chevL"></div>
+    <div class="wm" id="wm">MONS</div>
+    <canvas id="view"></canvas>
+    <div class="logo" aria-label="MONS home"><i></i><i></i><i></i></div>
+    <nav class="nav"><a href="#stage">Shop</a><a href="#stage">Tech</a><a href="#stage">Journal</a></nav>
+    <div class="tags">
+      <button type="button" class="tag" data-piece="hood">TRK 01 / HOOD</button>
+      <button type="button" class="tag" data-piece="shell">TRK 02 / SHELL + SLING</button>
+    </div>
+    <div class="card">
+      <div class="eye">Monsoon Commuter</div>
+      <h1>Built for the downpour.<br>Worn every day.</h1>
+    </div>
+    <div class="hint">Hover to unmask / click a piece to view<br>Scroll ↓</div>
+  </div>
+  <aside class="spec" id="spec">
+    <button type="button" id="specClose" aria-label="Close">×</button>
+    <h2 id="specTitle">RAIN VISOR</h2>
+    <div id="specBody"></div>
+  </aside>
+  <script>
+    (function () {
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const canvas = document.getElementById("view");
+      const ctx = canvas.getContext("2d");
+      const loader = document.getElementById("loader");
+      const spec = document.getElementById("spec");
+      const pieces = {
+        visor: { title: "RAIN VISOR", lines: ["Smoked anti-fog lens", "Wraps under the hood", "Beads and sheds rain"] },
+        mask: { title: "FILTER MASK", lines: ["Washable mesh shell", "Swap-in filter insert", "Magnetic quick release"] },
+        hood: { title: "STORM HOOD", lines: ["Three-point adjust", "Wired brim holds shape", "Glove-friendly cord locks"] },
+        shell: { title: "SHELL + SLING", lines: ["Taped seams", "420 g packed", "Sling sits across the chest"] }
+      };
+      const masked = new Image();
+      const bare = new Image();
+      let ready = 0;
+      let px = 0.5, py = 0.4, tx = 0.5, ty = 0.4;
+      const trail = [];
+      function loaded() { ready += 1; if (ready === 2) { loader.classList.add("done"); draw(); } }
+      masked.onload = loaded; bare.onload = loaded;
+      masked.src = "assets/masked.png";
+      bare.src = "assets/unmasked.png";
+
+      function keyGrey(img) {
+        const c = document.createElement("canvas");
+        c.width = img.naturalWidth; c.height = img.naturalHeight;
+        const g = c.getContext("2d");
+        g.drawImage(img, 0, 0);
+        const data = g.getImageData(0, 0, c.width, c.height);
+        const p = data.data;
+        const w = c.width, h = c.height;
+        const seen = new Uint8Array(w * h);
+        const stack = [];
+        const light = (idx) => {
+          const i = idx * 4;
+          const mx = Math.max(p[i], p[i + 1], p[i + 2]);
+          const mn = Math.min(p[i], p[i + 1], p[i + 2]);
+          return mx - mn < 18 && mn > 188;
+        };
+        const close = (a, b) => {
+          const i = a * 4, j = b * 4;
+          return Math.abs(p[i] - p[j]) + Math.abs(p[i + 1] - p[j + 1]) + Math.abs(p[i + 2] - p[j + 2]) < 16;
+        };
+        for (let x = 0; x < w; x++) { stack.push(x, (h - 1) * w + x); }
+        for (let y = 0; y < h; y++) { stack.push(y * w, y * w + w - 1); }
+        while (stack.length) {
+          const idx = stack.pop();
+          if (seen[idx] || !light(idx)) continue;
+          seen[idx] = 1;
+          p[idx * 4 + 3] = 0;
+          const x = idx % w, y = (idx / w) | 0;
+          const next = [];
+          if (x > 0) next.push(idx - 1);
+          if (x < w - 1) next.push(idx + 1);
+          if (y > 0) next.push(idx - w);
+          if (y < h - 1) next.push(idx + w);
+          next.forEach((n) => { if (!seen[n] && close(idx, n)) stack.push(n); });
+        }
+        g.putImageData(data, 0, 0);
+        return c;
+      }
+      let layerA = null, layerB = null;
+      function prepare() {
+        if (ready < 2 || layerA) return;
+        layerA = keyGrey(masked);
+        layerB = keyGrey(bare);
+      }
+      function fit() {
+        const iw = masked.naturalWidth || 3, ih = masked.naturalHeight || 2;
+        const scale = innerWidth < 760
+          ? Math.max(innerWidth * 1.35 / iw, innerHeight * 0.58 / ih)
+          : Math.min(innerWidth * 0.72 / iw, innerHeight * 0.92 / ih);
+        const w = iw * scale, h = ih * scale;
+        return { x: (innerWidth - w) / 2, y: innerHeight - h + 8, w, h };
+      }
+      function resize() {
+        const dpr = Math.min(devicePixelRatio || 1, 2);
+        canvas.width = Math.round(innerWidth * dpr);
+        canvas.height = Math.round(innerHeight * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        draw();
+      }
+      function draw() {
+        prepare();
+        if (!layerA) return;
+        px += (tx - px) * (reduced ? 1 : 0.14);
+        py += (ty - py) * (reduced ? 1 : 0.14);
+        const driftX = (px - 0.5) * 18;
+        const driftY = (py - 0.5) * 12;
+        document.getElementById("wm").style.transform = "translate(" + (-driftX) + "px," + (-driftY) + "px)";
+        document.getElementById("tex").style.transform = "translate(" + (-driftX * 0.6) + "px," + (-driftY * 0.6) + "px)";
+        document.getElementById("chevTR").style.transform = "skewX(-28deg) translate(" + (-driftX) + "px," + (-driftY) + "px)";
+        ctx.clearRect(0, 0, innerWidth, innerHeight);
+        const box = fit();
+        ctx.drawImage(layerA, box.x, box.y, box.w, box.h);
+
+        const mask = document.createElement("canvas");
+        mask.width = canvas.width; mask.height = canvas.height;
+        const m = mask.getContext("2d");
+        m.setTransform(ctx.getTransform());
+        const now = performance.now();
+        for (let i = trail.length - 1; i >= 0; i--) {
+          const age = (now - trail[i].t) / 850;
+          if (age > 1) { trail.splice(i, 1); continue; }
+          const r = 36 + (1 - age) * 64;
+          const g = m.createRadialGradient(trail[i].x, trail[i].y, 0, trail[i].x, trail[i].y, r);
+          g.addColorStop(0, "rgba(255,255,255," + (0.95 * (1 - age)) + ")");
+          g.addColorStop(1, "rgba(255,255,255,0)");
+          m.fillStyle = g;
+          m.beginPath(); m.arc(trail[i].x, trail[i].y, r, 0, Math.PI * 2); m.fill();
+        }
+        const reveal = document.createElement("canvas");
+        reveal.width = canvas.width; reveal.height = canvas.height;
+        const rctx = reveal.getContext("2d");
+        rctx.setTransform(ctx.getTransform());
+        rctx.drawImage(layerB, box.x, box.y, box.w, box.h);
+        rctx.globalCompositeOperation = "destination-in";
+        rctx.setTransform(1, 0, 0, 1, 0, 0);
+        rctx.drawImage(mask, 0, 0);
+        ctx.drawImage(reveal, 0, 0, innerWidth, innerHeight);
+
+        ctx.save();
+        ctx.globalCompositeOperation = "source-atop";
+        ctx.strokeStyle = "rgba(224,49,63,.0)";
+        ctx.restore();
+        if (trail.length) {
+          ctx.save();
+          ctx.globalAlpha = 0.55;
+          ctx.strokeStyle = "#E0313F";
+          ctx.lineWidth = 2;
+          const last = trail[trail.length - 1];
+          ctx.beginPath();
+          ctx.arc(last.x, last.y, 28, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+        if (!reduced) requestAnimationFrame(draw);
+      }
+      function point(e) {
+        tx = e.clientX / innerWidth; ty = e.clientY / innerHeight;
+        trail.push({ x: e.clientX, y: e.clientY, t: performance.now() });
+        if (trail.length > 36) trail.shift();
+        if (reduced) draw();
+      }
+      function openSpec(id, x, y) {
+        const piece = pieces[id];
+        if (!piece) return;
+        document.getElementById("specTitle").textContent = piece.title;
+        document.getElementById("specBody").innerHTML = piece.lines.map((line) => "<p>" + line + "</p>").join("");
+        spec.classList.add("open");
+        const left = Math.min(innerWidth - 280, Math.max(12, x + 16));
+        const top = Math.min(innerHeight - 180, Math.max(12, y - 40));
+        spec.style.left = left + "px";
+        spec.style.top = top + "px";
+      }
+      document.getElementById("stage").addEventListener("pointermove", point);
+      document.getElementById("stage").addEventListener("pointerdown", point);
+      document.querySelectorAll(".tag").forEach((btn) => {
+        btn.addEventListener("click", (e) => openSpec(btn.dataset.piece, e.clientX, e.clientY));
+      });
+      canvas.addEventListener("click", (e) => {
+        const box = fit();
+        const nx = (e.clientX - box.x) / box.w;
+        const ny = (e.clientY - box.y) / box.h;
+        if (ny > 0.16 && ny < 0.28 && nx > 0.38 && nx < 0.62) openSpec("visor", e.clientX, e.clientY);
+        else if (ny >= 0.28 && ny < 0.40 && nx > 0.40 && nx < 0.60) openSpec("mask", e.clientX, e.clientY);
+        else if (ny > 0.08 && ny < 0.34 && nx > 0.34 && nx < 0.66) openSpec("hood", e.clientX, e.clientY);
+      });
+      document.getElementById("specClose").addEventListener("click", () => spec.classList.remove("open"));
+      addEventListener("keydown", (e) => { if (e.key === "Escape") spec.classList.remove("open"); });
+      addEventListener("resize", resize);
+      resize();
+    })();
+  </script>
+</body>
+</html>

@@ -1,48 +1,108 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><link rel="icon" href="data:,"/><title>Pearl — Restaurantes &amp; Gastronomía</title><style>
-:root{--bg:#1B0B04;--surface:#0B0F1A;--accent:#D9A066;--text:#F8FAFC;--muted:#94A3B8;--border:rgba(255,255,255,0.09);}
-*{box-sizing:border-box;margin:0;padding:0;overflow-wrap:anywhere;}
-body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.55;}
-header{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px);background:rgba(5,6,10,0.84);border-bottom:1px solid var(--border);}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px;}
-.nav{display:flex;align-items:center;justify-content:space-between;min-height:66px;gap:12px;}
-.brand{font-family:'Inter Tight', Inter, system-ui, sans-serif;font-weight:800;font-size:18px;letter-spacing:-0.02em;}
-.btn{background:var(--accent);color:#05060A;border:none;padding:9px 16px;border-radius:10px;font-weight:700;font-size:12px;cursor:pointer;text-decoration:none;}
-.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border);padding:8px 14px;border-radius:10px;font-size:12px;cursor:pointer;}
-.btn-ghost.active{background:var(--accent);color:#05060A;border-color:transparent;font-weight:700;}
-.eyebrow{font-family:monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);}
-h1{font-family:'Inter Tight', Inter, system-ui, sans-serif;font-size:clamp(2rem,4.2vw,3.6rem);line-height:1.06;letter-spacing:-0.03em;}
-.lead{color:var(--muted);font-size:15px;margin-top:12px;max-width:640px;}
-footer{border-top:1px solid var(--border);padding:26px 20px;margin-top:48px;text-align:center;font-size:12px;color:var(--muted);}
-.hero-h{padding:60px 0 36px;text-align:center;max-width:780px;margin:0 auto;}
-.tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-bottom:24px;}
-.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
-.mcard{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:22px;}
-.mcard h3{font-family:'Inter Tight', Inter, system-ui, sans-serif;font-size:18px;margin-top:6px;}
-.mcard p{font-size:13px;color:var(--muted);margin-top:8px;}
-.book{margin-top:36px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;}
-@media(max-width:680px){.mgrid{grid-template-columns:1fr;}}
-</style></head><body>
-<header><div class="wrap nav"><span class="brand">Pearl</span><a class="btn" href="#reserve">Reserve</a></div></header>
-<main class="wrap">
-  <section class="hero-h"><span class="eyebrow">Restaurantes &amp; Gastronomía · Signature Experience</span><h1 style="margin-top:10px;">Pearl</h1><p class="lead" style="margin:14px auto 0;">Free AI website template. A fun, cartoon bubble tea site in brown and caramel, with a cup seen from above, a straw, little doodles and big &quot;Pearl Tea&quot; letters.</p></section>
-  <div class="tabs"><button type="button" class="btn-ghost active" data-t="all">All Offerings</button><button type="button" class="btn-ghost" data-t="a">Signature</button><button type="button" class="btn-ghost" data-t="b">Curated</button><button type="button" class="btn-ghost" data-t="c">Private</button></div>
-  <section class="mgrid"><article class="mcard" data-tab="a">
-            <span class="eyebrow">01</span><h3>Pearl Tea — superdetailed recreation</h3>
-            <p>(Texto Íntegro Original)</p></article><article class="mcard" data-tab="a">
-            <span class="eyebrow">02</span><h3>Desktop/landscape</h3>
-            <p>Pearl Tea — superdetailed recreation prompt</p></article><article class="mcard" data-tab="b">
-            <span class="eyebrow">03</span><h3>Portrait</h3>
-            <p>1. Assets (exact URLs)</p></article><article class="mcard" data-tab="b">
-            <span class="eyebrow">04</span><h3>Hero elements — desktop</h3>
-            <p>`&lt;canvas id=&quot;gl&quot;&gt;` fixed, inset 0, 100vw × 100dvh, z-index 1.</p></article><article class="mcard" data-tab="c">
-            <span class="eyebrow">05</span><h3>Hero elements — portrait</h3>
-            <p>A visually hidden `&lt;h1&gt;`: &quot;Pearl Tea — click the straw or press Enter to punch the seal, then scroll.&quot;</p></article><article class="mcard" data-tab="c">
-            <span class="eyebrow">06</span><h3>Lid decal</h3>
-            <p>Three &quot;views&quot; stacked in scroll space, each 105 vh × a factor:</p></article></section>
-  <section id="reserve" class="book"><div><strong style="font-family:'Inter Tight', Inter, system-ui, sans-serif;font-size:18px;">Plan your experience with Pearl</strong><p style="font-size:13px;color:var(--muted);">Instant confirmation in preview mode.</p></div><button type="button" class="btn" id="resBtn">Request Reservation</button></section>
-</main>
-<footer>Pearl · Hospitality &amp; Experience Archetype</footer>
-<script>
-document.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-t]').forEach(x=>x.classList.remove('active'));b.classList.add('active');const t=b.dataset.t;document.querySelectorAll('.mcard').forEach(c=>c.style.display=(t==='all'||c.dataset.tab===t)?'':'none');}));
-document.getElementById('resBtn').onclick=e=>{e.target.textContent='Request Prepared ✓';};
-</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pearl Tea</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #1B0B04; color: #D9A066; font-family: "Arial Black", "Segoe UI", sans-serif; }
+    html.lock, html.lock body { overflow: hidden; height: 100%; }
+    header { position: fixed; z-index: 5; top: 0; left: 0; right: 0; height: 46px; background: #D9A066; color: #1B0B04; display: grid; place-items: center; font-family: Consolas, monospace; font-size: 12px; letter-spacing: .12em; }
+    .hero { min-height: 100vh; display: grid; place-items: center; position: relative; padding-top: 46px; overflow: hidden; }
+    h1 { position: absolute; left: 0; right: 0; top: 16vh; text-align: center; font-size: clamp(56px, 12vw, 140px); line-height: .8; pointer-events: none; }
+    .cup { width: min(420px, 78vw); cursor: pointer; position: relative; z-index: 2; background: transparent; }
+    .straw { position: absolute; z-index: 3; width: min(220px, 42vw); left: 58%; top: 28%; transform: rotate(28deg); transform-origin: 20% 80%; transition: transform .45s cubic-bezier(.2,.8,.2,1), top .45s; pointer-events: none; }
+    .hero.open .straw { transform: rotate(8deg); top: 34%; }
+    .hint { position: absolute; bottom: 28px; font-family: "Segoe UI", sans-serif; letter-spacing: .08em; z-index: 4; }
+    .pour { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s; pointer-events: none; }
+    .hero.open .pour { opacity: .28; }
+    .flood { min-height: 100vh; background: #D9A066; color: #3A1608; display: grid; place-items: center; text-align: center; padding: 8vw; }
+    .flood h2, .taro h2 { font-size: clamp(42px, 8vw, 96px); line-height: .85; }
+    .taro { min-height: 100vh; background: #AF97CB; color: #4B2A6E; display: grid; place-items: center; text-align: center; padding: 8vw; }
+    .pearls { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+    .pearls canvas { position: absolute; width: 46px; height: 46px; filter: drop-shadow(0 0 6px rgba(217,160,102,.35)); }
+  </style>
+</head>
+<body>
+  <header>BROWN SUGAR PEARLS, SHAKEN TO ORDER</header>
+  <section class="hero" id="hero">
+    <h1>PEARL<br>TEA</h1>
+    <img class="pour" src="assets/pour.png" alt="">
+    <img class="cup" id="cup" tabindex="0" src="assets/cup.png" alt="Bubble tea cup seen from above">
+    <img class="straw" id="straw" src="assets/straw.png" alt="">
+    <div class="pearls" id="pearls"></div>
+    <div class="hint" id="hint">Click the cup to punch the seal</div>
+  </section>
+  <section class="flood">
+    <h2>BROWN SUGAR<br>SHAKEN COLD</h2>
+  </section>
+  <section class="taro">
+    <h2>TARO AFTER<br>DARK</h2>
+  </section>
+  <script>
+    (function () {
+      const hero = document.getElementById("hero");
+      const cup = document.getElementById("cup");
+      const hint = document.getElementById("hint");
+      const pearls = document.getElementById("pearls");
+      const straw = document.getElementById("straw");
+      document.documentElement.classList.add("lock");
+      let open = false;
+      function keyBackdrop(img, done, mode) {
+        const run = () => {
+          if (img.dataset.keyed) return;
+          img.dataset.keyed = "1";
+          const c = document.createElement("canvas");
+          c.width = img.naturalWidth; c.height = img.naturalHeight;
+          const g = c.getContext("2d");
+          g.drawImage(img, 0, 0);
+          const data = g.getImageData(0, 0, c.width, c.height);
+          const p = data.data;
+          const br = p[0], bg = p[1], bb = p[2];
+          for (let i = 0; i < p.length; i += 4) {
+            if (mode === "white") {
+              const light = p[i] > 200 && p[i + 1] > 200 && p[i + 2] > 200;
+              const grey = Math.abs(p[i] - p[i + 1]) < 12 && Math.abs(p[i + 1] - p[i + 2]) < 12 && p[i] > 170;
+              if (light || grey) p[i + 3] = 0;
+            } else {
+              const dr = p[i] - br, dg = p[i + 1] - bg, db = p[i + 2] - bb;
+              if (dr * dr + dg * dg + db * db < 2200) p[i + 3] = 0;
+            }
+          }
+          g.putImageData(data, 0, 0);
+          done(c);
+        };
+        img.addEventListener("load", run);
+        if (img.complete && img.naturalWidth) run();
+      }
+      keyBackdrop(straw, (c) => { straw.src = c.toDataURL("image/png"); }, "corner");
+      keyBackdrop(cup, (c) => { cup.src = c.toDataURL("image/png"); }, "corner");
+      const pearlSrc = new Image();
+      pearlSrc.src = "assets/pearls.png";
+      let pearlCanvas = null;
+      keyBackdrop(pearlSrc, (c) => { pearlCanvas = c; }, "white");
+      function punch() {
+        if (open) return;
+        open = true;
+        const opened = new Image();
+        opened.src = "assets/cup-open.png";
+        keyBackdrop(opened, (c) => { cup.src = c.toDataURL("image/png"); }, "corner");
+        hero.classList.add("open");
+        hint.textContent = "Scroll. The tea takes the room.";
+        document.documentElement.classList.remove("lock");
+        for (let i = 0; i < 14; i++) {
+          const bit = document.createElement("canvas");
+          bit.width = 64; bit.height = 64;
+          if (pearlCanvas) bit.getContext("2d").drawImage(pearlCanvas, 0, 0, 64, 64);
+          bit.style.left = (18 + Math.random() * 64) + "%";
+          bit.style.top = (28 + Math.random() * 42) + "%";
+          pearls.appendChild(bit);
+        }
+      }
+      cup.addEventListener("click", punch);
+      addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") punch(); });
+    })();
+  </script>
+</body>
+</html>

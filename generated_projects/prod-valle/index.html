@@ -1,36 +1,81 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><link rel="icon" href="data:,"/><title>Valle — Studio</title><style>
-:root{--bg:#F5F0E8;--surface:#FFFFFF;--accent:#2E2925;--text:#0F172A;--muted:#475569;--border:rgba(15,23,42,0.12);}
-*{box-sizing:border-box;margin:0;padding:0;overflow-wrap:anywhere;}
-body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.55;}
-header{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px);background:rgba(255,255,255,0.88);border-bottom:1px solid var(--border);}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px;}
-.nav{display:flex;align-items:center;justify-content:space-between;min-height:66px;gap:12px;}
-.brand{font-family:Georgia, 'Playfair Display', serif;font-weight:800;font-size:18px;letter-spacing:-0.02em;}
-.btn{background:var(--accent);color:#FFFFFF;border:none;padding:9px 16px;border-radius:10px;font-weight:700;font-size:12px;cursor:pointer;text-decoration:none;}
-.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border);padding:8px 14px;border-radius:10px;font-size:12px;cursor:pointer;}
-.btn-ghost.active{background:var(--accent);color:#FFFFFF;border-color:transparent;font-weight:700;}
-.eyebrow{font-family:monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);}
-h1{font-family:Georgia, 'Playfair Display', serif;font-size:clamp(2rem,4.2vw,3.6rem);line-height:1.06;letter-spacing:-0.03em;}
-.lead{color:var(--muted);font-size:15px;margin-top:12px;max-width:640px;}
-footer{border-top:1px solid var(--border);padding:26px 20px;margin-top:48px;text-align:center;font-size:12px;color:var(--muted);}
-.mast{padding:64px 0 36px;border-bottom:1px solid var(--border);}
-.asym{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:36px 0;}
-.case{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:26px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;transition:0.25s;}
-.case.wide{grid-column:span 2;background:radial-gradient(circle at 85% 20%,#2E292522,transparent 55%),var(--surface);}
-.case:hover{border-color:var(--accent);transform:translateY(-3px);}
-.case h3{font-family:Georgia, 'Playfair Display', serif;font-size:21px;margin-top:8px;}
-.case p{font-size:13px;color:var(--muted);margin-top:10px;}
-@media(max-width:780px){.asym{grid-template-columns:1fr;}.case.wide{grid-column:span 1;}}
-</style></head><body>
-<header><div class="wrap nav"><span class="brand">Valle</span><span class="eyebrow">Portafolios &amp; Creativos</span><a class="btn" href="#work">Selected Work</a></div></header>
-<main class="wrap"><section class="mast"><span class="eyebrow">EDITORIAL STUDIO ARCHETYPE</span><h1 style="margin-top:10px;max-width:840px;">Valle</h1><p class="lead">Free AI website template. A quiet, light portfolio for a ceramic artist, with handmade bowls and vases on beige stands stacked down the page and lots of calm…</p></section>
-<section id="work" class="asym"><article class="case wide">
-            <span class="eyebrow">Case 01</span><h3>Nora Valle — Ceramics: infinite 3D cover</h3>
-            <p>(Texto Íntegro Original)</p></article><article class="case ">
-            <span class="eyebrow">Case 02</span><h3>Identity block</h3>
-            <p>Nora Valle — Ceramics: infinite 3D cover-flow drum (recreation prompt)</p></article><article class="case ">
-            <span class="eyebrow">Case 03</span><h3>Stage</h3>
-            <p>All tiles share one warm grey-taupe plaster backdrop and the same soft window light.</p></article><article class="case wide">
-            <span class="eyebrow">Case 04</span><h3>The drum: geometry in design pixels</h3>
-            <p>2. Head and colour tokens</p></article></section></main>
-<footer>Valle · Editorial Portfolio &amp; Architecture Archetype</footer></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nora Valle — Ceramics</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; overflow: hidden; background: #F5F0E8; color: #2E2925; font-family: "Segoe UI", sans-serif; }
+    .id { position: fixed; z-index: 2; left: 45px; top: 28px; }
+    .id b { display: block; letter-spacing: .18em; font-weight: 500; font-size: 13px; }
+    .id nav { display: flex; gap: 28px; margin-top: 17px; }
+    .id a { color: #665650; text-decoration: none; font-size: 15px; }
+    canvas { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+    canvas.drag { cursor: grabbing; }
+  </style>
+</head>
+<body>
+  <div class="id">
+    <b>NORA VALLE</b>
+    <nav><a href="#">Instagram</a><a href="#">Twitter</a><a href="#">Email</a></nav>
+  </div>
+  <canvas id="drum" tabindex="0" aria-label="A turning drum of ceramic photographs. Scroll or drag to turn it."></canvas>
+  <script>
+    const canvas = document.getElementById("drum");
+    const ctx = canvas.getContext("2d");
+    const photos = [1,2,3,4,5,6,7,8].map((n) => {
+      const img = new Image();
+      img.src = "assets/" + n + ".jpg";
+      return img;
+    });
+    let angle = 34.35 * Math.PI / 180;
+    let target = angle;
+    let drag = null;
+    function resize() {
+      canvas.width = Math.round(innerWidth * Math.min(devicePixelRatio || 1, 2));
+      canvas.height = Math.round(innerHeight * Math.min(devicePixelRatio || 1, 2));
+    }
+    function draw() {
+      angle += (target - angle) * 0.12;
+      const w = canvas.width, h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+      const cx = w * (innerWidth < 800 ? 0.5 : 0.7);
+      const cy = h * 0.52;
+      const size = Math.min(w, h) * (innerWidth < 800 ? 0.36 : 0.26);
+      const tiles = photos.map((img, i) => {
+        const theta = angle - i * (Math.PI * 2 / photos.length);
+        return { img, i, theta, z: Math.cos(theta) };
+      }).sort((a, b) => a.z - b.z);
+      tiles.forEach((tile) => {
+        if (tile.z < 0.05) return;
+        const scale = 0.82 + tile.z * 0.18;
+        const y = cy - Math.sin(tile.theta) * size * 2.15;
+        const s = size * scale;
+        ctx.save();
+        if (tile.img.complete && tile.img.naturalWidth) {
+          ctx.drawImage(tile.img, cx - s / 2, y - s / 2, s, s);
+        }
+        if (tile.z > 0.92) {
+          ctx.fillStyle = "#6E655E";
+          ctx.font = Math.round(12 * (w / 1440)) + "px Segoe UI";
+          ctx.fillText("Project — 2026", cx - s / 2 - 8, y + s / 2 + 16);
+        }
+        ctx.restore();
+      });
+      requestAnimationFrame(draw);
+    }
+    canvas.addEventListener("wheel", (e) => { e.preventDefault(); target += e.deltaY * 0.0022; }, { passive: false });
+    canvas.addEventListener("pointerdown", (e) => { drag = e.clientY; canvas.classList.add("drag"); canvas.setPointerCapture(e.pointerId); });
+    canvas.addEventListener("pointermove", (e) => { if (drag == null) return; target += (e.clientY - drag) * 0.006; drag = e.clientY; });
+    canvas.addEventListener("pointerup", () => { drag = null; canvas.classList.remove("drag"); });
+    addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown") target += 0.35;
+      if (e.key === "ArrowUp") target -= 0.35;
+    });
+    addEventListener("resize", resize);
+    resize();
+    draw();
+  </script>
+</body>
+</html>

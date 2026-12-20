@@ -1,48 +1,124 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><link rel="icon" href="data:,"/><title>Moomoo — Restaurantes &amp; Gastronomía</title><style>
-:root{--bg:#1E2A3A;--surface:#0B0F1A;--accent:#F7FAFF;--text:#F8FAFC;--muted:#94A3B8;--border:rgba(255,255,255,0.09);}
-*{box-sizing:border-box;margin:0;padding:0;overflow-wrap:anywhere;}
-body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.55;}
-header{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px);background:rgba(5,6,10,0.84);border-bottom:1px solid var(--border);}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px;}
-.nav{display:flex;align-items:center;justify-content:space-between;min-height:66px;gap:12px;}
-.brand{font-family:'Inter Tight', Inter, system-ui, sans-serif;font-weight:800;font-size:18px;letter-spacing:-0.02em;}
-.btn{background:var(--accent);color:#05060A;border:none;padding:9px 16px;border-radius:10px;font-weight:700;font-size:12px;cursor:pointer;text-decoration:none;}
-.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border);padding:8px 14px;border-radius:10px;font-size:12px;cursor:pointer;}
-.btn-ghost.active{background:var(--accent);color:#05060A;border-color:transparent;font-weight:700;}
-.eyebrow{font-family:monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);}
-h1{font-family:'Inter Tight', Inter, system-ui, sans-serif;font-size:clamp(2rem,4.2vw,3.6rem);line-height:1.06;letter-spacing:-0.03em;}
-.lead{color:var(--muted);font-size:15px;margin-top:12px;max-width:640px;}
-footer{border-top:1px solid var(--border);padding:26px 20px;margin-top:48px;text-align:center;font-size:12px;color:var(--muted);}
-.hero-h{padding:60px 0 36px;text-align:center;max-width:780px;margin:0 auto;}
-.tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-bottom:24px;}
-.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
-.mcard{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:22px;}
-.mcard h3{font-family:'Inter Tight', Inter, system-ui, sans-serif;font-size:18px;margin-top:6px;}
-.mcard p{font-size:13px;color:var(--muted);margin-top:8px;}
-.book{margin-top:36px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;}
-@media(max-width:680px){.mgrid{grid-template-columns:1fr;}}
-</style></head><body>
-<header><div class="wrap nav"><span class="brand">Moomoo</span><a class="btn" href="#reserve">Reserve</a></div></header>
-<main class="wrap">
-  <section class="hero-h"><span class="eyebrow">Restaurantes &amp; Gastronomía · Signature Experience</span><h1 style="margin-top:10px;">Moomoo</h1><p class="lead" style="margin:14px auto 0;">Free AI website template. A playful oat milk site with a chocolate carton in the middle of flat cartoon art of a cocoa pod, flowers and a cookie in warm colors.</p></section>
-  <div class="tabs"><button type="button" class="btn-ghost active" data-t="all">All Offerings</button><button type="button" class="btn-ghost" data-t="a">Signature</button><button type="button" class="btn-ghost" data-t="b">Curated</button><button type="button" class="btn-ghost" data-t="c">Private</button></div>
-  <section class="mgrid"><article class="mcard" data-tab="a">
-            <span class="eyebrow">01</span><h3>Moo-Moo Oat Milk — superdetailed rec</h3>
-            <p>(Texto Íntegro Original)</p></article><article class="mcard" data-tab="a">
-            <span class="eyebrow">02</span><h3>Wheel</h3>
-            <p>Moo-Moo Oat Milk — superdetailed recreation prompt</p></article><article class="mcard" data-tab="b">
-            <span class="eyebrow">03</span><h3>3D canvas holder</h3>
-            <p>1. Libraries (load in this order)</p></article><article class="mcard" data-tab="b">
-            <span class="eyebrow">04</span><h3>Slider navigation</h3>
-            <p>Both `@font-face` rules use `font-display:swap`. The intro animation starts only after `document.fonts.ready` </p></article><article class="mcard" data-tab="c">
-            <span class="eyebrow">05</span><h3>Arc</h3>
-            <p>3. Assets (direct Higgsfield result links — use exactly these, never re-host)</p></article><article class="mcard" data-tab="c">
-            <span class="eyebrow">06</span><h3>Ring</h3>
-            <p>A visually hidden `&lt;h1&gt;` &quot;Moo-Moo oat milk&quot;.</p></article></section>
-  <section id="reserve" class="book"><div><strong style="font-family:'Inter Tight', Inter, system-ui, sans-serif;font-size:18px;">Plan your experience with Moomoo</strong><p style="font-size:13px;color:var(--muted);">Instant confirmation in preview mode.</p></div><button type="button" class="btn" id="resBtn">Request Reservation</button></section>
-</main>
-<footer>Moomoo · Hospitality &amp; Experience Archetype</footer>
-<script>
-document.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-t]').forEach(x=>x.classList.remove('active'));b.classList.add('active');const t=b.dataset.t;document.querySelectorAll('.mcard').forEach(c=>c.style.display=(t==='all'||c.dataset.tab===t)?'':'none');}));
-document.getElementById('resBtn').onclick=e=>{e.target.textContent='Request Prepared ✓';};
-</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moo-Moo Oat Milk</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root { --ink: #1E2A3A; --cream: #F7FAFF; --gut: clamp(16px, 2.1vw, 40px); --hero: #FBE3A0; --deep: #5B93BA; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: var(--cream); color: var(--ink); font-family: "Segoe UI", system-ui, sans-serif; overflow-x: hidden; }
+    body[data-flavour="0"] { --hero: #FBE3A0; --deep: #5B93BA; }
+    body[data-flavour="1"] { --hero: #FBD3B8; --deep: #F07A4F; }
+    body[data-flavour="2"] { --hero: #D9B49A; --deep: #8A5A44; }
+    body[data-flavour="3"] { --hero: #BFDDF2; --deep: #2E5E86; }
+    h1.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .hero { position: relative; min-height: 100vh; background: var(--hero); overflow: hidden; transition: background .4s; }
+    .panel { position: absolute; top: 0; bottom: 0; width: 42vw; background-repeat: no-repeat; background-size: 200% 100%; }
+    .panel.left { left: 0; background-position: left center; mask-image: linear-gradient(90deg, #000 72%, transparent); }
+    .panel.right { right: 0; background-position: right center; mask-image: linear-gradient(270deg, #000 72%, transparent); }
+    nav { position: relative; z-index: 4; display: flex; justify-content: space-between; align-items: center; padding: 18px var(--gut); }
+    .mark { font-weight: 800; font-size: 22px; letter-spacing: .04em; }
+    .pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pills button { border: 0; border-radius: 999px; padding: 8px 14px; background: rgba(255,255,255,.7); color: var(--ink); cursor: pointer; font: inherit; }
+    .pills button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+    .stage { position: relative; z-index: 3; min-height: calc(100vh - 70px); display: grid; place-items: center; }
+    .carton { width: min(280px, 56vw); height: min(430px, 82vw); position: relative; transform-style: preserve-3d; transition: transform .55s cubic-bezier(.2,.8,.2,1); }
+    .front { position: absolute; inset: 0; background: center/cover no-repeat; border-radius: 10px 10px 22px 22px; box-shadow: 0 24px 50px rgba(30,42,58,.18); }
+    .gable { position: absolute; left: 8%; right: 8%; top: -28px; height: 36px; background: var(--hero); clip-path: polygon(8% 100%, 50% 0, 92% 100%); }
+    .side { position: absolute; top: 10px; right: -26px; width: 28px; bottom: 8px; background: var(--hero); transform: skewY(-32deg); border-radius: 0 8px 10px 0; }
+    .word { position: absolute; left: 18px; right: 18px; top: 28px; text-align: center; font-weight: 800; letter-spacing: .08em; color: #1E2A3A; pointer-events: none; }
+    .flavour-name { position: absolute; left: 0; right: 0; bottom: 4vh; text-align: center; z-index: 4; font-size: clamp(28px, 4vw, 48px); font-weight: 700; }
+    .story { position: relative; background: var(--cream); border-radius: 48px 48px 0 0; margin-top: -36px; padding: 12vh var(--gut) 16vh; }
+    .story h2 { font-size: clamp(36px, 6vw, 72px); line-height: .95; max-width: 12ch; }
+    .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 48px; }
+    .cards article { background: #fff; border-radius: 22px; padding: 22px; min-height: 160px; }
+    .cards b { display: block; margin-bottom: 8px; color: var(--deep); }
+    .intro { position: fixed; inset: 0; z-index: 20; background: #FBE3A0; display: grid; place-items: center; font-weight: 800; font-size: clamp(32px, 8vw, 84px); letter-spacing: .08em; transition: opacity .5s, visibility .5s; }
+    .intro.done { opacity: 0; visibility: hidden; }
+    .intro span { display: inline-block; }
+    .intro span:nth-child(1) { color: #FD855C; }
+    .intro span:nth-child(2) { color: #5B93BA; }
+    .intro span:nth-child(3) { color: #E0607A; }
+    .intro span:nth-child(4) { color: #F4B6CF; }
+    .intro span:nth-child(5) { color: #82C4EC; }
+    .intro span:nth-child(6) { color: #F6D867; }
+    @media (max-width: 800px) {
+      .panel { width: 46vw; opacity: .9; }
+      .cards { grid-template-columns: 1fr 1fr; }
+      .flavour-name { bottom: 8vh; }
+    }
+  </style>
+</head>
+<body data-flavour="0">
+  <h1 class="sr">Moo-Moo oat milk</h1>
+  <div class="intro" id="intro"><span>M</span><span>O</span><span>O</span><span>-</span><span>M</span><span>O</span><span>O</span></div>
+  <section class="hero">
+    <div class="panel left" id="artL"></div>
+    <div class="panel right" id="artR"></div>
+    <nav>
+      <div class="mark">MOO-MOO</div>
+      <div class="pills" id="pills">
+        <button type="button" data-i="0" aria-pressed="true">Oat</button>
+        <button type="button" data-i="1" aria-pressed="false">Vanilla</button>
+        <button type="button" data-i="2" aria-pressed="false">Chocolate</button>
+        <button type="button" data-i="3" aria-pressed="false">Barista</button>
+      </div>
+    </nav>
+    <div class="stage">
+      <div class="carton" id="carton">
+        <div class="gable"></div>
+        <div class="front" id="label"></div>
+        <div class="side"></div>
+        <div class="word">MOO-MOO</div>
+      </div>
+    </div>
+    <div class="flavour-name" id="name">Oat Original</div>
+  </section>
+  <section class="story">
+    <h2>From field to foam.</h2>
+    <div class="cards">
+      <article><b>Oat</b>Milled and steeped until the milk turns smooth.</article>
+      <article><b>Vanilla</b>A soft finish over the same oat base.</article>
+      <article><b>Chocolate</b>Cocoa folded in, not the other way around.</article>
+      <article><b>Barista</b>Steams clean and holds a heart.</article>
+    </div>
+  </section>
+  <script>
+    (function () {
+      const flavours = [
+        { name: "Oat Original", art: "assets/art-oat.png", label: "assets/label-oat.png" },
+        { name: "Vanilla", art: "assets/art-vanilla.png", label: "assets/label-vanilla.png" },
+        { name: "Chocolate", art: "assets/art-chocolate.png", label: "assets/label-chocolate.png" },
+        { name: "Barista", art: "assets/art-barista.png", label: "assets/label-barista.png" }
+      ];
+      const artL = document.getElementById("artL");
+      const artR = document.getElementById("artR");
+      const label = document.getElementById("label");
+      const carton = document.getElementById("carton");
+      function show(i) {
+        const f = flavours[i];
+        document.body.dataset.flavour = String(i);
+        artL.style.backgroundImage = "url('" + f.art + "')";
+        artR.style.backgroundImage = "url('" + f.art + "')";
+        label.style.backgroundImage = "url('" + f.label + "')";
+        document.getElementById("name").textContent = f.name;
+        carton.style.transform = "rotateY(" + (i * 16 - 8) + "deg)";
+        document.querySelectorAll("#pills button").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.i) === i)));
+      }
+      document.getElementById("pills").addEventListener("click", (e) => {
+        const btn = e.target.closest("button");
+        if (btn) show(Number(btn.dataset.i));
+      });
+      addEventListener("scroll", () => {
+        const y = Math.min(1, scrollY / innerHeight);
+        const i = Number(document.body.dataset.flavour || 0);
+        carton.style.transform = "rotateY(" + (i * 16 - 8 + y * 28) + "deg) translateY(" + (y * -30) + "px)";
+      }, { passive: true });
+      show(0);
+      setTimeout(() => document.getElementById("intro").classList.add("done"), 900);
+    })();
+  </script>
+</body>
+</html>

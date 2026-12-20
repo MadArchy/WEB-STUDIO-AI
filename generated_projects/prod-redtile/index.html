@@ -1,48 +1,109 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><link rel="icon" href="data:,"/><title>Redtile — Restaurantes &amp; Gastronomía</title><style>
-:root{--bg:#08A443;--surface:#0B0F1A;--accent:#ECEBEC;--text:#F8FAFC;--muted:#94A3B8;--border:rgba(255,255,255,0.09);}
-*{box-sizing:border-box;margin:0;padding:0;overflow-wrap:anywhere;}
-body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.55;}
-header{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px);background:rgba(5,6,10,0.84);border-bottom:1px solid var(--border);}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px;}
-.nav{display:flex;align-items:center;justify-content:space-between;min-height:66px;gap:12px;}
-.brand{font-family:Georgia, 'Playfair Display', serif;font-weight:800;font-size:18px;letter-spacing:-0.02em;}
-.btn{background:var(--accent);color:#05060A;border:none;padding:9px 16px;border-radius:10px;font-weight:700;font-size:12px;cursor:pointer;text-decoration:none;}
-.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border);padding:8px 14px;border-radius:10px;font-size:12px;cursor:pointer;}
-.btn-ghost.active{background:var(--accent);color:#05060A;border-color:transparent;font-weight:700;}
-.eyebrow{font-family:monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);}
-h1{font-family:Georgia, 'Playfair Display', serif;font-size:clamp(2rem,4.2vw,3.6rem);line-height:1.06;letter-spacing:-0.03em;}
-.lead{color:var(--muted);font-size:15px;margin-top:12px;max-width:640px;}
-footer{border-top:1px solid var(--border);padding:26px 20px;margin-top:48px;text-align:center;font-size:12px;color:var(--muted);}
-.hero-h{padding:60px 0 36px;text-align:center;max-width:780px;margin:0 auto;}
-.tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-bottom:24px;}
-.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
-.mcard{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:22px;}
-.mcard h3{font-family:Georgia, 'Playfair Display', serif;font-size:18px;margin-top:6px;}
-.mcard p{font-size:13px;color:var(--muted);margin-top:8px;}
-.book{margin-top:36px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;}
-@media(max-width:680px){.mgrid{grid-template-columns:1fr;}}
-</style></head><body>
-<header><div class="wrap nav"><span class="brand">Redtile</span><a class="btn" href="#reserve">Reserve</a></div></header>
-<main class="wrap">
-  <section class="hero-h"><span class="eyebrow">Restaurantes &amp; Gastronomía · Signature Experience</span><h1 style="margin-top:10px;">Redtile</h1><p class="lead" style="margin:14px auto 0;">Free AI website template. A simple, light site for a cherry float, where an empty glass waits to be filled with dark cherry soda and cream next to &quot;Cherry…</p></section>
-  <div class="tabs"><button type="button" class="btn-ghost active" data-t="all">All Offerings</button><button type="button" class="btn-ghost" data-t="a">Signature</button><button type="button" class="btn-ghost" data-t="b">Curated</button><button type="button" class="btn-ghost" data-t="c">Private</button></div>
-  <section class="mgrid"><article class="mcard" data-tab="a">
-            <span class="eyebrow">01</span><h3>Red Tile Soda: Cherry Float — build </h3>
-            <p>(Texto Íntegro Original)</p></article><article class="mcard" data-tab="a">
-            <span class="eyebrow">02</span><h3>What the clip shows</h3>
-            <p>Red Tile Soda: Cherry Float — build prompt</p></article><article class="mcard" data-tab="b">
-            <span class="eyebrow">03</span><h3>Splicing the build clip at load time</h3>
-            <p>1. Assets (use these exact URLs)</p></article><article class="mcard" data-tab="b">
-            <span class="eyebrow">04</span><h3>Fixed stage</h3>
-            <p>Load both stills through the image proxy, 1080 px wide, with `crossOrigin = &#x27;anonymous&#x27;`:</p></article><article class="mcard" data-tab="c">
-            <span class="eyebrow">05</span><h3>Nav</h3>
-            <p>`https://images.higgs.ai/?default=1&amp;output=webp&amp;url=&lt;encodeURIComponent(url)&gt;&amp;w=1080&amp;q=85`</p></article><article class="mcard" data-tab="c">
-            <span class="eyebrow">06</span><h3>Handwritten note</h3>
-            <p>What the clip shows (final spliced timeline, 355 frames = 14.79 s at 24 fps)</p></article></section>
-  <section id="reserve" class="book"><div><strong style="font-family:Georgia, 'Playfair Display', serif;font-size:18px;">Plan your experience with Redtile</strong><p style="font-size:13px;color:var(--muted);">Instant confirmation in preview mode.</p></div><button type="button" class="btn" id="resBtn">Request Reservation</button></section>
-</main>
-<footer>Redtile · Hospitality &amp; Experience Archetype</footer>
-<script>
-document.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-t]').forEach(x=>x.classList.remove('active'));b.classList.add('active');const t=b.dataset.t;document.querySelectorAll('.mcard').forEach(c=>c.style.display=(t==='all'||c.dataset.tab===t)?'':'none');}));
-document.getElementById('resBtn').onclick=e=>{e.target.textContent='Request Prepared ✓';};
-</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Red Tile Soda — Cherry Float</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #ecebec; color: #261616; font-family: Georgia, "Palatino Linotype", serif; }
+    nav { position: fixed; z-index: 5; top: 0; left: 0; right: 0; height: 72px; display: flex; align-items: center; justify-content: space-between; padding: 0 28px; }
+    .logo { font-size: 22px; }
+    .links { display: flex; gap: 22px; font-family: "Segoe UI", sans-serif; font-size: 12px; letter-spacing: .18em; }
+    .order { background: #8f5a54; color: #fff; border-radius: 999px; padding: 8px 16px; font-family: "Segoe UI", sans-serif; font-size: 12px; letter-spacing: .12em; }
+    .film { height: 520vh; }
+    .pin { position: sticky; top: 0; height: 100vh; }
+    .copy { position: absolute; left: 7vw; top: 28vh; max-width: 34vw; }
+    .copy h1, .copy h2 { font-size: clamp(40px, 6vw, 78px); line-height: .92; font-weight: 500; }
+    .copy p { margin-top: 16px; font-family: "Segoe UI", sans-serif; max-width: 28ch; line-height: 1.45; }
+    .glass { position: absolute; right: 8vw; top: 16vh; height: 68vh; }
+    .note { position: absolute; right: 28vw; top: 22vh; color: #8f5a54; font-family: "Segoe Script", "Palatino Linotype", cursive; font-size: 28px; transform: rotate(-6deg); }
+    .card { position: absolute; left: 7vw; bottom: 10vh; background: #fff; padding: 18px 20px; width: min(280px, 70vw); display: none; }
+    .card.on { display: block; }
+    @media (max-width: 800px) {
+      .links { display: none; }
+      .copy { left: 6vw; right: 6vw; top: 12vh; max-width: none; }
+      .glass { right: 50%; transform: translateX(50%); top: 38vh; height: 48vh; }
+      .note { right: auto; left: 8vw; top: 32vh; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">Red Tile Soda</div>
+    <div class="links"><span>MENU</span><span>THE BUILD</span><span>VISIT</span></div>
+    <div class="order">ORDER</div>
+  </nav>
+  <section class="film" id="film">
+    <div class="pin">
+      <div class="copy">
+        <h1 id="title">Cherry<br>Float</h1>
+        <p id="blurb">An empty glass waits. Scroll and the bar builds the drink.</p>
+      </div>
+      <div class="note" id="note">empty glass</div>
+      <img class="glass" id="glass" src="assets/empty.png" alt="Cherry float glass">
+      <div class="card" id="card"><b>Cherry Float</b><div>$7.50</div><p>Syrup, ice, soda, cream, cocoa, two cherries.</p></div>
+    </div>
+  </section>
+  <script>
+    (function () {
+      const steps = [
+        { at: 0, img: "empty", note: "empty glass", title: "Cherry<br>Float", blurb: "An empty glass waits. Scroll and the bar builds the drink." },
+        { at: 0.14, img: "syrup", note: "cherry syrup", title: "Syrup<br>first", blurb: "A dark ribbon pools at the base." },
+        { at: 0.28, img: "ice", note: "then ice", title: "Ice,<br>one by one", blurb: "Clear cubes drop into the red." },
+        { at: 0.44, img: "soda", note: "cherry soda", title: "The<br>pour", blurb: "Soda turns the glass softly pink." },
+        { at: 0.60, img: "cream", note: "cream", title: "A flat<br>foam", blurb: "Cream sits level with the rim." },
+        { at: 0.74, img: "cocoa", note: "cocoa", title: "A dust<br>of cocoa", blurb: "The sieve finishes the top." },
+        { at: 0.88, img: "cherries", note: "two cherries", title: "Cherry<br>Float", blurb: "One cherry on the foam, one on the rim." }
+      ];
+      const glass = document.getElementById("glass");
+      const note = document.getElementById("note");
+      const title = document.getElementById("title");
+      const blurb = document.getElementById("blurb");
+      const card = document.getElementById("card");
+      const keyed = {};
+      function keyStill(img) {
+        const c = document.createElement("canvas");
+        c.width = img.naturalWidth;
+        c.height = img.naturalHeight;
+        const g = c.getContext("2d");
+        g.drawImage(img, 0, 0);
+        const data = g.getImageData(0, 0, c.width, c.height);
+        const px = data.data;
+        const br = px[0], bgc = px[1], bb = px[2];
+        for (let i = 0; i < px.length; i += 4) {
+          const dr = px[i] - br, dg = px[i + 1] - bgc, db = px[i + 2] - bb;
+          const dist = Math.sqrt(dr * dr + dg * dg + db * db);
+          if (px[i] > 215 && px[i + 1] > 210 && dist < 26) px[i + 3] = 0;
+          else if (px[i] > 210 && dist < 40) px[i + 3] = Math.round(255 * (dist - 26) / 14);
+        }
+        g.putImageData(data, 0, 0);
+        return c.toDataURL("image/png");
+      }
+      steps.forEach((step) => {
+        const img = new Image();
+        img.onload = () => {
+          keyed[step.img] = keyStill(img);
+          if (glass.dataset.step === step.img) glass.src = keyed[step.img];
+        };
+        img.src = "assets/" + step.img + ".png";
+      });
+      function draw() {
+        const film = document.getElementById("film");
+        const t = Math.min(1, Math.max(0, scrollY / Math.max(1, film.offsetHeight - innerHeight)));
+        let step = steps[0];
+        steps.forEach((s) => { if (t >= s.at) step = s; });
+        glass.dataset.step = step.img;
+        const next = keyed[step.img] || ("assets/" + step.img + ".png");
+        if (glass.src !== next && !glass.src.endsWith(next)) glass.src = next;
+        note.textContent = step.note;
+        title.innerHTML = step.title;
+        blurb.textContent = step.blurb;
+        card.classList.toggle("on", t > 0.9);
+      }
+      addEventListener("scroll", draw, { passive: true });
+      draw();
+    })();
+  </script>
+</body>
+</html>

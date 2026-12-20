@@ -1,36 +1,151 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><link rel="icon" href="data:,"/><title>Nobunaga — Studio</title><style>
-:root{--bg:#E40038;--surface:#FFFFFF;--accent:#201408;--text:#0F172A;--muted:#475569;--border:rgba(15,23,42,0.12);}
-*{box-sizing:border-box;margin:0;padding:0;overflow-wrap:anywhere;}
-body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.55;}
-header{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px);background:rgba(255,255,255,0.88);border-bottom:1px solid var(--border);}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px;}
-.nav{display:flex;align-items:center;justify-content:space-between;min-height:66px;gap:12px;}
-.brand{font-family:'Inter Tight', Inter, system-ui, sans-serif;font-weight:800;font-size:18px;letter-spacing:-0.02em;}
-.btn{background:var(--accent);color:#FFFFFF;border:none;padding:9px 16px;border-radius:10px;font-weight:700;font-size:12px;cursor:pointer;text-decoration:none;}
-.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border);padding:8px 14px;border-radius:10px;font-size:12px;cursor:pointer;}
-.btn-ghost.active{background:var(--accent);color:#FFFFFF;border-color:transparent;font-weight:700;}
-.eyebrow{font-family:monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);}
-h1{font-family:'Inter Tight', Inter, system-ui, sans-serif;font-size:clamp(2rem,4.2vw,3.6rem);line-height:1.06;letter-spacing:-0.03em;}
-.lead{color:var(--muted);font-size:15px;margin-top:12px;max-width:640px;}
-footer{border-top:1px solid var(--border);padding:26px 20px;margin-top:48px;text-align:center;font-size:12px;color:var(--muted);}
-.mast{padding:64px 0 36px;border-bottom:1px solid var(--border);}
-.asym{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:36px 0;}
-.case{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:26px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;transition:0.25s;}
-.case.wide{grid-column:span 2;background:radial-gradient(circle at 85% 20%,#20140822,transparent 55%),var(--surface);}
-.case:hover{border-color:var(--accent);transform:translateY(-3px);}
-.case h3{font-family:'Inter Tight', Inter, system-ui, sans-serif;font-size:21px;margin-top:8px;}
-.case p{font-size:13px;color:var(--muted);margin-top:10px;}
-@media(max-width:780px){.asym{grid-template-columns:1fr;}.case.wide{grid-column:span 1;}}
-</style></head><body>
-<header><div class="wrap nav"><span class="brand">Nobunaga</span><span class="eyebrow">Websites &amp; Landing Pages</span><a class="btn" href="#work">Selected Work</a></div></header>
-<main class="wrap"><section class="mast"><span class="eyebrow">EDITORIAL STUDIO ARCHETYPE</span><h1 style="margin-top:10px;max-width:840px;">Nobunaga</h1><p class="lead">Free AI website template. A bold, retro website about the Japanese leader Oda Nobunaga, with a samurai drawing and big cream letters on bright red.</p></section>
-<section id="work" class="asym"><article class="case wide">
-            <span class="eyebrow">Case 01</span><h3>Prompt: Oda Nobunaga</h3>
-            <p>(Texto Íntegro Original)</p></article><article class="case ">
-            <span class="eyebrow">Case 02</span><h3>Section 1</h3>
-            <p>Prompt: Oda Nobunaga, &quot;Unifiers of Japan&quot; hero and bio</p></article><article class="case ">
-            <span class="eyebrow">Case 03</span><h3>Scroll beat</h3>
-            <p>Section 2:** a cream bio panel with the clan crest, six stats and a centred statement card.</p></article><article class="case wide">
-            <span class="eyebrow">Case 04</span><h3>Section 2</h3>
-            <p>Self-host them; the single file embeds them as base64 woff2.</p></article></section></main>
-<footer>Nobunaga · Editorial Portfolio &amp; Architecture Archetype</footer></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oda Nobunaga — Unifiers of Japan</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #E40038; color: #FAF3E9; font-family: "Segoe UI", sans-serif; }
+    .hero { position: relative; height: 220vh; background: #E40038; }
+    .pin { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+    nav { height: 64px; display: flex; justify-content: center; align-items: center; gap: 36px; border-bottom: 1px solid rgba(250,243,233,.5); font-weight: 800; letter-spacing: .08em; }
+    .kanji { text-align: center; margin-top: 18px; font-size: 28px; }
+    .title { position: absolute; left: 6vw; right: 6vw; top: 16vh; text-align: center; font-family: Impact, "Arial Black", sans-serif; line-height: .82; color: #FAF3E9; z-index: 1; pointer-events: none; mix-blend-mode: screen; }
+    .title span { display: block; }
+    .oda { font-size: clamp(72px, 16vw, 180px); }
+    .nobu { font-size: clamp(56px, 14vw, 160px); }
+    .stage { position: absolute; left: 50%; top: 10vh; width: min(78vw, 640px); height: min(78vw, 640px); transform: translateX(-50%); z-index: 4; }
+    .stage img { position: absolute; object-fit: contain; }
+    .lord { inset: 0; width: 100%; height: 100%; }
+    .piece { opacity: 0; transform-origin: center; }
+    .mask { left: 38%; top: 13%; width: 24%; height: 24%; }
+    .helmet { left: 31%; top: -6%; width: 38%; height: 32%; }
+    .horns { left: 27%; top: -12%; width: 46%; height: 22%; }
+    .chest { left: 33%; top: 36%; width: 34%; height: 36%; }
+    .flaps { left: 20%; top: 44%; width: 60%; height: 38%; }
+    canvas { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+    .bio { background: #FAF3E9; color: #201408; min-height: 100vh; padding: 10vh 8vw; }
+    .bio h2 { font-family: Impact, "Arial Black", sans-serif; font-size: clamp(40px, 7vw, 80px); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 36px; }
+    .stats div { border-top: 1px solid rgba(32,20,8,.25); padding-top: 10px; }
+    .stats b { display: block; font-size: 28px; }
+    .crest { width: 72px; margin-bottom: 16px; }
+    @media (max-width: 700px) { .stats { grid-template-columns: 1fr 1fr; } }
+  </style>
+</head>
+<body>
+  <section class="hero" id="hero">
+    <div class="pin">
+      <nav><span>MENU</span><span>ABOUT</span><span>STUDIO</span></nav>
+      <div class="kanji">織田信長</div>
+      <div class="title"><span class="oda">ODA</span><span class="nobu">NOBUNAGA</span></div>
+      <div class="stage" id="stage">
+        <img class="lord" src="assets/lord.png" alt="Oda Nobunaga in a kimono">
+        <img class="piece flaps" data-from="0.30" data-to="0.60" src="assets/flaps-fit.png" alt="">
+        <img class="piece chest" data-from="0.34" data-to="0.74" src="assets/chest-fit.png" alt="">
+        <img class="piece mask" data-from="0.16" data-to="0.46" src="assets/mask-fit.png" alt="">
+        <img class="piece helmet" data-from="0.22" data-to="0.54" src="assets/helmet-fit.png" alt="">
+        <img class="piece horns" data-from="0.40" data-to="0.70" src="assets/horns-fit.png" alt="">
+      </div>
+      <canvas id="petals"></canvas>
+    </div>
+  </section>
+  <section class="bio">
+    <img class="crest" src="assets/crest-fit.png" alt="Clan crest">
+    <h2>The unifier<br>who would not wait.</h2>
+    <div class="stats">
+      <div><b>1534</b>Born in Owari</div>
+      <div><b>1560</b>Okehazama</div>
+      <div><b>1568</b>Enters Kyoto</div>
+      <div><b>1575</b>Nagashino</div>
+      <div><b>1576</b>Azuchi castle</div>
+      <div><b>1582</b>Honno-ji</div>
+    </div>
+  </section>
+  <script>
+    (function () {
+      const pieces = [...document.querySelectorAll(".piece")];
+      const stage = document.getElementById("stage");
+      const canvas = document.getElementById("petals");
+      const ctx = canvas.getContext("2d");
+      const petalImg = new Image();
+      petalImg.src = "assets/petal-fit.png";
+      const lord = document.querySelector(".lord");
+      const bits = Array.from({ length: 28 }, () => ({ x: Math.random(), y: Math.random(), s: 10 + Math.random() * 16, v: 0.4 + Math.random() }));
+      function keyWhite(img) {
+        if (!img.naturalWidth || img.dataset.keyed) return;
+        img.dataset.keyed = "1";
+        const c = document.createElement("canvas");
+        c.width = img.naturalWidth; c.height = img.naturalHeight;
+        const g = c.getContext("2d");
+        g.drawImage(img, 0, 0);
+        const data = g.getImageData(0, 0, c.width, c.height);
+        const p = data.data;
+        for (let i = 0; i < p.length; i += 4) {
+          if (p[i] > 235 && p[i + 1] > 235 && p[i + 2] > 235) p[i + 3] = 0;
+        }
+        g.putImageData(data, 0, 0);
+        img.src = c.toDataURL("image/png");
+      }
+      function keyPetals() {
+        if (!petalImg.naturalWidth || petalImg.dataset.keyed) return;
+        keyWhite(petalImg);
+      }
+      if (petalImg.complete) keyPetals(); else petalImg.addEventListener("load", keyPetals);
+      function keyLord() {
+        if (!lord.naturalWidth || lord.dataset.keyed) return;
+        lord.dataset.keyed = "1";
+        const c = document.createElement("canvas");
+        c.width = lord.naturalWidth; c.height = lord.naturalHeight;
+        const g = c.getContext("2d");
+        g.drawImage(lord, 0, 0);
+        const data = g.getImageData(0, 0, c.width, c.height);
+        const p = data.data;
+        const br = p[0], bg = p[1], bb = p[2];
+        for (let i = 0; i < p.length; i += 4) {
+          const dr = p[i] - br, dg = p[i + 1] - bg, db = p[i + 2] - bb;
+          if (dr * dr + dg * dg + db * db < 2800) p[i + 3] = 0;
+        }
+        g.putImageData(data, 0, 0);
+        lord.src = c.toDataURL("image/png");
+      }
+      if (lord.complete) keyLord(); else lord.addEventListener("load", keyLord);
+      document.querySelectorAll("img").forEach((img) => {
+        if (img.classList.contains("lord")) return;
+        const run = () => keyWhite(img);
+        if (img.complete) run(); else img.addEventListener("load", run);
+      });
+      function progress() {
+        const hero = document.getElementById("hero");
+        const max = hero.offsetHeight - innerHeight;
+        return Math.min(1, Math.max(0, scrollY / Math.max(1, max)));
+      }
+      function draw() {
+        const p = progress();
+        stage.style.transform = "translateX(-50%) scale(" + (1 + p * 0.12) + ") translateY(" + (p * 2) + "%)";
+        pieces.forEach((img) => {
+          const a = Number(img.dataset.from), b = Number(img.dataset.to);
+          const u = Math.min(1, Math.max(0, (p - a) / (b - a)));
+          img.style.opacity = u > 0.05 ? "1" : "0";
+          img.style.transform = "scale(" + (0.7 + u * 0.3) + ")";
+        });
+        if (canvas.width !== innerWidth || canvas.height !== innerHeight) {
+          canvas.width = innerWidth; canvas.height = innerHeight;
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+        if (petalImg.complete && petalImg.naturalWidth) {
+          bits.forEach((bit) => {
+            bit.y += bit.v * 0.004;
+            if (bit.y > 1.1) bit.y = -0.1;
+            ctx.drawImage(petalImg, bit.x * innerWidth, bit.y * innerHeight, bit.s, bit.s);
+          });
+        }
+        requestAnimationFrame(draw);
+      }
+      draw();
+    })();
+  </script>
+</body>
+</html>

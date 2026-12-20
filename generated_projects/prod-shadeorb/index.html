@@ -1,927 +1,109 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lumen Optics — Sunglasses</title>
   <style>
-    :root {
-      --stage: #E4E8EC;
-      --line: #C2C8CE;
-      --accent: #334B61;
-      --ink: #252B31;
-    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body {
-      background: var(--stage);
-      color: var(--ink);
-      font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
-    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
-
-    canvas#bg {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
-    }
-    canvas#gl {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 1;
-      cursor: grab;
-      touch-action: pan-y;
-    }
-    canvas#gl.free { touch-action: none; }
-    canvas#gl.hot { cursor: pointer; }
-    canvas#gl.drag { cursor: grabbing; }
-
-    #shadow {
-      position: fixed;
-      left: 50%;
-      z-index: 1;
-      height: 60px;
-      transform: translateX(-50%);
-      background: radial-gradient(closest-side, rgba(37, 43, 49, 0.18), transparent);
-      pointer-events: none;
-    }
-
-    /* Filter Pill top-right */
-    nav#pill {
-      position: fixed;
-      top: 26px;
-      right: 28px;
-      z-index: 5;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      padding: 5px;
-      background: rgba(255, 255, 255, 0.78);
-      backdrop-filter: blur(14px) saturate(1.2);
-      -webkit-backdrop-filter: blur(14px) saturate(1.2);
-      border-radius: 999px;
-      box-shadow: 0 1px 2px rgba(18,23,28,0.06), 0 6px 22px rgba(18,23,28,0.07);
-      font-size: 12px;
-      transition: opacity 0.28s ease, transform 0.28s ease;
-    }
-    .plus-btn {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: #fff;
-      box-shadow: 0 1px 3px rgba(18,23,28,0.14);
-      margin-right: 4px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex: 0 0 30px;
-    }
-    .plus-btn svg { transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
-    .plus-btn.on svg { transform: rotate(45deg); }
-    .f-chip {
-      padding: 7px 12px;
-      border-radius: 999px;
-      transition: background 0.25s ease, color 0.25s ease;
-      white-space: nowrap;
-    }
-    .f-chip.on {
-      background: rgba(51, 75, 97, 0.12);
-      color: var(--accent);
-      font-weight: 500;
-    }
-    .seg {
-      display: inline-flex;
-      align-items: center;
-      gap: 2px;
-      margin-left: 6px;
-      padding-left: 6px;
-      border-left: 1px solid rgba(37, 43, 49, 0.12);
-    }
-    .seg-btn {
-      padding: 7px 11px;
-      border-radius: 999px;
-      transition: background 0.25s ease, color 0.25s ease;
-    }
-    .seg-btn.on {
-      background: var(--accent);
-      color: #fff;
-      font-weight: 500;
-    }
-
-    /* Minus button to fold grid back into sphere */
-    button#minus {
-      position: fixed;
-      left: 50%;
-      bottom: 6.5vh;
-      transform: translateX(-50%);
-      z-index: 5;
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: #fff;
-      box-shadow: 0 1px 3px rgba(18,23,28,0.12), 0 6px 18px rgba(18,23,28,0.09);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease, transform 0.25s ease;
-    }
-    button#minus:hover { transform: translateX(-50%) scale(1.06); }
-
-    /* Focus overlay */
-    #focus {
-      position: fixed;
-      inset: 0;
-      z-index: 4;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.28s ease;
-    }
-    #focus .name {
-      position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 15px;
-      font-weight: 500;
-      letter-spacing: 0.005em;
-      white-space: nowrap;
-    }
-    #focus .row {
-      position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      align-items: center;
-      gap: 44px;
-      pointer-events: auto;
-    }
-    #focus .price { font-size: 15px; font-weight: 500; }
-    #focus .buy {
-      background: var(--accent);
-      color: #fff;
-      font-size: 12.5px;
-      font-weight: 500;
-      border-radius: 999px;
-      padding: 9px 22px;
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-    #focus .buy:hover { background: #223547; transform: scale(1.03); }
-
-    button#close {
-      position: fixed;
-      z-index: 6;
-      width: 28px;
-      height: 28px;
-      border: 1px solid var(--ink);
-      border-radius: 4px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 0;
-      pointer-events: none;
-      background: rgba(228, 232, 236, 0.7);
-    }
-
-    /* Hover tag in grid mode */
-    #hoverTag {
-      position: fixed;
-      z-index: 4;
-      transform: translateX(-50%);
-      text-align: center;
-      font-size: 10.5px;
-      line-height: 1.45;
-      color: rgba(37, 43, 49, 0.62);
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.12s ease;
-    }
-    #hoverTag span { display: block; }
-
-    /* Mode hint pill bottom-left */
-    .mode-pill {
-      position: fixed;
-      left: 24px;
-      bottom: 20px;
-      z-index: 4;
-      display: flex;
-      gap: 6px;
-      font-size: 11px;
-      color: rgba(37, 43, 49, 0.65);
-    }
-    .mode-pill button {
-      background: rgba(255,255,255,0.68);
-      border: 1px solid rgba(37,43,49,0.12);
-      border-radius: 999px;
-      padding: 5px 11px;
-      font-size: 11px;
-      backdrop-filter: blur(8px);
-    }
-    .mode-pill button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
-
-    /* 3 x 100vh scroll track driving Lens -> Grid -> Focus */
-    main { position: relative; z-index: 0; pointer-events: none; }
-    section.sec { height: 100vh; }
-    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-
-    @media (max-width: 760px) {
-      nav#pill {
-        top: 14px;
-        right: 50%;
-        transform: translateX(50%);
-        font-size: 11px;
-        gap: 1px;
-        padding: 4px;
-        max-width: calc(100vw - 16px);
-        overflow-x: auto;
-      }
-      .plus-btn { width: 26px; height: 26px; flex: 0 0 26px; }
-      .f-chip { padding: 6px 8px; }
-      .seg { margin-left: 3px; padding-left: 3px; }
-      .seg-btn { padding: 6px 8px; }
-      .mode-pill { left: 12px; bottom: 12px; }
-    }
+    html, body { height: 100%; background: #E4E8EC; color: #252B31; font-family: "Segoe UI", sans-serif; overflow: hidden; }
+    canvas { position: fixed; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+    canvas.drag { cursor: grabbing; }
+    nav { position: fixed; z-index: 3; top: 22px; right: 22px; display: flex; gap: 6px; padding: 6px; background: rgba(255,255,255,.78); border-radius: 999px; }
+    button { border: 0; background: transparent; border-radius: 999px; padding: 7px 12px; font: inherit; cursor: pointer; color: #252B31; }
+    button[aria-pressed="true"] { background: #334B61; color: #fff; }
+    .hint { position: fixed; left: 24px; bottom: 22px; font-size: 13px; color: rgba(37,43,49,.6); }
   </style>
 </head>
 <body>
-  <canvas id="bg"></canvas>
-  <canvas id="gl" aria-label="Lumen Optics 80-pair interactive lens sphere and infinite grid"></canvas>
-  <div id="shadow"></div>
-
-  <nav id="pill" aria-label="Catalogue filters">
-    <button type="button" class="plus-btn" id="flatBtn" aria-label="Toggle flat block layout">
-      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#252B31" stroke-width="1.6" stroke-linecap="round"><path d="M6 1v10M1 6h10"/></svg>
-    </button>
-    <button type="button" class="f-chip" data-toggle="round">Round</button>
-    <button type="button" class="f-chip" data-toggle="aviator">Aviator</button>
-    <button type="button" class="f-chip" data-toggle="under150">Under $150</button>
-    <span class="seg">
-      <button type="button" class="seg-btn on" data-mat="all">All</button>
-      <button type="button" class="seg-btn" data-mat="acetate">Acetate</button>
-      <button type="button" class="seg-btn" data-mat="metal">Metal</button>
-    </span>
+  <canvas id="orb" tabindex="0" aria-label="A spinning ball of sunglasses. Drag to turn."></canvas>
+  <nav>
+    <button type="button" data-filter="all" aria-pressed="true">All</button>
+    <button type="button" data-filter="round" aria-pressed="false">Round</button>
+    <button type="button" data-filter="aviator" aria-pressed="false">Aviator</button>
   </nav>
-
-  <button type="button" id="minus" aria-label="Return to lens sphere">
-    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#252B31" stroke-width="1.6" stroke-linecap="round"><path d="M1 6h10"/></svg>
-  </button>
-
-  <div id="focus">
-    <div class="name" id="focusName"></div>
-    <div class="row" id="focusRow">
-      <span class="price" id="focusPrice"></span>
-      <button type="button" class="buy" id="buyBtn">Buy Now</button>
-    </div>
-  </div>
-  <button type="button" id="close" aria-label="Close focus">
-    <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="#252B31" stroke-width="1.4" stroke-linecap="round"><path d="M1.5 1.5 8.5 8.5M8.5 1.5l-7 7"/></svg>
-  </button>
-  <div id="hoverTag"><span id="htName"></span><span id="htPrice"></span></div>
-
-  <div class="mode-pill">
-    <button type="button" id="mLens" class="on">Lens Sphere</button>
-    <button type="button" id="mGrid">Canvas Grid</button>
-  </div>
-
-  <main>
-    <section class="sec"><h1 class="sr-only">Sunglasses collection</h1></section>
-    <section class="sec"><h2 class="sr-only">Browse the grid</h2></section>
-    <section class="sec"><h2 class="sr-only">Product focus</h2></section>
-  </main>
-
+  <div class="hint">Drag the ball. Filter the pairs.</div>
   <script>
     (function () {
-      // 1. Build all 80 Lumen Optics sunglasses products from the prompt specification
-      const MODELS = ['Vela','Orla','Nimo','Seren','Arlo','Juno','Kite','Lumen','Rhea','Tova','Ines','Calder','Mara'];
-      const COLOURS = [
-        ['Havana Green', '#4b3621', '#274334'], ['Dark Havana', '#362316', '#2a2a2e'],
-        ['Honey Green', '#b98240', '#2d4e3d'], ['Black Smoke', '#17191c', '#292e36'],
-        ['Crystal Green', '#b8c4bc', '#305442'], ['Smoke Crystal', '#9da5ae', '#363b45'],
-        ['Steel Blue', '#53687e', '#2f4b6a'], ['Champagne Fade', '#d2bc98', '#6a5b4a'],
-        ['Silver Smoke', '#aeb6be', '#303843'], ['Gunmetal Green', '#4a5159', '#254235'],
-        ['Gold Octagon', '#b9964e', '#4b3f2b'], ['Rose Gold Fade', '#c59283', '#5c4049'],
-        ['Tortoise Cat-Eye', '#5c381f', '#382a20'], ['Ice Mirror Shield', '#7b8a98', '#7baec8'],
-        ['Olive Square', '#555b3c', '#2b3928'], ['Wine Butterfly', '#5c232d', '#402029']
-      ];
-
-      const ALL_PRODUCTS = Array.from({ length: 80 }, (_, id) => {
-        const model = MODELS[id % 13];
-        const group = Math.floor(id / 20);
-        const style = ['Round', 'Pilot', 'Frame', 'Edit'][group];
-        const size = 48 + ((7 * id) % 9);
-        const col = COLOURS[id % COLOURS.length];
-        const price = 78 + (((37 * id) % 19) * 10);
-        const round = group === 0 || (group === 1 && id % 5 === 3) || (group === 3 && id % 7 === 0);
-        const aviator = group === 1 || id === 78;
-        const metal = group === 1 || (group === 3 && id % 4 === 1);
-        const acetate = group === 0 || group === 2 || (group === 3 && !metal);
-        const shape = group === 0 ? 'round' : group === 1 ? 'aviator' : group === 2 ? (id % 2 ? 'cateye' : 'square') : (id % 2 ? 'shield' : 'square');
-        return {
-          id,
-          name: `${model} ${style} ${size} ${col[0]}`,
-          price,
-          round,
-          aviator,
-          metal,
-          acetate,
-          under150: price < 150,
-          frameColor: col[1],
-          lensColor: col[2],
-          shape
-        };
-      });
-
-      const hash2 = (a, b) => {
-        const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453;
-        return s - Math.floor(s);
-      };
-
-      // Pre-render each of the 80 crisp studio sunglasses sprites onto offscreen canvases (high performance!)
-      const SPRITES = ALL_PRODUCTS.map((p) => {
-        const c = document.createElement('canvas');
-        c.width = 240;
-        c.height = 100;
-        const g = c.getContext('2d');
-        g.save();
-        g.translate(120, 52);
-
-        const isThin = p.metal;
-        const fw = isThin ? 3.2 : 7.2;
-        g.strokeStyle = p.frameColor;
-        g.lineWidth = fw;
-        g.lineJoin = 'round';
-        g.lineCap = 'round';
-
-        const drawLens = (side) => {
-          const cx = side * 46;
-          g.beginPath();
-          if (p.shape === 'round') {
-            g.ellipse(cx, 2, 34, 31, 0, 0, Math.PI * 2);
-          } else if (p.shape === 'aviator') {
-            g.moveTo(cx - side * 36, -20);
-            g.quadraticCurveTo(cx, -26, cx + side * 36, -15);
-            g.quadraticCurveTo(cx + side * 38, 28, cx + side * 8, 32);
-            g.quadraticCurveTo(cx - side * 28, 30, cx - side * 36, -20);
-            g.closePath();
-          } else if (p.shape === 'cateye') {
-            g.moveTo(cx - side * 34, -14);
-            g.quadraticCurveTo(cx + side * 12, -24, cx + side * 40, -28);
-            g.quadraticCurveTo(cx + side * 32, 24, cx, 24);
-            g.quadraticCurveTo(cx - side * 32, 22, cx - side * 34, -14);
-            g.closePath();
-          } else {
-            g.roundRect(cx - 36, -24, 72, 48, 11);
+      const canvas = document.getElementById("orb");
+      const ctx = canvas.getContext("2d");
+      const names = ["round", "aviator", "square", "cat"];
+      const imgs = names.map((name) => {
+        const img = new Image();
+        img.src = "assets/" + name + ".png";
+        img.addEventListener("load", () => {
+          if (img.dataset.keyed) return;
+          img.dataset.keyed = "1";
+          const c = document.createElement("canvas");
+          c.width = img.naturalWidth; c.height = img.naturalHeight;
+          const g = c.getContext("2d");
+          g.drawImage(img, 0, 0);
+          const data = g.getImageData(0, 0, c.width, c.height);
+          const p = data.data;
+          const br = p[0], bg = p[1], bb = p[2];
+          for (let i = 0; i < p.length; i += 4) {
+            const dr = p[i] - br, dg = p[i + 1] - bg, db = p[i + 2] - bb;
+            if (dr * dr + dg * dg + db * db < 1400) p[i + 3] = 0;
           }
-          const lg = g.createLinearGradient(cx - 30, -28, cx + 30, 30);
-          lg.addColorStop(0, p.lensColor);
-          lg.addColorStop(0.55, p.lensColor + 'cc');
-          lg.addColorStop(1, '#12171cbb');
-          g.fillStyle = lg;
-          g.fill();
-          g.stroke();
-
-          // Diagonal studio glass specular glint
-          g.save();
-          g.clip();
-          g.fillStyle = 'rgba(255,255,255,0.24)';
-          g.beginPath();
-          g.moveTo(cx - 28, -32);
-          g.lineTo(cx - 8, -32);
-          g.lineTo(cx - 32, 32);
-          g.lineTo(cx - 50, 32);
-          g.closePath();
-          g.fill();
-          g.restore();
-        };
-
-        if (p.shape === 'shield') {
-          g.beginPath();
-          g.roundRect(-86, -24, 172, 46, 16);
-          const lg = g.createLinearGradient(-80, -24, 80, 26);
-          lg.addColorStop(0, p.lensColor);
-          lg.addColorStop(0.5, '#a8d5eecc');
-          lg.addColorStop(1, p.lensColor);
-          g.fillStyle = lg;
-          g.fill();
-          g.stroke();
-          // Nose cutout
-          g.fillStyle = '#E4E8EC';
-          g.beginPath();
-          g.arc(0, 22, 12, Math.PI, 0);
-          g.fill();
-        } else {
-          drawLens(-1);
-          drawLens(1);
-          // Bridge + double bar for aviator
-          g.beginPath();
-          g.moveTo(-12, -8);
-          g.quadraticCurveTo(0, -15, 12, -8);
-          if (p.shape === 'aviator') {
-            g.moveTo(-20, -22);
-            g.lineTo(20, -22);
-          }
-          g.stroke();
-        }
-
-        // Outer temple hinge lugs
-        g.fillStyle = p.frameColor;
-        g.fillRect(-92, -16, 10, 5);
-        g.fillRect(82, -16, 10, 5);
-        g.restore();
-        return c;
-      });
-
-      // 2. Procedural Marching-Squares Topographic Contour Background (#bg)
-      const bgCanvas = document.getElementById('bg');
-      const bgCtx = bgCanvas.getContext('2d');
-      function valueNoise(x, y) {
-        const ix = Math.floor(x), iy = Math.floor(y);
-        const fx = x - ix, fy = y - iy;
-        const ux = fx * fx * (3 - 2 * fx);
-        const uy = fy * fy * (3 - 2 * fy);
-        const a = hash2(ix, iy), b = hash2(ix + 1, iy);
-        const c = hash2(ix, iy + 1), d = hash2(ix + 1, iy + 1);
-        return a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy;
-      }
-      function fbm(x, y) {
-        return valueNoise(x, y) * 0.62 + valueNoise(2.1 * x + 7, 2.1 * y + 3) * 0.28 + valueNoise(4.3 * x + 1, 4.3 * y + 9) * 0.10;
-      }
-      function drawContours(W, H, DPR) {
-        bgCanvas.width = Math.round(W * DPR);
-        bgCanvas.height = Math.round(H * DPR);
-        bgCtx.setTransform(DPR, 0, 0, DPR, 0, 0);
-        bgCtx.fillStyle = '#E4E8EC';
-        bgCtx.fillRect(0, 0, W, H);
-
-        const step = 10;
-        const cols = Math.ceil(W / step) + 1;
-        const rows = Math.ceil(H / step) + 1;
-        const field = new Float32Array(cols * rows);
-        for (let j = 0; j < rows; j++) {
-          for (let i = 0; i < cols; i++) {
-            field[j * cols + i] = fbm((i * step) / 380 + 3.2, (j * step) / 380 + 1.7);
-          }
-        }
-        bgCtx.strokeStyle = 'rgba(194, 200, 206, 0.48)';
-        bgCtx.lineWidth = 0.85;
-        bgCtx.beginPath();
-        for (let iso = 0.22; iso <= 0.86; iso += 0.055) {
-          for (let j = 0; j < rows - 1; j++) {
-            for (let i = 0; i < cols - 1; i++) {
-              const v0 = field[j * cols + i];
-              const v1 = field[j * cols + i + 1];
-              const v2 = field[(j + 1) * cols + i + 1];
-              const v3 = field[(j + 1) * cols + i];
-              const x = i * step, y = j * step;
-              const pts = [];
-              if ((v0 < iso) !== (v1 < iso)) pts.push([x + ((iso - v0) / (v1 - v0)) * step, y]);
-              if ((v1 < iso) !== (v2 < iso)) pts.push([x + step, y + ((iso - v1) / (v2 - v1)) * step]);
-              if ((v2 < iso) !== (v3 < iso)) pts.push([x + ((iso - v3) / (v2 - v3)) * step, y + step]);
-              if ((v3 < iso) !== (v0 < iso)) pts.push([x, y + ((iso - v0) / (v3 - v0)) * step]);
-              if (pts.length >= 2) {
-                bgCtx.moveTo(pts[0][0], pts[0][1]);
-                bgCtx.lineTo(pts[1][0], pts[1][1]);
-              }
-            }
-          }
-        }
-        bgCtx.stroke();
-      }
-
-      // 3. Main Interactive Lens Sphere -> Free-Pan Grid -> Product Focus Engine
-      const glCanvas = document.getElementById('gl');
-      const ctx = glCanvas.getContext('2d');
-      const shadowEl = document.getElementById('shadow');
-      const pillEl = document.getElementById('pill');
-      const minusBtn = document.getElementById('minus');
-      const focusEl = document.getElementById('focus');
-      const focusNameEl = document.getElementById('focusName');
-      const focusPriceEl = document.getElementById('focusPrice');
-      const focusRowEl = document.getElementById('focusRow');
-      const closeBtn = document.getElementById('close');
-      const hoverTag = document.getElementById('hoverTag');
-      const mLensBtn = document.getElementById('mLens');
-      const mGridBtn = document.getElementById('mGrid');
-
-      let W = window.innerWidth, H = window.innerHeight, DPR = Math.min(window.devicePixelRatio || 1, 2);
-
-      // Filter state
-      const filters = { round: false, aviator: false, under150: false, mat: 'all' };
-      let visibleSet = ALL_PRODUCTS.slice().sort((a, b) => hash2(a.id, 17) - hash2(b.id, 17));
-      let C = Math.max(1, Math.round(Math.sqrt(1.25 * visibleSet.length)));
-      let R = Math.ceil(visibleSet.length / C);
-
-      // Filter scatter animation
-      let scatterPhase = 'none'; // 'out' | 'in' | 'none'
-      let scatterT = 0;
-      let pendingSet = null;
-
-      // Camera & interaction state
-      let zoomTarget = 0, zoom = 0;   // 0 = Lens Sphere, 1 = Canvas Grid
-      let focusTarget = 0, focus = 0; // 0 = Unfocused, 1 = Product Focus
-      let flatTarget = 0, flat = 0;   // 0 = Sphere, 1 = Flat Block
-      let panX = 0, panY = 0, panTargetX = 0, panTargetY = 0;
-      let focusedCell = { i: 0, j: 0, prod: visibleSet[0] };
-
-      // Pointer & magnifier state
-      const cur = { x: W * 0.5, y: H * 0.5, sx: W * 0.5, sy: H * 0.5, present: 0, over: false };
-      let dragging = false, dragX = 0, dragY = 0, dragMoved = 0, dragVx = 0, dragVy = 0;
-      let drawnSlots = [];
-      let hoveredSlot = null;
-
-      function mod(n, m) { return ((n % m) + m) % m; }
-      function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
-      function easeIO3(t) { t = clamp(t, 0, 1); return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
-      function smoothstep(x) { const t = clamp(x, 0, 1); return t * t * (3 - 2 * t); }
-
-      function getProductAt(i, j) {
-        const idx = (mod(j, R) * C + mod(i, C)) % visibleSet.length;
-        return visibleSet[idx];
-      }
-
-      function computeFilteredSet() {
-        let list = ALL_PRODUCTS.filter((p) => {
-          if (filters.round && !p.round) return false;
-          if (filters.aviator && !p.aviator) return false;
-          if (filters.under150 && !p.under150) return false;
-          if (filters.mat === 'acetate' && !p.acetate) return false;
-          if (filters.mat === 'metal' && !p.metal) return false;
-          return true;
+          g.putImageData(data, 0, 0);
+          img.src = c.toDataURL("image/png");
         });
-        if (!list.length && filters.mat !== 'all') {
-          filters.mat = 'all';
-          document.querySelectorAll('.seg-btn').forEach((b) => b.classList.toggle('on', b.dataset.mat === 'all'));
-          list = ALL_PRODUCTS.filter((p) => (!filters.round || p.round) && (!filters.aviator || p.aviator) && (!filters.under150 || p.under150));
-        }
-        return list.length ? list.sort((a, b) => hash2(a.id, 17) - hash2(b.id, 17)) : null;
-      }
-
-      function applyFilterChange() {
-        const next = computeFilteredSet();
-        if (!next) return;
-        pendingSet = next;
-        scatterPhase = 'out';
-        scatterT = 0;
-      }
-
-      document.querySelectorAll('[data-toggle]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const k = btn.dataset.toggle;
-          filters[k] = !filters[k];
-          btn.classList.toggle('on', filters[k]);
-          applyFilterChange();
-        });
+        return img;
       });
-      document.querySelectorAll('[data-mat]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          filters.mat = btn.dataset.mat;
-          document.querySelectorAll('[data-mat]').forEach((b) => b.classList.toggle('on', b === btn));
-          applyFilterChange();
-        });
-      });
-      document.getElementById('flatBtn').addEventListener('click', (e) => {
-        flatTarget = flatTarget > 0.5 ? 0 : 1;
-        e.currentTarget.classList.toggle('on', flatTarget > 0.5);
-      });
-
-      function goToSection(secIdx) {
-        window.scrollTo({ top: secIdx * window.innerHeight, behavior: 'smooth' });
-      }
-      minusBtn.addEventListener('click', () => goToSection(0));
-      mLensBtn.addEventListener('click', () => goToSection(0));
-      mGridBtn.addEventListener('click', () => goToSection(1));
-      closeBtn.addEventListener('click', () => goToSection(1));
-      document.getElementById('buyBtn').addEventListener('click', (e) => {
-        e.currentTarget.textContent = 'Added to Bag ✓';
-        setTimeout(() => { e.currentTarget.textContent = 'Buy Now'; }, 1100);
-      });
-
-      // Scroll drives Lens (0) -> Canvas Grid (1) -> Focus (2)
-      window.addEventListener('scroll', () => {
-        const s = window.scrollY / Math.max(1, window.innerHeight);
-        zoomTarget = clamp(s, 0, 1);
-        focusTarget = clamp(s - 1, 0, 1);
-        mLensBtn.classList.toggle('on', zoomTarget < 0.5);
-        mGridBtn.classList.toggle('on', zoomTarget >= 0.5);
-      }, { passive: true });
-
-      // Free-pan wheel inside Grid state + drag on Sphere and Grid
-      window.addEventListener('wheel', (e) => {
-        if (zoom > 0.85 && focus < 0.1) {
-          if (e.ctrlKey && e.deltaY > 4) { goToSection(0); return; }
-          const sp = W < 700 ? W / 2.35 : W < 1100 ? W / 3.5 : W / 4.6;
-          const rowSp = Math.max(0.29 * H, 0.62 * sp);
-          if (Math.abs(e.deltaX) > 2 || e.shiftKey) {
-            e.preventDefault();
-            panTargetX -= (e.shiftKey ? e.deltaY : e.deltaX) / sp;
-          }
-        }
-      }, { passive: false });
-
-      glCanvas.addEventListener('pointerdown', (e) => {
-        dragging = true;
-        dragX = e.clientX;
-        dragY = e.clientY;
-        dragMoved = 0;
-        dragVx = 0; dragVy = 0;
-        glCanvas.classList.add('drag');
-        glCanvas.setPointerCapture(e.pointerId);
-      });
-      glCanvas.addEventListener('pointermove', (e) => {
-        cur.x = e.clientX;
-        cur.y = e.clientY;
-        cur.over = true;
-        if (dragging) {
-          const dx = e.clientX - dragX;
-          const dy = e.clientY - dragY;
-          dragMoved += Math.hypot(dx, dy);
-          const Rs = W < 700 ? Math.min(W * 0.44, H * 0.30) : Math.min(W * 0.36, H * 0.37);
-          const s0 = 0.30 * Rs;
-          const sp = W < 700 ? W / 2.35 : W < 1100 ? W / 3.5 : W / 4.6;
-          const rowSp = Math.max(0.29 * H, 0.62 * sp);
-          const divX = zoom > 0.5 ? sp : s0;
-          const divY = zoom > 0.5 ? rowSp : s0 * 0.72;
-          panTargetX += dx / divX;
-          panTargetY += dy / divY;
-          dragVx = dx / divX;
-          dragVy = dy / divY;
-          dragX = e.clientX;
-          dragY = e.clientY;
-        }
-      });
-      glCanvas.addEventListener('pointerup', (e) => {
-        if (!dragging) return;
-        dragging = false;
-        glCanvas.classList.remove('drag');
-        if (dragMoved < 8) {
-          // Click on a pair -> focus it!
-          const hit = findSlotAt(e.clientX, e.clientY);
-          if (hit) {
-            focusedCell = { i: hit.i, j: hit.j, prod: hit.prod };
-            panTargetX = -hit.i;
-            panTargetY = -hit.j;
-            goToSection(2);
-          } else if (focus > 0.5) {
-            goToSection(1);
-          }
-        } else {
-          panTargetX += clamp(dragVx * 3.2, -3, 3);
-          panTargetY += clamp(dragVy * 3.2, -3, 3);
-        }
-      });
-      window.addEventListener('pointerleave', () => { cur.over = false; });
-      window.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') goToSection(focus > 0.4 ? 1 : 0);
-        if (e.key === 'ArrowRight') panTargetX -= 1;
-        if (e.key === 'ArrowLeft') panTargetX += 1;
-        if (e.key === 'ArrowDown' && zoom > 0.8 && focus < 0.1) panTargetY -= 1;
-        if (e.key === 'ArrowUp' && zoom > 0.8 && focus < 0.1) panTargetY += 1;
-      });
-
-      function findSlotAt(x, y) {
-        for (let k = drawnSlots.length - 1; k >= 0; k--) {
-          const s = drawnSlots[k];
-          if (Math.abs(x - s.x) <= s.w * 0.5 && Math.abs(y - s.y) <= s.h * 0.5) return s;
-        }
-        return null;
-      }
-
+      const items = Array.from({ length: 72 }, (_, i) => ({ i, kind: i % 4, round: i % 4 === 0, aviator: i % 4 === 1 }));
+      let rot = 0, tilt = 0.15, drag = null, filter = "all";
       function resize() {
-        W = window.innerWidth;
-        H = window.innerHeight;
-        DPR = Math.min(window.devicePixelRatio || 1, 2);
-        glCanvas.width = Math.round(W * DPR);
-        glCanvas.height = Math.round(H * DPR);
-        glCanvas.style.width = W + 'px';
-        glCanvas.style.height = H + 'px';
-        drawContours(W, H, DPR);
+        canvas.width = Math.round(innerWidth * Math.min(devicePixelRatio || 1, 2));
+        canvas.height = Math.round(innerHeight * Math.min(devicePixelRatio || 1, 2));
       }
-      window.addEventListener('resize', resize);
+      function visible(item) {
+        if (filter === "round") return item.round;
+        if (filter === "aviator") return item.aviator;
+        return true;
+      }
+      function draw() {
+        const w = canvas.width, h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = "#E4E8EC";
+        ctx.fillRect(0, 0, w, h);
+        const shown = items.filter(visible);
+        const tiles = [];
+        shown.forEach((item, n) => {
+          const y0 = 1 - (n / Math.max(1, shown.length - 1)) * 2;
+          const ring = Math.sqrt(Math.max(0, 1 - y0 * y0));
+          const lon = Math.PI * (3 - Math.sqrt(5)) * n + rot;
+          const x0 = Math.cos(lon) * ring;
+          const z0 = Math.sin(lon) * ring;
+          const y = y0 * Math.cos(tilt) - z0 * Math.sin(tilt);
+          const z = y0 * Math.sin(tilt) + z0 * Math.cos(tilt);
+          if (z < 0.02) return;
+          tiles.push({ item, x: x0, y, z });
+        });
+        tiles.sort((a, b) => a.z - b.z);
+        const R = Math.min(w, h) * 0.36;
+        tiles.forEach((t) => {
+          const img = imgs[t.item.kind];
+          const s = (46 + t.z * 54) * (w / 1440);
+          const px = w / 2 + t.x * R;
+          const py = h / 2 + t.y * R;
+          if (img.complete && img.naturalWidth) ctx.drawImage(img, px - s, py - s * 0.45, s * 2, s * 0.9);
+          else { ctx.fillStyle = "#334B61"; ctx.fillRect(px - s, py - 8, s * 2, 16); }
+        });
+        if (!drag) rot += 0.004;
+        requestAnimationFrame(draw);
+      }
+      canvas.addEventListener("pointerdown", (e) => { drag = { x: e.clientX, rot }; canvas.classList.add("drag"); canvas.setPointerCapture(e.pointerId); });
+      canvas.addEventListener("pointermove", (e) => { if (drag) rot = drag.rot + (e.clientX - drag.x) * 0.008; });
+      canvas.addEventListener("pointerup", () => { drag = null; canvas.classList.remove("drag"); });
+      document.querySelector("nav").addEventListener("click", (e) => {
+        const btn = e.target.closest("button");
+        if (!btn) return;
+        filter = btn.dataset.filter;
+        [...document.querySelectorAll("nav button")].forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      });
+      addEventListener("resize", resize);
       resize();
-
-      let lastTs = performance.now();
-      function loop(now) {
-        const dt = Math.min(0.05, (now - lastTs) / 1000);
-        lastTs = now;
-
-        // Smooth transitions
-        const damp = (curV, tgt, tau) => curV + (tgt - curV) * (1 - Math.exp(-dt / tau));
-        zoom = damp(zoom, zoomTarget, 0.14);
-        focus = damp(focus, focusTarget, 0.14);
-        flat = damp(flat, flatTarget, 0.22);
-        cur.sx = damp(cur.sx, cur.x, 0.10);
-        cur.sy = damp(cur.sy, cur.y, 0.10);
-        cur.present = damp(cur.present, (cur.over && !dragging && focus < 0.15) ? 1 : 0, 0.22);
-
-        // Filter scatter-out / scatter-in animation
-        let scatterPush = 0, scatterFade = 1;
-        if (scatterPhase === 'out') {
-          scatterT += dt / 0.42;
-          scatterPush = easeIO3(scatterT);
-          scatterFade = 1 - smoothstep(scatterT * 1.1);
-          if (scatterT >= 1) {
-            visibleSet = pendingSet;
-            C = Math.max(1, Math.round(Math.sqrt(1.25 * visibleSet.length)));
-            R = Math.ceil(visibleSet.length / C);
-            scatterPhase = 'in';
-            scatterT = 0;
-          }
-        } else if (scatterPhase === 'in') {
-          scatterT += dt / 0.38;
-          scatterFade = smoothstep(scatterT);
-          if (scatterT >= 1) { scatterPhase = 'none'; scatterFade = 1; }
-        }
-
-        const Rs = W < 700 ? Math.min(W * 0.44, H * 0.30) : Math.min(W * 0.36, H * 0.37);
-        const cy = H * 0.5 + 0.02 * H;
-        const s0 = 0.30 * Rs;
-        const sp = W < 700 ? W / 2.35 : W < 1100 ? W / 3.5 : W / 4.6;
-        const rowSp = Math.max(0.29 * H, 0.62 * sp);
-
-        // Slow idle turn on sphere + rim turning
-        if (zoom < 0.25 && flat < 0.2 && !dragging) {
-          const idleTurn = dt * 0.08 * (1 - cur.present * 0.85);
-          panX += idleTurn;
-          panTargetX += idleTurn;
-          if (cur.over) {
-            const mx = (cur.sx - W * 0.5) / Rs;
-            const my = (cur.sy - cy) / Rs;
-            const r = Math.hypot(mx, my);
-            const wRim = smoothstep((r - 0.82) / 0.3) * clamp((1.45 - r) / 0.25, 0, 1);
-            panTargetX -= mx * wRim * dt * 1.2;
-            panTargetY -= my * wRim * dt * 1.2;
-          }
-        }
-        panX = damp(panX, panTargetX, 0.22);
-        panY = damp(panY, panTargetY, 0.22);
-
-        // Update DOM chrome opacities
-        const homeVis = clamp(1 - zoom * 2.2, 0, 1);
-        pillEl.style.opacity = homeVis.toFixed(3);
-        pillEl.style.pointerEvents = homeVis > 0.4 ? 'auto' : 'none';
-        shadowEl.style.width = (1.5 * Rs) + 'px';
-        shadowEl.style.top = (cy + 0.96 * Rs) + 'px';
-        shadowEl.style.opacity = (homeVis * (1 - flat) * 0.9).toFixed(3);
-
-        const minusOp = clamp((zoom - 0.7) / 0.3, 0, 1) * clamp(1 - 3 * focus, 0, 1);
-        minusBtn.style.opacity = minusOp.toFixed(3);
-        minusBtn.style.pointerEvents = minusOp > 0.5 ? 'auto' : 'none';
-        glCanvas.classList.toggle('free', zoom > 0.85 && focus < 0.15);
-
-        // Compute lattice visible range
-        const ci = Math.round(-panX), cj = Math.round(-panY);
-        const radI = zoom > 0.2 ? 5 : 6;
-        const radJ = zoom > 0.2 ? 4 : 6;
-        const zE = easeIO3(zoom);
-        const fE = easeIO3(focus);
-
-        drawnSlots = [];
-        for (let j = cj - radJ; j <= cj + radJ; j++) {
-          for (let i = ci - radI; i <= ci + radI; i++) {
-            const u = i + panX;
-            const v = j + panY;
-            const prod = getProductAt(i, j);
-
-            // State 1: Azimuthal-equidistant sphere lens
-            const ax = u * s0;
-            const ay = v * s0 * 0.72;
-            const d = Math.hypot(ax, ay);
-            const theta = d / Rs;
-            const inLens = theta <= 1.6;
-            const sinc = theta > 0.001 ? Math.sin(theta) / theta : 1;
-            const ux = d > 0.001 ? ax / d : 0;
-            const uy = d > 0.001 ? ay / d : 0;
-            const kRad = Math.max(0, Math.cos(Math.min(theta, 1.57))) / sinc;
-
-            let lx = W * 0.5 + ax * sinc;
-            let ly = cy + ay * sinc;
-            let lw = 0.88 * s0 * sinc * (1 - (1 - kRad) * ux * ux);
-            let lhFactor = sinc * (1 - (1 - kRad) * uy * uy);
-            let lOp = inLens ? clamp((1.52 - theta) / 0.34, 0, 1) : 0;
-            const lZ = Math.cos(Math.min(theta, 1.57)) * Rs;
-
-            // Flat block toggle ("+")
-            if (flat > 0.01) {
-              const fs = Math.min(0.2 * Rs, (0.84 * W) / Math.min(11, C));
-              const colIdx = mod(i, C), rowIdx = mod(j, R);
-              const isBaseTile = Math.abs(i - ci) <= C / 2 && Math.abs(j - cj) <= R / 2;
-              const fx = W * 0.5 + (colIdx - (C - 1) * 0.5) * fs * 1.22;
-              const fy = H * 0.52 + (rowIdx - (R - 1) * 0.5) * fs * 0.72;
-              lx = lx + (fx - lx) * flat;
-              ly = ly + (fy - ly) * flat;
-              lw = lw + (fs * 0.96 - lw) * flat;
-              lhFactor = lhFactor + (1 - lhFactor) * flat;
-              lOp = lOp + ((isBaseTile ? 1 : 0) - lOp) * flat;
-            }
-
-            // State 2: Unwrapped infinite canvas grid
-            const gx = W * 0.5 + u * sp;
-            const gy = H * 0.52 + v * rowSp;
-            const gw = 0.78 * sp;
-            const gOp = (Math.abs(gx - W * 0.5) < W * 0.65 && Math.abs(gy - H * 0.5) < H * 0.68) ? 1 : 0;
-
-            let x = lx + (gx - lx) * zE;
-            let y = ly + (gy - ly) * zE;
-            let w = lw + (gw - lw) * zE;
-            let hFac = lhFactor + (1 - lhFactor) * zE;
-            let op = lOp + (gOp - lOp) * zE;
-
-            // Scatter outward on filter change
-            if (scatterPush > 0.001) {
-              const scDist = Rs * (0.35 + 0.45 * hash2(i, j)) * scatterPush;
-              x += ux * scDist;
-              y += uy * scDist;
-            }
-            op *= scatterFade;
-
-            // Cursor magnifier (1.55x on sphere, 1.16x on grid)
-            let gMag = 0;
-            if (cur.present > 0.01 && op > 0.02) {
-              const rCur = Math.hypot(x - cur.sx, y - cur.sy);
-              const R0 = (1.25 * s0) * (1 - zE) + (0.55 * sp) * zE;
-              const amp = 0.55 * (1 - zE) + 0.16 * zE;
-              gMag = Math.exp(-Math.pow(rCur / R0, 2)) * cur.present;
-              w *= (1 + amp * gMag);
-              x += (x - cur.sx) * amp * gMag * 0.48;
-              y += (y - cur.sy) * amp * gMag * 0.48;
-            }
-
-            // State 3: Product Focus
-            const isFocused = (i === focusedCell.i && j === focusedCell.j);
-            const fw = W < 700 ? Math.min(0.78 * W, 360) : W < 1100 ? 0.45 * W : Math.min(0.28 * W, 420);
-            const focusY = H * 0.45;
-            if (fE > 0.001) {
-              if (isFocused) {
-                x = x + (W * 0.5 - x) * fE;
-                y = y + (focusY - y) * fE;
-                w = w + (fw - w) * fE;
-                hFac = hFac + (1 - hFac) * fE;
-                op = op + (1 - op) * fE;
-              } else {
-                const underFocused = Math.abs(x - W * 0.5) < 0.72 * fw && Math.abs(y - focusY) < 0.45 * fw;
-                op *= (1 - fE * (underFocused ? 1 : 0.75));
-              }
-            }
-
-            if (op <= 0.01 || w < 8) continue;
-            const h = w * (100 / 240) * Math.max(0.25, hFac);
-            drawnSlots.push({
-              i, j, prod, x, y, w, h, op,
-              z: isFocused ? 100000 : (lZ * 10 + gMag * 5000)
-            });
-          }
-        }
-
-        // Painter's sort & draw
-        drawnSlots.sort((a, b) => a.z - b.z);
-        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-        ctx.clearRect(0, 0, W, H);
-        for (const s of drawnSlots) {
-          ctx.globalAlpha = clamp(s.op, 0, 1);
-          ctx.drawImage(SPRITES[s.prod.id], s.x - s.w * 0.5, s.y - s.h * 0.5, s.w, s.h);
-        }
-        ctx.globalAlpha = 1;
-
-        // Hover cursor & grid hover tag
-        hoveredSlot = cur.over && !dragging ? findSlotAt(cur.x, cur.y) : null;
-        glCanvas.classList.toggle('hot', Boolean(hoveredSlot));
-        if (hoveredSlot && zoom > 0.85 && focus < 0.1) {
-          document.getElementById('htName').textContent = hoveredSlot.prod.name;
-          document.getElementById('htPrice').textContent = '$' + hoveredSlot.prod.price;
-          hoverTag.style.left = hoveredSlot.x + 'px';
-          hoverTag.style.top = (hoveredSlot.y + hoveredSlot.h * 0.5 + 10) + 'px';
-          hoverTag.style.opacity = '1';
-        } else {
-          hoverTag.style.opacity = '0';
-        }
-
-        // Focus overlay positioning
-        const focOp = clamp((focus - 0.5) / 0.5, 0, 1);
-        focusEl.style.opacity = focOp.toFixed(3);
-        closeBtn.style.opacity = focOp.toFixed(3);
-        closeBtn.style.pointerEvents = focOp > 0.4 ? 'auto' : 'none';
-        if (focOp > 0.01 && focusedCell.prod) {
-          const fw = W < 700 ? Math.min(0.78 * W, 360) : W < 1100 ? 0.45 * W : Math.min(0.28 * W, 420);
-          const fh = fw * (100 / 240);
-          const focusY = H * 0.45;
-          focusNameEl.textContent = focusedCell.prod.name;
-          focusPriceEl.textContent = '$' + focusedCell.prod.price;
-          focusNameEl.style.top = (focusY + fh * 0.5 + 26 + (1 - focOp) * 8) + 'px';
-          focusRowEl.style.top = (focusY + fh * 0.5 + 62 + (1 - focOp) * 8) + 'px';
-          closeBtn.style.left = (W * 0.5 + fw * 0.5 - 6) + 'px';
-          closeBtn.style.top = (focusY - fh * 0.5 - 34) + 'px';
-        }
-
-        requestAnimationFrame(loop);
-      }
-
-      requestAnimationFrame(loop);
+      draw();
     })();
   </script>
 </body>

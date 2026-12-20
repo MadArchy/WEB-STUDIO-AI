@@ -107,50 +107,18 @@
       transition: opacity 0.48s var(--ease), transform 0.72s var(--ease), filter 0.45s ease;
       will-change: opacity, transform, filter;
     }
-    #imgCutaway {
+    #imgCutaway, #hoverVideo {
       opacity: 0;
       pointer-events: none;
     }
-    /* Hovering Drive reveals hood/front drive cutaway; hovering Battery reveals underbody battery cutaway */
-    .media-frame.hover-drive #imgCutaway {
+    .media-frame.hover-drive #hoverVideo,
+    .media-frame.hover-battery #hoverVideo {
       opacity: 1;
-      clip-path: inset(0 46% 0 0);
     }
-    .media-frame.hover-battery #imgCutaway {
-      opacity: 1;
-      clip-path: inset(28% 12% 0 30%);
-    }
-    .media-frame.detail-drive #imgCutaway {
-      opacity: 1;
-      clip-path: inset(0 0 0 0);
-      transform: scale(1.18) translate(9%, 4%);
-    }
+    .media-frame.detail-drive #imgCutaway,
     .media-frame.detail-battery #imgCutaway {
       opacity: 1;
-      clip-path: inset(0 0 0 0);
-      transform: scale(1.22) translate(-6%, -7%);
     }
-
-    /* Wheel visual overlay ring accents (Aero Disc / Sport Forged) */
-    .wheel-accent {
-      position: absolute;
-      border-radius: 50%;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.35s ease;
-    }
-    .media-frame[data-wheel="aero"] .wheel-accent {
-      opacity: 1;
-      background: radial-gradient(circle, rgba(220,232,242,0.55) 0%, rgba(72,88,104,0.82) 56%, transparent 70%);
-      border: 2px solid rgba(255,255,255,0.45);
-    }
-    .media-frame[data-wheel="forged"] .wheel-accent {
-      opacity: 1;
-      background: repeating-conic-gradient(from 0deg, rgba(20,24,28,0.8) 0deg 18deg, rgba(237,255,57,0.22) 18deg 36deg);
-      border: 2px solid rgba(237,255,57,0.55);
-    }
-    #wheelF { left: 36.2%; top: 53.5%; width: 10.6%; height: 19.6%; }
-    #wheelR { left: 74.6%; top: 51.5%; width: 8.6%; height: 16.8%; }
 
     /* 4 Image-relative Hotspots (48px target, compact #edff39 electric-green disc) */
     .hotspot {
@@ -315,10 +283,9 @@
     </div>
 
     <div class="media-frame" id="mediaFrame" data-wheel="multi">
-      <img id="imgExterior" class="plane-img" src="assets/images/veyra-exterior.webp" alt="VEYRA silver electric sedan studio study" />
-      <img id="imgCutaway" class="plane-img" src="assets/images/veyra-cutaway.webp" alt="VEYRA internal electric drive and modular battery cutaway" />
-      <div class="wheel-accent" id="wheelF"></div>
-      <div class="wheel-accent" id="wheelR"></div>
+      <img id="imgExterior" class="plane-img" src="assets/images/exterior-polished.png" alt="VEYRA silver electric sedan studio study" />
+      <img id="imgCutaway" class="plane-img" src="assets/images/drive-blue.png" alt="VEYRA internal electric drive and modular battery cutaway" />
+      <video id="hoverVideo" class="plane-img" muted playsinline preload="auto"></video>
 
       <!-- Exact 4 image-relative overview hotspots from prompt -->
       <button type="button" class="hotspot" id="hsDrive" data-hs="drive" style="left:25%; top:48%" aria-label="Electric drive">
@@ -412,18 +379,37 @@
       };
 
       const PAINTS = [
-        { id: 'silver', label: 'Studio Silver', hex: '#cfd6de', filter: 'none' },
-        { id: 'electric', label: 'Electric Green', hex: '#d8ef4c', filter: 'hue-rotate(55deg) saturate(1.45) brightness(1.04)' },
-        { id: 'lime', label: 'Lime Green', hex: '#9ed96b', filter: 'hue-rotate(82deg) saturate(1.32) brightness(1.02)' },
-        { id: 'sky', label: 'Sky Blue', hex: '#7ab2d6', filter: 'hue-rotate(192deg) saturate(1.22) brightness(1.03)' },
-        { id: 'graphite', label: 'Graphite', hex: '#49525c', filter: 'saturate(0.35) brightness(0.76) contrast(1.12)' }
+        { id: 'silver', label: 'Studio Silver', hex: '#cfd6de', src: 'assets/images/exterior-polished.png' },
+        { id: 'electric', label: 'Electric Green', hex: '#d8ef4c', src: 'assets/images/config/electric-green.png' },
+        { id: 'lime', label: 'Lime Green', hex: '#9ed96b', src: 'assets/images/config/lime-green.png' },
+        { id: 'sky', label: 'Sky Blue', hex: '#7ab2d6', src: 'assets/images/config/sky-blue.png' },
+        { id: 'graphite', label: 'Graphite', hex: '#49525c', src: 'assets/images/config/graphite.png' }
       ];
 
       const WHEELS = [
-        { id: 'multi', label: 'Multi-spoke' },
-        { id: 'aero', label: 'Aero Disc' },
-        { id: 'forged', label: 'Sport Forged' }
+        { id: 'multi', label: 'Multi-spoke', src: 'assets/images/exterior-polished.png' },
+        { id: 'aero', label: 'Aero Disc', src: 'assets/images/config/wheels-aero.png' },
+        { id: 'forged', label: 'Sport Forged', src: 'assets/images/config/wheels-forged.png' }
       ];
+      const hoverVideo = document.getElementById('hoverVideo');
+      const cutaway = document.getElementById('imgCutaway');
+
+      function showHover(kind) {
+        const src = kind === 'drive' ? 'assets/images/hood-hover-forward.mp4' : 'assets/images/battery-hover-forward.mp4';
+        if (hoverVideo.getAttribute('src') !== src) hoverVideo.src = src;
+        hoverVideo.play().catch(() => {});
+      }
+      function hideHover() {
+        hoverVideo.pause();
+        hoverVideo.removeAttribute('src');
+        hoverVideo.load();
+      }
+      function applyLook() {
+        const paint = PAINTS.find((p) => p.id === selectedPaint);
+        const wheel = WHEELS.find((w) => w.id === selectedWheel);
+        imgExt.src = selectedWheel !== 'multi' ? wheel.src : paint.src;
+        imgExt.style.filter = 'none';
+      }
 
       let mode = 'overview'; // 'overview' | 'detail' | 'paint' | 'wheels'
       let selectedPaint = 'silver';
@@ -435,23 +421,25 @@
 
       // Hover preview on Drive & Battery hotspots only when in overview
       document.getElementById('hsDrive').addEventListener('pointerenter', () => {
-        if (mode === 'overview') frame.classList.add('hover-drive');
+        if (mode === 'overview') { frame.classList.add('hover-drive'); showHover('drive'); }
       });
       document.getElementById('hsDrive').addEventListener('pointerleave', () => {
-        if (mode === 'overview') frame.classList.remove('hover-drive');
+        if (mode === 'overview') { frame.classList.remove('hover-drive'); hideHover(); }
       });
       document.getElementById('hsBattery').addEventListener('pointerenter', () => {
-        if (mode === 'overview') frame.classList.add('hover-battery');
+        if (mode === 'overview') { frame.classList.add('hover-battery'); showHover('battery'); }
       });
       document.getElementById('hsBattery').addEventListener('pointerleave', () => {
-        if (mode === 'overview') frame.classList.remove('hover-battery');
+        if (mode === 'overview') { frame.classList.remove('hover-battery'); hideHover(); }
       });
 
       function enterDetail(sys) {
         clearHoverPose();
         closeAppearance();
         mode = 'detail';
+        hideHover();
         document.body.classList.add('in-detail');
+        cutaway.src = sys === 'drive' ? 'assets/images/drive-blue.png' : 'assets/images/battery-blue.png';
         frame.classList.add(sys === 'drive' ? 'detail-drive' : 'detail-battery');
         hotspots.forEach((h) => h.classList.add('disabled'));
 
@@ -514,7 +502,7 @@
             b.innerHTML = `<span class="swatch" style="background:${p.hex}"></span><span>${p.label}</span>`;
             b.addEventListener('click', () => {
               selectedPaint = p.id;
-              imgExt.style.filter = p.filter;
+              applyLook();
               dockOpts.querySelectorAll('.opt-btn').forEach((x) => x.classList.remove('selected'));
               b.classList.add('selected');
             });
@@ -530,6 +518,7 @@
             b.addEventListener('click', () => {
               selectedWheel = w.id;
               frame.dataset.wheel = w.id;
+              applyLook();
               dockOpts.querySelectorAll('.opt-btn').forEach((x) => x.classList.remove('selected'));
               b.classList.add('selected');
             });

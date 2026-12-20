@@ -1,36 +1,276 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><link rel="icon" href="data:,"/><title>Melli — Studio</title><style>
-:root{--bg:#0D0B1A;--surface:#0B0F1A;--accent:#4A4568;--text:#F8FAFC;--muted:#94A3B8;--border:rgba(255,255,255,0.09);}
-*{box-sizing:border-box;margin:0;padding:0;overflow-wrap:anywhere;}
-body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.55;}
-header{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px);background:rgba(5,6,10,0.84);border-bottom:1px solid var(--border);}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px;}
-.nav{display:flex;align-items:center;justify-content:space-between;min-height:66px;gap:12px;}
-.brand{font-family:Georgia, 'Playfair Display', serif;font-weight:800;font-size:18px;letter-spacing:-0.02em;}
-.btn{background:var(--accent);color:#05060A;border:none;padding:9px 16px;border-radius:10px;font-weight:700;font-size:12px;cursor:pointer;text-decoration:none;}
-.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border);padding:8px 14px;border-radius:10px;font-size:12px;cursor:pointer;}
-.btn-ghost.active{background:var(--accent);color:#05060A;border-color:transparent;font-weight:700;}
-.eyebrow{font-family:monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);}
-h1{font-family:Georgia, 'Playfair Display', serif;font-size:clamp(2rem,4.2vw,3.6rem);line-height:1.06;letter-spacing:-0.03em;}
-.lead{color:var(--muted);font-size:15px;margin-top:12px;max-width:640px;}
-footer{border-top:1px solid var(--border);padding:26px 20px;margin-top:48px;text-align:center;font-size:12px;color:var(--muted);}
-.mast{padding:64px 0 36px;border-bottom:1px solid var(--border);}
-.asym{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:36px 0;}
-.case{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:26px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;transition:0.25s;}
-.case.wide{grid-column:span 2;background:radial-gradient(circle at 85% 20%,#4A456822,transparent 55%),var(--surface);}
-.case:hover{border-color:var(--accent);transform:translateY(-3px);}
-.case h3{font-family:Georgia, 'Playfair Display', serif;font-size:21px;margin-top:8px;}
-.case p{font-size:13px;color:var(--muted);margin-top:10px;}
-@media(max-width:780px){.asym{grid-template-columns:1fr;}.case.wide{grid-column:span 1;}}
-</style></head><body>
-<header><div class="wrap nav"><span class="brand">Melli</span><span class="eyebrow">Agencias &amp; Estudios</span><a class="btn" href="#work">Selected Work</a></div></header>
-<main class="wrap"><section class="mast"><span class="eyebrow">EDITORIAL STUDIO ARCHETYPE</span><h1 style="margin-top:10px;max-width:840px;">Melli</h1><p class="lead">Free AI website template. A soft, playful website for a 3D animation class, with a dewy purple flower and a bumblebee on a dreamy lavender blurry background.</p></section>
-<section id="work" class="asym"><article class="case wide">
-            <span class="eyebrow">Case 01</span><h3>Overview</h3>
-            <p>(Texto Íntegro Original)</p></article><article class="case ">
-            <span class="eyebrow">Case 02</span><h3>Core Architecture</h3>
-            <p>=====================================================================</p></article><article class="case ">
-            <span class="eyebrow">Case 03</span><h3>Interactive Modules</h3>
-            <p>=====================================================================</p></article><article class="case wide">
-            <span class="eyebrow">Case 04</span><h3>Analytics</h3>
-            <p>&lt;meta charset=&quot;utf-8&quot;&gt;, &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;</p></article></section></main>
-<footer>Melli · Editorial Portfolio &amp; Architecture Archetype</footer></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Melli — Master 3D Artistry</title>
+  <meta name="description" content="Master 3D animation in three days. A bee flies the page as you scroll.">
+  <style>
+    :root {
+      --ink: #0d0b1a; --muted: #4a4568; --lilac: #e7e3fb; --num: #cfc6f6;
+      --num-dark: rgba(214,203,255,.55); --violet: #5b3bd1; --pad: clamp(18px, 3.2vw, 46px);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: auto; }
+    body { font-family: "Segoe UI", system-ui, sans-serif; color: var(--ink); background: var(--lilac); overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    .nav { position: fixed; z-index: 30; top: 0; left: 0; right: 0; display: flex; align-items: center; padding: 18px var(--pad) 0; pointer-events: none; }
+    .nav > * { pointer-events: auto; }
+    .logo { width: 40px; height: 40px; display: grid; place-items: center; margin-right: clamp(28px, 5vw, 66px); }
+    .logo svg { width: 38px; height: 38px; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+    .logo:hover svg { transform: rotate(90deg); }
+    .nav__links { display: flex; gap: clamp(22px, 4.5vw, 58px); font-size: 15.5px; }
+    .nav__cta { margin-left: auto; font-weight: 600; font-size: 16px; }
+    body.on-dark .nav, body.on-dark .badge { color: #fff; }
+    .badge { position: fixed; z-index: 30; right: var(--pad); bottom: 22px; display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 500; color: #2b2550; }
+    .badge b { font-weight: 700; color: var(--violet); }
+    body.on-dark .badge b { color: #d9ccff; }
+    #bee { position: fixed; inset: 0; z-index: 20; width: 100%; height: 100%; pointer-events: none; }
+    section { position: relative; min-height: 100vh; height: 100vh; overflow: hidden; }
+    .flower { position: absolute; pointer-events: none; user-select: none; will-change: transform; }
+    .hero { background: #e4e0fa url("assets/hero-bg.png") center/cover no-repeat; z-index: 3; }
+    .hero h1 { position: absolute; left: 0; right: 0; top: 15.5vh; text-align: center; font-weight: 800; font-size: clamp(42px, 6.25vw, 112px); line-height: 1.04; letter-spacing: -.035em; text-shadow: 0 0 40px rgba(255,255,255,.35); z-index: 2; }
+    .hero h1 .line { display: block; }
+    .hero__side { position: absolute; right: clamp(24px, 6.5vw, 120px); top: 59vh; width: min(260px, 80vw); z-index: 2; }
+    .hero__side p { font-size: clamp(15px, 1.45vw, 20px); line-height: 1.32; color: var(--muted); }
+    .join { display: inline-flex; align-items: center; gap: 14px; margin-top: 40px; font-weight: 600; font-size: clamp(15px, 1.4vw, 19px); }
+    .join i { width: 25px; height: 32px; border: 1.8px solid currentColor; border-radius: 10px; display: grid; place-items: center; font-style: normal; }
+    .hero .flower--cosmos { width: clamp(420px, 64vw, 1100px); left: -14vw; bottom: -24vw; z-index: 1; filter: drop-shadow(0 30px 40px rgba(80,50,160,.18)); }
+    .num { font-weight: 600; line-height: .8; letter-spacing: -.06em; font-size: clamp(110px, 15vw, 250px); color: var(--num); }
+    .title { font-weight: 700; font-size: clamp(30px, 3.4vw, 56px); line-height: 1.12; letter-spacing: -.02em; }
+    .copy { margin-top: 22px; font-size: clamp(13.5px, 1.05vw, 16px); line-height: 1.6; color: var(--muted); max-width: 420px; }
+    .s1 { background: linear-gradient(180deg, #e4e0fa 0%, #ece9fc 100%); z-index: 2; }
+    .s1 .flower--hang { width: clamp(380px, 46vw, 820px); left: -9vw; top: -14vw; }
+    .s1 .num { position: absolute; left: 6vw; top: 50vh; }
+    .s1 .text { position: absolute; left: 50vw; top: 41vh; width: min(520px, 44vw); }
+    .s2 { background: #3a1f8c url("assets/s2-bg.png") center/cover no-repeat; color: #fff; z-index: 3; }
+    .s2::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(25,10,70,.45) 0%, rgba(25,10,70,0) 55%); }
+    .s2 .num { color: var(--num-dark); position: relative; }
+    .s2 .text { position: absolute; left: 6vw; top: 22vh; width: min(500px, 46vw); }
+    .s2 .title { margin-top: 22px; }
+    .s2 .copy { color: rgba(240,234,255,.82); }
+    .s2 .flower--iris { width: clamp(380px, 46vw, 820px); right: -8vw; bottom: -20vw; z-index: 2; filter: drop-shadow(0 40px 60px rgba(20,0,60,.45)); }
+    .s3 { background: linear-gradient(180deg, #ece9fc 0%, #e7e3fb 100%); z-index: 1; }
+    .s3 .flower--passion { width: clamp(360px, 42vw, 760px); left: -10vw; top: 6vh; }
+    .s3 .text { position: absolute; left: 54vw; top: 26vh; width: min(500px, 40vw); }
+    .s3 .title { margin-top: 24px; }
+    .foot { background: #e7e3fb; height: 100vh; z-index: 1; }
+    .foot .brand { position: absolute; left: var(--pad); bottom: 80px; }
+    .foot .brand strong { display: block; font-size: clamp(30px, 3vw, 46px); font-weight: 700; letter-spacing: -.02em; }
+    .foot .brand span { font-size: 14px; color: var(--muted); }
+    .foot .cols { position: absolute; right: calc(var(--pad) + 120px); bottom: 80px; display: flex; gap: 64px; font-size: 14.5px; font-weight: 500; }
+    .foot .cols a { display: block; line-height: 1.9; }
+    .foot .cta { position: absolute; left: 50%; top: 18vh; transform: translateX(-50%); text-align: center; }
+    .foot .cta .title { font-size: clamp(30px, 3.6vw, 60px); }
+    .loader { position: fixed; inset: 0; z-index: 50; background: var(--lilac); display: grid; place-items: center; transition: opacity .8s ease, visibility .8s; }
+    .loader.done { opacity: 0; visibility: hidden; }
+    .loader svg { width: 46px; height: 46px; animation: spin 1.6s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (max-width: 760px) {
+      .nav__links { display: none; }
+      .hero h1 { top: 14vh; }
+      .hero__side { top: auto; bottom: 14vh; right: 18px; width: 62vw; }
+      .hero .flower--cosmos { width: 110vw; left: -38vw; bottom: -55vw; }
+      .s1 .num { top: 16vh; left: auto; right: 6vw; }
+      .s1 .text, .s3 .text { left: 18px; right: 18px; width: auto; top: auto; bottom: 10vh; }
+      .s2 .text { left: 18px; right: 18px; width: auto; top: 14vh; }
+      .s3 .flower--passion { width: 90vw; }
+      .foot .cols { right: 18px; bottom: 150px; gap: 30px; }
+      .foot .brand { bottom: 150px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="loader" id="loader" aria-hidden="true">
+    <svg viewBox="0 0 40 40"><path fill="#0d0b1a" d="M20 0c1.2 11.5 8.5 18.8 20 20-11.5 1.2-18.8 8.5-20 20-1.2-11.5-8.5-18.8-20-20C11.5 18.8 18.8 11.5 20 0z"/></svg>
+  </div>
+  <nav class="nav">
+    <a class="logo" href="#top" aria-label="Home">
+      <svg viewBox="0 0 40 40"><path fill="currentColor" d="M20 0c1.2 11.5 8.5 18.8 20 20-11.5 1.2-18.8 8.5-20 20-1.2-11.5-8.5-18.8-20-20C11.5 18.8 18.8 11.5 20 0z"/></svg>
+    </a>
+    <div class="nav__links"><a href="#about">Inside the class</a><a href="#contact">Ping us</a></div>
+    <a class="nav__cta" href="#access">Buzz in!</a>
+  </nav>
+  <canvas id="bee" aria-hidden="true"></canvas>
+  <main>
+    <section class="hero" id="top" data-theme="light">
+      <h1><span class="line">Imagine your next site</span><span class="line">built just like this</span></h1>
+      <img class="flower flower--cosmos" data-speed="-0.25" data-rot="8" alt="" src="assets/cosmos.png">
+      <div class="hero__side">
+        <p>Master 3D animation in just three days with our newest program</p>
+        <a class="join" href="#access"><i>›</i>Buzz in!</a>
+      </div>
+    </section>
+    <section class="s1" id="about" data-theme="light">
+      <img class="flower flower--hang" data-speed="0.35" data-rot="-6" alt="" src="assets/hang.png">
+      <div class="num">01</div>
+      <div class="text">
+        <h2 class="title">Explore this<br>Universe of<br>3D Motion</h2>
+        <p class="copy">Every lesson is crafted by studio veterans to equip you with the newest methods and software in 3D animation. Whether you're just starting or already a pro, our program will sharpen your skills fast.</p>
+      </div>
+    </section>
+    <section class="s2" id="access" data-theme="dark">
+      <div class="text">
+        <div class="num">02</div>
+        <h2 class="title">Claim Early<br>Invite</h2>
+        <p class="copy">Get early entry to our all-new 3D animation lessons! Add your name to the waitlist and you'll be first to enroll with VIP pricing.</p>
+      </div>
+      <img class="flower flower--iris" data-speed="-0.3" data-rot="10" alt="" src="assets/iris.png">
+    </section>
+    <section class="s3" data-theme="light">
+      <img class="flower flower--passion" data-speed="-0.2" data-rot="-10" alt="" src="assets/passion.png">
+      <div class="text">
+        <div class="num">03</div>
+        <h2 class="title">Study and<br>Build with Us!</h2>
+        <p class="copy">Become part of a lively hive of artists. Ship real work, get notes from expert mentors and see your concepts come alive in vivid 3D depth.</p>
+      </div>
+    </section>
+    <section class="foot" id="contact" data-theme="light">
+      <div class="cta"><h2 class="title">Prepared to fly high?</h2><a class="join" href="#access"><i>›</i>Buzz in!</a></div>
+      <div class="brand"><strong>Melli</strong><span>Master 3D Artistry</span></div>
+      <div class="cols">
+        <div><a href="#about">Class</a><a href="#access">Invite</a></div>
+        <div><a href="#contact">Studio</a><a href="#top">Top</a></div>
+      </div>
+    </section>
+  </main>
+  <div class="badge">Scroll <b>the hive</b></div>
+  <script>
+    (function () {
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const canvas = document.getElementById("bee");
+      const ctx = canvas.getContext("2d");
+      const loader = document.getElementById("loader");
+      const flowers = [...document.querySelectorAll(".flower")];
+
+      function keyWhite(img) {
+        const c = document.createElement("canvas");
+        c.width = img.naturalWidth; c.height = img.naturalHeight;
+        const g = c.getContext("2d");
+        g.drawImage(img, 0, 0);
+        const data = g.getImageData(0, 0, c.width, c.height);
+        const p = data.data;
+        for (let i = 0; i < p.length; i += 4) {
+          const m = Math.min(p[i], p[i + 1], p[i + 2]);
+          if (m > 228) p[i + 3] = Math.round(p[i + 3] * (1 - (m - 228) / 27));
+        }
+        g.putImageData(data, 0, 0);
+        return c;
+      }
+      function keyBlack(img) {
+        const c = document.createElement("canvas");
+        c.width = img.naturalWidth; c.height = img.naturalHeight;
+        const g = c.getContext("2d");
+        g.drawImage(img, 0, 0);
+        const data = g.getImageData(0, 0, c.width, c.height);
+        const p = data.data;
+        for (let i = 0; i < p.length; i += 4) {
+          const m = Math.max(p[i], p[i + 1], p[i + 2]);
+          if (m < 48) p[i + 3] = 0;
+        }
+        g.putImageData(data, 0, 0);
+        return c;
+      }
+
+      let beeImg = null, wingImg = null, ready = 0;
+      function done() {
+        ready += 1;
+        if (ready >= 2) loader.classList.add("done");
+      }
+      const bee = new Image();
+      bee.onload = () => { beeImg = keyWhite(bee); done(); };
+      bee.src = "assets/bee.png";
+      const wing = new Image();
+      wing.onload = () => { wingImg = keyBlack(wing); done(); };
+      wing.src = "assets/wing.png";
+
+      flowers.forEach((img) => {
+        const apply = () => {
+          if (img.dataset.keyed) return;
+          img.dataset.keyed = "1";
+          const keyed = keyWhite(img);
+          img.src = keyed.toDataURL("image/png");
+        };
+        if (img.complete && img.naturalWidth) apply();
+        else img.addEventListener("load", apply);
+      });
+
+      const keys = [
+        { y: 0.00, x: 0.62, yy: 0.58, s: 0.16, r: -0.2 },
+        { y: 0.22, x: 0.28, yy: 0.42, s: 0.14, r: 0.4 },
+        { y: 0.45, x: 0.70, yy: 0.48, s: 0.15, r: -0.15 },
+        { y: 0.68, x: 0.34, yy: 0.55, s: 0.16, r: 0.25 },
+        { y: 1.00, x: 0.52, yy: 0.46, s: 0.18, r: 0 }
+      ];
+      function sample(t) {
+        let i = 0;
+        while (i < keys.length - 2 && t > keys[i + 1].y) i += 1;
+        const a = keys[i], b = keys[i + 1];
+        const u = (t - a.y) / Math.max(0.0001, b.y - a.y);
+        const e = u * u * (3 - 2 * u);
+        return {
+          x: a.x + (b.x - a.x) * e,
+          y: a.yy + (b.yy - a.yy) * e,
+          s: a.s + (b.s - a.s) * e,
+          r: a.r + (b.r - a.r) * e
+        };
+      }
+      function resize() {
+        const dpr = Math.min(devicePixelRatio || 1, 2);
+        canvas.width = Math.round(innerWidth * dpr);
+        canvas.height = Math.round(innerHeight * dpr);
+        canvas.style.width = innerWidth + "px";
+        canvas.style.height = innerHeight + "px";
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      function progress() {
+        const max = document.documentElement.scrollHeight - innerHeight;
+        return Math.min(1, Math.max(0, scrollY / Math.max(1, max)));
+      }
+      function draw() {
+        const t = progress();
+        const dark = document.elementFromPoint(innerWidth / 2, innerHeight / 2);
+        const section = dark && dark.closest("section");
+        document.body.classList.toggle("on-dark", !!(section && section.dataset.theme === "dark"));
+        flowers.forEach((img) => {
+          const rect = img.getBoundingClientRect();
+          const mid = (rect.top + rect.bottom) / 2 - innerHeight / 2;
+          const speed = Number(img.dataset.speed || 0);
+          const rot = Number(img.dataset.rot || 0);
+          img.style.transform = "translateY(" + (mid * speed * 0.15) + "px) rotate(" + (rot + mid * 0.01) + "deg)";
+        });
+        ctx.clearRect(0, 0, innerWidth, innerHeight);
+        if (!beeImg) return;
+        const p = sample(t);
+        const size = Math.min(innerWidth, innerHeight) * p.s;
+        const bob = reduced ? 0 : Math.sin(performance.now() / 160) * 8;
+        const flap = reduced ? 0.2 : Math.sin(performance.now() / 70) * 0.55;
+        ctx.save();
+        ctx.translate(p.x * innerWidth, p.y * innerHeight + bob);
+        ctx.rotate(p.r);
+        if (wingImg) {
+          ctx.save();
+          ctx.rotate(-0.4 + flap);
+          ctx.globalAlpha = 0.92;
+          ctx.drawImage(wingImg, -size * 0.15, -size * 0.72, size * 0.95, size * 0.55);
+          ctx.restore();
+          ctx.save();
+          ctx.scale(-1, 1);
+          ctx.rotate(-0.4 + flap);
+          ctx.globalAlpha = 0.8;
+          ctx.drawImage(wingImg, -size * 0.05, -size * 0.7, size * 0.9, size * 0.5);
+          ctx.restore();
+        }
+        ctx.drawImage(beeImg, -size / 2, -size / 2, size, size);
+        ctx.restore();
+      }
+      function loop() { draw(); if (!reduced) requestAnimationFrame(loop); }
+      addEventListener("resize", resize);
+      addEventListener("scroll", () => { if (reduced) draw(); }, { passive: true });
+      resize();
+      loop();
+      setTimeout(() => loader.classList.add("done"), 1600);
+    })();
+  </script>
+</body>
+</html>

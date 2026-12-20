@@ -44,6 +44,17 @@
       padding: 8px 12px; border-radius: 999px; cursor: pointer;
     }
     .nav-config:hover, .nav-config:focus-visible { background: var(--ink); color: #141210; border-color: var(--ink); outline: none; }
+    .lang {
+      display: flex; gap: 4px; padding: 3px;
+      border: 1px solid var(--line); border-radius: 999px;
+    }
+    .lang button {
+      border: 0; background: transparent; color: var(--mute);
+      padding: 6px 10px; border-radius: 999px; cursor: pointer; font-size: 12px;
+    }
+    .lang button.on, .lang button:hover, .lang button:focus-visible {
+      background: var(--ink); color: #141210; outline: none;
+    }
     .hero {
       display: grid;
       grid-template-columns: 1.05fr 0.95fr;
@@ -221,72 +232,76 @@
   <header class="top">
     <a class="brand" href="#grid">
       <b>WEB STUDIO AI</b>
-      <span>Vitrina local</span>
+      <span data-i18n="brandSub">Vitrina local</span>
     </a>
     <nav>
-      <a href="#grid">Catálogo</a>
-      <a href="#olas">Olas</a>
-      <a href="#sesion">Mi sesión</a>
-      <button type="button" class="nav-config" id="openConfig">Configuración</button>
+      <a href="#grid" data-i18n="navCatalog">Catálogo</a>
+      <a href="#olas" data-i18n="navWaves">Olas</a>
+      <a href="#sesion" data-i18n="navSession">Mi sesión</a>
+      <div class="lang" role="group" aria-label="Idioma" id="langSwitch">
+        <button type="button" data-lang="es" class="on">Español</button>
+        <button type="button" data-lang="en">English</button>
+      </div>
+      <button type="button" class="nav-config" id="openConfig" data-i18n="navConfig">Configuración</button>
     </nav>
   </header>
 
   <section class="hero">
     <div class="hero-copy">
-      <div class="kicker">Páginas listas para abrir</div>
-      <h1>La vitrina de las olas ya construidas.</h1>
-      <p class="lead">Cada tarjeta abre un visor. Ahí eliges escritorio, tablet o móvil y puedes cambiar de tamaño sin volver al catálogo. El icono descarga el Markdown con el que se creó.</p>
+      <div class="kicker" data-i18n="heroKicker">Páginas listas para abrir</div>
+      <h1 data-i18n="heroTitle">La vitrina de las olas ya construidas.</h1>
+      <p class="lead" data-i18n="heroLead">Cada tarjeta abre un visor. Ahí eliges escritorio, tablet o móvil y puedes cambiar de tamaño sin volver al catálogo. El icono descarga el Markdown con el que se creó.</p>
       <div class="stats">
-        <div><b id="statPages">71</b><span>páginas</span></div>
-        <div><b>9</b><span>olas reconstruidas</span></div>
-        <div><b>local</b><span>sin salir de esta máquina</span></div>
+        <div><b id="statPages">71</b><span data-i18n="statPages">páginas</span></div>
+        <div><b>14</b><span data-i18n="statWaves">olas reconstruidas</span></div>
+        <div><b data-i18n="statLocalValue">local</b><span data-i18n="statLocal">sin salir de esta máquina</span></div>
       </div>
     </div>
     <div class="feature" id="feature">
       <a class="open" href="./prod-kalapa/index.html">
-        <img src="./prod-kalapa/assets/hero-poster.jpg" alt="Kalapa, coco entero sobre un fondo beige" />
+        <img src="./prod-kalapa/assets/hero-poster.jpg" alt="Kalapa, coco entero sobre un fondo beige" id="featureImg" />
         <div class="cap">
-          <small>Ola 3 · destacada</small>
+          <small data-i18n="featureKicker">Ola 3 · destacada</small>
           <strong>Kalapa</strong>
-          <em>El coco se abre, el tarro se llena y los sabores pasan al frente.</em>
+          <em data-i18n="featureDesc">El coco se abre, el tarro se llena y los sabores pasan al frente.</em>
         </div>
       </a>
-      <a class="dl" href="./prompts/prod-kalapa.md" download="87-kalapa-kaya-jars.md" aria-label="Descargar el Markdown de Kalapa" title="Descargar Markdown">
+      <a class="dl" href="./prompts/prod-kalapa.md" download="87-kalapa-kaya-jars.md" aria-label="Descargar el Markdown de Kalapa" title="Descargar Markdown" id="featureDl">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 11.5 12 16l4.5-4.5"/><path d="M5 19h14"/></svg>
       </a>
     </div>
   </section>
 
   <div class="toolbar" id="olas">
-    <input class="search" id="search" type="search" placeholder="Buscar una página" aria-label="Buscar una página" />
+    <input class="search" id="search" type="search" placeholder="Buscar una página" aria-label="Buscar una página" data-i18n-placeholder="searchPlaceholder" data-i18n-aria="searchPlaceholder" />
     <div class="filters" id="filters"></div>
   </div>
   <p class="meta-line" id="metaLine"></p>
   <main class="grid" id="grid"></main>
 
   <section class="panel" id="sesion">
-    <div class="kicker">Mi sesión</div>
-    <h2>Tus páginas nuevas.</h2>
-    <p class="lead">Aquí se guardan las versiones que creas. El catálogo original se queda aparte.</p>
-    <p class="session-empty" id="sessionEmpty">Todavía no hay páginas en tu sesión. Abre una del catálogo y usa esa idea.</p>
+    <div class="kicker" data-i18n="sessionKicker">Mi sesión</div>
+    <h2 data-i18n="sessionTitle">Tus páginas nuevas.</h2>
+    <p class="lead" data-i18n="sessionLead">Aquí se guardan las versiones que creas. El catálogo original se queda aparte.</p>
+    <p class="session-empty" id="sessionEmpty" data-i18n="sessionEmpty">Todavía no hay páginas en tu sesión. Abre una del catálogo y usa esa idea.</p>
     <div class="grid session-grid" id="sessionGrid"></div>
   </section>
 
   <div class="viewer" id="viewer" hidden>
     <div class="viewer-bar">
       <strong id="viewerName">Vista</strong>
-      <div class="sizes" role="group" aria-label="Tamaño de vista">
-        <button type="button" data-device="desktop">Escritorio</button>
+      <div class="sizes" role="group" aria-label="Tamaño de vista" id="viewerSizes">
+        <button type="button" data-device="desktop" data-i18n="deviceDesktop">Escritorio</button>
         <button type="button" data-device="tablet">Tablet</button>
-        <button type="button" data-device="mobile">Móvil</button>
+        <button type="button" data-device="mobile" data-i18n="deviceMobile">Móvil</button>
       </div>
       <span class="viewer-size" id="viewerSize"></span>
-      <a class="full" id="viewerFull" href="#" target="_blank" rel="noopener">Abrir completa</a>
-      <button type="button" id="viewerClose">Cerrar</button>
+      <a class="full" id="viewerFull" href="#" target="_blank" rel="noopener" data-i18n="openFull">Abrir completa</a>
+      <button type="button" id="viewerClose" data-i18n="close">Cerrar</button>
     </div>
     <div class="viewer-detail" id="viewerDetail">
-      <p id="viewerDesc">Mira la página con calma. Si te gusta, úsala como plantilla.</p>
-      <button type="button" id="useIdea" hidden>Usar esta idea</button>
+      <p id="viewerDesc" data-i18n="viewerIdle">Mira la página con calma. Si te gusta, úsala como plantilla.</p>
+      <button type="button" id="useIdea" hidden data-i18n="useIdea">Usar esta idea</button>
     </div>
     <div class="stage" id="viewerStage">
       <div class="fit" id="viewerFit">
@@ -299,18 +314,18 @@
 
   <div class="idea-sheet" id="ideaSheet" hidden>
     <form class="idea-card" id="ideaForm">
-      <div class="kicker">Nueva página</div>
-      <h2>Adapta esta idea.</h2>
-      <p class="lead" id="ideaTemplate">La página nueva conservará los efectos de la plantilla.</p>
-      <label for="ideaBrand">Marca</label>
+      <div class="kicker" data-i18n="ideaKicker">Nueva página</div>
+      <h2 data-i18n="ideaTitle">Adapta esta idea.</h2>
+      <p class="lead" id="ideaTemplate" data-i18n="ideaTemplateIdle">La página nueva conservará los efectos de la plantilla.</p>
+      <label for="ideaBrand" data-i18n="ideaBrand">Marca</label>
       <input id="ideaBrand" maxlength="60" autocomplete="organization" />
-      <label for="ideaLogo">Logo, si lo tienes</label>
+      <label for="ideaLogo" data-i18n="ideaLogo">Logo, si lo tienes</label>
       <input id="ideaLogo" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" />
-      <label for="ideaText">Tu idea</label>
-      <textarea id="ideaText" maxlength="280" placeholder="Qué vendes y para quién es."></textarea>
+      <label for="ideaText" data-i18n="ideaText">Tu idea</label>
+      <textarea id="ideaText" maxlength="280" placeholder="Qué vendes y para quién es." data-i18n-placeholder="ideaPlaceholder"></textarea>
       <div class="idea-actions">
-        <button type="submit">Crear mi versión</button>
-        <button type="button" class="ghost" id="ideaCancel">Cancelar</button>
+        <button type="submit" data-i18n="ideaCreate">Crear mi versión</button>
+        <button type="button" class="ghost" id="ideaCancel" data-i18n="cancel">Cancelar</button>
       </div>
       <p class="idea-status" id="ideaStatus" hidden></p>
     </form>
@@ -318,19 +333,19 @@
 
   <div class="config-sheet" id="configSheet" hidden>
     <form class="idea-card" id="configForm">
-      <div class="kicker">Configuración</div>
-      <h2>Clave de API.</h2>
-      <p class="lead">Pega la clave que usarás en esta máquina. El portal solo muestra si ya está guardada.</p>
-      <p class="config-note">La clave se guarda en local y se usa para desarrollo, creación de imágenes y creación de videos cuando esas funciones se ejecutan.</p>
-      <p class="config-status" id="configState">Comprobando la clave…</p>
-      <label for="configProvider">Proveedor, si quieres nombrarlo</label>
-      <input id="configProvider" maxlength="80" autocomplete="off" placeholder="OpenAI o clave de API" />
-      <label for="configKey">Clave de API</label>
+      <div class="kicker" data-i18n="navConfig">Configuración</div>
+      <h2 data-i18n="configTitle">Clave de API.</h2>
+      <p class="lead" data-i18n="configLead">Pega la clave que usarás en esta máquina. El portal solo muestra si ya está guardada.</p>
+      <p class="config-note" data-i18n="configNote">La clave se guarda en local y se usa para desarrollo, creación de imágenes y creación de videos cuando esas funciones se ejecutan.</p>
+      <p class="config-status" id="configState" data-i18n="configChecking">Comprobando la clave…</p>
+      <label for="configProvider" data-i18n="configProvider">Proveedor, si quieres nombrarlo</label>
+      <input id="configProvider" maxlength="80" autocomplete="off" placeholder="OpenAI o clave de API" data-i18n-placeholder="configProviderPlaceholder" />
+      <label for="configKey" data-i18n="configKey">Clave de API</label>
       <input id="configKey" type="password" maxlength="512" autocomplete="off" spellcheck="false" />
       <div class="idea-actions">
-        <button type="submit">Guardar</button>
-        <button type="button" class="ghost" id="configClear">Borrar clave</button>
-        <button type="button" class="ghost" id="configClose">Cerrar</button>
+        <button type="submit" data-i18n="save">Guardar</button>
+        <button type="button" class="ghost" id="configClear" data-i18n="configClear">Borrar clave</button>
+        <button type="button" class="ghost" id="configClose" data-i18n="close">Cerrar</button>
       </div>
       <p class="idea-status" id="configMessage" hidden></p>
     </form>
@@ -388,6 +403,31 @@
       { slug: "prod-litho", name: "Litho", wave: "Ola 9", cat: "Estudio", desc: "Un pabellón de puntos que se transforma en cúpula y en columna." },
       { slug: "prod-matcha-latte", name: "Kumo", wave: "Ola 9", cat: "Mesa", desc: "Latte de matcha y fresa que gira y cambia de pose al hacer scroll." },
       { slug: "prod-meli", name: "Meli", wave: "Ola 9", cat: "Mesa", desc: "La miel cubre el cubo de vidrio hasta convertirlo en tarro." },
+      { slug: "prod-melli", name: "Melli", wave: "Ola 10", cat: "Estudio", desc: "Una abeja recorre las flores mientras la clase de 3D hace scroll." },
+      { slug: "prod-mons", name: "MONS", wave: "Ola 10", cat: "Moda", desc: "Impermeable de una pantalla. El cursor descubre el rostro bajo el visor." },
+      { slug: "prod-moomoo", name: "Moo-Moo", wave: "Ola 10", cat: "Mesa", desc: "Leche de avena. El sabor cambia el campo y el cartón." },
+      { slug: "prod-morello", name: "Morello House", wave: "Ola 10", cat: "Mesa", desc: "El scroll abre la tableta, la llena de cerezas y la parte." },
+      { slug: "prod-nadia", name: "Nadia", wave: "Ola 10", cat: "Portafolio", desc: "Una grúa levanta cada contenedor y abre la ficha del proyecto." },
+      { slug: "prod-neonllama", name: "SynapseX", wave: "Ola 11", cat: "Producto", desc: "Una llama en visor rosa. El puntero recorre el video del héroe." },
+      { slug: "prod-nobunaga", name: "Nobunaga", wave: "Ola 11", cat: "Historia", desc: "El scroll viste la armadura sobre el kimono rojo." },
+      { slug: "prod-ostra", name: "ostra", wave: "Ola 11", cat: "Estudio", desc: "Carta a Noor y un globo de fotos de vino y cerámica." },
+      { slug: "prod-paris-bakery", name: "Maison Levain", wave: "Ola 11", cat: "Mesa", desc: "El scroll baja de los tejados de París hasta un croissant." },
+      { slug: "prod-pearl", name: "Pearl Tea", wave: "Ola 11", cat: "Mesa", desc: "Un clic perfora el sello y el té de caramelo inunda la página." },
+      { slug: "prod-peculiar", name: "Peculiar Atelier", wave: "Ola 12", cat: "Estudio", desc: "Una tela holográfica con un pulpo de cromo. Agárrala y tira." },
+      { slug: "prod-redtile", name: "Red Tile Soda", wave: "Ola 12", cat: "Mesa", desc: "El scroll llena el vaso: sirope, hielo, soda, crema y cerezas." },
+      { slug: "prod-sakura", name: "Sakura", wave: "Ola 12", cat: "Producto", desc: "Un cerezo de bloques se pliega en un código QR." },
+      { slug: "prod-shadeorb", name: "Lumen Optics", wave: "Ola 12", cat: "Moda", desc: "Una bola de gafas de sol que gira. Filtra y arrastra." },
+      { slug: "prod-skytear", name: "Halden", wave: "Ola 12", cat: "Producto", desc: "El cielo se rasga y deja ver un ojo pintado y una mano." },
+      { slug: "prod-sporeglow", name: "Mindloop", wave: "Ola 13", cat: "Cuidado", desc: "Boletín oscuro con hongos luminosos y un astronauta." },
+      { slug: "prod-stone-mill-matcha", name: "Leaf / Still", wave: "Ola 13", cat: "Mesa", desc: "El molino de piedra muele el matcha y el scroll llega a la tienda." },
+      { slug: "prod-sunfizz", name: "SUNFIZZ", wave: "Ola 13", cat: "Mesa", desc: "Botellas de soda. Las flechas cambian el sabor." },
+      { slug: "prod-terranova", name: "Terranova", wave: "Ola 13", cat: "Ciencia", desc: "Una esfera de vidrio irisado y una ficha de hallazgos." },
+      { slug: "prod-valle", name: "Nora Valle", wave: "Ola 13", cat: "Portafolio", desc: "Un tambor de fotos de cerámica que se gira." },
+      { slug: "prod-vante", name: "Vante", wave: "Ola 14", cat: "Portafolio", desc: "Una cinta de trabajos cruza el titular y aterriza en una grilla." },
+      { slug: "prod-vectrus", name: "Vectrus Energy", wave: "Ola 14", cat: "Energía", desc: "Picos nevados entre niebla. El scroll pasa a un paisaje oscuro." },
+      { slug: "prod-vektor", name: "VEKTOR LAB", wave: "Ola 14", cat: "Estudio", desc: "Una galería curva de experimentos. La rueda mueve las fichas." },
+      { slug: "prod-veyra", name: "VEYRA", wave: "Ola 14", cat: "Motor", desc: "Un sedán eléctrico. Los puntos abren el motor, la batería, el color y las llantas." },
+      { slug: "prod-wick", name: "Ember & Wick", wave: "Ola 14", cat: "Hogar", desc: "Seis aromas en fila. Un clic abre la ficha y suma a la cesta." },
       { slug: "demo-ember-bun", name: "Ember & Bun", wave: "Etapas", cat: "Mesa", desc: "Hamburguesas a la leña con video y galería." },
       { slug: "demo-novu-couture", name: "Novu Couture", wave: "Etapas", cat: "Moda", desc: "Lookbook oscuro de alta costura." },
       { slug: "demo-harborlux", name: "HarborLux", wave: "Etapas", cat: "Arquitectura", desc: "Residencias costeras con video aéreo." },
@@ -411,28 +451,341 @@
       { slug: "prod-halo", name: "Halo USD", wave: "Etapas", cat: "Finanzas", desc: "Dólar digital en lavanda." }
     ];
 
-    const waves = ["Todas", "Ola 1", "Ola 2", "Ola 3", "Ola 4", "Ola 5", "Ola 6", "Ola 7", "Ola 8", "Ola 9", "Etapas"];
+    const ITEM_EN = {
+      "prod-prisma": { cat: "Agency", desc: "Cover over a sea of clouds, with video and film grain." },
+      "prod-kilnhouse": { cat: "Shop", desc: "Ceramic gallery with draggable pieces and a product sheet." },
+      "prod-saltline": { cat: "Architecture", desc: "The cliff house moves from sketch to finished build." },
+      "prod-facet": { cat: "3D", desc: "Glass shards that tilt and break as the text opens." },
+      "prod-haven": { cat: "Home", desc: "Smart-home panel with thermostat, lights and cameras." },
+      "prod-viva": { cat: "Travel", desc: "A Havana street that shifts from day to night." },
+      "prod-wildline": { cat: "Film", desc: "Three nature episodes with full-screen plates." },
+      "prod-savarra": { cat: "Travel", desc: "Safari lodge at sunset, with slats and scroll chapters." },
+      "prod-ostara": { cat: "Table", desc: "Cheese cellar in three sections turned with the wheel." },
+      "prod-vellum": { cat: "Fashion", desc: "A dress that changes color and cards you can throw." },
+      "prod-jasmine": { cat: "Care", desc: "Jasmine cream story on scroll, then the shop." },
+      "prod-aeris": { cat: "Architecture", desc: "Continuous zoom through high-rise residences." },
+      "prod-heliora": { cat: "3D", desc: "A sun that lives its life, from protostar to giant." },
+      "prod-halokit": { cat: "3D", desc: "A prism that opens a rainbow as the cursor moves." },
+      "prod-vesper": { cat: "Studio", desc: "Agent workspace with a particle wave." },
+      "prod-renn": { cat: "Portfolio", desc: "A draggable video sphere and a project index." },
+      "prod-cordex": { cat: "Industry", desc: "The sleeve opens on scroll and reveals the tubes." },
+      "prod-ombry": { cat: "Photography", desc: "A ring of night portraits you spin, tilt and open." },
+      "prod-halven": { cat: "Motor", desc: "Four colored motorcycles that change with the arrows." },
+      "prod-kalapa": { cat: "Table", desc: "Coconut, kaya jar, flavors and the bread scene." },
+      "prod-abyssal-ink-reveal": { cat: "Expedition", desc: "Cursor ink reveals the text hidden under the creatures." },
+      "prod-ambrel": { cat: "Energy", desc: "Golden fibers that change shape with the scroll." },
+      "prod-arbor": { cat: "Garden", desc: "Wisteria canopy, petals and a flight on scroll." },
+      "prod-axion": { cat: "Agency", desc: "White studio, London clock and video projects." },
+      "prod-axon": { cat: "Lab", desc: "A particle cloud the cursor stirs, with four studies." },
+      "prod-bakery-tour": { cat: "Table", desc: "Bakery tour: switches, floor plan and rooms." },
+      "prod-barbershop-walk-in": { cat: "Care", desc: "The street enters the chair and receipts print on scroll." },
+      "prod-bookshop": { cat: "Books", desc: "Black cover with 3D books that lift on hover." },
+      "prod-cast": { cat: "Studio", desc: "The piece advances with scroll and the text changes panel." },
+      "prod-chainmind": { cat: "3D", desc: "A box robot that changes pose between intro, product and reviews." },
+      "prod-dotworld": { cat: "Fashion", desc: "The scene changes clothes, light, place or model, and Reset restores it." },
+      "prod-ellsworth": { cat: "Portfolio", desc: "A 66,000-point portrait. The cursor moves the light." },
+      "prod-emberleaf": { cat: "Table", desc: "Taste Autumn: ingredients, funnel and cans on scroll." },
+      "prod-feather": { cat: "Birds", desc: "Hoopoe and kingfisher. They turn, zoom and shift from day to dusk." },
+      "prod-fennec": { cat: "Studio", desc: "Autumn forest and a character that floats and follows the cursor." },
+      "prod-figgo": { cat: "Shop", desc: "Vinyl figures. Opening one floods the street with color and drops the receipt." },
+      "prod-fiverooms": { cat: "Music", desc: "Five records that enter the crate as the page scrolls." },
+      "prod-flowmead": { cat: "Product", desc: "Grass hills that follow the cursor and a tilting board." },
+      "prod-ghost-gallery": { cat: "Gallery", desc: "Curved hallway with nine plates, product sheet and bag." },
+      "prod-glasscube": { cat: "Studio", desc: "Glass cube that refracts the headline and turns with the arrows." },
+      "prod-grilled": { cat: "Portfolio", desc: "Full-screen portrait, services and the Grilled Pixels menu." },
+      "prod-gym-flythrough": { cat: "Gym", desc: "Scroll walks the hallway, the cards and the overhead view." },
+      "prod-haul": { cat: "Logistics", desc: "Footer with a truck that moves at a different speed than the background." },
+      "prod-helio": { cat: "Table", desc: "Sauce bottle that stays fixed while SOLAR and FLARE change." },
+      "prod-honey-lab": { cat: "Table", desc: "Amber honey on a chrome pedestal, between NEC and TAR." },
+      "prod-jack": { cat: "Portfolio", desc: "3D creator with a magnetic portrait, marquee and projects." },
+      "prod-kyne": { cat: "Product", desc: "Photochromic glasses on a plinth, with lenses that change color." },
+      "prod-litho": { cat: "Studio", desc: "A pavilion of points that becomes a dome and a column." },
+      "prod-matcha-latte": { cat: "Table", desc: "Matcha and strawberry latte that turns and changes pose on scroll." },
+      "prod-meli": { cat: "Table", desc: "Honey covers the glass cube until it becomes a jar." },
+      "prod-melli": { cat: "Studio", desc: "A bee flies past the flowers while the 3D class scrolls." },
+      "prod-mons": { cat: "Fashion", desc: "One-screen rain shell. The cursor reveals the face under the visor." },
+      "prod-moomoo": { cat: "Table", desc: "Oat milk. The flavour changes the field and the carton." },
+      "prod-morello": { cat: "Table", desc: "Scroll opens the bar, fills it with cherries, and snaps it." },
+      "prod-nadia": { cat: "Portfolio", desc: "A crane lifts each container and opens the project card." },
+      "prod-neonllama": { cat: "Product", desc: "A llama in a pink visor. The pointer scrubs the hero video." },
+      "prod-nobunaga": { cat: "History", desc: "Scroll dresses the armour over the red kimono." },
+      "prod-ostra": { cat: "Studio", desc: "A letter to Noor and a globe of wine and ceramic photos." },
+      "prod-paris-bakery": { cat: "Table", desc: "Scroll drops from the Paris rooftops to a croissant." },
+      "prod-pearl": { cat: "Table", desc: "A click punches the seal and caramel tea floods the page." },
+      "prod-peculiar": { cat: "Studio", desc: "A holographic cloth with a chrome octopus. Grab it and tug." },
+      "prod-redtile": { cat: "Table", desc: "Scroll fills the glass: syrup, ice, soda, cream and cherries." },
+      "prod-sakura": { cat: "Product", desc: "A blocky cherry tree folds into a QR code." },
+      "prod-shadeorb": { cat: "Fashion", desc: "A spinning ball of sunglasses. Filter and drag." },
+      "prod-skytear": { cat: "Product", desc: "The sky tears open on a painted eye and a hand." },
+      "prod-sporeglow": { cat: "Care", desc: "A dark newsletter with glowing mushrooms and an astronaut." },
+      "prod-stone-mill-matcha": { cat: "Table", desc: "The stone mill grinds matcha and scroll reaches the shop." },
+      "prod-sunfizz": { cat: "Table", desc: "Soda bottles. The arrows change the flavour." },
+      "prod-terranova": { cat: "Science", desc: "An iridescent glass sphere and a findings card." },
+      "prod-valle": { cat: "Portfolio", desc: "A drum of ceramic photos you can turn." },
+      "prod-vante": { cat: "Portfolio", desc: "A ribbon of work crosses the headline and lands in a grid." },
+      "prod-vectrus": { cat: "Energy", desc: "Snowy peaks in fog. Scroll moves to a dark landscape." },
+      "prod-vektor": { cat: "Studio", desc: "A curved gallery of experiments. The wheel moves the cards." },
+      "prod-veyra": { cat: "Motor", desc: "An electric sedan. The points open the drive, battery, paint and wheels." },
+      "prod-wick": { cat: "Home", desc: "Six scents in a row. A click opens the card and adds to the basket." },
+      "demo-ember-bun": { cat: "Table", desc: "Wood-fired burgers with video and gallery." },
+      "demo-novu-couture": { cat: "Fashion", desc: "Dark haute-couture lookbook." },
+      "demo-harborlux": { cat: "Architecture", desc: "Coastal residences with aerial video." },
+      "demo-nightward": { cat: "Studio", desc: "Cybersecurity and telemetry panel." },
+      "demo-solvane": { cat: "Care", desc: "Botanical sanctuary with a calm aesthetic." },
+      "prod-ostrel": { cat: "Finance", desc: "Beige and oxblood finance, with circuits." },
+      "prod-kolibrie": { cat: "Film", desc: "Reel studio with an interactive deck." },
+      "prod-chaverse": { cat: "Table", desc: "Tea house with six rituals." },
+      "prod-rime": { cat: "Fashion", desc: "Parka on a glacier panel." },
+      "prod-medusa": { cat: "3D", desc: "Ocean simulator with an assembly panel." },
+      "prod-trylook": { cat: "Fashion", desc: "Runway with a look bar and checkout." },
+      "prod-redline": { cat: "Travel", desc: "Trip to Mars with phases and booking." },
+      "prod-stratum": { cat: "Architecture", desc: "Monolith on a night lake." },
+      "prod-stormcast": { cat: "Weather", desc: "Storm panel and cities." },
+      "prod-kvline": { cat: "Industry", desc: "Logistics globe with routes." },
+      "prod-phosphor": { cat: "3D", desc: "CRT workshop with an oscilloscope." },
+      "prod-nectarline": { cat: "Studio", desc: "Pond with koi and a data flow." },
+      "prod-mina": { cat: "Portfolio", desc: "3D portfolio with metallic type." },
+      "prod-flyway": { cat: "Film", desc: "Arctic migration story." },
+      "prod-reelcut": { cat: "Studio", desc: "Video editor with a timeline." },
+      "prod-halo": { cat: "Finance", desc: "Digital dollar in lavender." }
+    };
+
+    const I18N = {
+      es: {
+        title: "Web Studio AI — Vitrina",
+        brandSub: "Vitrina local",
+        navCatalog: "Catálogo",
+        navWaves: "Olas",
+        navSession: "Mi sesión",
+        navConfig: "Configuración",
+        langLabel: "Idioma",
+        heroKicker: "Páginas listas para abrir",
+        heroTitle: "La vitrina de las olas ya construidas.",
+        heroLead: "Cada tarjeta abre un visor. Ahí eliges escritorio, tablet o móvil y puedes cambiar de tamaño sin volver al catálogo. El icono descarga el Markdown con el que se creó.",
+        statPages: "páginas",
+        statWaves: "olas reconstruidas",
+        statLocalValue: "local",
+        statLocal: "sin salir de esta máquina",
+        featureKicker: "Ola 3 · destacada",
+        featureDesc: "El coco se abre, el tarro se llena y los sabores pasan al frente.",
+        featureAlt: "Kalapa, coco entero sobre un fondo beige",
+        featureDownload: "Descargar el Markdown de Kalapa",
+        downloadMd: "Descargar Markdown",
+        downloadItem: "Descargar el Markdown de {name}",
+        searchPlaceholder: "Buscar una página",
+        sessionKicker: "Mi sesión",
+        sessionTitle: "Tus páginas nuevas.",
+        sessionLead: "Aquí se guardan las versiones que creas. El catálogo original se queda aparte.",
+        sessionEmpty: "Todavía no hay páginas en tu sesión. Abre una del catálogo y usa esa idea.",
+        sessionFail: "La sesión local no respondió. Recarga la página.",
+        sessionBadge: "Mi sesión · {name}",
+        chooseView: "Elegir vista",
+        emptyFilter: "No hay páginas con ese filtro.",
+        pageOne: "página",
+        pageMany: "páginas",
+        viewerTitle: "Vista",
+        viewerSizes: "Tamaño de vista",
+        deviceDesktop: "Escritorio",
+        deviceMobile: "Móvil",
+        openFull: "Abrir completa",
+        close: "Cerrar",
+        viewerIdle: "Mira la página con calma. Si te gusta, úsala como plantilla.",
+        viewerOwn: "Esta página es tuya. El catálogo original no cambia.",
+        viewerFrame: "Vista de {name}",
+        useIdea: "Usar esta idea",
+        ideaKicker: "Nueva página",
+        ideaTitle: "Adapta esta idea.",
+        ideaTemplateIdle: "La página nueva conservará los efectos de la plantilla.",
+        ideaTemplate: "Plantilla: {name}. Se conservan sus efectos y se guarda aparte del catálogo.",
+        ideaBrand: "Marca",
+        ideaLogo: "Logo, si lo tienes",
+        ideaText: "Tu idea",
+        ideaPlaceholder: "Qué vendes y para quién es.",
+        ideaCreate: "Crear mi versión",
+        cancel: "Cancelar",
+        ideaNeedBrand: "Escribe el nombre de tu marca.",
+        ideaNeedIdea: "Cuenta tu idea en una frase.",
+        ideaCreating: "Creando tu página…",
+        ideaFail: "No se pudo crear la página.",
+        ideaFailShort: "No se pudo crear.",
+        configTitle: "Clave de API.",
+        configLead: "Pega la clave que usarás en esta máquina. El portal solo muestra si ya está guardada.",
+        configNote: "La clave se guarda en local y se usa para desarrollo, creación de imágenes y creación de videos cuando esas funciones se ejecutan.",
+        configChecking: "Comprobando la clave…",
+        configProvider: "Proveedor, si quieres nombrarlo",
+        configProviderPlaceholder: "OpenAI o clave de API",
+        configKey: "Clave de API",
+        save: "Guardar",
+        configClear: "Borrar clave",
+        configReady: "Clave configurada. {provider}lista para usar en local{hint}.",
+        configHint: " · termina en {hint}",
+        configMissing: "Todavía no hay una clave configurada.",
+        configReadFail: "No se pudo leer la configuración local.",
+        configNeedKey: "Pega una clave de API.",
+        configSaved: "Clave guardada en este equipo.",
+        configSaveFail: "No se pudo guardar la clave.",
+        configCleared: "La clave se borró de este equipo.",
+        configClearFail: "No se pudo borrar la clave.",
+        waveAll: "Todas",
+        waveN: "Ola {n}",
+        waveStages: "Etapas"
+      },
+      en: {
+        title: "Web Studio AI — Showcase",
+        brandSub: "Local showcase",
+        navCatalog: "Catalog",
+        navWaves: "Waves",
+        navSession: "My session",
+        navConfig: "Settings",
+        langLabel: "Language",
+        heroKicker: "Pages ready to open",
+        heroTitle: "The showcase of the waves already built.",
+        heroLead: "Each card opens a viewer. There you choose desktop, tablet or mobile and can change size without returning to the catalog. The icon downloads the Markdown used to create it.",
+        statPages: "pages",
+        statWaves: "rebuilt waves",
+        statLocalValue: "local",
+        statLocal: "without leaving this machine",
+        featureKicker: "Wave 3 · featured",
+        featureDesc: "The coconut opens, the jar fills and the flavors come forward.",
+        featureAlt: "Kalapa, a whole coconut on a beige background",
+        featureDownload: "Download Kalapa Markdown",
+        downloadMd: "Download Markdown",
+        downloadItem: "Download Markdown for {name}",
+        searchPlaceholder: "Search for a page",
+        sessionKicker: "My session",
+        sessionTitle: "Your new pages.",
+        sessionLead: "Versions you create are saved here. The original catalog stays separate.",
+        sessionEmpty: "There are no pages in your session yet. Open one from the catalog and use that idea.",
+        sessionFail: "The local session did not respond. Reload the page.",
+        sessionBadge: "My session · {name}",
+        chooseView: "Choose view",
+        emptyFilter: "No pages match that filter.",
+        pageOne: "page",
+        pageMany: "pages",
+        viewerTitle: "View",
+        viewerSizes: "View size",
+        deviceDesktop: "Desktop",
+        deviceMobile: "Mobile",
+        openFull: "Open full page",
+        close: "Close",
+        viewerIdle: "Look at the page calmly. If you like it, use it as a template.",
+        viewerOwn: "This page is yours. The original catalog does not change.",
+        viewerFrame: "View of {name}",
+        useIdea: "Use this idea",
+        ideaKicker: "New page",
+        ideaTitle: "Adapt this idea.",
+        ideaTemplateIdle: "The new page will keep the template effects.",
+        ideaTemplate: "Template: {name}. Its effects stay, and it is saved apart from the catalog.",
+        ideaBrand: "Brand",
+        ideaLogo: "Logo, if you have one",
+        ideaText: "Your idea",
+        ideaPlaceholder: "What you sell and who it is for.",
+        ideaCreate: "Create my version",
+        cancel: "Cancel",
+        ideaNeedBrand: "Write your brand name.",
+        ideaNeedIdea: "Tell your idea in one sentence.",
+        ideaCreating: "Creating your page…",
+        ideaFail: "The page could not be created.",
+        ideaFailShort: "Could not create.",
+        configTitle: "API key.",
+        configLead: "Paste the key you will use on this machine. The portal only shows whether it is already saved.",
+        configNote: "The key is stored locally and used for development, image creation and video creation when those functions run.",
+        configChecking: "Checking the key…",
+        configProvider: "Provider, if you want to name it",
+        configProviderPlaceholder: "OpenAI or API key",
+        configKey: "API key",
+        save: "Save",
+        configClear: "Delete key",
+        configReady: "Key configured. {provider}ready to use locally{hint}.",
+        configHint: " · ends in {hint}",
+        configMissing: "No key is configured yet.",
+        configReadFail: "The local settings could not be read.",
+        configNeedKey: "Paste an API key.",
+        configSaved: "Key saved on this computer.",
+        configSaveFail: "The key could not be saved.",
+        configCleared: "The key was deleted from this computer.",
+        configClearFail: "The key could not be deleted.",
+        waveAll: "All",
+        waveN: "Wave {n}",
+        waveStages: "Stages"
+      }
+    };
+
+    const LANG_KEY = "web-studio-lang";
+    let lang = localStorage.getItem(LANG_KEY) === "en" ? "en" : "es";
+    const waves = ["Todas", "Ola 1", "Ola 2", "Ola 3", "Ola 4", "Ola 5", "Ola 6", "Ola 7", "Ola 8", "Ola 9", "Ola 10", "Ola 11", "Ola 12", "Ola 13", "Ola 14", "Etapas"];
     let active = "Todas";
     const filtersEl = document.getElementById("filters");
     const gridEl = document.getElementById("grid");
     const searchEl = document.getElementById("search");
     const metaEl = document.getElementById("metaLine");
     document.getElementById("statPages").textContent = String(items.length);
+    let sessionPages = [];
+    let lastConfig = null;
+    let viewerOpenName = "";
+
+    function t(key, vars) {
+      let text = (I18N[lang] && I18N[lang][key]) || I18N.es[key] || key;
+      if (vars) {
+        Object.keys(vars).forEach((name) => {
+          text = text.replace("{" + name + "}", vars[name]);
+        });
+      }
+      return text;
+    }
+
+    function itemCat(item) {
+      return lang === "en" && ITEM_EN[item.slug] ? ITEM_EN[item.slug].cat : item.cat;
+    }
+
+    function itemDesc(item) {
+      return lang === "en" && ITEM_EN[item.slug] ? ITEM_EN[item.slug].desc : item.desc;
+    }
+
+    function waveLabel(wave) {
+      if (wave === "Todas") return t("waveAll");
+      if (wave === "Etapas") return t("waveStages");
+      const match = String(wave).match(/^Ola (\d+)$/);
+      return match ? t("waveN", { n: match[1] }) : wave;
+    }
+
+    function applyStatic() {
+      document.documentElement.lang = lang;
+      document.title = t("title");
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        el.textContent = t(el.getAttribute("data-i18n"));
+      });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+        el.setAttribute("placeholder", t(el.getAttribute("data-i18n-placeholder")));
+      });
+      document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+        el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria")));
+      });
+      document.getElementById("langSwitch").setAttribute("aria-label", t("langLabel"));
+      document.getElementById("viewerSizes").setAttribute("aria-label", t("viewerSizes"));
+      document.getElementById("featureImg").alt = t("featureAlt");
+      const featureDl = document.getElementById("featureDl");
+      featureDl.setAttribute("aria-label", t("featureDownload"));
+      featureDl.setAttribute("title", t("downloadMd"));
+      document.querySelectorAll("#langSwitch [data-lang]").forEach((btn) => {
+        btn.classList.toggle("on", btn.dataset.lang === lang);
+      });
+    }
 
     function matches(item, q) {
       if (!q) return true;
-      const hay = (item.name + " " + item.desc + " " + item.cat + " " + item.wave).toLowerCase();
+      const hay = (item.name + " " + item.desc + " " + item.cat + " " + item.wave + " " + itemDesc(item) + " " + itemCat(item) + " " + waveLabel(item.wave)).toLowerCase();
       return hay.includes(q);
     }
 
     function render() {
       const q = searchEl.value.trim().toLowerCase();
-      filtersEl.innerHTML = waves.map((wave) => `<button type="button" class="fbtn ${wave === active ? "active" : ""}" data-wave="${wave}">${wave}</button>`).join("");
+      filtersEl.innerHTML = waves.map((wave) => `<button type="button" class="fbtn ${wave === active ? "active" : ""}" data-wave="${wave}">${waveLabel(wave)}</button>`).join("");
       filtersEl.querySelectorAll("button").forEach((btn) => btn.addEventListener("click", () => { active = btn.dataset.wave; render(); }));
       const list = items.filter((item) => (active === "Todas" || item.wave === active) && matches(item, q));
-      metaEl.textContent = list.length + (list.length === 1 ? " página" : " páginas");
+      metaEl.textContent = list.length + " " + (list.length === 1 ? t("pageOne") : t("pageMany"));
       if (!list.length) {
-        gridEl.innerHTML = `<p class="empty">No hay páginas con ese filtro.</p>`;
+        gridEl.innerHTML = `<p class="empty">${t("emptyFilter")}</p>`;
         return;
       }
       gridEl.innerHTML = list.map((item) => `
@@ -440,15 +793,15 @@
           <a class="open" href="./${item.slug}/index.html">
             <div class="media">
               <img src="./${item.slug}/assets/hero-poster.jpg?v=etapas3" alt="${item.name}" loading="lazy" />
-              <span class="badge">${item.wave} · ${item.cat}</span>
+              <span class="badge">${waveLabel(item.wave)} · ${itemCat(item)}</span>
             </div>
             <div class="body">
               <h2>${item.name}</h2>
-              <p>${item.desc}</p>
-              <div class="foot"><span>Elegir vista</span><span>→</span></div>
+              <p>${itemDesc(item)}</p>
+              <div class="foot"><span>${t("chooseView")}</span><span>→</span></div>
             </div>
           </a>
-          <a class="dl" href="./prompts/${item.slug}.md" download="${item.slug}.md" aria-label="Descargar el Markdown de ${item.name}" title="Descargar Markdown">
+          <a class="dl" href="./prompts/${item.slug}.md" download="${item.slug}.md" aria-label="${t("downloadItem", { name: item.name })}" title="${t("downloadMd")}">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 11.5 12 16l4.5-4.5"/><path d="M5 19h14"/></svg>
           </a>
         </article>
@@ -456,12 +809,38 @@
     }
 
     searchEl.addEventListener("input", render);
+
+    function setLang(next) {
+      lang = next === "en" ? "en" : "es";
+      localStorage.setItem(LANG_KEY, lang);
+      applyStatic();
+      render();
+      renderSession(sessionPages);
+      if (viewer.classList.contains("on") && viewerOpenName) {
+        viewerFrame.title = t("viewerFrame", { name: viewerOpenName });
+        if (viewerTemplate) viewerDesc.textContent = itemDesc(viewerTemplate) || viewerTemplate.desc || t("viewerIdle");
+        else viewerDesc.textContent = t("viewerOwn");
+        if (viewerTemplate) {
+          document.getElementById("ideaTemplate").textContent = t("ideaTemplate", { name: viewerTemplate.name });
+        }
+      } else {
+        document.getElementById("ideaTemplate").textContent = t("ideaTemplateIdle");
+        if (!viewer.classList.contains("on")) viewerDesc.textContent = t("viewerIdle");
+      }
+      if (lastConfig) configState.textContent = describeConfig(lastConfig);
+      else if (configState.textContent) configState.textContent = t("configChecking");
+    }
+
+    document.querySelectorAll("#langSwitch [data-lang]").forEach((btn) => {
+      btn.addEventListener("click", () => setLang(btn.dataset.lang));
+    });
+    applyStatic();
     render();
 
     const devices = {
-      desktop: { w: 1440, h: 900, label: "Escritorio" },
-      tablet: { w: 834, h: 1112, label: "Tablet" },
-      mobile: { w: 390, h: 844, label: "Móvil" }
+      desktop: { w: 1440, h: 900 },
+      tablet: { w: 834, h: 1112 },
+      mobile: { w: 390, h: 844 }
     };
     const viewer = document.getElementById("viewer");
     const viewerName = document.getElementById("viewerName");
@@ -504,13 +883,14 @@
       device = "desktop";
       viewerHref = href;
       viewerTemplate = detail && detail.slug ? detail : null;
+      viewerOpenName = name;
       viewerName.textContent = name;
-      viewerFrame.title = "Vista de " + name;
+      viewerFrame.title = t("viewerFrame", { name: name });
       viewerFull.href = href;
       viewerFrame.src = href;
-      viewerDesc.textContent = detail && detail.desc
-        ? detail.desc
-        : "Esta página es tuya. El catálogo original no cambia.";
+      viewerDesc.textContent = detail && (detail.desc || detail.slug)
+        ? (detail.slug ? itemDesc(detail) || detail.desc : detail.desc)
+        : t("viewerOwn");
       useIdea.hidden = !viewerTemplate;
       viewer.hidden = false;
       viewer.classList.add("on");
@@ -545,12 +925,12 @@
           <a class="open" href="${escapeHtml(page.href)}">
             <div class="media">
               <img src="${escapeHtml(page.poster)}?v=${escapeHtml(page.media || page.created || "")}" alt="${escapeHtml(page.name)}" loading="lazy" />
-              <span class="badge">Mi sesión · ${escapeHtml(page.templateName)}</span>
+              <span class="badge">${escapeHtml(t("sessionBadge", { name: page.templateName }))}</span>
             </div>
             <div class="body">
               <h2>${escapeHtml(page.name)}</h2>
               <p>${escapeHtml(page.idea)}</p>
-              <div class="foot"><span>Elegir vista</span><span>→</span></div>
+              <div class="foot"><span>${t("chooseView")}</span><span>→</span></div>
             </div>
           </a>
         </article>
@@ -559,17 +939,17 @@
 
     function loadSession() {
       return fetch("/api/sesion").then((res) => res.json()).then((data) => {
-        renderSession(data.pages || []);
+        sessionPages = data.pages || [];
+        renderSession(sessionPages);
       }).catch(() => {
         sessionEmpty.hidden = false;
-        sessionEmpty.textContent = "La sesión local no respondió. Recarga la página.";
+        sessionEmpty.textContent = t("sessionFail");
       });
     }
 
     function openIdea() {
       if (!viewerTemplate) return;
-      document.getElementById("ideaTemplate").textContent =
-        "Plantilla: " + viewerTemplate.name + ". Se conservan sus efectos y se guarda aparte del catálogo.";
+      document.getElementById("ideaTemplate").textContent = t("ideaTemplate", { name: viewerTemplate.name });
       ideaStatus.hidden = true;
       ideaSheet.hidden = false;
       ideaSheet.classList.add("on");
@@ -615,12 +995,12 @@
       const logo = document.getElementById("ideaLogo").files[0];
       if (brand.length < 2) {
         ideaStatus.hidden = false;
-        ideaStatus.textContent = "Escribe el nombre de tu marca.";
+        ideaStatus.textContent = t("ideaNeedBrand");
         return;
       }
       if (idea.length < 8) {
         ideaStatus.hidden = false;
-        ideaStatus.textContent = "Cuenta tu idea en una frase.";
+        ideaStatus.textContent = t("ideaNeedIdea");
         return;
       }
       const data = new FormData();
@@ -629,10 +1009,10 @@
       data.append("idea", idea);
       if (logo) data.append("logo", logo);
       ideaStatus.hidden = false;
-      ideaStatus.textContent = "Creando tu página…";
+      ideaStatus.textContent = t("ideaCreating");
       fetch("/api/sesion/crear", { method: "POST", body: data }).then(async (res) => {
         const payload = await res.json();
-        if (!res.ok) throw new Error(payload.error || "No se pudo crear.");
+        if (!res.ok) throw new Error(payload.error || t("ideaFailShort"));
         ideaForm.reset();
         closeIdea();
         closeViewer();
@@ -640,7 +1020,7 @@
         document.getElementById("sesion").scrollIntoView();
       }).catch((err) => {
         ideaStatus.hidden = false;
-        ideaStatus.textContent = err.message || "No se pudo crear la página.";
+        ideaStatus.textContent = err.message || t("ideaFail");
       });
     });
     loadSession();
@@ -660,12 +1040,13 @@
     const configProvider = document.getElementById("configProvider");
 
     function describeConfig(data) {
+      lastConfig = data || null;
       if (data && data.configured) {
-        const hint = data.hint ? " · termina en " + data.hint : "";
+        const hint = data.hint ? t("configHint", { hint: data.hint }) : "";
         const provider = data.provider ? data.provider + " · " : "";
-        return "Clave configurada. " + provider + "lista para usar en local" + hint + ".";
+        return t("configReady", { provider: provider, hint: hint });
       }
-      return "Todavía no hay una clave configurada.";
+      return t("configMissing");
     }
 
     function showConfigMessage(text) {
@@ -679,7 +1060,7 @@
         if (data && data.provider) configProvider.value = data.provider;
         return data;
       }).catch(() => {
-        configState.textContent = "No se pudo leer la configuración local.";
+        configState.textContent = t("configReadFail");
       });
     }
 
@@ -706,7 +1087,7 @@
       event.preventDefault();
       const key = configKey.value.trim();
       if (!key) {
-        showConfigMessage("Pega una clave de API.");
+        showConfigMessage(t("configNeedKey"));
         return;
       }
       fetch("/api/config", {
@@ -715,24 +1096,24 @@
         body: JSON.stringify({ api_key: key, provider: configProvider.value.trim() })
       }).then(async (res) => {
         const payload = await res.json();
-        if (!res.ok) throw new Error(payload.error || "No se pudo guardar la clave.");
+        if (!res.ok) throw new Error(payload.error || t("configSaveFail"));
         configKey.value = "";
         configState.textContent = describeConfig(payload);
-        showConfigMessage("Clave guardada en este equipo.");
+        showConfigMessage(t("configSaved"));
       }).catch((err) => {
-        showConfigMessage(err.message || "No se pudo guardar la clave.");
+        showConfigMessage(err.message || t("configSaveFail"));
       });
     });
     document.getElementById("configClear").addEventListener("click", () => {
       fetch("/api/config/clear", { method: "POST" }).then(async (res) => {
         const payload = await res.json();
-        if (!res.ok) throw new Error(payload.error || "No se pudo borrar la clave.");
+        if (!res.ok) throw new Error(payload.error || t("configClearFail"));
         configKey.value = "";
         configProvider.value = "";
         configState.textContent = describeConfig(payload);
-        showConfigMessage("La clave se borró de este equipo.");
+        showConfigMessage(t("configCleared"));
       }).catch((err) => {
-        showConfigMessage(err.message || "No se pudo borrar la clave.");
+        showConfigMessage(err.message || t("configClearFail"));
       });
     });
     addEventListener("keydown", (event) => {

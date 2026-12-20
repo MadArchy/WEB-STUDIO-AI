@@ -1,36 +1,103 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><link rel="icon" href="data:,"/><title>Paris Bakery — Studio</title><style>
-:root{--bg:#FBF4E2;--surface:#FFFFFF;--accent:#CFE0F4;--text:#0F172A;--muted:#475569;--border:rgba(15,23,42,0.12);}
-*{box-sizing:border-box;margin:0;padding:0;overflow-wrap:anywhere;}
-body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.55;}
-header{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px);background:rgba(255,255,255,0.88);border-bottom:1px solid var(--border);}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px;}
-.nav{display:flex;align-items:center;justify-content:space-between;min-height:66px;gap:12px;}
-.brand{font-family:'Inter Tight', Inter, system-ui, sans-serif;font-weight:800;font-size:18px;letter-spacing:-0.02em;}
-.btn{background:var(--accent);color:#FFFFFF;border:none;padding:9px 16px;border-radius:10px;font-weight:700;font-size:12px;cursor:pointer;text-decoration:none;}
-.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border);padding:8px 14px;border-radius:10px;font-size:12px;cursor:pointer;}
-.btn-ghost.active{background:var(--accent);color:#FFFFFF;border-color:transparent;font-weight:700;}
-.eyebrow{font-family:monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);}
-h1{font-family:'Inter Tight', Inter, system-ui, sans-serif;font-size:clamp(2rem,4.2vw,3.6rem);line-height:1.06;letter-spacing:-0.03em;}
-.lead{color:var(--muted);font-size:15px;margin-top:12px;max-width:640px;}
-footer{border-top:1px solid var(--border);padding:26px 20px;margin-top:48px;text-align:center;font-size:12px;color:var(--muted);}
-.mast{padding:64px 0 36px;border-bottom:1px solid var(--border);}
-.asym{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:36px 0;}
-.case{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:26px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;transition:0.25s;}
-.case.wide{grid-column:span 2;background:radial-gradient(circle at 85% 20%,#CFE0F422,transparent 55%),var(--surface);}
-.case:hover{border-color:var(--accent);transform:translateY(-3px);}
-.case h3{font-family:'Inter Tight', Inter, system-ui, sans-serif;font-size:21px;margin-top:8px;}
-.case p{font-size:13px;color:var(--muted);margin-top:10px;}
-@media(max-width:780px){.asym{grid-template-columns:1fr;}.case.wide{grid-column:span 1;}}
-</style></head><body>
-<header><div class="wrap nav"><span class="brand">Paris Bakery</span><span class="eyebrow">Websites &amp; Landing Pages</span><a class="btn" href="#work">Selected Work</a></div></header>
-<main class="wrap"><section class="mast"><span class="eyebrow">EDITORIAL STUDIO ARCHETYPE</span><h1 style="margin-top:10px;max-width:840px;">Paris Bakery</h1><p class="lead">Free AI website template. A bakery website where scrolling flies the camera from Paris rooftops through the shop door to a torn croissant.</p></section>
-<section id="work" class="asym"><article class="case wide">
-            <span class="eyebrow">Case 01</span><h3>Maison Levain — Paris bakery scroll film</h3>
-            <p>(Texto Íntegro Original)</p></article><article class="case ">
-            <span class="eyebrow">Case 02</span><h3>Nav</h3>
-            <p>Maison Levain — Paris bakery scroll film (rebuild prompt)</p></article><article class="case ">
-            <span class="eyebrow">Case 03</span><h3>Intro</h3>
-            <p>The standalone file embeds both fonts as base64 data URLs (`data:font/woff2;base64,...`).</p></article><article class="case wide">
-            <span class="eyebrow">Case 04</span><h3>Product card</h3>
-            <p>A helper class `.d` = Archivo 900, `font-stretch:65%`, uppercase, line-height .9, letter-spacing -.005em.</p></article></section></main>
-<footer>Paris Bakery · Editorial Portfolio &amp; Architecture Archetype</footer></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maison Levain — Paris Bakery</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #2A1C12; color: #2A1C12; font-family: "Segoe UI", sans-serif; }
+    .film { height: 520vh; }
+    .stage { position: sticky; top: 0; height: 100vh; overflow: hidden; background: #c9b9a3; }
+    .stage img, .stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .shade { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(30,18,10,.35)); }
+    nav { position: absolute; z-index: 3; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; padding: 18px 24px; color: #FBF4E2; font-weight: 800; letter-spacing: .08em; }
+    .hero-ui { position: absolute; z-index: 3; left: 24px; right: 24px; bottom: 28px; color: #FBF4E2; }
+    .hero-ui h1 { font-size: clamp(48px, 10vw, 120px); line-height: .85; letter-spacing: -.03em; text-transform: uppercase; }
+    .beat { position: absolute; z-index: 3; left: 8vw; right: 8vw; top: 38vh; color: #FBF4E2; font-size: clamp(36px, 7vw, 84px); font-weight: 800; text-transform: uppercase; line-height: .9; opacity: 0; }
+    .beat.on { opacity: 1; }
+    section.plain { padding: 12vh 8vw; }
+    .menu { background: #F1D58A; }
+    .feature { background: #451E0F; color: #FBF4E2; }
+    .visit { background: #CFE0F4; }
+    h2 { font-size: clamp(36px, 6vw, 72px); text-transform: uppercase; margin-bottom: 18px; }
+    .menu ul { list-style: none; display: grid; gap: 10px; max-width: 420px; }
+    .menu li { display: flex; justify-content: space-between; border-bottom: 1.5px solid rgba(90,52,24,.3); padding-bottom: 8px; }
+    .feature img, .visit img { width: min(520px, 100%); margin-top: 18px; }
+    footer { background: #2A1C12; color: #FBF4E2; padding: 8vh 8vw; }
+  </style>
+</head>
+<body>
+  <section class="film" id="film">
+    <div class="stage">
+      <img id="still" src="assets/rooftops.png" alt="Paris rooftops">
+      <video id="clip" muted playsinline preload="auto" src="assets/film.mp4"></video>
+      <div class="shade"></div>
+      <nav><span>MAISON LEVAIN</span><span>PARIS</span></nav>
+      <div class="hero-ui" id="heroUi">
+        <div>Good morning,</div>
+        <h1>Levain</h1>
+      </div>
+      <div class="beat" data-at="0.18">Down to the street</div>
+      <div class="beat" data-at="0.38">The open door</div>
+      <div class="beat" data-at="0.58">Past the window seat</div>
+      <div class="beat" data-at="0.78">A torn croissant</div>
+    </div>
+  </section>
+  <section class="plain menu" id="menu">
+    <h2>This morning</h2>
+    <ul>
+      <li><span>Croissant</span><span>2.40</span></li>
+      <li><span>Pain au levain</span><span>6.80</span></li>
+      <li><span>Tarte citron</span><span>5.20</span></li>
+      <li><span>Café crème</span><span>3.10</span></li>
+    </ul>
+  </section>
+  <section class="plain feature">
+    <h2>Slow dough</h2>
+    <p>The levain is fed before dawn. The crust is the clock.</p>
+    <img src="assets/croissant.png" alt="Torn croissant">
+  </section>
+  <section class="plain visit">
+    <h2>Visit</h2>
+    <p>Open from seven. The window seat faces the street.</p>
+    <img src="assets/interior.png" alt="Bakery interior">
+  </section>
+  <footer>Maison Levain · Paris</footer>
+  <script>
+    (function () {
+      const film = document.getElementById("film");
+      const video = document.getElementById("clip");
+      const still = document.getElementById("still");
+      const beats = [...document.querySelectorAll(".beat")];
+      const stills = ["rooftops", "street", "storefront", "interior", "croissant"];
+      let videoReady = false;
+      video.addEventListener("loadeddata", () => { videoReady = video.videoWidth > 0; });
+      video.addEventListener("error", () => { videoReady = false; video.style.display = "none"; });
+      function progress() {
+        const max = film.offsetHeight - innerHeight;
+        return Math.min(1, Math.max(0, scrollY / Math.max(1, max)));
+      }
+      function draw() {
+        const t = progress();
+        document.getElementById("heroUi").style.opacity = String(Math.max(0, 1 - t * 4));
+        beats.forEach((beat) => {
+          const at = Number(beat.dataset.at);
+          beat.classList.toggle("on", Math.abs(t - at) < 0.1);
+        });
+        if (videoReady && video.duration) {
+          video.style.opacity = "1";
+          const target = t * Math.max(0, video.duration - 0.05);
+          if (Math.abs(video.currentTime - target) > 0.05) video.currentTime = target;
+        } else {
+          const idx = Math.min(stills.length - 1, Math.floor(t * stills.length));
+          still.src = "assets/" + stills[idx] + ".png";
+        }
+      }
+      video.addEventListener("seeked", () => {});
+      addEventListener("scroll", draw, { passive: true });
+      draw();
+    })();
+  </script>
+</body>
+</html>

@@ -1,47 +1,145 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><link rel="icon" href="data:,"/><title>Peculiar — Interactive Stage</title><style>
-:root{--bg:#000000;--surface:#0B0F1A;--accent:#E3E4E9;--text:#F8FAFC;--muted:#94A3B8;--border:rgba(255,255,255,0.09);}
-*{box-sizing:border-box;margin:0;padding:0;overflow-wrap:anywhere;}
-body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.55;}
-header{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px);background:rgba(5,6,10,0.84);border-bottom:1px solid var(--border);}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px;}
-.nav{display:flex;align-items:center;justify-content:space-between;min-height:66px;gap:12px;}
-.brand{font-family:Georgia, 'Playfair Display', serif;font-weight:800;font-size:18px;letter-spacing:-0.02em;}
-.btn{background:var(--accent);color:#05060A;border:none;padding:9px 16px;border-radius:10px;font-weight:700;font-size:12px;cursor:pointer;text-decoration:none;}
-.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border);padding:8px 14px;border-radius:10px;font-size:12px;cursor:pointer;}
-.btn-ghost.active{background:var(--accent);color:#05060A;border-color:transparent;font-weight:700;}
-.eyebrow{font-family:monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);}
-h1{font-family:Georgia, 'Playfair Display', serif;font-size:clamp(2rem,4.2vw,3.6rem);line-height:1.06;letter-spacing:-0.03em;}
-.lead{color:var(--muted);font-size:15px;margin-top:12px;max-width:640px;}
-footer{border-top:1px solid var(--border);padding:26px 20px;margin-top:48px;text-align:center;font-size:12px;color:var(--muted);}
-.stage-grid{display:grid;grid-template-columns:1.35fr 0.65fr;gap:20px;padding:36px 0;align-items:start;}
-.stage-box{background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:16px;}
-canvas{width:100%;height:340px;display:block;border-radius:16px;background:#04060D;}
-.ctrl{background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:14px;}
-.ctrl label{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;}
-input[type=range]{width:100%;accent-color:var(--accent);}
-@media(max-width:860px){.stage-grid{grid-template-columns:1fr;}}
-</style></head><body>
-<header><div class="wrap nav"><span class="brand">Peculiar</span><span class="eyebrow">3D &amp; Experiencias Interactivas · Interactive Canvas</span></div></header>
-<main class="wrap"><div style="padding-top:32px;"><span class="eyebrow">3D / MOTION LAB</span><h1>Peculiar</h1><p class="lead">Free AI website template. A bold, playful website for an unusual design studio, with a shiny rainbow octopus poster on cloth you can grab, in purple and blue.</p></div>
-<section class="stage-grid">
-  <div class="stage-box"><canvas id="c" width="680" height="340"></canvas></div>
-  <aside class="ctrl">
-    <h2 style="font-family:Georgia, 'Playfair Display', serif;font-size:16px;">Interactive Controls</h2>
-    <div><label>Velocity <span id="vVal">1.0x</span></label><input id="spd" type="range" min="1" max="5" step="0.5" value="2"/></div>
-    <div><label>Node Density <span id="dVal">28</span></label><input id="den" type="range" min="12" max="48" value="28"/></div>
-    <button type="button" class="btn" id="modeBtn">Switch Geometry</button>
-  </aside>
-</section></main>
-<footer>Peculiar · Interactive Procedural Stage</footer>
-<script>
-const c=document.getElementById('c'),ctx=c.getContext('2d'),acc='#E3E4E9';
-let t=0,spd=2,den=28,wire=true;
-document.getElementById('spd').oninput=e=>{spd=+e.target.value;document.getElementById('vVal').textContent=spd.toFixed(1)+'x';};
-document.getElementById('den').oninput=e=>{den=+e.target.value;document.getElementById('dVal').textContent=den;};
-document.getElementById('modeBtn').onclick=()=>{wire=!wire;};
-function loop(){t+=0.012*spd;ctx.fillStyle='#04060D';ctx.fillRect(0,0,c.width,c.height);const cx=c.width/2,cy=c.height/2;
-for(let i=0;i<den;i++){const a=t+i*(Math.PI*2/den);const r=60+Math.sin(t*1.5+i*0.5)*55;const x=cx+Math.cos(a)*r*1.8,y=cy+Math.sin(a)*r*0.9;
-ctx.fillStyle=acc;ctx.globalAlpha=0.55;ctx.beginPath();ctx.arc(x,y,wire?3:6,0,Math.PI*2);ctx.fill();
-if(wire&&i>0){ctx.strokeStyle=acc;ctx.globalAlpha=0.18;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(x,y);ctx.stroke();}}
-ctx.globalAlpha=1;requestAnimationFrame(loop);}loop();
-</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Peculiar Atelier — Unusual by intent</title>
+  <meta name="description" content="Peculiar Atelier. Unusual by intent. Tug the cloth, I dare you.">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; background: #e3e4e9; color: #000; font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; overflow: hidden; }
+    .hero { position: relative; height: 100vh; min-height: 480px; background: radial-gradient(120% 95% at 58% 38%, #e8e9ed 0%, #e3e4e9 46%, #cfd1d9 100%); }
+    canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+    canvas.held { cursor: grabbing; }
+    nav { position: absolute; z-index: 2; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 18px clamp(20px, 3.2vw, 46px) 0; }
+    .logo { color: #000; text-decoration: none; font-size: 19px; letter-spacing: -.045em; }
+    .actions { display: flex; gap: 12px; }
+    .pill { border: 0; border-radius: 999px; height: 36px; padding: 0 18px; font: inherit; cursor: pointer; color: #fff; }
+    .menu { background: #000; }
+    .start { background: #5b07fb; }
+    h1 { position: absolute; z-index: 1; left: 62%; top: 48%; transform: translateY(-50%); font-size: clamp(44px, 7.6vw, 120px); font-weight: 500; line-height: .99; letter-spacing: -.06em; pointer-events: none; }
+    h1 span { display: block; }
+    h1 .soft { color: rgba(0,0,0,.5); }
+    @media (max-width: 800px) {
+      h1 { left: 8%; top: auto; bottom: 8%; transform: none; font-size: clamp(36px, 12vw, 64px); }
+    }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <canvas id="cloth" tabindex="0" aria-label="A violet holographic cloth showing a chrome octopus. Grab it and tug it around."></canvas>
+    <nav>
+      <a class="logo" href="#">Peculiar Atelier</a>
+      <div class="actions">
+        <button class="pill menu" type="button">More</button>
+        <button class="pill start" type="button">Start a brief</button>
+      </div>
+    </nav>
+    <h1><span>Grab me</span><span class="soft">I dare you</span></h1>
+  </section>
+  <script>
+    (function () {
+      const canvas = document.getElementById("cloth");
+      const ctx = canvas.getContext("2d");
+      const poster = new Image();
+      poster.src = "assets/poster.png";
+      const cols = 18, rows = 18;
+      let pts = [], grab = null, w = 0, h = 0;
+      function layout() {
+        w = canvas.width = Math.round(innerWidth * Math.min(devicePixelRatio || 1, 2));
+        h = canvas.height = Math.round(innerHeight * Math.min(devicePixelRatio || 1, 2));
+        const size = Math.min(w, h) * (innerWidth < 800 ? 0.72 : 0.58);
+        const ox = innerWidth < 800 ? w * 0.5 - size / 2 : w * 0.34 - size / 2;
+        const oy = h * 0.46 - size / 2;
+        pts = [];
+        for (let y = 0; y <= rows; y++) {
+          for (let x = 0; x <= cols; x++) {
+            const px = ox + (x / cols) * size;
+            const py = oy + (y / rows) * size;
+            pts.push({ x: px, y: py, ox: px, oy: py, vx: 0, vy: 0, pin: y === 0 && (x === 0 || x === cols) });
+          }
+        }
+      }
+      function idx(x, y) { return y * (cols + 1) + x; }
+      function step() {
+        for (const p of pts) {
+          if (p.pin) { p.x = p.ox; p.y = p.oy; continue; }
+          p.vy += 0.18;
+          p.vx += (p.ox - p.x) * 0.012;
+          p.vy += (p.oy - p.y) * 0.012;
+          p.vx *= 0.92; p.vy *= 0.92;
+          p.x += p.vx; p.y += p.vy;
+        }
+        for (let k = 0; k < 3; k++) {
+          for (let y = 0; y <= rows; y++) {
+            for (let x = 0; x <= cols; x++) {
+              const a = pts[idx(x, y)];
+              const neigh = [];
+              if (x < cols) neigh.push(pts[idx(x + 1, y)]);
+              if (y < rows) neigh.push(pts[idx(x, y + 1)]);
+              neigh.forEach((b) => {
+                const dx = b.x - a.x, dy = b.y - a.y;
+                const dist = Math.hypot(dx, dy) || 1;
+                const rest = Math.hypot(b.ox - a.ox, b.oy - a.oy);
+                const diff = (dist - rest) / dist * 0.5;
+                if (!a.pin) { a.x += dx * diff; a.y += dy * diff; }
+                if (!b.pin) { b.x -= dx * diff; b.y -= dy * diff; }
+              });
+            }
+          }
+        }
+        if (grab) {
+          grab.p.x = grab.x; grab.p.y = grab.y;
+        }
+      }
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        for (let y = 0; y < rows; y++) {
+          for (let x = 0; x < cols; x++) {
+            const a = pts[idx(x, y)], b = pts[idx(x + 1, y)], c = pts[idx(x, y + 1)], d = pts[idx(x + 1, y + 1)];
+            const x0 = Math.min(a.x, b.x, c.x, d.x) - 1;
+            const y0 = Math.min(a.y, b.y, c.y, d.y) - 1;
+            const x1 = Math.max(a.x, b.x, c.x, d.x) + 1;
+            const y1 = Math.max(a.y, b.y, c.y, d.y) + 1;
+            if (poster.complete && poster.naturalWidth) {
+              const sx = (x / cols) * poster.naturalWidth;
+              const sy = (y / rows) * poster.naturalHeight;
+              ctx.drawImage(poster, sx, sy, poster.naturalWidth / cols + 1, poster.naturalHeight / rows + 1, x0, y0, x1 - x0, y1 - y0);
+            } else {
+              ctx.fillStyle = "#5b07fb";
+              ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
+            }
+          }
+        }
+      }
+      function loop() { step(); draw(); requestAnimationFrame(loop); }
+      function local(e) {
+        const r = canvas.getBoundingClientRect();
+        const sx = canvas.width / r.width, sy = canvas.height / r.height;
+        return { x: (e.clientX - r.left) * sx, y: (e.clientY - r.top) * sy };
+      }
+      canvas.addEventListener("pointerdown", (e) => {
+        const p = local(e);
+        let best = null, bestD = Infinity;
+        pts.forEach((pt) => {
+          const d = Math.hypot(pt.x - p.x, pt.y - p.y);
+          if (d < bestD) { bestD = d; best = pt; }
+        });
+        if (!best || best.pin) return;
+        grab = { p: best, x: p.x, y: p.y };
+        canvas.classList.add("held");
+        canvas.setPointerCapture(e.pointerId);
+      });
+      canvas.addEventListener("pointermove", (e) => {
+        if (!grab) return;
+        const p = local(e);
+        grab.x = p.x; grab.y = p.y;
+      });
+      canvas.addEventListener("pointerup", () => { grab = null; canvas.classList.remove("held"); });
+      addEventListener("resize", layout);
+      layout();
+      loop();
+    })();
+  </script>
+</body>
+</html>
