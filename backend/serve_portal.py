@@ -9,9 +9,11 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from pathsafe import PathRejected
 from portal_config import clear as clear_api_config
+from portal_config import detect_provider
 from portal_config import save as save_api_config
 from portal_config import status as api_config_status
 from session_pages import create_page, list_pages
+from vitrina_picker import propose_pages
 
 ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "generated_projects")
 MAX_BODY = 2_000_000
@@ -127,6 +129,7 @@ class RangeHandler(SimpleHTTPRequestHandler):
                 result = save_api_config(
                     str(payload.get("api_key") or payload.get("key") or ""),
                     str(payload.get("provider") or ""),
+                    str(payload.get("provider_id") or ""),
                 )
             except ValueError as exc:
                 self._json(400, {"error": str(exc)})
@@ -144,6 +147,38 @@ class RangeHandler(SimpleHTTPRequestHandler):
             if length > 0:
                 self.rfile.read(min(length, MAX_CONFIG_BODY))
             self._json(200, clear_api_config())
+            return
+        if path == "/api/config/detect":
+            try:
+                payload = self._read_json_body(MAX_CONFIG_BODY)
+                key = str(payload.get("api_key") or payload.get("key") or "").strip()
+                if not key:
+                    raise ValueError("Pega una clave de API.")
+                result = detect_provider(key)
+            except ValueError as exc:
+                self._json(400, {"error": str(exc)})
+                return
+            except Exception:
+                self._json(500, {"error": "No se pudo reconocer la clave."})
+                return
+            self._json(200, result)
+            return
+        if path == "/api/proponer":
+            try:
+                payload = self._read_json_body(8_192)
+                result = propose_pages(
+                    str(payload.get("idea") or ""),
+                    str(payload.get("audience") or ""),
+                    str(payload.get("tone") or ""),
+                    str(payload.get("lang") or "es"),
+                )
+            except ValueError as exc:
+                self._json(400, {"ok": False, "error": str(exc), "picks": []})
+                return
+            except Exception:
+                self._json(500, {"ok": False, "error": "No se pudieron proponer páginas.", "picks": []})
+                return
+            self._json(200 if result.get("ok") else 400, result)
             return
         if path != "/api/sesion/crear":
             self.send_error(404, "No encontrado")

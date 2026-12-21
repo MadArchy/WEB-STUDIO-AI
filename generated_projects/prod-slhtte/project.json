@@ -1,0 +1,9 @@
+{
+  "slug": "prod-slhtte",
+  "name": "Slhtte",
+  "project_type": "ola_15",
+  "industry": "Agency",
+  "source_prompt_id": "01-sites__317-slhtte-liquid-ripple-agency",
+  "engine_used": "prompt_faithful_local_v1",
+  "preview_url": "/prod-slhtte/index.html"
+}

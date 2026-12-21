@@ -1,24 +1,24 @@
 # MotionSites.ai — Biblioteca Extraída de Copy Prompts, Temas e Investigación Completa
 
-Extracción estructurada realizada desde **`https://motionsites.ai/`** (Lotes 1, 2, 3 y 4), incluyendo investigación completa de la plataforma, listado exhaustivo de todos sus temas/categorías y **394 archivos Markdown individuales** (**388 prompts únicos completos palabra por palabra**, sin truncar).
+Extracción estructurada realizada desde **`https://motionsites.ai/`** (Lotes 1, 2, 3, 4 y la descarga del 21 de diciembre de 2026), incluyendo investigación completa de la plataforma, listado exhaustivo de todos sus temas/categorías y **422 archivos Markdown individuales** (**416 prompts únicos completos palabra por palabra**, sin truncar).
 
 ## Resumen Actualizado de Archivos Generados
 
-- **Archivos `.md` individuales de Copy Prompts:** **394 archivos** (**388 prompts únicos**, **5,781,364 caracteres** de especificaciones técnicas listas para copiar y pegar)
-  - `prompts/01-sites/` — **316 prompts** de sitios web completos y Hero Sections (`/templates/free`: 26 Lote 1 + 99 Lote 2 + 96 Lote 3 + 95 Lote 4)
+- **Archivos `.md` individuales de Copy Prompts:** **422 archivos** (**416 prompts únicos**, **6,312,355 caracteres** de especificaciones técnicas listas para copiar y pegar)
+  - `prompts/01-sites/` — **344 prompts** de sitios web completos y Hero Sections (`/templates/free`: 26 Lote 1 + 99 Lote 2 + 96 Lote 3 + 95 Lote 4 + 28 del 21 de diciembre de 2026)
   - `prompts/02-dashboards-apps/` — **14 prompts** de Dashboards y Apps móviles/web (**100%** de los gratuitos adicionales)
   - `prompts/03-sections/` — **59 prompts** de Secciones UI (**100%** de las secciones gratuitas del sitio)
   - `prompts/04-academy/` — **5 prompts** oficiales de tutoriales (**100%** de las lecciones con prompt)
 - **Documentos Maestros de Investigación y Temas:**
   1. [01_LISTA_COMPLETA_DE_TEMAS_Y_CATEGORIAS.md](01_LISTA_COMPLETA_DE_TEMAS_Y_CATEGORIAS.md)
   2. [02_INVESTIGACION_COMPLETA_MOTIONSITES_AI.md](02_INVESTIGACION_COMPLETA_MOTIONSITES_AI.md)
-  3. [03_CATALOGO_334_PLANTILLAS_GRATUITAS.md](03_CATALOGO_334_PLANTILLAS_GRATUITAS.md) (321 extraídas / 16 pendientes).
+  3. [03_CATALOGO_334_PLANTILLAS_GRATUITAS.md](03_CATALOGO_334_PLANTILLAS_GRATUITAS.md) (349 diseños del catálogo gratuito; Novaai cubierto por Academy).
 
 ---
 
 ## Índice Completo de Archivos Markdown por Prompt
 
-### 1. Sites — Hero Sections & Landing Pages (`prompts/01-sites/` — 316 archivos)
+### 1. Sites — Hero Sections & Landing Pages (`prompts/01-sites/` — 344 archivos)
 
 | # | Plantilla | Categoría / Tema | Caracteres | Archivo Markdown | URL Original |
 | :---: | :--- | :--- | :---: | :--- | :--- |
@@ -338,6 +338,34 @@ Extracción estructurada realizada desde **`https://motionsites.ai/`** (Lotes 1,
 | 314 | **Sparkform** | Agency & Creative | 6,724 | [314-sparkform-sparkform.md](prompts/01-sites/314-sparkform-sparkform.md) | [Ver en MotionSites](https://motionsites.ai/design/sparkform) |
 | 315 | **Kessler** | Website / Hero & Landing | 16,743 | [315-kessler-vision-reveal.md](prompts/01-sites/315-kessler-vision-reveal.md) | [Ver en MotionSites](https://motionsites.ai/design/vision-reveal) |
 | 316 | **Gradia** | SaaS & Tech | 26,839 | [316-gradia-intelligent-performance.md](prompts/01-sites/316-gradia-intelligent-performance.md) | [Ver en MotionSites](https://motionsites.ai/design/intelligent-performance) |
+| 317 | **Slhtte** | Agency | 11,363 | [317-slhtte-liquid-ripple-agency.md](prompts/01-sites/317-slhtte-liquid-ripple-agency.md) | [Ver en MotionSites](https://motionsites.ai/design/liquid-ripple-agency) |
+| 318 | **Renaissance Film** | Art | 13,530 | [318-renaissance-film-renaissance-film.md](prompts/01-sites/318-renaissance-film-renaissance-film.md) | [Ver en MotionSites](https://motionsites.ai/design/renaissance-film) |
+| 319 | **Fudge Brownie** | Food & Drink | 20,678 | [319-fudge-brownie-waffle-layer-scroll.md](prompts/01-sites/319-fudge-brownie-waffle-layer-scroll.md) | [Ver en MotionSites](https://motionsites.ai/design/waffle-layer-scroll) |
+| 320 | **Sonu Studio** | Agency | 25,643 | [320-sonu-studio-bento-morph-studio.md](prompts/01-sites/320-sonu-studio-bento-morph-studio.md) | [Ver en MotionSites](https://motionsites.ai/design/bento-morph-studio) |
+| 321 | **Kerbside** | Ecommerce | 25,812 | [321-kerbside-streetwear-drop-landing.md](prompts/01-sites/321-kerbside-streetwear-drop-landing.md) | [Ver en MotionSites](https://motionsites.ai/design/streetwear-drop-landing) |
+| 322 | **Peanut Pasta** | Food | 20,159 | [322-peanut-pasta-peanut-pasta.md](prompts/01-sites/322-peanut-pasta-peanut-pasta.md) | [Ver en MotionSites](https://motionsites.ai/design/peanut-pasta) |
+| 323 | **Coconut Water** | Food | 17,445 | [323-coconut-water-coconut-water.md](prompts/01-sites/323-coconut-water-coconut-water.md) | [Ver en MotionSites](https://motionsites.ai/design/coconut-water) |
+| 324 | **Coffee Spiral** | Food & Drink | 30,056 | [324-coffee-spiral-coffee-spiral-scroll.md](prompts/01-sites/324-coffee-spiral-coffee-spiral-scroll.md) | [Ver en MotionSites](https://motionsites.ai/design/coffee-spiral-scroll) |
+| 325 | **Knitwear** | Fashion | 18,304 | [325-knitwear-knitwear.md](prompts/01-sites/325-knitwear-knitwear.md) | [Ver en MotionSites](https://motionsites.ai/design/knitwear) |
+| 326 | **Orchard Pie** | Food & Drink | 21,845 | [326-orchard-pie-orchard-pie-scroll.md](prompts/01-sites/326-orchard-pie-orchard-pie-scroll.md) | [Ver en MotionSites](https://motionsites.ai/design/orchard-pie-scroll) |
+| 327 | **Strawberry Melt** | Food & Drink | 22,361 | [327-strawberry-melt-rubelle-strawberry-melt.md](prompts/01-sites/327-strawberry-melt-rubelle-strawberry-melt.md) | [Ver en MotionSites](https://motionsites.ai/design/rubelle-strawberry-melt) |
+| 328 | **Marsgate** | Creative | 23,849 | [328-marsgate-space-voyage.md](prompts/01-sites/328-marsgate-space-voyage.md) | [Ver en MotionSites](https://motionsites.ai/design/space-voyage) |
+| 329 | **Fogdoor** | Technology | 11,825 | [329-fogdoor-intelligence-layer.md](prompts/01-sites/329-fogdoor-intelligence-layer.md) | [Ver en MotionSites](https://motionsites.ai/design/intelligence-layer) |
+| 330 | **Innovation** | Landing Page | 8,996 | [330-innovation-innovation-landing.md](prompts/01-sites/330-innovation-innovation-landing.md) | [Ver en MotionSites](https://motionsites.ai/design/innovation-landing) |
+| 331 | **Vertex** | Ecommerce | 51,432 | [331-vertex-vertex.md](prompts/01-sites/331-vertex-vertex.md) | [Ver en MotionSites](https://motionsites.ai/design/vertex) |
+| 332 | **Vexel** | SaaS | 7,549 | [332-vexel-vexela.md](prompts/01-sites/332-vexel-vexela.md) | [Ver en MotionSites](https://motionsites.ai/design/vexela) |
+| 333 | **JungleMind** | SaaS | 36,531 | [333-junglemind-junglemind.md](prompts/01-sites/333-junglemind-junglemind.md) | [Ver en MotionSites](https://motionsites.ai/design/junglemind) |
+| 334 | **Cobalt** | Fintech | 15,615 | [334-cobalt-cobalt-hour.md](prompts/01-sites/334-cobalt-cobalt-hour.md) | [Ver en MotionSites](https://motionsites.ai/design/cobalt-hour) |
+| 335 | **TrueEarth** | Environmental | 23,498 | [335-trueearth-trueearth.md](prompts/01-sites/335-trueearth-trueearth.md) | [Ver en MotionSites](https://motionsites.ai/design/trueearth) |
+| 336 | **Neuralyn** | SaaS | 5,257 | [336-neuralyn-neuralyn-hero.md](prompts/01-sites/336-neuralyn-neuralyn-hero.md) | [Ver en MotionSites](https://motionsites.ai/design/neuralyn-hero) |
+| 337 | **Datatrail** | Hero Section | 3,605 | [337-datatrail-transform-data-hero.md](prompts/01-sites/337-datatrail-transform-data-hero.md) | [Ver en MotionSites](https://motionsites.ai/design/transform-data-hero) |
+| 338 | **Rivr** | Hero Section | 8,089 | [338-rivr-rivr-hero.md](prompts/01-sites/338-rivr-rivr-hero.md) | [Ver en MotionSites](https://motionsites.ai/design/rivr-hero) |
+| 339 | **Stellar** | Hero Section | 3,973 | [339-stellar-stellar-ai-hero.md](prompts/01-sites/339-stellar-stellar-ai-hero.md) | [Ver en MotionSites](https://motionsites.ai/design/stellar-ai-hero) |
+| 340 | **Dot** | Hero Section | 3,871 | [340-dot-dot-hero.md](prompts/01-sites/340-dot-dot-hero.md) | [Ver en MotionSites](https://motionsites.ai/design/dot-hero) |
+| 341 | **Cipherly** | Hero | 11,920 | [341-cipherly-cybersecurity-hero.md](prompts/01-sites/341-cipherly-cybersecurity-hero.md) | [Ver en MotionSites](https://motionsites.ai/design/cybersecurity-hero) |
+| 342 | **Lingokit** | Hero Section | 10,777 | [342-lingokit-duolingo-styleguide-hero.md](prompts/01-sites/342-lingokit-duolingo-styleguide-hero.md) | [Ver en MotionSites](https://motionsites.ai/design/duolingo-styleguide-hero) |
+| 343 | **Pixora** | AI | 4,480 | [343-pixora-ai-image-generator-ui.md](prompts/01-sites/343-pixora-ai-image-generator-ui.md) | [Ver en MotionSites](https://motionsites.ai/design/ai-image-generator-ui) |
+| 344 | **Valuepoint** | SaaS | 8,930 | [344-valuepoint-saas-value.md](prompts/01-sites/344-valuepoint-saas-value.md) | [Ver en MotionSites](https://motionsites.ai/design/saas-value) |
 
 ### 2. Dashboards & Apps (`prompts/02-dashboards-apps/` — 14 archivos)
 

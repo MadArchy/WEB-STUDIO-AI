@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Noir &amp; Co — Midnight Fudge</title>
+  <style>
+    :root { --cream:#EFDFCD; --panel:#75272F; --cocoa:#3A1D11; --berry:#4D181F; --ink:#24160F; --milk:#F7F2EA; --tan:#AB7F56; --gold:#B78D63; --green:#2F412E; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: var(--cream); color: var(--ink); }
+    body { font-family: "Segoe UI", system-ui, sans-serif; }
+    a, button { font: inherit; color: inherit; }
+    a { text-decoration: none; }
+    .serif { font-family: Palatino, "Palatino Linotype", Georgia, serif; }
+    .spacer { height: 420vh; }
+    .stage { position: fixed; inset: 0; overflow: hidden; }
+    .bg { position: absolute; inset: 0; }
+    #b1 { background: var(--cream); }
+    #b2 { background: var(--cream); transform: translateY(100%); }
+    #b2 .wine { position: absolute; top: 0; right: 0; width: 50%; height: 100%; background: var(--panel); }
+    #b3 { background: var(--cocoa); transform: translateY(100%); }
+    #b4 { background: var(--berry); transform: translateY(100%); }
+    .giant { position: absolute; left: 4%; bottom: -4%; font-size: clamp(72px, 18vw, 220px); letter-spacing: .12em; color: var(--gold); }
+    .shot { position: absolute; left: 50%; top: 52%; width: min(46vw, 520px); transform: translate(-50%, -50%); }
+    .shot img { width: 100%; display: block; opacity: 0; position: absolute; left: 0; top: 0; }
+    .shot img.on { opacity: 1; position: relative; }
+    nav { position: fixed; z-index: 8; left: 0; right: 0; top: 0; height: 84px; display: flex; align-items: center; padding: 0 48px; }
+    nav.light { color: var(--milk); }
+    .brand { display: flex; align-items: baseline; gap: 12px; }
+    .brand b { font-size: 28px; font-weight: 400; }
+    .brand i { font-style: italic; font-size: 22px; }
+    .right { margin-left: auto; display: flex; gap: 22px; align-items: center; }
+    .signup { border: 1.5px solid currentColor; border-radius: 999px; padding: 8px 22px; }
+    .menu { width: 42px; height: 42px; border: 1.5px solid currentColor; border-radius: 50%; background: transparent; }
+    .layer { position: fixed; z-index: 6; inset: 0; pointer-events: none; opacity: 0; }
+    .layer.on { opacity: 1; }
+    .layer a, .layer button { pointer-events: auto; }
+    .s1 { padding: 22vh 0 0 6%; }
+    .s1 small { font-style: italic; font-size: 28px; }
+    .s1 h1 { font-size: clamp(48px, 7vw, 91px); line-height: .94; margin-top: 8px; }
+    .pill { display: inline-flex; margin-top: 22px; background: var(--tan); color: var(--milk); border-radius: 999px; padding: 14px 28px; }
+    .s2 { display: grid; grid-template-columns: 1fr 1fr; height: 100%; }
+    .s2l, .s2r { padding: 22vh 6% 0; }
+    .s2r { color: var(--milk); }
+    .script { font-family: "Palatino Linotype", Palatino, serif; font-style: italic; font-size: clamp(64px, 10vw, 140px); color: var(--gold); line-height: .7; }
+    .s2 h2 { font-size: clamp(36px, 5vw, 72px); font-weight: 400; }
+    .toggle { display: inline-flex; margin-top: 18px; border: 1.5px solid currentColor; border-radius: 999px; overflow: hidden; }
+    .toggle span { padding: 10px 18px; }
+    .s2l .toggle .on { background: #B0845B; color: var(--milk); }
+    .s2r .toggle .on { background: #F5E9D9; color: var(--ink); }
+    .tags { position: absolute; inset: 0; }
+    .tag { position: absolute; background: rgba(232,196,160,.2); backdrop-filter: blur(10px); color: var(--milk); border-radius: 999px; padding: 12px 22px; }
+    .t1 { left: 8%; top: 22%; } .t2 { left: 6%; top: 46%; } .t3 { left: 8%; top: 70%; }
+    .t4 { right: 8%; top: 20%; } .t5 { right: 6%; top: 42%; } .t6 { right: 8%; top: 68%; }
+    .s4 { color: var(--milk); padding: 22vh 6% 0; }
+    .s4 .tag { position: relative; display: inline-flex; margin: 0 8px 12px 0; }
+    .s4 .row { display: flex; gap: 12px; margin-top: 10px; }
+    .build { background: var(--green); color: var(--milk); border-radius: 999px; padding: 14px 24px; }
+    .see { background: #F4E7D6; color: var(--ink); border-radius: 999px; padding: 14px 24px; }
+    .dashes { position: fixed; z-index: 8; left: 50%; bottom: 28px; transform: translateX(-50%); display: flex; gap: 12px; }
+    .dashes i { width: 28px; height: 5px; border-radius: 3px; background: #BB9C7C; }
+    .dashes i.on { background: #2D140A; }
+    .dashes.light i { background: #A98D72; }
+    .dashes.light i.on { background: #F8EEDC; }
+    .chat { position: fixed; z-index: 8; right: 24px; bottom: 24px; width: 56px; height: 56px; border: 0; border-radius: 50%; background: #A3774F; color: var(--milk); }
+    .mnav { display: none; position: fixed; z-index: 9; top: 78px; right: 24px; background: var(--milk); border-radius: 18px; padding: 12px 22px; box-shadow: 0 12px 30px rgba(36,22,15,.2); }
+    .mnav.open { display: grid; gap: 8px; }
+    @media (max-width: 820px) {
+      nav { padding: 0 18px; height: 64px; }
+      .brand i, .right a { display: none; }
+      .shot { width: min(78vw, 340px); top: 38%; }
+      .s1 { padding: 58vh 22px 0; }
+      .s2 { grid-template-columns: 1fr; }
+      #b2 .wine { width: 100%; top: 50%; height: 50%; }
+      .s2l, .s2r { padding: 14vh 22px 0; }
+      .s2r { padding-top: 54vh; }
+      .tags .tag { position: relative; left: auto; right: auto; top: auto; display: inline-flex; margin: 6px; }
+      .tags { top: auto; bottom: 18%; left: 12px; right: 12px; text-align: center; }
+      .s4 { padding: 58vh 22px 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="spacer"></div>
+  <div class="stage">
+    <div class="bg" id="b1"><div class="giant serif">FUDGE.</div></div>
+    <div class="bg" id="b2"><div class="wine"></div></div>
+    <div class="bg" id="b3"></div>
+    <div class="bg" id="b4"></div>
+    <div class="shot">
+      <img class="on" src="assets/noir-press.jpg" alt="Brownie press opening with steam">
+      <img src="assets/noir-scoop.jpg" alt="Vanilla ice cream on the brownie">
+      <img src="assets/noir-fudge.jpg" alt="Hot fudge pouring over the sundae">
+      <img src="assets/noir-final.jpg" alt="Finished midnight fudge sundae">
+    </div>
+  </div>
+  <nav id="nav">
+    <div class="brand serif"><b>NOIR &amp; CO</b><i>— Fudge House</i></div>
+    <div class="right"><a href="#top">Log In</a><a class="signup" href="#top">Sign Up</a><button class="menu" id="menu" type="button" aria-label="Menu" aria-expanded="false">☰</button></div>
+  </nav>
+  <div class="mnav" id="mnav"><a href="#top">Menu</a><a href="#top">Bakery</a><a href="#top">Gifts</a><a href="#top">Visit</a><a href="#top">Log In</a></div>
+  <section class="layer s1 on" id="c1"><small class="serif">Baked Daily</small><h1 class="serif">Midnight<br>Fudge</h1><a class="pill" href="#top">Order Now</a></section>
+  <section class="layer s2" id="c2">
+    <div class="s2l"><div class="script">V</div><h2 class="serif">anilla<br>Bean</h2><p>Real Vanilla</p><a class="pill" href="#top">Choose Flavor</a><div class="toggle"><span>Classic</span><span class="on">Rich</span></div></div>
+    <div class="s2r"><div class="script">S</div><h2 class="serif">low<br>Churned</h2><p>Extra Creamy</p><a class="pill" href="#top">Choose Style</a><div class="toggle"><span class="on">Light</span><span>Indulgent</span></div></div>
+  </section>
+  <section class="layer" id="c3"><div class="tags"><span class="tag t1">Dark Cocoa</span><span class="tag t2">Warm Pour</span><span class="tag t3">Sea Salt</span><span class="tag t4">Hot Fudge</span><span class="tag t5">Brown Butter</span><span class="tag t6">Slow Drip</span></div></section>
+  <section class="layer s4" id="c4"><span class="tag">Raspberry</span> <span class="tag">White Chocolate</span><div class="row"><a class="build" href="#top">Build Yours</a><a class="see" href="#top">See Menu</a></div></section>
+  <div class="dashes" id="dashes"><i class="on"></i><i></i><i></i><i></i></div>
+  <button class="chat" type="button" aria-label="Chat">✉</button>
+  <script>
+    const shots = [...document.querySelectorAll(".shot img")];
+    const dashes = [...document.querySelectorAll(".dashes i")];
+    function paint() {
+      const p = Math.min(1, Math.max(0, scrollY / Math.max(1, document.body.scrollHeight - innerHeight)));
+      const beat = Math.min(3, Math.floor(p * 3.99));
+      shots.forEach((img, i) => img.classList.toggle("on", i === beat));
+      ["c1","c2","c3","c4"].forEach((id, i) => document.getElementById(id).classList.toggle("on", i === beat));
+      document.getElementById("b2").style.transform = beat >= 1 ? "translateY(0)" : "translateY(100%)";
+      document.getElementById("b3").style.transform = beat >= 2 ? "translateY(0)" : "translateY(100%)";
+      document.getElementById("b4").style.transform = beat >= 3 ? "translateY(0)" : "translateY(100%)";
+      dashes.forEach((d, i) => d.classList.toggle("on", i === beat));
+      document.getElementById("nav").classList.toggle("light", beat >= 2);
+      document.getElementById("dashes").classList.toggle("light", beat >= 2);
+    }
+    addEventListener("scroll", paint, { passive: true });
+    paint();
+    document.getElementById("menu").addEventListener("click", () => {
+      const open = document.getElementById("mnav").classList.toggle("open");
+      document.getElementById("menu").setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  </script>
+</body>
+</html>

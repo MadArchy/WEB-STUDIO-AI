@@ -1,0 +1,9 @@
+{
+  "slug": "prod-renaissance",
+  "name": "Renaissance Film",
+  "project_type": "ola_15",
+  "industry": "Art",
+  "source_prompt_id": "01-sites__318-renaissance-film-renaissance-film",
+  "engine_used": "prompt_faithful_local_v1",
+  "preview_url": "/prod-renaissance/index.html"
+}

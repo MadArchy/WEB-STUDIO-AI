@@ -1,0 +1,9 @@
+{
+  "slug": "prod-oceanpulse",
+  "name": "OceanPulse",
+  "project_type": "ola_16",
+  "industry": "Environment",
+  "source_prompt_id": "01-sites__335-trueearth-trueearth",
+  "engine_used": "prompt_faithful_local_v1",
+  "preview_url": "/prod-oceanpulse/index.html"
+}

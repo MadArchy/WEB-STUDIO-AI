@@ -1,0 +1,9 @@
+{
+  "slug": "prod-dot",
+  "name": "dot.",
+  "project_type": "ola_17",
+  "industry": "App",
+  "source_prompt_id": "01-sites__340-dot-dot-hero",
+  "engine_used": "prompt_faithful_local_v1",
+  "preview_url": "/prod-dot/index.html"
+}

@@ -1,0 +1,9 @@
+{
+  "slug": "prod-sonu",
+  "name": "SONU.",
+  "project_type": "ola_16",
+  "industry": "Studio",
+  "source_prompt_id": "01-sites__320-sonu-studio-bento-morph-studio",
+  "engine_used": "prompt_faithful_local_v1",
+  "preview_url": "/prod-sonu/index.html"
+}

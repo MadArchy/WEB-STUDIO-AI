@@ -1,0 +1,9 @@
+{
+  "slug": "prod-fogdoor",
+  "name": "Fogdoor",
+  "project_type": "ola_16",
+  "industry": "Technology",
+  "source_prompt_id": "01-sites__329-fogdoor-intelligence-layer",
+  "engine_used": "prompt_faithful_local_v1",
+  "preview_url": "/prod-fogdoor/index.html"
+}

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SONU. — Studio</title>
+  <style>
+    :root {
+      --page: #E7D8CC;
+      --card: #1A1714;
+      --tile: #C9B8A8;
+      --accent: #F4D4B4;
+      --accent-ink: #4C1A04;
+      --ink: #F6F1EC;
+      --pill: #FFFFFF;
+      --pill-ink: #141210;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: var(--page); color: var(--ink); }
+    body { font-family: Consolas, "Lucida Console", ui-monospace, monospace; }
+    button, a { font: inherit; color: inherit; }
+    a { text-decoration: none; }
+    .track { height: 1100vh; }
+    .card {
+      position: sticky; top: 0; height: 100svh;
+      margin: 0; background: var(--card);
+      overflow: hidden;
+    }
+    .card::before {
+      content: ""; position: absolute; inset: max(6px, 0.8vw);
+      border-radius: max(20px, 3.2vw); background: var(--card);
+      box-shadow: 0 0 0 100vmax var(--page);
+      pointer-events: none; z-index: 0;
+    }
+    .frame { position: absolute; inset: max(6px, 0.8vw); border-radius: max(20px, 3.2vw); overflow: hidden; }
+    nav {
+      position: absolute; z-index: 5; left: 4.2%; right: 4.2%; top: 2.4%;
+      height: 56px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand, .menu, .more {
+      background: var(--pill); color: var(--pill-ink); border-radius: 999px;
+      display: flex; align-items: center; height: 100%;
+    }
+    .brand { padding: 0 22px; letter-spacing: .09em; font-size: 22px; }
+    .right { display: flex; align-items: center; gap: 14px; height: 100%; }
+    .socials { display: flex; gap: 8px; }
+    .socials span {
+      width: 27px; height: 27px; border: 1px solid rgba(246,241,236,.75); border-radius: 50%;
+      display: grid; place-items: center; font-size: 11px; color: var(--ink);
+    }
+    .mail { font-size: 13px; letter-spacing: -.04em; color: var(--ink); }
+    .menu { width: 148px; padding-left: 8px; gap: 12px; font-size: 15px; border: 0; cursor: pointer; }
+    .dots {
+      width: 40px; height: 40px; border-radius: 50%; background: #111; display: grid;
+      grid-template-columns: 6px 6px; gap: 4px; place-content: center;
+    }
+    .dots i { width: 6px; height: 6px; border-radius: 50%; background: #fff; display: block; }
+    h1 { position: absolute; z-index: 5; left: 4.6%; top: 11%; font-size: clamp(34px, 4.3vw, 62px); font-weight: 400; color: var(--page); }
+    .clip { position: absolute; left: 0; right: 0; top: 18%; bottom: 11%; overflow: hidden; z-index: 2; }
+    .tile {
+      position: absolute; left: 0; top: 0; border-radius: 22px; overflow: hidden;
+      background: var(--tile); visibility: hidden; will-change: transform, width, height;
+    }
+    .tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .tile.wave { background: var(--card); }
+    .tile.card1, .tile.card2, .tile.card3 { background: var(--accent); color: var(--accent-ink); padding: 22px 24px; }
+    .card1 p, .card2 h2 { font-size: clamp(18px, 2.4vw, 36px); line-height: 1.05; white-space: pre-wrap; }
+    .card2 small, .card3 small { display: block; position: absolute; left: 24px; right: 24px; bottom: 22px; font-size: 14px; line-height: 1.35; }
+    .card3 b { font-size: clamp(42px, 6vw, 92px); font-weight: 300; letter-spacing: -.03em; }
+    .go {
+      position: absolute; right: 18px; bottom: 18px; width: 44px; height: 44px; border-radius: 50%;
+      background: var(--accent-ink); color: var(--accent); display: grid; place-items: center; font-size: 20px;
+    }
+    .say {
+      position: absolute; z-index: 3; color: var(--ink); font-weight: 300;
+      font-size: clamp(18px, 2.2vw, 32px); line-height: 1.2; max-width: 16em; opacity: 0;
+    }
+    .statement {
+      position: absolute; left: 6%; top: 28%; z-index: 1; color: var(--ink);
+      font-size: clamp(28px, 4.4vw, 64px); line-height: 1.05; max-width: 10em; opacity: 0;
+    }
+    footer {
+      position: absolute; z-index: 5; left: 4.2%; right: 4.2%; bottom: 2.2%;
+      display: flex; justify-content: flex-end; align-items: flex-end; gap: 18px;
+    }
+    footer p { font-size: 13px; line-height: 1.36; letter-spacing: -.04em; text-align: right; }
+    .more { height: 48px; padding: 0 6px 0 18px; gap: 12px; font-size: 15px; }
+    .more i { width: 36px; height: 36px; border-radius: 50%; background: #111; color: #fff; display: grid; place-items: center; font-style: normal; }
+    .panel {
+      position: absolute; inset: 0; z-index: 8; background: rgba(20,18,16,.72);
+      display: none; place-items: center;
+    }
+    .panel.open { display: grid; }
+    .panel div { background: var(--page); color: #1a1714; padding: 28px; border-radius: 24px; width: min(420px, 86vw); }
+    .panel a { display: block; margin-top: 12px; font-size: 22px; }
+    @media (max-width: 900px) {
+      .mail, .socials { display: none; }
+      h1 { top: 12%; }
+      .clip { top: 20%; bottom: 16%; }
+      footer p { display: none; }
+      .brand { font-size: 18px; padding: 0 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="track" id="track">
+    <div class="card">
+      <div class="frame">
+        <nav>
+          <a class="brand" href="#track">SONU.</a>
+          <div class="right">
+            <div class="socials" aria-hidden="true"><span>f</span><span>◎</span><span>▶</span></div>
+            <span class="mail">hello@sonustudio.design</span>
+            <button class="menu" id="menuBtn" type="button"><span class="dots"><i></i><i></i><i></i><i></i></span>Menu</button>
+          </div>
+        </nav>
+        <h1>Studio</h1>
+        <div class="clip" id="clip">
+          <div class="tile" data-id="A"><img src="assets/sonu-phones.jpg" alt="Cream headphones on a stone plinth"></div>
+          <div class="tile" data-id="B"><img src="assets/sonu-speaker.jpg" alt="Walnut speaker"></div>
+          <div class="tile" data-id="C"><img src="assets/sonu-sil.jpg" alt="Silhouette of a listener"></div>
+          <div class="tile" data-id="D"><img src="assets/sonu-synth.jpg" alt="Grey synthesizer"></div>
+          <div class="tile card1" data-id="card1"><p>We shape
+the sound
+of things</p><span class="go">↗</span></div>
+          <div class="tile" data-id="E"><img src="assets/sonu-turn.jpg" alt="Walnut turntable"></div>
+          <div class="tile card2" data-id="card2"><h2>We tune each
+part by ear</h2><small>Tested in our own listening room.</small></div>
+          <div class="tile" data-id="F"><img src="assets/sonu-mic.jpg" alt="Studio microphone"></div>
+          <div class="tile card3" data-id="card3"><b>+12k</b><small>Listening is at the heart of every object we shape</small></div>
+          <div class="tile" data-id="G"><img src="assets/sonu-radio.jpg" alt="Portable radio"></div>
+          <div class="tile wave" data-id="wave"><img src="assets/sonu-wave.jpg" alt="Apricot sound wave"></div>
+          <div class="tile" data-id="portrait"><img src="assets/sonu-portrait.jpg" alt="Studio portrait"></div>
+          <p class="statement" id="statement">Sound, held still long enough to be designed.</p>
+          <p class="say" id="say">At our studio, we design sound objects that feel as good as they sound. Every piece starts with listening.</p>
+        </div>
+        <footer>
+          <p>We build expressive sound objects.<br>From concept to form, we design for listening.</p>
+          <a class="more" href="#track">Get more <i>→</i></a>
+        </footer>
+        <div class="panel" id="panel">
+          <div>
+            <strong>SONU.</strong>
+            <a href="#track">Studio</a>
+            <a href="#track">Objects</a>
+            <a href="mailto:hello@sonustudio.design">Write</a>
+            <button class="menu" id="closeBtn" type="button" style="margin-top:18px;height:44px">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const clip = document.getElementById("clip");
+    const tiles = [...document.querySelectorAll(".tile")];
+    const say = document.getElementById("say");
+    const statement = document.getElementById("statement");
+    const desktopStates = [
+      {},
+      { A:[0,0,.292,1], B:[.308,0,.361,1], C:[.685,0,.315,1] },
+      { A:[0,0,.292,.56], card1:[0,.60,.292,.40], B:[.308,0,.361,1], D:[.685,0,.315,.45], C:[.685,.49,.315,.51] },
+      { D:[0,0,1,.45], C:[0,.49,1,.51] },
+      { C:[0,0,1,1] },
+      { E:[0,0,1,1] },
+      { card2:[0,0,.54,.34], E:[0,.38,.54,.62], F:[.56,0,.44,1] },
+      { F:[0,0,.29,1], card3:[.31,0,.37,1], G:[.70,0,.30,1] },
+      { wave:[0,0,1,.38], F:[0,.42,.29,.58], card3:[.31,.42,.37,.58], G:[.70,.42,.30,.58] },
+      { wave:[0,.62,1,.38], portrait:[.74,0,.26,.56] },
+      { portrait:[.68,.58,.32,.42] }
+    ];
+    const mobileStates = [
+      {},
+      { A:[0,0,1,.34], B:[0,.34,1,.33], C:[0,.67,1,.33] },
+      { A:[0,0,.5,.4], card1:[.5,0,.5,.4], B:[0,.42,1,.58] },
+      { D:[0,0,1,.42], C:[0,.44,1,.56] },
+      { C:[0,0,1,1] },
+      { E:[0,0,1,1] },
+      { card2:[0,0,1,.28], E:[0,.3,1,.34], F:[0,.66,1,.34] },
+      { F:[0,0,1,.32], card3:[0,.34,1,.32], G:[0,.68,1,.32] },
+      { wave:[0,0,1,.28], F:[0,.3,.5,.34], card3:[.5,.3,.5,.34], G:[0,.66,1,.34] },
+      { wave:[0,0,1,.28], portrait:[0,.32,1,.68] },
+      { portrait:[0,.18,1,.64] }
+    ];
+    function activeStates() { return clip.clientWidth < 700 ? mobileStates : desktopStates; }
+    function lerp(a, b, t) { return a + (b - a) * t; }
+    function rectOf(state, id, w, h) {
+      const r = state[id];
+      if (!r) return null;
+      const gap = Math.max(10, w * 0.016);
+      return { x: r[0] * w + gap, y: r[1] * h + gap, w: r[2] * w - gap * 2, h: r[3] * h - gap * 2 };
+    }
+    function paint() {
+      const max = document.getElementById("track").offsetHeight - innerHeight;
+      const p = Math.min(1, Math.max(0, scrollY / Math.max(1, max)));
+      const states = activeStates();
+      const raw = p * (states.length - 1);
+      const i = Math.min(states.length - 2, Math.floor(raw));
+      const t = raw - i;
+      const w = clip.clientWidth, h = clip.clientHeight;
+      tiles.forEach((tile) => {
+        const id = tile.dataset.id;
+        const a = rectOf(states[i], id, w, h);
+        const b = rectOf(states[i + 1], id, w, h);
+        let box = null;
+        if (a && b) box = { x: lerp(a.x, b.x, t), y: lerp(a.y, b.y, t), w: lerp(a.w, b.w, t), h: lerp(a.h, b.h, t) };
+        else if (a) box = { x: a.x, y: a.y + t * 40, w: a.w, h: a.h * (1 - t * 0.15) };
+        else if (b) box = { x: b.x, y: b.y - (1 - t) * 50, w: b.w, h: b.h };
+        if (!box || box.w < 8 || box.h < 8) { tile.style.visibility = "hidden"; return; }
+        tile.style.visibility = "visible";
+        tile.style.width = box.w + "px";
+        tile.style.height = box.h + "px";
+        tile.style.transform = "translate3d(" + box.x + "px," + box.y + "px,0)";
+      });
+      statement.style.opacity = (i === 3 || (i === 4 && t < 0.4)) ? String(Math.min(1, t + (i === 3 ? 0.2 : 1))) : "0";
+      const showSay = i >= 8;
+      say.style.opacity = showSay ? "1" : "0";
+      say.style.left = (w * 0.04) + "px";
+      say.style.top = (h * 0.08) + "px";
+    }
+    addEventListener("scroll", paint, { passive: true });
+    addEventListener("resize", paint);
+    paint();
+    const panel = document.getElementById("panel");
+    document.getElementById("menuBtn").onclick = () => panel.classList.add("open");
+    document.getElementById("closeBtn").onclick = () => panel.classList.remove("open");
+  </script>
+</body>
+</html>

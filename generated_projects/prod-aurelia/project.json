@@ -1,0 +1,9 @@
+{
+  "slug": "prod-aurelia",
+  "name": "Aurelia",
+  "project_type": "ola_19",
+  "industry": "Studio",
+  "source_prompt_id": "01-sites__330-innovation-innovation-landing",
+  "engine_used": "prompt_faithful_local_v1",
+  "preview_url": "/prod-aurelia/index.html"
+}

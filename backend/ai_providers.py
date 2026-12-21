@@ -60,6 +60,17 @@ DEFAULT_PROVIDERS = [
         ],
         "image_models": [],
     },
+    {
+        "provider_id": "deepseek",
+        "display_name": "DeepSeek API",
+        "supports_code": 1,
+        "supports_images": 0,
+        "base_url": "https://api.deepseek.com",
+        "code_model": "deepseek-chat",
+        "image_model": "",
+        "code_models": ["deepseek-chat", "deepseek-reasoner"],
+        "image_models": [],
+    },
 ]
 
 _META_MAP = {p["provider_id"]: p for p in DEFAULT_PROVIDERS}

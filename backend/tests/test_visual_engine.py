@@ -231,9 +231,9 @@ def test_real_batch_one_deliverables_and_library_integrity():
     vantix = conn.execute("SELECT COUNT(*) FROM projects WHERE slug LIKE '%vantix%'").fetchone()[0]
     conn.close()
 
-    assert total_prompts == 394
-    assert unique_prompts == 388
-    assert generated_prompts == 384
+    assert total_prompts == 422
+    assert unique_prompts == 416
+    assert generated_prompts == 411
     assert specs_count >= 388
     assert assets_count >= 111
     assert vantix >= 1

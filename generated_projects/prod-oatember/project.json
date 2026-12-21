@@ -1,0 +1,9 @@
+{
+  "slug": "prod-oatember",
+  "name": "Oat & Ember",
+  "project_type": "ola_18",
+  "industry": "Table",
+  "source_prompt_id": "01-sites__324-coffee-spiral-coffee-spiral-scroll",
+  "engine_used": "prompt_faithful_local_v1",
+  "preview_url": "/prod-oatember/index.html"
+}

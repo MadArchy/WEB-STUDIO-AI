@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aurelia — Know it then all</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #000; color: #fff; }
+    body { font-family: "Segoe UI", system-ui, sans-serif; }
+    a, button, input { font: inherit; color: inherit; }
+    a { text-decoration: none; }
+    .serif { font-family: Palatino, "Palatino Linotype", Georgia, serif; }
+    .glass { background: rgba(255,255,255,.04); backdrop-filter: blur(8px); box-shadow: inset 0 1px 1px rgba(255,255,255,.12); }
+    .hero { position: relative; min-height: 100svh; overflow: hidden; display: flex; flex-direction: column; }
+    .hero img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; }
+    .veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,.15) 40%, rgba(0,0,0,.55)); }
+    nav, .copy, .social { position: relative; z-index: 2; }
+    nav { width: min(960px, calc(100% - 32px)); margin: 22px auto 0; border-radius: 999px; padding: 12px 22px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { font-weight: 600; }
+    .links { display: flex; gap: 28px; list-style: none; color: rgba(255,255,255,.8); font-size: 14px; }
+    .login { border: 0; border-radius: 999px; padding: 8px 18px; }
+    .menu { display: none; width: 40px; height: 40px; border: 0; background: transparent; color: #fff; }
+    .copy { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; transform: translateY(-8%); }
+    h1 { font-size: clamp(48px, 9vw, 112px); font-weight: 400; letter-spacing: -.03em; }
+    h1 em { font-style: italic; }
+    form { margin-top: 22px; width: min(560px, 100%); display: flex; align-items: center; gap: 10px; border-radius: 999px; padding: 8px 8px 8px 22px; }
+    form input { flex: 1; border: 0; background: transparent; outline: none; color: #fff; }
+    form input::placeholder { color: rgba(255,255,255,.4); }
+    form button { width: 44px; height: 44px; border: 0; border-radius: 50%; background: #fff; color: #000; cursor: pointer; }
+    .copy p { margin-top: 16px; max-width: 36em; font-size: 14px; line-height: 1.5; }
+    .manifesto { margin-top: 16px; border: 0; border-radius: 999px; padding: 12px 28px; cursor: pointer; }
+    .social { display: flex; justify-content: center; gap: 14px; padding-bottom: 36px; }
+    .social span { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; }
+    section { padding: 96px 24px; }
+    .about { text-align: center; }
+    .about small, .label { color: rgba(255,255,255,.4); letter-spacing: .16em; text-transform: uppercase; font-size: 12px; }
+    .about h2, .phil h2, .what h2 { margin-top: 16px; font-size: clamp(36px, 6vw, 72px); font-weight: 400; line-height: 1.1; }
+    .about em, .phil em { font-style: italic; color: rgba(255,255,255,.6); }
+    .feature { width: min(1100px, 100%); margin: 0 auto; position: relative; border-radius: 24px; overflow: hidden; }
+    .feature img { width: 100%; height: min(62vh, 560px); object-fit: cover; display: block; }
+    .card { position: absolute; left: 24px; bottom: 24px; max-width: 420px; border-radius: 18px; padding: 22px; }
+    .phil, .what { width: min(1100px, 100%); margin: 0 auto; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 36px; }
+    .grid img { width: 100%; height: 280px; object-fit: cover; border-radius: 24px; }
+    .block + .block { margin-top: 22px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.1); }
+    .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 28px; }
+    .svc { border-radius: 24px; overflow: hidden; }
+    .svc img { width: 100%; height: 200px; object-fit: cover; display: block; }
+    .svc div { padding: 22px; }
+    .svc h3 { margin: 8px 0; font-weight: 400; font-size: 26px; }
+    .svc p { color: rgba(255,255,255,.55); line-height: 1.5; }
+    .mnav { display: none; }
+    @media (max-width: 820px) {
+      .links, .login, nav .signup { display: none; }
+      .menu { display: block; }
+      h1 { white-space: normal; }
+      .grid, .cards { grid-template-columns: 1fr; }
+      .card { position: relative; left: auto; bottom: auto; margin: 16px; }
+      .mnav.open { display: grid; gap: 8px; width: min(960px, calc(100% - 32px)); margin: 10px auto 0; padding: 14px 18px; border-radius: 18px; position: relative; z-index: 2; }
+    }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <img class="bg" src="assets/aurelia-hero.jpg" alt="Golden sparks around a figure under a starry sky">
+    <div class="veil"></div>
+    <nav class="glass">
+      <a class="brand" href="#hero">◉ Aurelia</a>
+      <ul class="links"><li>Features</li><li>Pricing</li><li>About</li></ul>
+      <div><a class="signup" href="#about">Sign Up</a> <button class="login glass" type="button">Login</button><button class="menu" id="menu" type="button" aria-label="Menu" aria-expanded="false">☰</button></div>
+    </nav>
+    <div class="mnav glass" id="mnav"><a href="#about">Features</a><a href="#about">Pricing</a><a href="#about">About</a><a href="#about">Sign Up</a></div>
+    <div class="copy" id="hero">
+      <h1 class="serif">Know it then <em>all</em>.</h1>
+      <form class="glass" id="news"><input type="email" placeholder="Enter your email" aria-label="Email"><button type="submit" aria-label="Subscribe">→</button></form>
+      <p>Stay updated with the latest news and insights. Subscribe to our newsletter today and never miss out on exciting updates.</p>
+      <button class="manifesto glass" type="button">Read the manifesto</button>
+    </div>
+    <div class="social"><span class="glass">◎</span><span class="glass">✦</span><span class="glass">◌</span></div>
+  </section>
+  <section class="about" id="about">
+    <small>About Us</small>
+    <h2 class="serif">Pioneering <em>ideas</em> for<br><em>minds that create, build, and inspire.</em></h2>
+  </section>
+  <section>
+    <div class="feature">
+      <img src="assets/aurelia-studio.jpg" alt="Research studio with warm gold light">
+      <div class="card glass"><small class="label">Our Approach</small><p>We believe in the power of curiosity-driven exploration. Every project starts with a question, and every answer opens a new door to innovation.</p></div>
+    </div>
+  </section>
+  <section class="phil">
+    <h2 class="serif">Innovation <em>x</em> Vision</h2>
+    <div class="grid">
+      <img src="assets/aurelia-hero.jpg" alt="Starry sky with gold sparks">
+      <div>
+        <div class="block"><small class="label">Choose your space</small><p>Every meaningful breakthrough begins at the intersection of disciplined strategy and remarkable creative vision.</p></div>
+        <div class="block"><small class="label">Shape the future</small><p>The best work emerges when curiosity meets conviction. Our process uncovers hidden opportunities and turns them into lasting experiences.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="what">
+    <h2>What we do</h2>
+    <div class="cards">
+      <article class="svc glass"><img src="assets/aurelia-studio.jpg" alt="Research table"><div><small class="label">Strategy</small><h3>Research &amp; Insight</h3><p>We dig deep into data, culture, and human behavior to surface the insights that drive meaningful, lasting change.</p></div></article>
+      <article class="svc glass"><img src="assets/aurelia-hero.jpg" alt="Night sky"><div><small class="label">Craft</small><h3>Design &amp; Execution</h3><p>From concept to launch, we obsess over every detail to deliver experiences that feel effortless and look extraordinary.</p></div></article>
+    </div>
+  </section>
+  <script>
+    document.getElementById("news").addEventListener("submit", (e) => e.preventDefault());
+    document.getElementById("menu").addEventListener("click", () => {
+      const open = document.getElementById("mnav").classList.toggle("open");
+      document.getElementById("menu").setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  </script>
+</body>
+</html>

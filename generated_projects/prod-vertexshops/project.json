@@ -1,0 +1,9 @@
+{
+  "slug": "prod-vertexshops",
+  "name": "Vertex Shops",
+  "project_type": "ola_19",
+  "industry": "Ecommerce",
+  "source_prompt_id": "01-sites__331-vertex-vertex",
+  "engine_used": "prompt_faithful_local_v1",
+  "preview_url": "/prod-vertexshops/index.html"
+}

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oat &amp; Ember — Pour in Spirals</title>
+  <style>
+    :root { --linen:#F2ECE4; --mocha:#8B5E3C; --ink:#2F2219; --head:#3B2719; --caramel:#C9A27E; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: var(--linen); color: var(--ink); }
+    body { font-family: "Segoe UI", system-ui, sans-serif; }
+    a, button { font: inherit; color: inherit; }
+    a { text-decoration: none; }
+    .serif { font-family: Palatino, "Palatino Linotype", Georgia, serif; font-weight: 800; }
+    .splash { position: fixed; inset: 0; z-index: 30; background: radial-gradient(circle at 50% 40%, #33231A, #170F0A 70%); display: grid; place-items: center; transition: opacity .6s ease; }
+    .splash.off { opacity: 0; pointer-events: none; }
+    .splash img { width: min(42vw, 280px); border-radius: 50%; }
+    nav { position: fixed; z-index: 12; inset: 0 0 auto; height: 118px; pointer-events: none; }
+    nav a, nav button { pointer-events: auto; }
+    .logo { position: absolute; left: 50%; top: 18px; transform: translateX(-50%); text-align: center; line-height: .88; font-size: 28px; letter-spacing: -.01em; }
+    .links { position: absolute; left: 50%; top: 78px; transform: translateX(-50%); display: flex; gap: 28px; list-style: none; font-size: 15px; font-weight: 600; }
+    .links .on { box-shadow: 0 2px 0 var(--ink); }
+    .tools { position: absolute; right: 42px; top: 28px; display: flex; gap: 18px; align-items: center; }
+    .signin { border: 1.6px solid var(--ink); border-radius: 999px; padding: 8px 22px; font-weight: 600; }
+    .film { height: 320vh; position: relative; }
+    .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--linen); }
+    .stage img { position: absolute; display: block; }
+    .pour { left: 4%; bottom: 0; width: min(52vw, 720px); height: 92%; object-fit: contain; object-position: 50% 100%; }
+    .crema { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; opacity: 0; }
+    .copy { position: absolute; left: calc(50% + 8%); top: 26%; width: min(420px, 40vw); color: var(--head); }
+    h1 { font-size: clamp(52px, 7vw, 95px); line-height: .885; letter-spacing: -.002em; }
+    h1 span { display: block; }
+    .spec { margin-top: 22px; font-size: clamp(14px, 2vw, 22px); letter-spacing: .04em; word-spacing: .28em; }
+    .crema-word { position: absolute; left: 3%; top: 36%; font-size: clamp(72px, 16vw, 180px); color: transparent; -webkit-text-stroke: 1.4px rgba(139,94,60,.72); opacity: 0; pointer-events: none; }
+    .tags { position: absolute; inset: 0; pointer-events: none; opacity: 0; }
+    .tag { position: absolute; background: rgba(62,43,31,.92); color: #EEDFCB; padding: 8px 16px; font-size: 13px; letter-spacing: .08em; }
+    .t1 { left: 62%; top: 38%; } .t2 { left: 68%; top: 52%; } .t3 { left: 12%; top: 48%; } .t4 { left: 58%; top: 68%; }
+    .bags { min-height: 100svh; padding: 140px 6% 80px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; background: var(--linen); }
+    .bagshot { position: relative; }
+    .bagshot img { width: min(420px, 100%); display: block; margin: 0 auto; filter: drop-shadow(0 24px 40px rgba(47,34,25,.18)); }
+    .ring { position: absolute; inset: 8% 12%; border: 1.5px solid rgba(139,94,60,.35); border-radius: 50%; pointer-events: none; }
+    .kicker { letter-spacing: .16em; font-size: 12px; color: var(--mocha); }
+    .bags h2 { font-size: clamp(42px, 6vw, 72px); line-height: .95; margin: 10px 0 16px; }
+    .notes { font-size: 20px; margin-bottom: 22px; }
+    .dots { display: flex; gap: 10px; margin-bottom: 22px; }
+    .dots button { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--mocha); background: transparent; cursor: pointer; }
+    .dots button.on { background: var(--mocha); }
+    .cta { display: inline-flex; background: var(--mocha); color: #F2ECE4; border-radius: 999px; padding: 12px 24px; }
+    @media (max-width: 820px) {
+      .logo { left: 18px; transform: none; text-align: left; font-size: 22px; }
+      .links, .tools .ico { display: none; }
+      .tools { right: 16px; top: 18px; }
+      .pour { left: 50%; width: min(92vw, 420px); height: 62%; transform: translateX(-50%); }
+      .copy { left: 6%; top: 14%; width: 88%; }
+      .crema-word { top: 24%; font-size: 72px; }
+      .tags { display: none; }
+      .bags { grid-template-columns: 1fr; padding: 110px 22px 64px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="splash" id="splash"><img src="assets/oat-pour.jpg" alt=""></div>
+  <nav>
+    <a class="logo serif" href="#film">OAT &amp;<br>EMBER</a>
+    <ul class="links"><li><a class="on" href="#film">Home</a></li><li><a href="#film">Process</a></li><li><a href="#bags">Products</a></li><li><a href="#bags">Roastery</a></li><li><a href="#bags">About</a></li></ul>
+    <div class="tools"><a class="signin" href="#bags">Sign In</a></div>
+  </nav>
+  <main>
+    <section class="film" id="film">
+      <div class="stage">
+        <img class="pour" src="assets/oat-pour.jpg" alt="Espresso pouring into a glass cup">
+        <img class="crema" id="cremaImg" src="assets/oat-crema.jpg" alt="Spinning crema vortex">
+        <div class="copy" id="copy">
+          <h1 class="serif"><span>POUR IN</span><span>SPIRALS.</span></h1>
+          <p class="spec">93°C · 9 BAR · 28 SEC</p>
+        </div>
+        <div class="crema-word serif" id="cremaWord">CREMA</div>
+        <div class="tags" id="tags">
+          <span class="tag t1">TIGER-STRIPE CREMA</span>
+          <span class="tag t2">SINGLE ORIGIN</span>
+          <span class="tag t3">NATURAL PROCESS</span>
+          <span class="tag t4">FRESH 48H</span>
+        </div>
+      </div>
+    </section>
+    <section class="bags" id="bags">
+      <div class="bagshot">
+        <div class="ring"></div>
+        <img id="bagImg" src="assets/oat-bag.jpg" alt="Oat and Ember coffee bag">
+      </div>
+      <div>
+        <p class="kicker">ROASTERY RING</p>
+        <h2 class="serif" id="bagName">Antioquia</h2>
+        <p class="notes" id="bagNotes">Antioquia · Toffee</p>
+        <div class="dots" id="dots"></div>
+        <a class="cta" href="#bags">Shop the roast</a>
+      </div>
+    </section>
+  </main>
+  <script>
+    const products = [
+      ["Cerrado", "Cerrado · Cocoa / Hazelnut"],
+      ["Sidamo", "Sidamo · Peach / Jasmine"],
+      ["Antioquia", "Antioquia · Toffee"],
+      ["Huila", "Huila · Caramel"],
+      ["Tarrazú", "Tarrazú · Honey / Citrus"],
+      ["Yirgacheffe", "Yirgacheffe · Bergamot"]
+    ];
+    let index = 2;
+    const dots = document.getElementById("dots");
+    products.forEach((p, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("aria-label", p[0]);
+      b.addEventListener("click", () => { index = i; paintBag(); });
+      dots.appendChild(b);
+    });
+    function paintBag() {
+      document.getElementById("bagName").textContent = products[index][0];
+      document.getElementById("bagNotes").textContent = products[index][1];
+      [...dots.children].forEach((el, i) => el.classList.toggle("on", i === index));
+    }
+    paintBag();
+    setTimeout(() => document.getElementById("splash").classList.add("off"), 1400);
+    const film = document.getElementById("film");
+    const cremaImg = document.getElementById("cremaImg");
+    const copy = document.getElementById("copy");
+    const cremaWord = document.getElementById("cremaWord");
+    const tags = document.getElementById("tags");
+    function paint() {
+      const p = Math.min(1, Math.max(0, -film.getBoundingClientRect().top / (film.offsetHeight - innerHeight)));
+      cremaImg.style.opacity = String(Math.min(1, Math.max(0, (p - 0.18) / 0.28)));
+      copy.style.opacity = String(1 - Math.min(1, Math.max(0, (p - 0.22) / 0.18)));
+      const word = Math.min(1, Math.max(0, (p - 0.32) / 0.16)) * (1 - Math.min(1, Math.max(0, (p - 0.62) / 0.12)));
+      cremaWord.style.opacity = String(word);
+      tags.style.opacity = String(Math.min(1, Math.max(0, (p - 0.68) / 0.14)));
+    }
+    addEventListener("scroll", paint, { passive: true });
+    paint();
+  </script>
+</body>
+</html>

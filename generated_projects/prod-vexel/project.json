@@ -1,0 +1,9 @@
+{
+  "slug": "prod-vexel",
+  "name": "Vexel",
+  "project_type": "ola_19",
+  "industry": "SaaS",
+  "source_prompt_id": "01-sites__332-vexel-vexela",
+  "engine_used": "prompt_faithful_local_v1",
+  "preview_url": "/prod-vexel/index.html"
+}

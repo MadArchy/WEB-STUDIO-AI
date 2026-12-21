@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marsgate — planet jumping</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #090807; color: #fff; font-family: "Segoe UI", Arial, sans-serif; }
+    button, a { font: inherit; color: inherit; }
+    .experience { position: relative; width: 100%; height: 100%; min-height: 540px; overflow: hidden; background: #0a0908; }
+    .bg, .shade, .preloader, .preloader video { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .bg { object-fit: cover; opacity: 0; transition: opacity .8s; }
+    .bg.on { opacity: 1; }
+    .shade { z-index: 1; background: linear-gradient(to bottom, transparent 52%, rgba(0,0,0,.88)); pointer-events: none; }
+    .chrome { position: absolute; z-index: 4; transition: opacity .45s, filter .45s; }
+    .experience.busy .chrome.fade { opacity: 0; filter: blur(8px); pointer-events: none; }
+    header { left: clamp(18px, 1.95vw, 28px); right: clamp(18px, 1.95vw, 28px); top: clamp(18px, 3.1vh, 28px); display: flex; justify-content: space-between; align-items: center; }
+    .mark { width: 37px; height: 36px; }
+    nav { display: flex; align-items: center; height: 42px; padding: 4px 5px; border: 1px solid rgba(255,255,255,.45); background: rgba(255,255,255,.1); backdrop-filter: blur(12px); border-radius: 999px; }
+    nav a { text-decoration: none; padding: 8px 19px; border-radius: 999px; }
+    nav a.on { background: #fff; color: #000; }
+    .menu { height: 42px; padding: 0 20px; border: 0; border-radius: 999px; background: #fff; color: #000; margin-left: 10px; cursor: pointer; }
+    .planets { left: clamp(18px, 1.95vw, 28px); top: 50%; transform: translateY(-43%); display: flex; flex-direction: column; gap: 6px; font-size: 16px; }
+    .planets span { display: flex; align-items: center; min-height: 20px; opacity: .7; }
+    .planets span.on { opacity: 1; font-size: 18px; font-weight: 700; gap: 8px; }
+    .planets span.on::before { content: ""; width: 16px; height: 16px; border-radius: 50%; background: #fff; }
+    .portal-wrap { left: 50%; top: 46%; width: min(280px, 28vw); transform: translate(-50%, -50%); }
+    .portal-head { position: relative; z-index: 5; text-shadow: 0 1px 8px rgba(0,0,0,.65); }
+    .portal-head { display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 16px; }
+    .portal { display: block; width: 100%; aspect-ratio: 320 / 350; border: 0; background: transparent; cursor: pointer; }
+    #portal-canvas { position: fixed; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none; }
+    .content { left: clamp(28px, 4vw, 58px); right: clamp(28px, 3vw, 44px); bottom: clamp(24px, 3vh, 30px); display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; }
+    h1 { font-family: "Arial Narrow", Bahnschrift, sans-serif; font-weight: 400; font-size: clamp(128px, 21.8vw, 314px); line-height: .72; letter-spacing: .02em; transform: translateX(-18px); }
+    dl { width: min(447px, 34vw); font-size: 16px; }
+    .fact { display: grid; grid-template-columns: 138px 1fr; gap: 18px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,.48); }
+    .fact:last-child { border-bottom: 0; }
+    .fact dt { font-weight: 700; }
+    .preloader { z-index: 20; background: #000; }
+    .preloader.gone { opacity: 0; pointer-events: none; transition: opacity .6s; }
+    .count { position: fixed; z-index: 22; left: 50%; bottom: 28px; transform: translateX(-50%); display: flex; align-items: flex-end; gap: 4px; }
+    .count b { font-weight: 100; font-size: 64px; line-height: 1; }
+    .logo-fly { position: fixed; z-index: 22; left: 50%; top: 50%; width: 59px; height: 58px; transform: translate(-50%, -50%); transition: left 2s cubic-bezier(.16,1,.3,1), top 2s cubic-bezier(.16,1,.3,1), width 2s, height 2s, transform 2s; }
+    .logo-fly.dock { left: clamp(18px, 1.95vw, 28px); top: clamp(18px, 3.1vh, 28px); width: 37px; height: 36px; transform: none; }
+    body:not(.ready) header, body:not(.ready) .planets, body:not(.ready) h1, body:not(.ready) .fact, body:not(.ready) .portal-wrap { opacity: 0; }
+    body.ready header, body.ready .planets { animation: rise .9s cubic-bezier(.22,1,.36,1) both; }
+    body.ready h1 { animation: title 1.05s cubic-bezier(.16,1,.3,1) both; }
+    body.ready .fact { animation: fact .72s cubic-bezier(.22,1,.36,1) both; }
+    body.ready .fact:nth-child(1) { animation-delay: .52s; }
+    body.ready .fact:nth-child(2) { animation-delay: .68s; }
+    body.ready .fact:nth-child(3) { animation-delay: .84s; }
+    body.ready .fact:nth-child(4) { animation-delay: 1s; }
+    body.ready .portal-wrap { animation: portal-in .85s .2s both; }
+    @keyframes rise { from { opacity: 0; filter: blur(8px); transform: translateY(-18px); } to { opacity: 1; filter: none; transform: none; } }
+    @keyframes title { from { opacity: 0; filter: blur(12px); transform: translate(-18px, 42px); } to { opacity: 1; filter: none; transform: translateX(-18px); } }
+    @keyframes fact { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+    @keyframes portal-in { from { opacity: 0; transform: translate(-50%, calc(-50% + 18px)); } to { opacity: 1; transform: translate(-50%, -50%); } }
+    .cursor { position: fixed; z-index: 40; width: 1px; height: 1px; pointer-events: none; opacity: 0; }
+    .cursor.on { opacity: 1; }
+    .dot, .orbit { position: absolute; border-radius: 50%; transform: translate(-50%, -50%); }
+    .dot { width: 12px; height: 12px; background: #fff; }
+    .orbit { width: 36px; height: 36px; border: 1px solid #fff; background: rgba(255,255,255,.4); }
+    .cursor.enter .orbit { transform: translate(-50%, -50%) scale(1.16); }
+    .cursor em { position: absolute; top: 26px; left: 0; transform: translateX(-50%); font-style: normal; opacity: 0; white-space: nowrap; }
+    .cursor.enter em { opacity: 1; }
+    html, body, button, a { cursor: none; }
+    @media (max-width: 900px) {
+      nav { display: none; }
+      .portal-wrap { width: min(300px, 48vw); }
+      h1 { font-size: clamp(105px, 24vw, 190px); }
+      dl { width: 43vw; }
+      .fact { grid-template-columns: 110px 1fr; }
+    }
+    @media (max-width: 640px) {
+      .planets { display: none; }
+      .portal-wrap { top: 38%; width: min(210px, 58vw); }
+      .content { left: 18px; right: 18px; bottom: 18px; display: block; }
+      h1 { font-size: clamp(84px, 26vw, 140px); margin-bottom: 16px; transform: none; }
+      dl { width: 100%; font-size: 13px; }
+      .fact { grid-template-columns: 92px 1fr; padding: 5px 0; }
+      html, body, button, a { cursor: auto; }
+      .cursor { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="experience" id="app" data-planet="mars">
+    <video class="bg on" id="mars-bg" src="assets/marsgate-mars.mp4" muted playsinline loop poster="assets/marsgate-mars.jpg"></video>
+    <img class="bg" id="earth-bg" src="assets/marsgate-earth.jpg" alt="">
+    <img class="bg" id="venus-bg" src="assets/marsgate-venus.jpg" alt="">
+    <div class="shade"></div>
+    <div class="preloader" id="pre">
+      <video id="previd" src="assets/marsgate-mars.mp4" muted playsinline poster="assets/marsgate-mars.jpg"></video>
+    </div>
+    <svg class="logo-fly" id="logo" viewBox="0 0 64 64" aria-label="Marsgate"><circle cx="32" cy="32" r="28" fill="none" stroke="#fff" stroke-width="2"/><path d="M18 40 V24 L32 36 L46 24 V40" fill="none" stroke="#fff" stroke-width="2"/></svg>
+    <div class="count" id="count"><b id="pct">0</b><span>%</span></div>
+    <canvas id="portal-canvas"></canvas>
+    <header class="chrome">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="none" stroke="#fff" stroke-width="2"/><path d="M18 40 V24 L32 36 L46 24 V40" fill="none" stroke="#fff" stroke-width="2"/></svg>
+      <div style="display:flex;align-items:center">
+        <nav><a class="on" href="#app">About</a><a href="#app">Explore</a><a href="#app">Planets</a></nav>
+        <button class="menu" type="button">Menu</button>
+      </div>
+    </header>
+    <aside class="planets chrome" id="planets"></aside>
+    <section class="portal-wrap chrome fade" aria-label="Next destination">
+      <div class="portal-head"><span>Next:</span><span><span id="num">[03]</span> <strong id="next">Earth</strong></span></div>
+      <button class="portal" id="portal" type="button" aria-label="Travel to Earth"></button>
+    </section>
+    <section class="content chrome fade">
+      <h1 id="title">MARS</h1>
+      <dl id="facts"></dl>
+    </section>
+  </main>
+  <img id="earth-img" src="assets/marsgate-earth.jpg" alt="" hidden>
+  <img id="venus-img" src="assets/marsgate-venus.jpg" alt="" hidden>
+  <img id="mercury-img" src="assets/marsgate-mercury.jpg" alt="" hidden>
+  <div class="cursor" id="cursor"><span class="orbit"></span><span class="dot"></span><em>Enter</em></div>
+  <script>
+    const names = ["Mercury","Venus","Earth","Mars","Jupiter","Saturn","Uranus","Neptune"];
+    const states = {
+      mars: { name: "Mars", next: "Earth", number: "[03]", bg: "mars-bg", media: "earth-img", facts: [["Distance:","About 228 million km (1.5 astronomical units)."],["Year:","One Martian year is equal to 687 Earth days."],["Temperature:","Around -60 °C, dropping to -125 °C at the poles in winter."],["Atmosphere:","Very thin, consisting of 95% carbon dioxide, with frequent dust storms."]] },
+      earth: { name: "Earth", next: "Venus", number: "[02]", bg: "earth-bg", media: "venus-img", facts: [["Distance:","149.6 million km from the Sun."],["Year:","365.25 Earth days."],["Temperature:","Average surface temperature around 15 °C."],["Atmosphere:","Mostly nitrogen and oxygen, supporting life and liquid water."]] },
+      venus: { name: "Venus", next: "Mercury", number: "[06]", bg: "venus-bg", media: "mercury-img", facts: [["Distance:","108.2 million km from the Sun."],["Year:","225 Earth days."],["Temperature:","Around 465 °C — the hottest planet in the Solar System."],["Atmosphere:","Extremely dense, mostly carbon dioxide, with clouds of sulfuric acid."]] }
+    };
+    let current = "mars";
+    let busy = false;
+    let expansion = 0;
+    let rotX = 0, rotY = 0, targetX = 0, targetY = 0;
+    const app = document.getElementById("app");
+    const canvas = document.getElementById("portal-canvas");
+    const ctx = canvas.getContext("2d");
+    const portal = document.getElementById("portal");
+    const marsBg = document.getElementById("mars-bg");
+
+    function resize() {
+      const d = Math.min(devicePixelRatio || 1, 2);
+      canvas.width = innerWidth * d;
+      canvas.height = innerHeight * d;
+      canvas.style.width = innerWidth + "px";
+      canvas.style.height = innerHeight + "px";
+      ctx.setTransform(d, 0, 0, d, 0, 0);
+    }
+
+    function render() {
+      const s = states[current];
+      app.dataset.planet = current;
+      document.getElementById("title").textContent = s.name.toUpperCase();
+      document.getElementById("next").textContent = s.next;
+      document.getElementById("num").textContent = s.number;
+      portal.setAttribute("aria-label", "Travel to " + s.next);
+      document.getElementById("facts").innerHTML = s.facts.map(([k, v]) => `<div class="fact"><dt>${k}</dt><dd>${v}</dd></div>`).join("");
+      document.getElementById("planets").innerHTML = names.map((n) => `<span class="${n === s.name ? "on" : ""}">${n}</span>`).join("");
+      document.querySelectorAll(".bg").forEach((el) => el.classList.toggle("on", el.id === s.bg));
+      if (current === "mars") marsBg.play().catch(() => {});
+      else marsBg.pause();
+    }
+
+    function media() {
+      return document.getElementById(states[current].media);
+    }
+
+    function drawCover(img) {
+      const mw = img.naturalWidth || 1280, mh = img.naturalHeight || 720;
+      const scale = Math.max(innerWidth / mw, innerHeight / mh);
+      const w = mw * scale, h = mh * scale;
+      ctx.drawImage(img, (innerWidth - w) / 2, (innerHeight - h) / 2, w, h);
+    }
+
+    function roundPath(w, h, r) {
+      r = Math.min(r, w / 2, h / 2);
+      const pts = [];
+      const corners = [[w/2-r, -h/2+r, -Math.PI/2, 0],[w/2-r, h/2-r, 0, Math.PI/2],[-w/2+r, h/2-r, Math.PI/2, Math.PI],[-w/2+r, -h/2+r, Math.PI, Math.PI*1.5]];
+      corners.forEach(([cx, cy, a0, a1]) => {
+        for (let i = 0; i <= 10; i++) {
+          const a = a0 + (a1 - a0) * (i / 10);
+          pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]);
+        }
+      });
+      return pts;
+    }
+
+    function project(x, y, cx, cy, rx, ry) {
+      const ax = rx * Math.PI / 180, ay = ry * Math.PI / 180;
+      const xx = x * Math.cos(ay), yy = y * Math.cos(ax);
+      const z = x * Math.sin(ay) - y * Math.sin(ax);
+      const p = 850 / (850 + z);
+      return [cx + xx * p, cy + yy * p];
+    }
+
+    function draw() {
+      rotX += (targetX - rotX) * 0.12;
+      rotY += (targetY - rotY) * 0.12;
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      const rect = portal.getBoundingClientRect();
+      const e = expansion;
+      const cx = rect.left + rect.width / 2 + (innerWidth / 2 - (rect.left + rect.width / 2)) * e;
+      const cy = rect.top + rect.height / 2 + (innerHeight / 2 - (rect.top + rect.height / 2)) * e;
+      const w = rect.width + (innerWidth - rect.width) * e;
+      const h = rect.height + (innerHeight - rect.height) * e;
+      const r = 90 * (1 - e);
+      const pts = roundPath(w, h, r).map(([x, y]) => project(x, y, cx, cy, rotX * (1 - e), rotY * (1 - e)));
+      ctx.save();
+      ctx.beginPath();
+      pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
+      ctx.closePath();
+      ctx.clip();
+      ctx.fillStyle = "#030303";
+      ctx.fillRect(0, 0, innerWidth, innerHeight);
+      const img = media();
+      if (img && img.complete) drawCover(img);
+      ctx.restore();
+      requestAnimationFrame(draw);
+    }
+
+    function travel() {
+      if (busy || current === "venus") return;
+      busy = true;
+      targetX = targetY = 0;
+      app.classList.add("busy");
+      const start = performance.now();
+      function step(now) {
+        const t = Math.min(1, (now - start) / 1100);
+        const k = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        expansion = k;
+        if (t < 1) requestAnimationFrame(step);
+        else {
+          current = current === "mars" ? "earth" : "venus";
+          expansion = 0;
+          render();
+          app.classList.remove("busy");
+          busy = false;
+        }
+      }
+      requestAnimationFrame(step);
+    }
+
+    portal.addEventListener("click", travel);
+    addEventListener("pointermove", (e) => {
+      targetY = (e.clientX / innerWidth - .5) * 37.4;
+      targetX = (e.clientY / innerHeight - .5) * -33;
+      const c = document.getElementById("cursor");
+      c.style.transform = "translate3d(" + e.clientX + "px," + e.clientY + "px,0)";
+      c.classList.add("on");
+    });
+    portal.addEventListener("pointerenter", () => document.getElementById("cursor").classList.add("enter"));
+    portal.addEventListener("pointerleave", () => document.getElementById("cursor").classList.remove("enter"));
+    addEventListener("resize", resize);
+
+    const pre = document.getElementById("previd");
+    const pct = document.getElementById("pct");
+    function finish() {
+      pct.textContent = "100";
+      document.getElementById("logo").classList.add("dock");
+      document.getElementById("pre").classList.add("gone");
+      document.getElementById("count").style.opacity = "0";
+      document.body.classList.add("ready");
+      marsBg.play().catch(() => {});
+    }
+    pre.addEventListener("loadedmetadata", () => {
+      pre.playbackRate = Math.max(.25, (pre.duration || 6) / 3);
+      pre.play().catch(finish);
+    });
+    pre.addEventListener("timeupdate", () => {
+      if (pre.duration) pct.textContent = String(Math.round(pre.currentTime / pre.duration * 100));
+    });
+    pre.addEventListener("ended", finish);
+    setTimeout(() => { if (!document.body.classList.contains("ready")) finish(); }, 4200);
+
+    resize();
+    render();
+    requestAnimationFrame(draw);
+  </script>
+</body>
+</html>

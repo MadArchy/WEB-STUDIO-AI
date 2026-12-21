@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Renaissance Edition</title>
+  <style>
+    :root { --pad: clamp(20px, 2.4vw, 40px); --red: #ff0000; --ink: #0d0806; --bone: #f6efe2; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: var(--ink); color: var(--bone); }
+    body { font-family: "Segoe UI", system-ui, sans-serif; font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 2px solid var(--bone); outline-offset: 4px; border-radius: 4px; }
+    .track { height: 1300svh; position: relative; }
+    .screen { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--red); }
+    header { position: absolute; z-index: 8; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 20px var(--pad); pointer-events: none; opacity: 0; }
+    header a, header .pill { pointer-events: auto; }
+    .mark { font-family: "Palatino Linotype", Palatino, Georgia, serif; font-size: 22px; border: 1px solid var(--bone); border-radius: 50%; padding: 7px 18px 9px; }
+    .pill { display: flex; align-items: center; border: 1px solid var(--bone); border-radius: 999px; font-size: 15px; transition: background .25s, color .25s; }
+    .pill span { padding: 8px 18px; }
+    .pill i { width: 1px; height: 18px; background: var(--bone); }
+    .pill b { padding: 8px 14px; font-weight: 400; }
+    .pill:hover { background: var(--bone); color: var(--ink); }
+    .pill:hover i { background: var(--ink); }
+    .lede, .cap p { position: absolute; z-index: 6; top: 96px; left: var(--pad); max-width: 300px; line-height: 1.45; }
+    .cue { position: absolute; z-index: 6; right: var(--pad); top: 22vh; font-size: 14px; text-align: center; }
+    .cue i { display: block; width: 1px; height: 44px; margin: 8px auto 0; background: var(--bone); transform-origin: top; animation: stretch 2.4s ease-in-out infinite; }
+    @keyframes stretch { 0%, 100% { transform: scaleY(.25); } 50% { transform: scaleY(1); } }
+    .stage, .film { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: max(100vw, calc(66svh * 16 / 9)); aspect-ratio: 16 / 9; }
+    .stage { z-index: 3; }
+    .stage img, .film { object-fit: cover; width: 100%; height: 100%; display: block; }
+    .stage img { filter: brightness(1.08); mask-image: linear-gradient(to bottom, transparent, #000 30%); }
+    .film { z-index: 2; filter: brightness(1.08); }
+    #trackcv { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    h1, .cap h2 { position: absolute; z-index: 6; left: 0; right: 0; bottom: 0; text-align: center; font-family: "Palatino Linotype", Palatino, Georgia, serif; font-weight: 400; font-size: clamp(48px, 8vw, 148px); line-height: .92; letter-spacing: -.02em; padding: 0 calc(var(--pad) * .6) .08em; overflow: hidden; white-space: nowrap; }
+    h1 em, .cap h2 em { font-style: italic; }
+    h1 span, .cap h2 span { display: inline-block; transform: translateY(105%); }
+    .ready h1 span { transform: none; transition: transform 1.1s cubic-bezier(.16,.8,.2,1); }
+    .ready h1 span:nth-child(2) { transition-delay: .09s; }
+    .ready h1 span:nth-child(3) { transition-delay: .18s; }
+    .ready header, .ready .lede, .ready .cue { opacity: 1; transition: opacity .9s .6s; }
+    .cap { position: absolute; inset: 0; z-index: 5; opacity: 0; pointer-events: none; }
+    .cap.on { opacity: 1; }
+    .cap h2 span { transform: translateY(105%); }
+    .cap.on h2 span { transform: none; transition: transform .8s cubic-bezier(.16,.8,.2,1); }
+    .after { position: relative; z-index: 4; background: var(--red); min-height: 100svh; padding: clamp(180px, 26vw, 380px) var(--pad) clamp(48px, 6vw, 88px); }
+    .cloud { position: absolute; left: 50%; pointer-events: none; }
+    .cloud.front { width: max(112vw, 1100px); top: 0; transform: translate(-50%, -52%); }
+    .cloud.back { width: max(140vw, 1400px); top: 0; transform: translate(-50%, -70%) scaleX(-1); opacity: .92; }
+    .eyebrow { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+    .after h2 { font-family: "Palatino Linotype", Palatino, Georgia, serif; font-weight: 400; font-size: clamp(36px, 5.6vw, 92px); line-height: 1.02; letter-spacing: -.015em; max-width: 19ch; margin-top: 28px; }
+    .after h2 em { font-style: italic; }
+    .notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 3vw, 56px); margin-top: clamp(72px, 9vw, 140px); border-top: 1px solid var(--bone); padding-top: 20px; }
+    .notes h3 { font-family: "Palatino Linotype", Palatino, Georgia, serif; font-weight: 400; font-size: clamp(24px, 2.2vw, 34px); margin: 8px 0; }
+    .notes p { max-width: 34ch; }
+    .rise { opacity: 0; transform: translateY(28px); }
+    .rise.show { opacity: 1; transform: none; transition: opacity 1s, transform 1s; }
+    @media (max-width: 760px) {
+      .lede, .cap p { top: 84px; font-size: 15px; max-width: 26ch; }
+      .cue { display: none; }
+      h1, .cap h2 { white-space: normal; text-align: left; font-size: clamp(36px, 11vw, 52px); line-height: .9; padding: 0 var(--pad) 12px; overflow: visible; }
+      h1 span, .cap h2 span { display: block; }
+      .notes { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cue i, .ready h1 span, .cap h2 span, .rise { animation: none !important; transition: none !important; transform: none !important; opacity: 1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="track" id="track">
+    <div class="screen" id="screen">
+      <header>
+        <a class="mark" href="#top">R/E</a>
+        <a class="pill" href="#after"><span>Contact</span><i></i><b>↗</b></a>
+      </header>
+      <video class="film" id="film" src="assets/renaissance-film.mp4" muted playsinline preload="auto"></video>
+      <div class="stage" id="stage">
+        <img src="assets/renaissance-hero.jpg" alt="Three scholars gathered around a glowing laptop on a red ground">
+        <canvas id="trackcv"></canvas>
+      </div>
+      <p class="lede">A curated edition where old masters meet new machines. Each work is painted five centuries late, and right on time.</p>
+      <div class="cue">scroll<i></i></div>
+      <h1><span>The Ren<em>ai</em>ssance Edition</span></h1>
+      <article class="cap" data-a="3.2" data-b="8.4"><p>Take one step back and the red has edges. Someone hung it there.</p><h2><span>The Backdrop</span></h2></article>
+      <article class="cap" data-a="8.4" data-b="13.8"><p>He has been at the easel since before the screen lit up. He is not finished.</p><h2><span>The Painter</span></h2></article>
+      <article class="cap" data-a="13.8" data-b="19.2"><p>Twelve easels, one subject. Every hand in the hall is copying the same astonishment.</p><h2><span>The Workshop</span></h2></article>
+      <article class="cap" data-a="19.2" data-b="24.6"><p>Leave the room and it is already a picture.</p><h2><span>The <em>Doorway</em></span></h2></article>
+      <article class="cap" data-a="24.6" data-b="99"><p>Five centuries late, it hangs with the others.</p><h2><span>The Ren<em>ai</em>ssance Edition</span></h2></article>
+    </div>
+  </div>
+  <section class="after" id="after">
+    <img class="cloud back" src="assets/renaissance-clouds.jpg" alt="">
+    <img class="cloud front" src="assets/renaissance-clouds.jpg" alt="">
+    <p class="eyebrow rise">The edition</p>
+    <h2 class="rise">Composed like a commission from 1526. Finished in an afternoon in <em>2026.</em></h2>
+    <div class="notes">
+      <article class="rise"><p class="eyebrow">I</p><h3>The patience is borrowed</h3><p>Every plate starts from the rules of the workshop: one light, one subject, and nothing in the frame that has not earned its place.</p></article>
+      <article class="rise"><p class="eyebrow">II</p><h3>The speed is not</h3><p>A machine lays in the picture in minutes. Then it is looked at, corrected and looked at again, until it holds as a painting.</p></article>
+      <article class="rise"><p class="eyebrow">III</p><h3>The hand signs it</h3><p>Nothing joins the edition until a person has decided it is finished. That part has not changed in five hundred years.</p></article>
+    </div>
+  </section>
+  <script>
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const film = document.getElementById("film");
+    const stage = document.getElementById("stage");
+    const screen = document.getElementById("screen");
+    const track = document.getElementById("track");
+    const title = document.querySelector("h1");
+    const lede = document.querySelector(".lede");
+    const cue = document.querySelector(".cue");
+    const caps = [...document.querySelectorAll(".cap")];
+    const canvas = document.getElementById("trackcv");
+    const ctx = canvas.getContext("2d");
+    let shown = 0;
+    const points = [
+      [0.28, 0.42], [0.48, 0.40], [0.68, 0.43], [0.50, 0.62],
+      [0.18, 0.48], [0.22, 0.70], [0.78, 0.68], [0.70, 0.74], [0.84, 0.72]
+    ];
+    const boxes = Array.from({ length: 9 }, (_, i) => ({ i, p: i % points.length, n: (Math.random() * 2.3 + .3).toFixed(4), next: 400 + Math.random() * 1100 }));
+
+    function fitTitle(el) {
+      if (innerWidth <= 900) {
+        el.style.fontSize = "";
+        return;
+      }
+      const max = Math.max(320, innerWidth - 48);
+      const line = el.querySelector("span") || el;
+      let size = Math.min(innerWidth * 0.092, innerHeight * 0.2);
+      el.style.fontSize = size + "px";
+      while (line.getBoundingClientRect().width > max && size > 48) {
+        size -= 1;
+        el.style.fontSize = size + "px";
+      }
+    }
+
+    function drawTrack() {
+      const r = stage.getBoundingClientRect();
+      canvas.width = r.width;
+      canvas.height = r.height;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const img = stage.querySelector("img");
+      boxes.forEach((box) => {
+        const pt = points[box.p];
+        const side = Math.max(34, canvas.width * 0.045 * (0.8 + (box.i % 3) * 0.15));
+        const x = pt[0] * canvas.width - side / 2;
+        const y = pt[1] * canvas.height - side / 2;
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(x, y, side, side);
+        ctx.clip();
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(img, 0, 0, 5, 5, x, y, side, side);
+        ctx.fillStyle = "rgba(255,255,255,.1)";
+        ctx.fillRect(x, y, side, side);
+        ctx.restore();
+        ctx.strokeStyle = "#fff";
+        ctx.strokeRect(x, y, side, side);
+        ctx.fillStyle = "#fff";
+        ctx.font = "600 11px Segoe UI, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(box.n, x + side / 2, y + side / 2 + 4);
+      });
+      ctx.strokeStyle = "rgba(255,255,255,.7)";
+      [[0,3],[1,6],[2,7],[4,8]].forEach(([a, b]) => {
+        const pa = points[boxes[a].p], pb = points[boxes[b].p];
+        ctx.beginPath();
+        ctx.moveTo(pa[0] * canvas.width, pa[1] * canvas.height);
+        ctx.lineTo(pb[0] * canvas.width, pb[1] * canvas.height);
+        ctx.stroke();
+      });
+    }
+
+    function hop() {
+      if (reduce || scrollY > 40) return;
+      const box = boxes[Math.floor(Math.random() * boxes.length)];
+      box.p = Math.floor(Math.random() * points.length);
+      box.n = (Math.random() * 2.3 + .3).toFixed(4);
+      drawTrack();
+      setTimeout(hop, 350 + Math.random() * 1150);
+    }
+
+    function filmTime() {
+      const max = track.offsetHeight - innerHeight;
+      const y = Math.min(max, Math.max(0, scrollY));
+      const hand = innerHeight * 0.12;
+      if (y <= hand) return 0;
+      return ((y - hand) / (max - hand)) * (film.duration || 15);
+    }
+
+    function update() {
+      const target = filmTime();
+      shown += (target - shown) * (reduce ? 1 : 0.14);
+      if (film.readyState >= 1 && Math.abs(film.currentTime - shown) > 0.03) {
+        try { film.currentTime = shown; } catch (e) {}
+      }
+      const y = scrollY;
+      const hand = innerHeight * 0.12;
+      const fade = Math.min(1, y / hand);
+      stage.style.opacity = String(1 - fade);
+      const hide = Math.min(1, y / (innerHeight * 0.55));
+      title.style.transform = "translateY(" + (hide * 110) + "%)";
+      lede.style.opacity = String(1 - hide);
+      cue.style.opacity = String(1 - hide);
+      const grow = Math.min(1, shown / 2.4);
+      const eased = grow * grow * (3 - 2 * grow);
+      const base = Math.max(innerWidth, innerHeight * 0.66 * 16 / 9);
+      const full = Math.max(innerWidth, innerHeight * 16 / 9);
+      film.style.width = (base + (full - base) * eased) + "px";
+      caps.forEach((cap) => {
+        const a = +cap.dataset.a, b = +cap.dataset.b;
+        const on = shown >= a && shown < b;
+        cap.classList.toggle("on", on || (b > 90 && shown >= a));
+      });
+      const after = document.getElementById("after").getBoundingClientRect();
+      const dist = Math.max(0, after.top / innerHeight);
+      document.querySelector(".cloud.front").style.transform = "translate(-50%, calc(-52% + " + (dist * 9) + "vh))";
+      document.querySelector(".cloud.back").style.transform = "translate(-50%, calc(-70% + " + (dist * 22) + "vh)) scaleX(-1)";
+      requestAnimationFrame(update);
+    }
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) en.target.classList.add("show"); });
+    }, { threshold: 0.2 });
+    document.querySelectorAll(".rise").forEach((el) => io.observe(el));
+
+    film.addEventListener("loadedmetadata", () => { film.pause(); });
+    addEventListener("resize", () => { fitTitle(title); drawTrack(); });
+    stage.querySelector("img").decode().then(() => {
+      screen.classList.add("ready");
+      requestAnimationFrame(() => fitTitle(title));
+      drawTrack();
+      hop();
+      if (reduce) {
+        title.querySelectorAll("span").forEach((s) => s.style.transform = "none");
+      }
+    });
+    requestAnimationFrame(update);
+  </script>
+</body>
+</html>

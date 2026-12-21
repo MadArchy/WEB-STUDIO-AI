@@ -1,0 +1,9 @@
+{
+  "slug": "prod-pixora",
+  "name": "Pixora",
+  "project_type": "ola_20",
+  "industry": "AI",
+  "source_prompt_id": "01-sites__343-pixora-ai-image-generator-ui",
+  "engine_used": "prompt_faithful_local_v1",
+  "preview_url": "/prod-pixora/index.html"
+}

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fogdoor — The next layer</title>
+  <style>
+    :root { --ink:#fafafa; --muted:#a7a6a6; --nav:#b6b5b5; --strip:#8b8a8a; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #050505; color: var(--ink); }
+    body { font-family: "Segoe UI", system-ui, sans-serif; min-height: 100svh; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    .stage { position: relative; min-height: 100svh; overflow: hidden; }
+    .plate { position: absolute; inset: 0; }
+    .plate img { width: 100%; height: 100%; object-fit: cover; object-position: 58% center; transform: scale(1.04); animation: drift 18s ease-in-out infinite alternate; }
+    @keyframes drift { from { transform: scale(1.04) translateX(0); } to { transform: scale(1.08) translateX(-1.5%); } }
+    .fog { position: absolute; inset: auto 0 0; height: 42%; background: linear-gradient(to top, rgba(5,5,5,.2), transparent); pointer-events: none; }
+    .plate::after {
+      content: ""; position: absolute; inset: 0;
+      background:
+        linear-gradient(to bottom, rgba(5,5,5,0) 62%, rgba(5,5,5,.55) 82%, #050505 100%),
+        linear-gradient(to right, #050505 0, transparent 12%, transparent 88%, #050505 100%);
+    }
+    header, main, .logos { position: relative; z-index: 2; }
+    header { display: flex; align-items: center; justify-content: space-between; padding: 28px clamp(20px, 5vw, 76px) 18px; background: linear-gradient(to bottom, rgba(5,5,5,.72), rgba(5,5,5,0)); }
+    .brand { width: 34px; height: 34px; border: 1.5px solid #fafafa; border-radius: 8px; display: grid; place-items: center; font-weight: 700; }
+    .links { display: flex; gap: 28px; color: #f2f2f2; font-size: 15px; text-shadow: 0 1px 10px rgba(0,0,0,.9); }
+    .pill { background: #fff; color: #050505; border-radius: 999px; padding: 10px 18px; font-weight: 600; }
+    .burger { display: none; background: none; border: 0; width: 28px; }
+    .burger i { display: block; height: 2px; background: #fff; margin: 6px 0; }
+    main { padding: clamp(80px, 18vh, 180px) clamp(20px, 5vw, 76px) 40px; max-width: 760px; }
+    h1 { font-size: clamp(42px, 6.4vw, 84px); line-height: .95; letter-spacing: -.04em; font-weight: 600; }
+    h1 span { display: block; }
+    .sub { margin-top: 22px; color: var(--muted); font-size: clamp(16px, 1.4vw, 20px); line-height: 1.45; max-width: 34em; }
+    .actions { display: flex; gap: 18px; align-items: center; margin-top: 28px; }
+    .ghost { color: #fafafa; border-bottom: 1px solid rgba(250,250,250,.4); padding-bottom: 2px; }
+    .logos { position: absolute; left: 0; right: 0; bottom: 28px; display: flex; justify-content: center; gap: clamp(18px, 4vw, 64px); color: var(--strip); font-weight: 700; letter-spacing: .04em; }
+    .menu { display: none; }
+    section.more { padding: 80px clamp(20px, 5vw, 76px) 100px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    section.more article { border: 1px solid #222; border-radius: 18px; padding: 22px; background: #0b0b0b; }
+    section.more h2 { font-size: 22px; margin-bottom: 8px; }
+    section.more p { color: var(--muted); line-height: 1.45; }
+    @media (max-width: 800px) {
+      .links, header .pill { display: none; }
+      .burger { display: block; }
+      .plate img { object-position: 43% center; }
+      .plate::after { background: linear-gradient(to bottom, rgba(5,5,5,.72), rgba(5,5,5,.34) 28%, rgba(5,5,5,.8) 82%, #050505); }
+      .logos { position: relative; bottom: auto; padding: 10px 16px 28px; flex-wrap: wrap; }
+      section.more { grid-template-columns: 1fr; }
+      .menu.open { display: block; position: fixed; inset: 0; z-index: 5; background: #050505; padding: 80px 24px; }
+      .menu a { display: block; font-size: 32px; margin: 14px 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="plate">
+      <img src="assets/fogdoor-hero.jpg" alt="A figure walking toward a tall doorway of light in fog">
+      <div class="fog"></div>
+    </div>
+    <header>
+      <a class="brand" href="#" aria-label="Home">F</a>
+      <nav class="links" aria-label="Primary">
+        <a href="#about">About</a><a href="#features">Features</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+      </nav>
+      <a class="pill" href="#contact">Get Started</a>
+      <button class="burger" id="burger" type="button" aria-label="Open menu"><i></i><i></i></button>
+    </header>
+    <nav class="menu" id="menu">
+      <a href="#about">About</a><a href="#features">Features</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+      <a class="pill" href="#contact">Get Started</a>
+    </nav>
+    <main>
+      <h1><span>The Next Layer</span><span>of Intelligence</span></h1>
+      <p class="sub">A unified infrastructure platform to help teams build, ship, and scale AI systems with confidence.</p>
+      <div class="actions">
+        <a class="pill" href="#contact">Get Started</a>
+        <a class="ghost" href="#features">View Architecture</a>
+      </div>
+    </main>
+    <div class="logos" aria-hidden="true"><span>northline</span><span>fieldnote</span><span>harbor</span><span>lumen</span></div>
+  </div>
+  <section class="more" id="features">
+    <article id="about"><h2>About</h2><p>Fogdoor keeps models, data and review in one quiet layer.</p></article>
+    <article><h2>Features</h2><p>Ship a change, watch the doorway, and keep the audit trail.</p></article>
+    <article id="faq"><h2>FAQ</h2><p>Teams start with one workspace and add rooms as the work grows.</p></article>
+  </section>
+  <section class="more" id="contact" style="padding-top:0">
+    <article><h2>Contact</h2><p>Write to studio@fogdoor.local and we open the next room.</p></article>
+  </section>
+  <script>
+    document.getElementById("burger").onclick = () => document.getElementById("menu").classList.toggle("open");
+  </script>
+</body>
+</html>

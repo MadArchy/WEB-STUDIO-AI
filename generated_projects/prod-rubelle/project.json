@@ -1,0 +1,9 @@
+{
+  "slug": "prod-rubelle",
+  "name": "Rubelle",
+  "project_type": "ola_17",
+  "industry": "Food",
+  "source_prompt_id": "01-sites__327-strawberry-melt-rubelle-strawberry-melt",
+  "engine_used": "prompt_faithful_local_v1",
+  "preview_url": "/prod-rubelle/index.html"
+}

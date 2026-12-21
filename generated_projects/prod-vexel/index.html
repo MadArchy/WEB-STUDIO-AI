@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#01061a">
+  <title>Vexel — Your next customer starts with a hello.</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; background: #01061a; color: #fff; }
+    body { font-family: "Segoe UI", system-ui, sans-serif; }
+    a, button { font: inherit; color: inherit; }
+    a { text-decoration: none; }
+    .page { min-height: 100svh; display: flex; flex-direction: column; align-items: center; background: linear-gradient(180deg, #00061a 0%, #01071b 22%, #010718 62%, #020511 100%); overflow: hidden; }
+    .mast { padding-top: 36px; text-align: center; }
+    .word { font-size: 22px; letter-spacing: .28em; font-weight: 500; }
+    .hair { width: min(284px, calc(100vw - 32px)); height: 1px; margin: 22px auto 0; background: rgba(255,255,255,.19); }
+    nav { width: min(284px, calc(100vw - 32px)); margin: 16px auto 0; display: flex; justify-content: space-between; color: rgba(238,242,255,.9); font-size: 15px; }
+    .copy { margin-top: clamp(28px, 8vh, 72px); text-align: center; padding: 0 24px; }
+    h1 { font-size: clamp(34px, 6vw, 68px); font-weight: 400; line-height: .96; letter-spacing: -.028em; }
+    h1 span { display: block; }
+    .sub { margin-top: 18px; color: rgba(226,233,255,.74); font-size: clamp(16px, 2vw, 21px); }
+    .start { display: inline-flex; align-items: center; justify-content: center; margin-top: 24px; width: min(216px, 80vw); height: 46px; border-radius: 5px; background: #fff; color: #0a0a0a; font-weight: 500; }
+    .discover { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; color: rgba(212,236,255,.77); font-size: 15px; }
+    .field { position: relative; flex: 1; width: 100%; min-height: 220px; margin-top: 12px; }
+    .field img { position: absolute; left: 50%; bottom: 0; width: max(100%, 1100px); height: 100%; transform: translateX(-50%); object-fit: cover; object-position: center 50%; mask-image: linear-gradient(180deg, transparent 0%, #000 8%); }
+    @media (max-width: 600px) {
+      h1 { font-size: clamp(28px, 8vw, 40px); }
+      .field { max-height: 42vh; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="mast">
+      <a class="word" href="#hero" aria-label="Vexel home">VEXEL</a>
+      <div class="hair"></div>
+      <nav><a href="#hero">Platform</a><a href="#hero">Company</a><a href="#hero">Contact</a></nav>
+    </div>
+    <div class="copy" id="hero">
+      <h1><span>Your next customer</span><span>starts with a hello.</span></h1>
+      <p class="sub">Make the first move. We’ll help with what follows.</p>
+      <a class="start" href="#hero">Start a conversation</a>
+      <div><a class="discover" href="#hero">Discover the platform ↓</a></div>
+    </div>
+    <div class="field"><img src="assets/vexel-wave.jpg" alt="A glowing blue wave across a navy landscape"></div>
+  </div>
+</body>
+</html>

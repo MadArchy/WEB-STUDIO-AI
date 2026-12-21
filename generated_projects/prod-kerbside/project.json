@@ -1,0 +1,9 @@
+{
+  "slug": "prod-kerbside",
+  "name": "Kerbside",
+  "project_type": "ola_15",
+  "industry": "Fashion",
+  "source_prompt_id": "01-sites__321-kerbside-streetwear-drop-landing",
+  "engine_used": "prompt_faithful_local_v1",
+  "preview_url": "/prod-kerbside/index.html"
+}

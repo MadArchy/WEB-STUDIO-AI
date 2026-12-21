@@ -1,0 +1,9 @@
+{
+  "slug": "prod-marsgate",
+  "name": "Marsgate",
+  "project_type": "ola_15",
+  "industry": "Travel",
+  "source_prompt_id": "01-sites__328-marsgate-space-voyage",
+  "engine_used": "prompt_faithful_local_v1",
+  "preview_url": "/prod-marsgate/index.html"
+}

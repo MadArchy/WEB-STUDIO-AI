@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>slhtte — identity cut to shape</title>
+  <style>
+    :root { --u: 1px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; background: #000; color: #fff; overflow: hidden; }
+    body { font-family: "Segoe UI", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible { outline: 1px dashed #fff; outline-offset: 3px; }
+    .hero { position: relative; height: 100svh; width: 100%; overflow: hidden; isolation: isolate; background: #000; }
+    .shot { position: absolute; object-fit: cover; filter: grayscale(1); background: #111; }
+    canvas.fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+    .hero.ready canvas.fx { opacity: 1; }
+    .hero.ready .shot { opacity: 0; }
+    .word { position: absolute; z-index: 3; left: 50%; top: calc(50% - 41 * var(--u)); transform: translate(-50%, -50%); display: flex; gap: .066em; color: #fff; mix-blend-mode: difference; pointer-events: none; user-select: none; font-size: calc(228 * var(--u)); line-height: 1; white-space: nowrap; }
+    .word span { display: inline-block; opacity: 0; transform: translateY(.12em); }
+    .word .i { font-style: italic; font-family: "Segoe UI", Helvetica, Arial, sans-serif; }
+    .word .s { font-family: "Segoe UI", Helvetica, Arial, sans-serif; }
+    .word .r { font-family: "Palatino Linotype", Palatino, Georgia, serif; font-size: 1.06em; }
+    .guides { position: absolute; z-index: 4; left: 50%; top: 50%; width: calc(1440 * var(--u)); height: calc(900 * var(--u)); transform: translate(-50%, -50%); overflow: visible; pointer-events: none; }
+    .guides line, .guides circle { fill: none; stroke: #fff; stroke-width: 1; stroke-dasharray: 6 4.5; vector-effect: non-scaling-stroke; }
+    .small { position: absolute; z-index: 5; color: #fff; mix-blend-mode: difference; text-transform: uppercase; font-size: max(11px, calc(16.6 * var(--u))); line-height: max(14px, calc(19.4 * var(--u))); letter-spacing: .04em; opacity: 0; transform: translateY(10px); }
+    .tl { top: calc(17 * var(--u)); left: calc(24 * var(--u)); display: grid; gap: 0; }
+    .tc { top: calc(17 * var(--u)); left: 50%; transform: translate(-50%, 10px); text-align: center; }
+    .tr { top: calc(17 * var(--u)); right: calc(24 * var(--u)); text-align: right; display: grid; }
+    .bl { bottom: calc(65 * var(--u)); left: calc(24 * var(--u)); font-size: max(11px, calc(14.6 * var(--u))); }
+    .br { bottom: calc(65 * var(--u)); right: calc(24 * var(--u)); }
+    .nav a { display: block; }
+    .nav:hover a, .langs:hover a { opacity: .45; transition: opacity .25s; }
+    .nav a:hover, .langs a:hover { opacity: 1; }
+    .list { position: absolute; z-index: 5; left: calc(21 * var(--u)); top: calc(50% + 219 * var(--u)); width: max(150px, calc(210 * var(--u))); isolation: isolate; }
+    .list button { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; width: 100%; height: max(16px, calc(23.4 * var(--u))); border: 0; background: transparent; color: #fff; font: inherit; font-size: max(11px, calc(14.4 * var(--u))); cursor: pointer; text-align: left; }
+    .list svg { width: 11px; height: 11px; stroke: currentColor; fill: none; stroke-width: 1.3; }
+    .bar { position: absolute; left: 0; right: 0; height: calc(max(16px, 23.4 * var(--u)) - 4px); background: #fff; mix-blend-mode: difference; transition: transform .45s cubic-bezier(.22, 1, .36, 1); pointer-events: none; }
+    .contact { position: absolute; z-index: 5; left: 50%; bottom: calc(65 * var(--u)); transform: translate(-50%, 10px); text-align: center; opacity: 0; }
+    .contact b { display: block; font-family: Bahnschrift, "Arial Narrow", "Segoe UI", sans-serif; font-weight: 400; font-stretch: 113%; font-size: max(24px, calc(46.5 * var(--u))); line-height: 1.12; letter-spacing: -.005em; }
+    .contact span { display: block; margin-top: 4px; text-transform: uppercase; font-size: max(11px, calc(15.4 * var(--u))); line-height: max(14px, calc(20 * var(--u))); letter-spacing: .06em; mix-blend-mode: difference; }
+    .in .word span, .in .small, .in .contact, .in .list { opacity: 1; transform: none; }
+    .in .tc { transform: translateX(-50%); }
+    .in .contact { transform: translateX(-50%); }
+    .in .word span { transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
+    .in .small, .in .contact, .in .list { transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
+    @media (max-width: 599px) and (max-aspect-ratio: 1/1) {
+      .hero { height: max(100svh, 720px); overflow: auto; }
+      .tl { top: 18px; left: 18px; }
+      .tr { top: 18px; right: 18px; }
+      .tc { top: 92px; left: auto; right: 18px; transform: none; text-align: right; }
+      .in .tc { transform: none; }
+      .word { font-size: min(29.5vw, 92px); top: 42%; }
+      .list { left: 18px; top: auto; bottom: 132px; width: 58vw; }
+      .contact { bottom: 78px; }
+      .bl, .br { bottom: 22px; font-size: 11px; }
+      .guides { width: 100vw; height: calc(100vw * 1440 / 880); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .word span, .small, .contact, .list, .bar { transition: none !important; opacity: 1 !important; transform: none !important; }
+      .tc, .contact { transform: translateX(-50%) !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="hero" id="hero">
+    <img class="shot" id="p0" src="assets/slhtte-cape.jpg" alt="A small figure on a cracked salt flat wearing an enormous pleated cape">
+    <img class="shot" id="p1" src="assets/slhtte-flower.jpg" alt="A black flower folded from pleated fabric">
+    <img class="shot" id="p2" src="assets/slhtte-braids.jpg" alt="Profile portrait of a woman with sculptural braided hair">
+    <canvas class="fx" id="fx" aria-hidden="true"></canvas>
+    <div class="word" aria-label="slhtte">
+      <span class="i">s</span><span class="s">l</span><span class="r">h</span><span class="s">t</span><span class="i">t</span><span class="r">e</span>
+    </div>
+    <svg class="guides" id="guides" viewBox="0 0 1440 900" aria-hidden="true">
+      <circle cx="720" cy="450" r="507" opacity=".48"></circle>
+      <circle cx="720" cy="450" r="680" opacity=".24"></circle>
+      <line x1="720" y1="-400" x2="720" y2="1300" opacity=".18"></line>
+      <line x1="-200" y1="-470" x2="1640" y2="1370" opacity=".18"></line>
+      <line x1="-200" y1="1370" x2="1640" y2="-470" opacity=".18"></line>
+      <line id="base" x1="0" y1="450" x2="1440" y2="450" opacity=".15"></line>
+      <line id="xh" x1="0" y1="390" x2="1440" y2="390" opacity=".15"></line>
+    </svg>
+    <nav class="small tl nav">
+      <a href="#hero">Homepage</a>
+      <a href="#hero">About us</a>
+      <a href="#hero">Services</a>
+      <a href="#hero">Case /<br>studies</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <p class="small tc">Identity cut to shape<br>for moving brands</p>
+    <nav class="small tr langs">
+      <a href="#hero">English</a>
+      <a href="#hero">Icelandic</a>
+      <a href="#hero">French</a>
+    </nav>
+    <p class="small bl">All rights reserved</p>
+    <p class="small br">slhtte agency © 2026</p>
+    <div class="list" id="list">
+      <div class="bar" id="bar"></div>
+      <button type="button">Showreel <svg viewBox="0 0 12 12"><path d="M3 9 L9 3 M5 3 H9 V7"/></svg></button>
+      <button type="button">Journals <svg viewBox="0 0 12 12"><path d="M3 9 L9 3 M5 3 H9 V7"/></svg></button>
+      <button type="button" class="on">Studio <svg viewBox="0 0 12 12"><path d="M3 9 L9 3 M5 3 H9 V7"/></svg></button>
+      <button type="button">Contacts <svg viewBox="0 0 12 12"><path d="M3 9 L9 3 M5 3 H9 V7"/></svg></button>
+      <button type="button">Archive <svg viewBox="0 0 12 12"><path d="M3 9 L9 3 M5 3 H9 V7"/></svg></button>
+    </div>
+    <div class="contact" id="contact">
+      <b>Get in touch</b>
+      <span>We are ready to talk</span>
+    </div>
+  </main>
+  <script>
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const hero = document.getElementById("hero");
+    const shots = [...document.querySelectorAll(".shot")];
+    const canvas = document.getElementById("fx");
+    const word = document.querySelector(".word");
+    const list = document.getElementById("list");
+    const bar = document.getElementById("bar");
+    const buttons = [...list.querySelectorAll("button")];
+    let studio = 2;
+
+    function unit() {
+      const u = Math.min(innerWidth / 1440, innerHeight / 900);
+      document.documentElement.style.setProperty("--u", u + "px");
+      return u;
+    }
+
+    function place() {
+      const u = unit();
+      const phone = innerWidth < 600 && innerHeight >= innerWidth;
+      const tablet = innerWidth >= 600 && innerWidth < 900 && innerHeight >= innerWidth;
+      if (phone) {
+        const h = Math.min(innerHeight * 0.24, 196);
+        const w = h / 1.27;
+        const spots = [
+          [18, 148],
+          [innerWidth - w - 18, 148 + h * 0.42],
+          [18, 148 + h + 16]
+        ];
+        shots.forEach((img, i) => {
+          img.style.width = w + "px";
+          img.style.height = h + "px";
+          img.style.left = spots[i][0] + "px";
+          img.style.top = spots[i][1] + "px";
+        });
+      } else if (tablet) {
+        const gap = innerWidth * 0.034;
+        const w = (innerWidth - gap * 4) / 3;
+        const h = w * 1.42;
+        const top = innerHeight * 0.22;
+        shots.forEach((img, i) => {
+          img.style.width = w + "px";
+          img.style.height = h + "px";
+          img.style.left = gap + i * (w + gap) + "px";
+          img.style.top = top + "px";
+        });
+      } else {
+        const w = 396 * u, h = 504 * u, gap = 102 * u;
+        const total = w * 3 + gap * 2;
+        const left = (innerWidth - total) / 2;
+        const top = innerHeight / 2 - 294 * u;
+        shots.forEach((img, i) => {
+          img.style.width = w + "px";
+          img.style.height = h + "px";
+          img.style.left = left + i * (w + gap) + "px";
+          img.style.top = top + "px";
+        });
+      }
+      const rect = word.getBoundingClientRect();
+      const svg = document.getElementById("guides");
+      const box = svg.getBoundingClientRect();
+      const scale = 900 / box.height;
+      const baseline = (rect.bottom - box.top) * scale;
+      const xh = baseline - rect.height * 0.42 * scale;
+      document.getElementById("base").setAttribute("y1", baseline);
+      document.getElementById("base").setAttribute("y2", baseline);
+      document.getElementById("xh").setAttribute("y1", xh);
+      document.getElementById("xh").setAttribute("y2", xh);
+    }
+
+    function moveBar(index) {
+      const row = buttons[index];
+      bar.style.height = Math.max(12, row.offsetHeight - 4) + "px";
+      bar.style.transform = "translateY(" + (row.offsetTop + 2) + "px)";
+    }
+    buttons.forEach((btn, i) => {
+      btn.addEventListener("mouseenter", () => moveBar(i));
+      btn.addEventListener("focus", () => moveBar(i));
+    });
+    list.addEventListener("mouseleave", () => moveBar(studio));
+
+    function bootText() {
+      hero.classList.add("in");
+      [...word.children].forEach((el, i) => { el.style.transitionDelay = (100 + i * 45) + "ms"; });
+      [...document.querySelectorAll(".small, .contact")].forEach((el, i) => { el.style.transitionDelay = (200 + i * 22) + "ms"; });
+    }
+
+    const gl = canvas.getContext("webgl2", { alpha: false, antialias: false });
+    const ripples = [];
+    let running = false;
+    let lastDrop = 0;
+    let angleSeed = 0;
+
+    function shader(type, src) {
+      const s = gl.createShader(type);
+      gl.shaderSource(s, src);
+      gl.compileShader(s);
+      return s;
+    }
+    function program(vs, fs) {
+      const p = gl.createProgram();
+      gl.attachShader(p, shader(gl.VERTEX_SHADER, vs));
+      gl.attachShader(p, shader(gl.FRAGMENT_SHADER, fs));
+      gl.linkProgram(p);
+      return p;
+    }
+
+    let fieldProg, sceneProg, quad, tex = [], fieldTex, fieldFbo, photosReady = false;
+
+    function setupGL() {
+      if (!gl) return false;
+      const vs = `#version 300 es
+        in vec2 a; out vec2 v; void main(){ v = a * .5 + .5; gl_Position = vec4(a,0,1); }`;
+      fieldProg = program(vs, `#version 300 es
+        precision highp float; in vec2 v; out vec4 o;
+        uniform vec2 uRes; uniform vec3 uRip; uniform float uRot;
+        void main(){
+          vec2 p = (v * uRes - uRip.xy) / max(uRip.z, 1.0);
+          float a = atan(p.y, p.x) + uRot;
+          float r = length(p);
+          r *= 1.0 + .07 * sin(3.0 * a) + .05 * sin(5.0 * a + 1.7);
+          float fall = smoothstep(1.0, .5, r);
+          float mixv = mix(.45, 1.0, smoothstep(0.0, .55, r));
+          o = vec4(fall * mixv, 0, 0, 1);
+        }`);
+      sceneProg = program(vs, `#version 300 es
+        precision highp float; in vec2 v; out vec4 o;
+        uniform sampler2D uField; uniform sampler2D u0; uniform sampler2D u1; uniform sampler2D u2;
+        uniform vec4 uR0; uniform vec4 uR1; uniform vec4 uR2; uniform vec2 uRes; uniform float uScale;
+        float cover(sampler2D t, vec2 uv, vec4 r){
+          vec2 local = (uv * uRes - r.xy) / r.zw;
+          if (local.x < 0.0 || local.y < 0.0 || local.x > 1.0 || local.y > 1.0) return -1.0;
+          vec3 c = texture(t, vec2(local.x, 1.0 - local.y)).rgb;
+          return dot(c, vec3(.2126,.7152,.0722));
+        }
+        void main(){
+          float val = texture(uField, v).r;
+          vec2 shift = vec2(sin(6.28318 * val), cos(6.28318 * val)) * val * 150.0 * uScale;
+          vec2 uv = v + shift / uRes;
+          float g = cover(u0, uv, uR0);
+          if (g < 0.0) g = cover(u1, uv, uR1);
+          if (g < 0.0) g = cover(u2, uv, uR2);
+          if (g < 0.0) g = 0.0;
+          o = vec4(vec3(g), 1);
+        }`);
+      quad = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, quad);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+      fieldTex = gl.createTexture();
+      fieldFbo = gl.createFramebuffer();
+      return true;
+    }
+
+    function resize() {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      const w = Math.min(innerWidth, 3000);
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(innerHeight * dpr);
+      if (!gl) return;
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.bindTexture(gl.TEXTURE_2D, fieldTex);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      const fw = Math.max(2, Math.floor(canvas.width / 2));
+      const fh = Math.max(2, Math.floor(canvas.height / 2));
+      const half = gl.getExtension("EXT_color_buffer_float") || gl.getExtension("EXT_color_buffer_half_float");
+      gl.texImage2D(gl.TEXTURE_2D, 0, half ? gl.RGBA16F : gl.RGBA, fw, fh, 0, gl.RGBA, half ? gl.HALF_FLOAT : gl.UNSIGNED_BYTE, null);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, fieldFbo);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, fieldTex, 0);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    }
+
+    function upload(img, i) {
+      const t = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, 0);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+      gl.generateMipmap(gl.TEXTURE_2D);
+      tex[i] = t;
+    }
+
+    function rectOf(img) {
+      const r = img.getBoundingClientRect();
+      const dpr = canvas.width / innerWidth;
+      return [r.left * dpr, (innerHeight - r.bottom) * dpr, r.width * dpr, r.height * dpr];
+    }
+
+    function draw(now) {
+      if (!gl || !photosReady) return;
+      const t = now / 1000;
+      for (let i = ripples.length - 1; i >= 0; i--) if (t - ripples[i].born > 2.6) ripples.splice(i, 1);
+      const fw = Math.max(2, Math.floor(canvas.width / 2));
+      const fh = Math.max(2, Math.floor(canvas.height / 2));
+      gl.bindFramebuffer(gl.FRAMEBUFFER, fieldFbo);
+      gl.viewport(0, 0, fw, fh);
+      gl.clearColor(0, 0, 0, 1);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.ONE, gl.ONE);
+      gl.useProgram(fieldProg);
+      gl.bindBuffer(gl.ARRAY_BUFFER, quad);
+      const loc = gl.getAttribLocation(fieldProg, "a");
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      gl.uniform2f(gl.getUniformLocation(fieldProg, "uRes"), fw, fh);
+      const dpr = canvas.width / innerWidth;
+      ripples.forEach((rp) => {
+        const age = t - rp.born;
+        const photoH = shots[0].getBoundingClientRect().height;
+        const scale = Math.min(1.8, Math.max(.45, photoH / 500));
+        let strength = .5 * Math.exp(-age / .33);
+        if (age > 2) strength *= Math.max(0, 1 - (age - 2) / .6);
+        const diam = (600 - 410 * Math.exp(-age / .9)) * scale;
+        gl.uniform3f(gl.getUniformLocation(fieldProg, "uRip"), rp.x * dpr / 2, (innerHeight - rp.y) * dpr / 2, diam * dpr / 2);
+        gl.uniform1f(gl.getUniformLocation(fieldProg, "uRot"), rp.rot + age * .5);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      });
+      gl.disable(gl.BLEND);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.useProgram(sceneProg);
+      const sl = gl.getAttribLocation(sceneProg, "a");
+      gl.enableVertexAttribArray(sl);
+      gl.vertexAttribPointer(sl, 2, gl.FLOAT, false, 0, 0);
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, fieldTex); gl.uniform1i(gl.getUniformLocation(sceneProg, "uField"), 0);
+      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tex[0]); gl.uniform1i(gl.getUniformLocation(sceneProg, "u0"), 1);
+      gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, tex[1]); gl.uniform1i(gl.getUniformLocation(sceneProg, "u1"), 2);
+      gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, tex[2]); gl.uniform1i(gl.getUniformLocation(sceneProg, "u2"), 3);
+      const r0 = rectOf(shots[0]), r1 = rectOf(shots[1]), r2 = rectOf(shots[2]);
+      gl.uniform4fv(gl.getUniformLocation(sceneProg, "uR0"), r0);
+      gl.uniform4fv(gl.getUniformLocation(sceneProg, "uR1"), r1);
+      gl.uniform4fv(gl.getUniformLocation(sceneProg, "uR2"), r2);
+      gl.uniform2f(gl.getUniformLocation(sceneProg, "uRes"), canvas.width, canvas.height);
+      gl.uniform1f(gl.getUniformLocation(sceneProg, "uScale"), Math.min(1.8, Math.max(.45, shots[0].getBoundingClientRect().height / 500)) * dpr);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      if (ripples.length) requestAnimationFrame(draw);
+      else running = false;
+    }
+
+    function kick() {
+      if (reduce || !gl || running) return;
+      running = true;
+      requestAnimationFrame(draw);
+    }
+
+    function drop(x, y) {
+      const now = performance.now();
+      if (now - lastDrop < 15 || ripples.length >= 160) return;
+      lastDrop = now;
+      angleSeed += 2.4;
+      ripples.push({ x, y, born: now / 1000, rot: angleSeed });
+      kick();
+    }
+
+    function sweep() {
+      if (reduce) return;
+      const centers = shots.map((img) => {
+        const r = img.getBoundingClientRect();
+        return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+      });
+      const start = performance.now();
+      function step(now) {
+        const p = Math.min(1, (now - start) / 1300);
+        const a = centers[0], b = centers[1], c = centers[2];
+        const x = (1 - p) * (1 - p) * (a.x - 40) + 2 * (1 - p) * p * b.x + p * p * (c.x + 40);
+        const y = (1 - p) * (1 - p) * a.y + 2 * (1 - p) * p * b.y + p * p * c.y + Math.sin(p * 6.8) * shots[0].getBoundingClientRect().height * .22;
+        drop(x, y);
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    addEventListener("pointermove", (e) => { if (e.pointerType !== "touch") drop(e.clientX, e.clientY); });
+    addEventListener("touchstart", (e) => { const t = e.touches[0]; if (t) drop(t.clientX, t.clientY); }, { passive: true });
+    addEventListener("touchmove", (e) => { const t = e.touches[0]; if (t) drop(t.clientX, t.clientY); }, { passive: true });
+    addEventListener("resize", () => { place(); resize(); if (photosReady && !reduce) { ripples.length = 0; requestAnimationFrame(draw); } });
+
+    Promise.all(shots.map((img) => img.decode().catch(() => {}))).then(() => {
+      place();
+      moveBar(studio);
+      if (!reduce) bootText();
+      else hero.classList.add("in");
+      const ok = setupGL();
+      if (!ok || reduce) return;
+      try {
+        shots.forEach(upload);
+        photosReady = true;
+        resize();
+        hero.classList.add("ready");
+        requestAnimationFrame(() => { place(); requestAnimationFrame(draw); });
+        setTimeout(sweep, 900);
+      } catch (err) {
+        hero.classList.remove("ready");
+      }
+    });
+    setTimeout(() => { if (!hero.classList.contains("in")) bootText(); }, 4000);
+    place();
+    moveBar(studio);
+  </script>
+</body>
+</html>

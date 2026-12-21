@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RIVR — Fluid Asset Streams</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #f0f0f0; color: #5E6470; }
+    body { font-family: "Segoe UI", Helvetica, Arial, sans-serif; }
+    a, button { font: inherit; color: inherit; }
+    a { text-decoration: none; }
+    .wrap { min-height: 100svh; padding: 16px; display: flex; }
+    .hero { position: relative; flex: 1; border-radius: 36px; overflow: hidden; min-height: calc(100svh - 32px); }
+    .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% center; }
+    .layer { position: relative; z-index: 2; min-height: calc(100svh - 32px); display: flex; flex-direction: column; }
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 24px 28px; }
+    .brand-m { display: none; }
+    .links { display: flex; gap: 28px; list-style: none; color: #2d2d2d; font-size: 14px; }
+    .demo { display: inline-flex; align-items: center; gap: 10px; background: rgba(30,50,90,.8); color: #fff; border: 0; border-radius: 999px; padding: 8px 16px 8px 8px; cursor: pointer; }
+    .demo i { width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,.2); display: grid; place-items: center; font-style: normal; }
+    .copy { text-align: center; padding: 12px 24px 0; }
+    .badge { display: inline-flex; margin-bottom: 12px; padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,.6); color: rgba(30,50,90,.9); font-size: 14px; }
+    h1 { font-size: clamp(40px, 6vw, 80px); font-weight: 400; letter-spacing: -.03em; line-height: 1.05; color: #5E6470; }
+    .copy p { margin: 10px auto 0; max-width: 36em; line-height: 1.5; }
+    .card { position: absolute; left: 28px; bottom: 28px; padding: 18px; border-radius: 28px; background: rgba(255,255,255,.38); backdrop-filter: blur(16px); }
+    .card b { display: block; font-size: 32px; color: rgba(30,50,90,.9); font-weight: 400; }
+    .card span { display: block; margin: 4px 0 12px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: rgba(30,50,90,.6); }
+    .join { display: inline-flex; background: #fff; border-radius: 999px; padding: 8px 14px; color: rgba(30,50,90,.9); }
+    .corner { position: absolute; right: 0; bottom: 0; background: #f0f0f0; border-top-left-radius: 42px; padding: 22px 22px 18px 36px; display: flex; gap: 14px; align-items: center; }
+    .corner i { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(30,50,90,.12); font-style: normal; color: rgba(30,50,90,.8); }
+    .corner strong { display: block; color: rgba(30,50,90,.95); }
+    .corner small { color: rgba(30,50,90,.6); }
+    .more { padding: 28px 24px 64px; max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .more article { background: #fff; border-radius: 22px; padding: 20px; }
+    .more p { margin-top: 8px; line-height: 1.45; }
+    .burger { display: none; border: 0; background: transparent; font-size: 22px; }
+    .menu { display: none; }
+    @media (max-width: 800px) {
+      .brand-m { display: block; color: rgba(30,50,90,.9); }
+      .links, .demo { display: none; }
+      .burger { display: block; }
+      .hero, .layer { min-height: calc(100svh - 24px); }
+      .card { left: 16px; right: 16px; bottom: 108px; }
+      .more { grid-template-columns: 1fr; }
+      .menu.open { display: flex; flex-direction: column; gap: 16px; position: fixed; inset: 0; z-index: 5; background: #f0f0f0; padding: 88px 24px; font-size: 28px; color: #1e325a; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <img src="assets/rivr-lake.jpg" alt="A white lounge chair and gold rings beside a calm lake">
+      <div class="layer">
+        <nav>
+          <strong class="brand-m">RIVR</strong>
+          <ul class="links"><li><a href="#eco">Ecosystem</a></li><li><a href="#eco">Economics</a></li><li><a href="#docs">Developers</a></li><li><a href="#gov">Governance</a></li></ul>
+          <button class="demo" type="button"> <i>↗</i> Book Demo</button>
+          <button class="burger" id="burger" type="button" aria-label="Open menu">☰</button>
+        </nav>
+        <div class="copy">
+          <div class="badge">Fluid Staking</div>
+          <h1>Fluid Asset Streams</h1>
+          <p>Access Smart Vaults, stake RIVR, NFTs, transform rigid holdings into liquid cash instantly.</p>
+        </div>
+        <div class="card"><b>5.2K</b><span>Active Yielders</span><a class="join" href="#eco">Join Discord</a></div>
+        <a class="corner" href="#docs"><i>↗</i><div><strong>Documentation</strong><small>Library</small></div></a>
+      </div>
+    </section>
+  </div>
+  <nav class="menu" id="menu"><a href="#eco">Ecosystem</a><a href="#docs">Developers</a><a href="#gov">Governance</a></nav>
+  <section class="more">
+    <article id="eco"><h2>Ecosystem</h2><p>Vaults, staking and a quiet lake for the assets that used to sit still.</p></article>
+    <article id="docs"><h2>Documentation</h2><p>The library explains how a holding becomes a stream.</p></article>
+    <article id="gov"><h2>Governance</h2><p>Yielders vote on the next vault before it opens.</p></article>
+  </section>
+  <script>
+    document.getElementById("burger").onclick = () => document.getElementById("menu").classList.toggle("open");
+  </script>
+</body>
+</html>

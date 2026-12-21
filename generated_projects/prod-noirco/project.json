@@ -1,0 +1,9 @@
+{
+  "slug": "prod-noirco",
+  "name": "Noir & Co",
+  "project_type": "ola_19",
+  "industry": "Table",
+  "source_prompt_id": "01-sites__319-fudge-brownie-waffle-layer-scroll",
+  "engine_used": "prompt_faithful_local_v1",
+  "preview_url": "/prod-noirco/index.html"
+}

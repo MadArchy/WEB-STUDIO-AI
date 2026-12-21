@@ -16,7 +16,7 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    #grid, #olas, #sesion { scroll-margin-top: 96px; }
+    #catalogo, #grid, #olas, #sesion, #elegir { scroll-margin-top: 96px; }
     body {
       background: var(--bg);
       color: var(--ink);
@@ -24,7 +24,7 @@
       -webkit-font-smoothing: antialiased;
     }
     a { color: inherit; }
-    button, input { font: inherit; }
+    button, input, textarea, select { font: inherit; }
     .top {
       position: sticky; top: 0; z-index: 20;
       display: flex; align-items: center; justify-content: space-between; gap: 16px;
@@ -86,28 +86,98 @@
     .feature small { color: var(--accent); letter-spacing: 0.12em; font-size: 11px; text-transform: uppercase; }
     .feature strong { display: block; font-family: Georgia, serif; font-size: 32px; font-weight: 500; margin-top: 6px; }
     .feature em { display: block; font-style: normal; color: #efe7dc; margin-top: 6px; font-size: 14px; }
+    .catalog {
+      max-width: 1440px; margin: 0 auto; padding: 8px 28px 0;
+    }
+    .catalog-head { padding: 8px 0 16px; }
+    .catalog-head h2 {
+      font-family: Georgia, serif; font-weight: 500; font-size: clamp(32px, 4vw, 48px);
+      letter-spacing: -0.03em; margin: 10px 0 10px;
+    }
+    .catalog-head .lead { max-width: 58ch; }
+    .browse-head {
+      padding: 22px 0 4px;
+    }
+    .browse-head h3 {
+      font-family: Georgia, serif; font-weight: 500; font-size: 28px; margin: 6px 0 0;
+    }
+    .picker {
+      padding: 0 0 10px;
+    }
+    .pick-form {
+      background: var(--panel); border: 1px solid var(--line); border-radius: 24px;
+      padding: 22px 22px 20px;
+    }
+    .pick-form h2 {
+      font-family: Georgia, serif; font-weight: 500; font-size: clamp(28px, 3.4vw, 40px);
+      letter-spacing: -0.03em; margin: 8px 0 8px;
+    }
+    .pick-form .lead { max-width: 62ch; }
+    .pick-form label { display: block; color: var(--mute); font-size: 13px; margin: 14px 0 6px; }
+    .pick-form textarea, .pick-form input, .pick-form select {
+      width: 100%; background: #100e0c; color: var(--ink); border: 1px solid var(--line);
+      border-radius: 14px; padding: 11px 12px; outline: none;
+    }
+    .pick-form textarea { min-height: 92px; resize: vertical; }
+    .pick-form textarea:focus, .pick-form input:focus, .pick-form select:focus { border-color: var(--accent); }
+    .pick-row { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 14px; }
+    .pick-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; align-items: center; }
+    .pick-actions button {
+      border: 1px solid var(--ink); background: var(--ink); color: #141210;
+      border-radius: 999px; padding: 10px 16px; cursor: pointer;
+    }
+    .pick-status { color: var(--accent); font-size: 14px; }
+    .pick-results { margin-top: 18px; }
+    .pick-results h3 {
+      font-family: Georgia, serif; font-weight: 500; font-size: 28px; margin: 0 0 14px;
+    }
+    .pick-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+    .pick-card {
+      background: var(--panel); border: 1px solid var(--line); border-radius: 20px; overflow: hidden;
+      display: flex; flex-direction: column; min-height: 100%;
+    }
+    .pick-card.best { border-color: rgba(231, 199, 161, 0.7); }
+    .pick-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; background: #090807; }
+    .pick-card .body { padding: 14px; }
+    .pick-card .mark {
+      color: var(--accent); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .pick-card h4 { font-family: Georgia, serif; font-size: 22px; font-weight: 500; margin: 6px 0; }
+    .pick-card p { color: #e4d9cc; font-size: 13px; line-height: 1.4; flex: 1; }
+    .pick-card .wave { color: var(--mute); font-size: 12px; margin-top: 8px; }
+    .pick-card .acts { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .pick-card .acts button {
+      border: 1px solid var(--line); background: transparent; color: var(--ink);
+      border-radius: 999px; padding: 8px 12px; cursor: pointer; font-size: 13px;
+    }
+    .pick-card .acts button.solid {
+      background: var(--ink); color: #141210; border-color: var(--ink);
+    }
     .toolbar {
-      max-width: 1440px; margin: 0 auto; padding: 8px 28px 18px;
+      max-width: 1440px; margin: 0 auto; padding: 8px 0 18px;
       display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
     }
-    .search {
-      flex: 1 1 240px; min-width: 200px;
-      background: var(--panel); color: var(--ink);
-      border: 1px solid var(--line); border-radius: 999px;
-      padding: 12px 16px; outline: none;
-    }
-    .search:focus { border-color: var(--accent); }
     .filters { display: flex; gap: 8px; flex-wrap: wrap; }
     .fbtn {
       border: 1px solid var(--line); background: transparent; color: var(--mute);
       padding: 8px 13px; border-radius: 999px; cursor: pointer;
     }
     .fbtn.active, .fbtn:hover { background: var(--ink); color: #141210; border-color: var(--ink); }
-    .meta-line { max-width: 1440px; margin: 0 auto; padding: 0 28px 14px; color: var(--mute); font-size: 13px; }
+    .meta-line { max-width: 1440px; margin: 0 auto; padding: 0 0 14px; color: var(--mute); font-size: 13px; }
     .grid {
-      max-width: 1440px; margin: 0 auto; padding: 0 28px 72px;
+      max-width: 1440px; margin: 0 auto; padding: 0 0 28px;
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
     }
+    .more-wrap {
+      max-width: 1440px; margin: 0 auto; padding: 0 0 72px;
+      display: flex; justify-content: center;
+    }
+    .more-wrap[hidden] { display: none; }
+    .more-btn {
+      border: 1px solid var(--ink); background: var(--ink); color: #141210;
+      border-radius: 999px; padding: 12px 22px; cursor: pointer;
+    }
+    .more-btn:hover, .more-btn:focus-visible { background: var(--accent); border-color: var(--accent); outline: none; }
     .card {
       position: relative;
       background: var(--panel); border: 1px solid var(--line); border-radius: 22px; overflow: hidden;
@@ -194,10 +264,12 @@
     }
     .idea-card h2 { font-family: Georgia, serif; font-weight: 500; font-size: 32px; margin: 8px 0; }
     .idea-card label { display: block; color: var(--mute); font-size: 13px; margin: 12px 0 6px; }
-    .idea-card input, .idea-card textarea {
+    .idea-card input, .idea-card textarea, .idea-card select {
       width: 100%; background: #100e0c; color: var(--ink); border: 1px solid var(--line);
       border-radius: 14px; padding: 11px 12px; outline: none;
     }
+    .config-detect { color: var(--accent); font-size: 14px; margin-top: 10px; }
+    .config-provider[hidden] { display: none; }
     .idea-card textarea { min-height: 92px; resize: vertical; }
     .idea-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
     .idea-actions .ghost, .session-empty button.ghost {
@@ -216,27 +288,28 @@
       .feature { min-height: 280px; }
       .feature .open { min-height: 280px; }
       .grid { grid-template-columns: 1fr 1fr; }
+      .pick-grid { grid-template-columns: 1fr 1fr; }
+      .pick-row { grid-template-columns: 1fr; }
       .viewer-bar strong { width: 100%; margin-right: 0; }
     }
     @media (max-width: 640px) {
-      .top, .hero, .toolbar, .meta-line, .grid, .panel { padding-left: 16px; padding-right: 16px; }
+      .top, .hero, .panel, .catalog { padding-left: 16px; padding-right: 16px; }
       .top { align-items: flex-start; flex-direction: column; }
       .top nav { justify-content: flex-start; gap: 12px 16px; }
-      .grid { grid-template-columns: 1fr; }
+      .grid, .pick-grid { grid-template-columns: 1fr; }
       h1 { font-size: 44px; }
-      #grid, #olas, #sesion { scroll-margin-top: 128px; }
+      #catalogo, #grid, #olas, #sesion, #elegir { scroll-margin-top: 128px; }
     }
   </style>
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="#grid">
+    <a class="brand" href="#catalogo">
       <b>WEB STUDIO AI</b>
       <span data-i18n="brandSub">Vitrina local</span>
     </a>
     <nav>
-      <a href="#grid" data-i18n="navCatalog">Catálogo</a>
-      <a href="#olas" data-i18n="navWaves">Olas</a>
+      <a href="#catalogo" data-i18n="navCatalog">Catálogo</a>
       <a href="#sesion" data-i18n="navSession">Mi sesión</a>
       <div class="lang" role="group" aria-label="Idioma" id="langSwitch">
         <button type="button" data-lang="es" class="on">Español</button>
@@ -253,7 +326,7 @@
       <p class="lead" data-i18n="heroLead">Cada tarjeta abre un visor. Ahí eliges escritorio, tablet o móvil y puedes cambiar de tamaño sin volver al catálogo. El icono descarga el Markdown con el que se creó.</p>
       <div class="stats">
         <div><b id="statPages">71</b><span data-i18n="statPages">páginas</span></div>
-        <div><b>14</b><span data-i18n="statWaves">olas reconstruidas</span></div>
+        <div><b>20</b><span data-i18n="statWaves">olas reconstruidas</span></div>
         <div><b data-i18n="statLocalValue">local</b><span data-i18n="statLocal">sin salir de esta máquina</span></div>
       </div>
     </div>
@@ -272,12 +345,57 @@
     </div>
   </section>
 
-  <div class="toolbar" id="olas">
-    <input class="search" id="search" type="search" placeholder="Buscar una página" aria-label="Buscar una página" data-i18n-placeholder="searchPlaceholder" data-i18n-aria="searchPlaceholder" />
+  <section class="catalog" id="catalogo">
+    <div class="catalog-head">
+      <div class="kicker" data-i18n="catalogKicker">Catálogo</div>
+      <h2 data-i18n="catalogTitle">Elige por tu idea o recorre por ola.</h2>
+      <p class="lead" data-i18n="catalogLead">Cuenta el proyecto y te propongo 5 páginas. Si prefieres mirar a mano, filtra por ola y carga más vistas.</p>
+    </div>
+  <section class="picker" id="elegir">
+    <form class="pick-form" id="pickForm">
+      <div class="kicker" data-i18n="pickKicker">Motor de páginas</div>
+      <h2 data-i18n="pickTitle">Dime tu idea y te propongo 5 páginas.</h2>
+      <p class="lead" data-i18n="pickLead">Cuenta qué vende o hace el proyecto, para quién es y, si quieres, el tono. Te devuelvo cinco páginas ya construidas para abrir o usar como plantilla.</p>
+      <label for="pickIdea" data-i18n="pickIdea">Tu idea o proyecto</label>
+      <textarea id="pickIdea" maxlength="280" placeholder="Qué vende o hace, y para quién es." data-i18n-placeholder="pickIdeaPlaceholder"></textarea>
+      <div class="pick-row">
+        <div>
+          <label for="pickAudience" data-i18n="pickAudience">Para quién es, si quieres precisarlo</label>
+          <input id="pickAudience" maxlength="80" placeholder="Clientes, viajeros, un estudio…" data-i18n-placeholder="pickAudiencePlaceholder" />
+        </div>
+        <div>
+          <label for="pickTone" data-i18n="pickTone">Tono, si tienes uno</label>
+          <select id="pickTone">
+            <option value="" data-i18n="toneAny">Sin preferencia</option>
+            <option value="oscuro" data-i18n="toneDark">Oscuro</option>
+            <option value="editorial" data-i18n="toneEditorial">Editorial</option>
+            <option value="tienda" data-i18n="toneShop">Tienda</option>
+            <option value="viaje" data-i18n="toneTravel">Viaje</option>
+            <option value="estudio" data-i18n="toneStudio">Estudio</option>
+          </select>
+        </div>
+      </div>
+      <div class="pick-actions">
+        <button type="submit" data-i18n="pickSubmit">Proponer 5 páginas</button>
+        <p class="pick-status" id="pickStatus" hidden></p>
+      </div>
+    </form>
+    <div class="pick-results" id="pickResults" hidden></div>
+  </section>
+
+    <div class="browse-head" id="olas">
+      <div class="kicker" data-i18n="browseKicker">Recorrer</div>
+      <h3 data-i18n="browseTitle">Filtra por ola</h3>
+    </div>
+  <div class="toolbar">
     <div class="filters" id="filters"></div>
   </div>
   <p class="meta-line" id="metaLine"></p>
   <main class="grid" id="grid"></main>
+  <div class="more-wrap" id="moreWrap" hidden>
+    <button type="button" class="more-btn" id="moreBtn" data-i18n="loadMore">Cargar más</button>
+  </div>
+  </section>
 
   <section class="panel" id="sesion">
     <div class="kicker" data-i18n="sessionKicker">Mi sesión</div>
@@ -335,13 +453,16 @@
     <form class="idea-card" id="configForm">
       <div class="kicker" data-i18n="navConfig">Configuración</div>
       <h2 data-i18n="configTitle">Clave de API.</h2>
-      <p class="lead" data-i18n="configLead">Pega la clave que usarás en esta máquina. El portal solo muestra si ya está guardada.</p>
-      <p class="config-note" data-i18n="configNote">La clave se guarda en local y se usa para desarrollo, creación de imágenes y creación de videos cuando esas funciones se ejecutan.</p>
+      <p class="lead" data-i18n="configLead">Pega cualquier clave de IA, incluida DeepSeek. El portal intenta reconocerla y solo muestra si ya está guardada.</p>
+      <p class="config-note" data-i18n="configNote">La clave se guarda en local y se usa para desarrollo, creación de imágenes y creación de videos cuando esas funciones se ejecutan. DeepSeek queda disponible para desarrollo.</p>
       <p class="config-status" id="configState" data-i18n="configChecking">Comprobando la clave…</p>
-      <label for="configProvider" data-i18n="configProvider">Proveedor, si quieres nombrarlo</label>
-      <input id="configProvider" maxlength="80" autocomplete="off" placeholder="OpenAI o clave de API" data-i18n-placeholder="configProviderPlaceholder" />
       <label for="configKey" data-i18n="configKey">Clave de API</label>
       <input id="configKey" type="password" maxlength="512" autocomplete="off" spellcheck="false" />
+      <p class="config-detect" id="configDetect" hidden></p>
+      <div class="config-provider" id="configProviderWrap" hidden>
+        <label for="configProvider" data-i18n="configProvider">IA de preferencia</label>
+        <select id="configProvider"></select>
+      </div>
       <div class="idea-actions">
         <button type="submit" data-i18n="save">Guardar</button>
         <button type="button" class="ghost" id="configClear" data-i18n="configClear">Borrar clave</button>
@@ -428,6 +549,33 @@
       { slug: "prod-vektor", name: "VEKTOR LAB", wave: "Ola 14", cat: "Estudio", desc: "Una galería curva de experimentos. La rueda mueve las fichas." },
       { slug: "prod-veyra", name: "VEYRA", wave: "Ola 14", cat: "Motor", desc: "Un sedán eléctrico. Los puntos abren el motor, la batería, el color y las llantas." },
       { slug: "prod-wick", name: "Ember & Wick", wave: "Ola 14", cat: "Hogar", desc: "Seis aromas en fila. Un clic abre la ficha y suma a la cesta." },
+      { slug: "prod-slhtte", name: "slhtte", wave: "Ola 15", cat: "Agencia", desc: "Tres retratos en negro. El cursor los derrite y el nombre se invierte encima." },
+      { slug: "prod-renaissance", name: "The Renaissance Edition", wave: "Ola 15", cat: "Arte", desc: "Una pintura roja. El scroll aleja la cámara hasta el taller y la galería." },
+      { slug: "prod-lingokit", name: "Lingokit", wave: "Ola 15", cat: "Educación", desc: "Guía visual verde de una app de idiomas, con botones, fichas y lecciones." },
+      { slug: "prod-marsgate", name: "Marsgate", wave: "Ola 15", cat: "Viaje", desc: "Un portal sobre Marte. El clic viaja a la Tierra y luego a Venus." },
+      { slug: "prod-kerbside", name: "KERBSIDE", wave: "Ola 15", cat: "Moda", desc: "Drop de skate en gris. El titular se parte y la pasarela cambia de look." },
+      { slug: "prod-sonu", name: "SONU.", wave: "Ola 16", cat: "Estudio", desc: "Objetos de sonido en una grilla. El scroll cambia el bento." },
+      { slug: "prod-ravel", name: "Ravel", wave: "Ola 16", cat: "Moda", desc: "Un mundo tejido. El scroll cruza colinas, cobalto y mantequilla." },
+      { slug: "prod-fogdoor", name: "Fogdoor", wave: "Ola 16", cat: "Tecnología", desc: "Una puerta de luz en la niebla. El titular queda a la izquierda." },
+      { slug: "prod-noccio", name: "NOCCIO", wave: "Ola 16", cat: "Mesa", desc: "Pasta de maní en rojo y mantequilla. El scroll sigue el goteo." },
+      { slug: "prod-oceanpulse", name: "OceanPulse", wave: "Ola 16", cat: "Costa", desc: "Una costa aérea. La palabra Oceans se llena con el arrecife." },
+      { slug: "prod-rubelle", name: "Rubelle", wave: "Ola 17", cat: "Mesa", desc: "Una fresa rubí. El scroll la derrite hasta el shortcake." },
+      { slug: "prod-junglemind", name: "JungleMind", wave: "Ola 17", cat: "Tecnología", desc: "Un invernadero con lirios. La tarjeta de cristal recibe la pregunta." },
+      { slug: "prod-cipherly", name: "Cipherly", wave: "Ola 17", cat: "Seguridad", desc: "Un arco magenta. El haz recorre el candado y el escudo." },
+      { slug: "prod-dot", name: "dot.", wave: "Ola 17", cat: "App", desc: "Un teléfono gris en la playa. La pantalla escribe una nota corta." },
+      { slug: "prod-rivr", name: "RIVR", wave: "Ola 17", cat: "Finanzas", desc: "Un sillón blanco junto al lago. La esquina abre la documentación." },
+      { slug: "prod-oatember", name: "Oat & Ember", wave: "Ola 18", cat: "Mesa", desc: "Un espresso en lino. El scroll entra en la crema y abre las bolsas." },
+      { slug: "prod-wildroot", name: "Wildroot", wave: "Ola 18", cat: "Mesa", desc: "Una rama de manzana. El scroll hornea el pie hasta el plato." },
+      { slug: "prod-meridian", name: "Meridian", wave: "Ola 18", cat: "Finanzas", desc: "Un abrigo cobalto bajo un cielo navy. Los pagos avanzan juntos." },
+      { slug: "prod-stellar", name: "Stellar", wave: "Ola 18", cat: "Tecnología", desc: "Un bosque púrpura. Las pestañas cambian la ventana de trabajo." },
+      { slug: "prod-datatrail", name: "Datatrail", wave: "Ola 18", cat: "Tecnología", desc: "Un sendero entre colinas. La caja recibe la pregunta." },
+      { slug: "prod-noirco", name: "Noir & Co", wave: "Ola 19", cat: "Mesa", desc: "Una prensa de brownie. El scroll arma el sundae de fudge." },
+      { slug: "prod-aurelia", name: "Aurelia", wave: "Ola 19", cat: "Estudio", desc: "Chispas doradas bajo un cielo estrellado. El titular pide saberlo todo." },
+      { slug: "prod-vertexshops", name: "Vertex Shops", wave: "Ola 19", cat: "Tienda", desc: "Un anillo de fichas de skincare gira bajo el titular." },
+      { slug: "prod-vexel", name: "Vexel", wave: "Ola 19", cat: "Tecnología", desc: "Una ola azul sobre un paisaje navy. El siguiente cliente empieza con un hola." },
+      { slug: "prod-neuralyn", name: "Neuralyn", wave: "Ola 19", cat: "Tecnología", desc: "Flores silvestres en negro. El tablero baja bajo el titular." },
+      { slug: "prod-pixora", name: "Pixora", wave: "Ola 20", cat: "Tecnología", desc: "Tres tarjetas claras. El prompt, la API y la biblioteca." },
+      { slug: "prod-questly", name: "Questly", wave: "Ola 20", cat: "Tecnología", desc: "Un prado claro. El tablero sube sobre la hierba." },
       { slug: "demo-ember-bun", name: "Ember & Bun", wave: "Etapas", cat: "Mesa", desc: "Hamburguesas a la leña con video y galería." },
       { slug: "demo-novu-couture", name: "Novu Couture", wave: "Etapas", cat: "Moda", desc: "Lookbook oscuro de alta costura." },
       { slug: "demo-harborlux", name: "HarborLux", wave: "Etapas", cat: "Arquitectura", desc: "Residencias costeras con video aéreo." },
@@ -527,6 +675,33 @@
       "prod-vektor": { cat: "Studio", desc: "A curved gallery of experiments. The wheel moves the cards." },
       "prod-veyra": { cat: "Motor", desc: "An electric sedan. The points open the drive, battery, paint and wheels." },
       "prod-wick": { cat: "Home", desc: "Six scents in a row. A click opens the card and adds to the basket." },
+      "prod-slhtte": { cat: "Agency", desc: "Three portraits on black. The cursor melts them and the name inverts on top." },
+      "prod-renaissance": { cat: "Art", desc: "A red painting. Scroll pulls the camera back through the studio and the gallery." },
+      "prod-lingokit": { cat: "Education", desc: "A green style guide for a language app, with buttons, cards and lessons." },
+      "prod-marsgate": { cat: "Travel", desc: "A portal over Mars. A click travels to Earth and then to Venus." },
+      "prod-kerbside": { cat: "Fashion", desc: "A grey skate drop. The headline splits and the runway changes looks." },
+      "prod-sonu": { cat: "Studio", desc: "Sound objects in a grid. Scroll changes the bento." },
+      "prod-ravel": { cat: "Fashion", desc: "A knitted world. Scroll crosses hills, cobalt and butter." },
+      "prod-fogdoor": { cat: "Technology", desc: "A doorway of light in the fog. The headline stays on the left." },
+      "prod-noccio": { cat: "Table", desc: "Peanut pasta in red and butter. Scroll follows the drip." },
+      "prod-oceanpulse": { cat: "Coast", desc: "An aerial coast. The word Oceans fills with the reef." },
+      "prod-rubelle": { cat: "Table", desc: "A ruby strawberry. Scroll melts it into the shortcake." },
+      "prod-junglemind": { cat: "Technology", desc: "A glasshouse with lilies. The glass card takes the question." },
+      "prod-cipherly": { cat: "Security", desc: "A magenta arc. The beam runs from the lock to the shield." },
+      "prod-dot": { cat: "App", desc: "A gray phone on the beach. The screen types a short note." },
+      "prod-rivr": { cat: "Finance", desc: "A white chair by the lake. The corner opens the documentation." },
+      "prod-oatember": { cat: "Table", desc: "An espresso on linen. Scroll enters the crema and opens the bags." },
+      "prod-wildroot": { cat: "Table", desc: "An apple branch. Scroll bakes the pie onto the board." },
+      "prod-meridian": { cat: "Finance", desc: "A cobalt coat under a navy sky. Payments move forward together." },
+      "prod-stellar": { cat: "Technology", desc: "A purple forest. The tabs change the work window." },
+      "prod-datatrail": { cat: "Technology", desc: "A path through the hills. The box takes the question." },
+      "prod-noirco": { cat: "Table", desc: "A brownie press. Scroll builds the fudge sundae." },
+      "prod-aurelia": { cat: "Studio", desc: "Gold sparks under a starry sky. The headline asks to know it all." },
+      "prod-vertexshops": { cat: "Shop", desc: "A ring of skincare cards turns under the headline." },
+      "prod-vexel": { cat: "Technology", desc: "A blue wave over a navy landscape. The next customer starts with a hello." },
+      "prod-neuralyn": { cat: "Technology", desc: "Wild flowers on black. The dashboard sits under the headline." },
+      "prod-pixora": { cat: "Technology", desc: "Three light cards. The prompt, the API and the library." },
+      "prod-questly": { cat: "Technology", desc: "A bright meadow. The dashboard rises over the grass." },
       "demo-ember-bun": { cat: "Table", desc: "Wood-fired burgers with video and gallery." },
       "demo-novu-couture": { cat: "Fashion", desc: "Dark haute-couture lookbook." },
       "demo-harborlux": { cat: "Architecture", desc: "Coastal residences with aerial video." },
@@ -555,7 +730,11 @@
         title: "Web Studio AI — Vitrina",
         brandSub: "Vitrina local",
         navCatalog: "Catálogo",
-        navWaves: "Olas",
+        catalogKicker: "Catálogo",
+        catalogTitle: "Elige por tu idea o recorre por ola.",
+        catalogLead: "Cuenta el proyecto y te propongo 5 páginas. Si prefieres mirar a mano, filtra por ola y carga más vistas.",
+        browseKicker: "Recorrer",
+        browseTitle: "Filtra por ola",
         navSession: "Mi sesión",
         navConfig: "Configuración",
         langLabel: "Idioma",
@@ -572,7 +751,28 @@
         featureDownload: "Descargar el Markdown de Kalapa",
         downloadMd: "Descargar Markdown",
         downloadItem: "Descargar el Markdown de {name}",
-        searchPlaceholder: "Buscar una página",
+        pickKicker: "Motor de páginas",
+        pickTitle: "Dime tu idea y te propongo 5 páginas.",
+        pickLead: "Cuenta qué vende o hace el proyecto, para quién es y, si quieres, el tono. Te devuelvo cinco páginas ya construidas para abrir o usar como plantilla.",
+        pickIdea: "Tu idea o proyecto",
+        pickIdeaPlaceholder: "Qué vende o hace, y para quién es.",
+        pickAudience: "Para quién es, si quieres precisarlo",
+        pickAudiencePlaceholder: "Clientes, viajeros, un estudio…",
+        pickTone: "Tono, si tienes uno",
+        toneAny: "Sin preferencia",
+        toneDark: "Oscuro",
+        toneEditorial: "Editorial",
+        toneShop: "Tienda",
+        toneTravel: "Viaje",
+        toneStudio: "Estudio",
+        pickSubmit: "Proponer 5 páginas",
+        pickWorking: "Buscando cinco páginas para tu idea…",
+        pickNeedMore: "Cuenta un poco más: qué vende o hace el proyecto, y para quién es.",
+        pickFail: "No se pudieron proponer páginas. Prueba otra vez.",
+        pickResults: "Cinco páginas para tu idea",
+        pickBest: "La más indicada",
+        pickAlt: "Alternativa cercana",
+        pickView: "Ver página",
         sessionKicker: "Mi sesión",
         sessionTitle: "Tus páginas nuevas.",
         sessionLead: "Aquí se guardan las versiones que creas. El catálogo original se queda aparte.",
@@ -583,6 +783,8 @@
         emptyFilter: "No hay páginas con ese filtro.",
         pageOne: "página",
         pageMany: "páginas",
+        pageShown: "{shown} de {total} páginas",
+        loadMore: "Cargar más",
         viewerTitle: "Vista",
         viewerSizes: "Tamaño de vista",
         deviceDesktop: "Escritorio",
@@ -609,12 +811,15 @@
         ideaFail: "No se pudo crear la página.",
         ideaFailShort: "No se pudo crear.",
         configTitle: "Clave de API.",
-        configLead: "Pega la clave que usarás en esta máquina. El portal solo muestra si ya está guardada.",
-        configNote: "La clave se guarda en local y se usa para desarrollo, creación de imágenes y creación de videos cuando esas funciones se ejecutan.",
+        configLead: "Pega cualquier clave de IA, incluida DeepSeek. El portal intenta reconocerla y solo muestra si ya está guardada.",
+        configNote: "La clave se guarda en local y se usa para desarrollo, creación de imágenes y creación de videos cuando esas funciones se ejecutan. DeepSeek queda disponible para desarrollo.",
         configChecking: "Comprobando la clave…",
-        configProvider: "Proveedor, si quieres nombrarlo",
-        configProviderPlaceholder: "OpenAI o clave de API",
+        configProvider: "IA de preferencia",
+        configProviderPlaceholder: "Elige la IA",
         configKey: "Clave de API",
+        configRecognized: "Reconocí esta clave: {provider}.",
+        configNeedSelect: "No reconocí la IA de esta clave. Elige la IA de preferencia, por ejemplo DeepSeek.",
+        configDetecting: "Reconociendo la clave…",
         save: "Guardar",
         configClear: "Borrar clave",
         configReady: "Clave configurada. {provider}lista para usar en local{hint}.",
@@ -634,7 +839,11 @@
         title: "Web Studio AI — Showcase",
         brandSub: "Local showcase",
         navCatalog: "Catalog",
-        navWaves: "Waves",
+        catalogKicker: "Catalog",
+        catalogTitle: "Choose from your idea or browse by wave.",
+        catalogLead: "Describe the project and I propose 5 pages. If you prefer to look by hand, filter by wave and load more views.",
+        browseKicker: "Browse",
+        browseTitle: "Filter by wave",
         navSession: "My session",
         navConfig: "Settings",
         langLabel: "Language",
@@ -651,7 +860,28 @@
         featureDownload: "Download Kalapa Markdown",
         downloadMd: "Download Markdown",
         downloadItem: "Download Markdown for {name}",
-        searchPlaceholder: "Search for a page",
+        pickKicker: "Page engine",
+        pickTitle: "Tell me your idea and I will propose 5 pages.",
+        pickLead: "Say what the project sells or does, who it is for and, if you want, the tone. I return five pages already built so you can open them or use one as a template.",
+        pickIdea: "Your idea or project",
+        pickIdeaPlaceholder: "What it sells or does, and who it is for.",
+        pickAudience: "Who it is for, if you want to be specific",
+        pickAudiencePlaceholder: "Clients, travelers, a studio…",
+        pickTone: "Tone, if you have one",
+        toneAny: "No preference",
+        toneDark: "Dark",
+        toneEditorial: "Editorial",
+        toneShop: "Shop",
+        toneTravel: "Travel",
+        toneStudio: "Studio",
+        pickSubmit: "Propose 5 pages",
+        pickWorking: "Looking for five pages for your idea…",
+        pickNeedMore: "Tell a bit more: what the project sells or does, and who it is for.",
+        pickFail: "Pages could not be proposed. Try again.",
+        pickResults: "Five pages for your idea",
+        pickBest: "Best fit",
+        pickAlt: "Nearby alternative",
+        pickView: "View page",
         sessionKicker: "My session",
         sessionTitle: "Your new pages.",
         sessionLead: "Versions you create are saved here. The original catalog stays separate.",
@@ -662,6 +892,8 @@
         emptyFilter: "No pages match that filter.",
         pageOne: "page",
         pageMany: "pages",
+        pageShown: "{shown} of {total} pages",
+        loadMore: "Load more",
         viewerTitle: "View",
         viewerSizes: "View size",
         deviceDesktop: "Desktop",
@@ -688,12 +920,15 @@
         ideaFail: "The page could not be created.",
         ideaFailShort: "Could not create.",
         configTitle: "API key.",
-        configLead: "Paste the key you will use on this machine. The portal only shows whether it is already saved.",
-        configNote: "The key is stored locally and used for development, image creation and video creation when those functions run.",
+        configLead: "Paste any AI key, including DeepSeek. The portal tries to recognize it and only shows whether it is already saved.",
+        configNote: "The key is stored locally and used for development, image creation and video creation when those functions run. DeepSeek is available for development.",
         configChecking: "Checking the key…",
-        configProvider: "Provider, if you want to name it",
-        configProviderPlaceholder: "OpenAI or API key",
+        configProvider: "Preferred AI",
+        configProviderPlaceholder: "Choose the AI",
         configKey: "API key",
+        configRecognized: "I recognized this key: {provider}.",
+        configNeedSelect: "I could not recognize the AI for this key. Choose the preferred AI, for example DeepSeek.",
+        configDetecting: "Recognizing the key…",
         save: "Save",
         configClear: "Delete key",
         configReady: "Key configured. {provider}ready to use locally{hint}.",
@@ -713,12 +948,23 @@
 
     const LANG_KEY = "web-studio-lang";
     let lang = localStorage.getItem(LANG_KEY) === "en" ? "en" : "es";
-    const waves = ["Todas", "Ola 1", "Ola 2", "Ola 3", "Ola 4", "Ola 5", "Ola 6", "Ola 7", "Ola 8", "Ola 9", "Ola 10", "Ola 11", "Ola 12", "Ola 13", "Ola 14", "Etapas"];
+    const waves = ["Todas", "Ola 1", "Ola 2", "Ola 3", "Ola 4", "Ola 5", "Ola 6", "Ola 7", "Ola 8", "Ola 9", "Ola 10", "Ola 11", "Ola 12", "Ola 13", "Ola 14", "Ola 15", "Ola 16", "Ola 17", "Ola 18", "Ola 19", "Ola 20", "Etapas"];
     let active = "Todas";
     const filtersEl = document.getElementById("filters");
     const gridEl = document.getElementById("grid");
-    const searchEl = document.getElementById("search");
     const metaEl = document.getElementById("metaLine");
+    const moreWrap = document.getElementById("moreWrap");
+    const moreBtn = document.getElementById("moreBtn");
+    const PAGE_SIZE = 12;
+    let visibleCount = PAGE_SIZE;
+    const pickForm = document.getElementById("pickForm");
+    const pickIdea = document.getElementById("pickIdea");
+    const pickAudience = document.getElementById("pickAudience");
+    const pickTone = document.getElementById("pickTone");
+    const pickStatus = document.getElementById("pickStatus");
+    const pickResults = document.getElementById("pickResults");
+    let lastPicks = [];
+    let lastBrief = "";
     document.getElementById("statPages").textContent = String(items.length);
     let sessionPages = [];
     let lastConfig = null;
@@ -772,23 +1018,195 @@
       });
     }
 
-    function matches(item, q) {
-      if (!q) return true;
-      const hay = (item.name + " " + item.desc + " " + item.cat + " " + item.wave + " " + itemDesc(item) + " " + itemCat(item) + " " + waveLabel(item.wave)).toLowerCase();
-      return hay.includes(q);
+    function foldText(value) {
+      return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    }
+
+    function briefWords(value) {
+      return String(value || "").trim().split(/\s+/).filter(Boolean);
+    }
+
+    function briefIsShort(idea) {
+      return String(idea || "").trim().length < 12 || briefWords(idea).length < 3;
+    }
+
+    const PICK_KEYS = {
+      Mesa: ["comida", "food", "restaurante", "restaurant", "panaderia", "bakery", "cafe", "coffee", "te", "tea", "matcha", "miel", "honey", "queso", "cheese", "salsa", "burger", "hamburguesa", "hamburguesas", "coco", "coconut", "leche", "milk", "soda", "bebida", "drink", "cocina", "kitchen", "mesa", "sabor", "pan", "bread", "croissant", "chocolate", "menu", "plato", "dish", "cena", "cenas"],
+      Moda: ["moda", "fashion", "ropa", "clothing", "streetwear", "skate", "skaters", "vestido", "dress", "lookbook", "pasarela", "runway", "parka", "gafas", "sunglasses", "couture", "drop", "outfit", "apparel"],
+      Viaje: ["viaje", "travel", "turismo", "tourism", "marte", "mars", "safari", "habana", "havana", "lodge", "portal", "destino", "destination", "hotel", "vuelo", "flight", "aventura", "adventure"],
+      Agencia: ["agencia", "agency", "branding"],
+      Estudio: ["estudio", "studio", "diseno", "design", "taller"],
+      Tienda: ["tienda", "shop", "store", "ecommerce", "compra", "producto", "product"],
+      Portafolio: ["portafolio", "portfolio", "fotografo", "photographer", "freelance"],
+      Arquitectura: ["arquitectura", "architecture", "casa", "house", "residencia", "edificio"],
+      Cuidado: ["cuidado", "care", "crema", "cream", "belleza", "beauty", "spa", "barberia", "barber"],
+      Hogar: ["hogar", "home", "vela", "candle", "aroma"],
+      Cine: ["cine", "film", "pelicula", "documental", "video"],
+      Educacion: ["educacion", "education", "idioma", "language", "curso", "course"],
+      Finanzas: ["finanzas", "finance", "banco", "bank", "dinero", "money"],
+      Motor: ["motor", "auto", "coche", "car", "moto", "vehiculo"],
+      Arte: ["arte", "art", "galeria", "gallery", "pintura", "museo"],
+      Producto: ["producto", "product", "gadget", "app"]
+    };
+
+    const TONE_KEYS = {
+      oscuro: ["oscuro", "dark", "negro", "black", "noche", "night"],
+      editorial: ["editorial", "revista", "magazine", "arte", "art"],
+      tienda: ["tienda", "shop", "store", "compra", "producto"],
+      viaje: ["viaje", "travel", "destino", "lodge", "safari", "marte"],
+      estudio: ["estudio", "studio", "agencia", "agency", "portafolio"]
+    };
+
+    function hasKey(folded, key) {
+      const needle = foldText(key).trim();
+      if (!needle) return false;
+      if (needle.indexOf(" ") >= 0) return folded.indexOf(needle) >= 0;
+      return new RegExp("(^|[^a-z0-9])" + needle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "([^a-z0-9]|$)").test(folded);
+    }
+
+    function inferCats(text) {
+      const folded = foldText(text);
+      return Object.keys(PICK_KEYS).map((cat) => {
+        const hits = PICK_KEYS[cat].filter((key) => hasKey(folded, key)).length;
+        return { cat: cat, hits: hits };
+      }).filter((row) => row.hits).sort((a, b) => b.hits - a.hits);
+    }
+
+    function scoreLocal(item, idea, audience, tone) {
+      const brief = [idea, audience, tone].filter(Boolean).join(" ");
+      const hay = foldText([item.name, item.cat, item.desc, item.wave, itemCat(item), itemDesc(item)].join(" "));
+      let score = 0;
+      const reasons = [];
+      const hayTokens = foldText(hay).split(/[^a-z0-9]+/).filter((tok) => tok.length > 2);
+      foldText(idea).split(/[^a-z0-9]+/).filter((tok) => tok.length > 2).forEach((tok) => {
+        if (hayTokens.some((hayTok) => tok === hayTok || (tok.length >= 4 && hayTok.length >= 4 && (tok.indexOf(hayTok) === 0 || hayTok.indexOf(tok) === 0)))) score += 4.4;
+      });
+      const expand = { panaderia: ["bakery", "croissant", "pan", "bread", "levain"], bakery: ["panaderia", "croissant", "bread"], hamburguesa: ["burger", "bun"], hamburguesas: ["burger", "bun", "hamburguesa"], streetwear: ["skate", "drop"], skate: ["streetwear", "drop"], skaters: ["skate", "streetwear", "drop"], marte: ["mars"], mars: ["marte"] };
+      foldText(idea).split(/[^a-z0-9]+/).forEach((tok) => {
+        (expand[tok] || []).forEach((key) => { if (hasKey(hay, key)) score += 5.5; });
+      });
+      const inferred = inferCats(brief);
+      const itemCatFold = foldText(item.cat);
+      const itemCatEn = foldText((ITEM_EN[item.slug] && ITEM_EN[item.slug].cat) || item.cat);
+      if (inferred.length) {
+        const top = foldText(inferred[0].cat);
+        if (itemCatFold === top || itemCatEn === top) {
+          score += 12 + inferred[0].hits;
+          reasons.push("categoria");
+        } else if (inferred.slice(0, 3).some((row) => itemCatFold === foldText(row.cat) || itemCatEn === foldText(row.cat))) {
+          score += 5;
+          reasons.push("cercana");
+        }
+      }
+      Object.keys(PICK_KEYS).forEach((cat) => {
+        if (itemCatFold !== foldText(cat) && itemCatEn !== foldText(cat)) return;
+        if (PICK_KEYS[cat].some((key) => hasKey(foldText(brief), key))) {
+          score += 8;
+          if (!reasons.includes("categoria")) reasons.push("categoria");
+        }
+      });
+      if (tone && TONE_KEYS[tone]) {
+        if (TONE_KEYS[tone].some((key) => hasKey(hay, key))) {
+          score += 4;
+          reasons.push("tono");
+        }
+      }
+      return { score: score, reasons: reasons };
+    }
+
+    function localReason(item, reasons, best) {
+      const cat = itemCat(item);
+      const desc = itemDesc(item);
+      if (lang === "en") {
+        const lead = best ? "Best fit for your idea." : reasons.includes("categoria") ? "Same kind of page: " + cat + "." : reasons.includes("cercana") ? "A nearby option in " + cat + "." : reasons.includes("tono") ? "Matches the tone you asked for." : "A close alternative in " + cat + ".";
+        return lead + " " + desc;
+      }
+      const lead = best ? "La más indicada para tu idea." : reasons.includes("categoria") ? "Misma clase de página: " + cat + "." : reasons.includes("cercana") ? "Una opción cercana en " + cat + "." : reasons.includes("tono") ? "Encaja con el tono que pediste." : "Una alternativa cercana en " + cat + ".";
+      return lead + " " + desc;
+    }
+
+    function diversifyLocal(ranked) {
+      if (!ranked.length) return [];
+      const positive = ranked.filter((row) => row.score > 0);
+      const pool = positive.length ? positive : ranked;
+      const picked = [pool[0]];
+      const used = { [pool[0].item.cat]: true };
+      let rest = pool.slice(1);
+      while (picked.length < 5 && rest.length) {
+        const floor = rest[0].score * 0.72;
+        let choice = rest.find((row) => !used[row.item.cat] && row.score >= floor) || rest[0];
+        picked.push(choice);
+        used[choice.item.cat] = true;
+        rest = rest.filter((row) => row.item.slug !== choice.item.slug);
+      }
+      ranked.forEach((row) => {
+        if (picked.length < 5 && !picked.some((item) => item.item.slug === row.item.slug)) picked.push(row);
+      });
+      return picked;
+    }
+
+    function proposeLocal(idea, audience, tone) {
+      const ranked = items.map((item) => {
+        const scored = scoreLocal(item, idea, audience, tone);
+        return { item: item, score: scored.score, reasons: scored.reasons };
+      }).sort((a, b) => b.score - a.score || a.item.name.localeCompare(b.item.name));
+      return diversifyLocal(ranked).map((row, index) => ({
+        slug: row.item.slug,
+        name: row.item.name,
+        wave: row.item.wave,
+        cat: itemCat(row.item),
+        desc: itemDesc(row.item),
+        reason: localReason(row.item, row.reasons, index === 0),
+        best: index === 0
+      }));
+    }
+
+    function renderPicks(picks) {
+      lastPicks = picks || [];
+      if (!lastPicks.length) {
+        pickResults.hidden = true;
+        pickResults.innerHTML = "";
+        return;
+      }
+      pickResults.hidden = false;
+      pickResults.innerHTML = `<h3>${t("pickResults")}</h3><div class="pick-grid">` + lastPicks.map((pick) => {
+        const item = items.find((entry) => entry.slug === pick.slug) || pick;
+        return `<article class="pick-card ${pick.best ? "best" : ""}">
+          <img src="./${escapeHtml(pick.slug)}/assets/hero-poster.jpg?v=etapas3" alt="${escapeHtml(pick.name)}" />
+          <div class="body">
+            <div class="mark">${pick.best ? t("pickBest") : t("pickAlt")}</div>
+            <h4>${escapeHtml(pick.name)}</h4>
+            <p>${escapeHtml(pick.reason)}</p>
+            <div class="wave">${escapeHtml(waveLabel(item.wave || pick.wave))} · ${escapeHtml(item.slug ? itemCat(item) : pick.cat)}</div>
+            <div class="acts">
+              <button type="button" class="solid" data-pick-view="${escapeHtml(pick.slug)}">${t("pickView")}</button>
+              <button type="button" data-pick-idea="${escapeHtml(pick.slug)}">${t("useIdea")}</button>
+            </div>
+          </div>
+        </article>`;
+      }).join("") + `</div>`;
     }
 
     function render() {
-      const q = searchEl.value.trim().toLowerCase();
       filtersEl.innerHTML = waves.map((wave) => `<button type="button" class="fbtn ${wave === active ? "active" : ""}" data-wave="${wave}">${waveLabel(wave)}</button>`).join("");
-      filtersEl.querySelectorAll("button").forEach((btn) => btn.addEventListener("click", () => { active = btn.dataset.wave; render(); }));
-      const list = items.filter((item) => (active === "Todas" || item.wave === active) && matches(item, q));
-      metaEl.textContent = list.length + " " + (list.length === 1 ? t("pageOne") : t("pageMany"));
+      filtersEl.querySelectorAll("button").forEach((btn) => btn.addEventListener("click", () => {
+        active = btn.dataset.wave;
+        visibleCount = PAGE_SIZE;
+        render();
+      }));
+      const list = items.filter((item) => (active === "Todas" || item.wave === active));
+      const shown = Math.min(visibleCount, list.length);
       if (!list.length) {
+        metaEl.textContent = "0 " + t("pageMany");
+        moreWrap.hidden = true;
         gridEl.innerHTML = `<p class="empty">${t("emptyFilter")}</p>`;
         return;
       }
-      gridEl.innerHTML = list.map((item) => `
+      metaEl.textContent = shown < list.length
+        ? t("pageShown", { shown: shown, total: list.length })
+        : list.length + " " + (list.length === 1 ? t("pageOne") : t("pageMany"));
+      moreWrap.hidden = shown >= list.length;
+      gridEl.innerHTML = list.slice(0, shown).map((item) => `
         <article class="card">
           <a class="open" href="./${item.slug}/index.html">
             <div class="media">
@@ -808,7 +1226,10 @@
       `).join("");
     }
 
-    searchEl.addEventListener("input", render);
+    moreBtn.addEventListener("click", () => {
+      visibleCount += PAGE_SIZE;
+      render();
+    });
 
     function setLang(next) {
       lang = next === "en" ? "en" : "es";
@@ -816,6 +1237,8 @@
       applyStatic();
       render();
       renderSession(sessionPages);
+      if (lastBrief && !briefIsShort(pickIdea.value)) requestPicks();
+      else if (lastPicks.length) renderPicks(lastPicks);
       if (viewer.classList.contains("on") && viewerOpenName) {
         viewerFrame.title = t("viewerFrame", { name: viewerOpenName });
         if (viewerTemplate) viewerDesc.textContent = itemDesc(viewerTemplate) || viewerTemplate.desc || t("viewerIdle");
@@ -953,7 +1376,48 @@
       ideaStatus.hidden = true;
       ideaSheet.hidden = false;
       ideaSheet.classList.add("on");
+      const ideaField = document.getElementById("ideaText");
+      if (lastBrief && !ideaField.value.trim()) ideaField.value = lastBrief.slice(0, 280);
       document.getElementById("ideaBrand").focus();
+    }
+
+    function showPickStatus(text) {
+      pickStatus.hidden = !text;
+      pickStatus.textContent = text || "";
+    }
+
+    function requestPicks() {
+      const idea = pickIdea.value.trim();
+      const audience = pickAudience.value.trim();
+      const tone = pickTone.value;
+      if (briefIsShort(idea)) {
+        lastPicks = [];
+        renderPicks([]);
+        showPickStatus(t("pickNeedMore"));
+        return Promise.resolve();
+      }
+      lastBrief = [idea, audience].filter(Boolean).join(". ");
+      showPickStatus(t("pickWorking"));
+      return fetch("/api/proponer", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ idea: idea, audience: audience, tone: tone, lang: lang })
+      }).then(async (res) => {
+        const payload = await res.json();
+        if (!res.ok || !payload.ok) throw new Error(payload.error || t("pickFail"));
+        renderPicks(payload.picks || []);
+        showPickStatus("");
+        pickResults.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }).catch(() => {
+        const local = proposeLocal(idea, audience, tone);
+        if (!local.length) {
+          showPickStatus(t("pickFail"));
+          return;
+        }
+        renderPicks(local);
+        showPickStatus("");
+        pickResults.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
     }
 
     function closeIdea() {
@@ -987,6 +1451,24 @@
     });
     useIdea.addEventListener("click", openIdea);
     document.getElementById("ideaCancel").addEventListener("click", closeIdea);
+    pickForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      requestPicks();
+    });
+    pickResults.addEventListener("click", (event) => {
+      const viewBtn = event.target.closest("[data-pick-view]");
+      const ideaBtn = event.target.closest("[data-pick-idea]");
+      const slug = (viewBtn || ideaBtn) && (viewBtn || ideaBtn).getAttribute(viewBtn ? "data-pick-view" : "data-pick-idea");
+      if (!slug) return;
+      const item = catalogDetail(slug);
+      if (!item) return;
+      if (viewBtn) {
+        openViewer("./" + item.slug + "/index.html", item.name, item);
+        return;
+      }
+      viewerTemplate = item;
+      openIdea();
+    });
     ideaForm.addEventListener("submit", (event) => {
       event.preventDefault();
       if (!viewerTemplate) return;
@@ -1038,6 +1520,11 @@
     const configMessage = document.getElementById("configMessage");
     const configKey = document.getElementById("configKey");
     const configProvider = document.getElementById("configProvider");
+    const configProviderWrap = document.getElementById("configProviderWrap");
+    const configDetect = document.getElementById("configDetect");
+    let detectTimer = 0;
+    let lastDetect = null;
+    let configProviders = [];
 
     function describeConfig(data) {
       lastConfig = data || null;
@@ -1054,10 +1541,63 @@
       configMessage.textContent = text;
     }
 
+    function fillProviderSelect(providers, selected) {
+      configProviders = providers || configProviders;
+      const options = ['<option value="">' + t("configProviderPlaceholder") + "</option>"].concat(
+        configProviders.map((item) => `<option value="${escapeHtml(item.id)}">${escapeHtml(item.name)}</option>`)
+      );
+      configProvider.innerHTML = options.join("");
+      if (selected) configProvider.value = selected;
+    }
+
+    function showDetect(result) {
+      lastDetect = result || null;
+      if (!result) {
+        configDetect.hidden = true;
+        configProviderWrap.hidden = true;
+        return;
+      }
+      configDetect.hidden = false;
+      if (result.needs_selection) {
+        configDetect.textContent = t("configNeedSelect");
+        configProviderWrap.hidden = false;
+        fillProviderSelect(
+          (result.candidates || []).map((id) => configProviders.find((item) => item.id === id) || { id: id, name: id }),
+          ""
+        );
+      } else {
+        configDetect.textContent = t("configRecognized", { provider: result.provider || result.provider_id });
+        configProviderWrap.hidden = true;
+        if (result.provider_id) configProvider.value = result.provider_id;
+      }
+    }
+
+    function detectKey() {
+      const key = configKey.value.trim();
+      if (!key) {
+        showDetect(null);
+        return Promise.resolve(null);
+      }
+      configDetect.hidden = false;
+      configDetect.textContent = t("configDetecting");
+      return fetch("/api/config/detect", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ api_key: key })
+      }).then((res) => res.json()).then((data) => {
+        if (data.error) throw new Error(data.error);
+        showDetect(data);
+        return data;
+      }).catch(() => {
+        showDetect({ needs_selection: true, candidates: configProviders.map((item) => item.id) });
+        return lastDetect;
+      });
+    }
+
     function refreshConfig() {
       return fetch("/api/config").then((res) => res.json()).then((data) => {
         configState.textContent = describeConfig(data);
-        if (data && data.provider) configProvider.value = data.provider;
+        fillProviderSelect(data.providers || [], data.provider_id || "");
         return data;
       }).catch(() => {
         configState.textContent = t("configReadFail");
@@ -1067,6 +1607,7 @@
     function openConfig() {
       configKey.value = "";
       configMessage.hidden = true;
+      showDetect(null);
       configSheet.hidden = false;
       configSheet.classList.add("on");
       refreshConfig().then(() => configKey.focus());
@@ -1074,6 +1615,7 @@
 
     function closeConfig() {
       configKey.value = "";
+      showDetect(null);
       configSheet.classList.remove("on");
       configSheet.hidden = true;
     }
@@ -1083,6 +1625,10 @@
     configSheet.addEventListener("click", (event) => {
       if (event.target === configSheet) closeConfig();
     });
+    configKey.addEventListener("input", () => {
+      clearTimeout(detectTimer);
+      detectTimer = setTimeout(() => { detectKey(); }, 220);
+    });
     configForm.addEventListener("submit", (event) => {
       event.preventDefault();
       const key = configKey.value.trim();
@@ -1090,14 +1636,29 @@
         showConfigMessage(t("configNeedKey"));
         return;
       }
-      fetch("/api/config", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ api_key: key, provider: configProvider.value.trim() })
+      const chosen = configProvider.value;
+      detectKey().then((detected) => {
+        if (detected && detected.needs_selection && !chosen) {
+          showConfigMessage(t("configNeedSelect"));
+          configProvider.focus();
+          return null;
+        }
+        const providerId = (detected && detected.needs_selection) ? chosen : ((detected && detected.provider_id) || chosen);
+        return fetch("/api/config", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            api_key: key,
+            provider_id: providerId,
+            provider: ""
+          })
+        });
       }).then(async (res) => {
+        if (!res) return;
         const payload = await res.json();
         if (!res.ok) throw new Error(payload.error || t("configSaveFail"));
         configKey.value = "";
+        showDetect(null);
         configState.textContent = describeConfig(payload);
         showConfigMessage(t("configSaved"));
       }).catch((err) => {
@@ -1110,6 +1671,7 @@
         if (!res.ok) throw new Error(payload.error || t("configClearFail"));
         configKey.value = "";
         configProvider.value = "";
+        showDetect(null);
         configState.textContent = describeConfig(payload);
         showConfigMessage(t("configCleared"));
       }).catch((err) => {

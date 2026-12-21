@@ -1,0 +1,9 @@
+{
+  "slug": "prod-rivr",
+  "name": "RIVR",
+  "project_type": "ola_17",
+  "industry": "Finance",
+  "source_prompt_id": "01-sites__338-rivr-rivr-hero",
+  "engine_used": "prompt_faithful_local_v1",
+  "preview_url": "/prod-rivr/index.html"
+}

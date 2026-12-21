@@ -1,0 +1,9 @@
+{
+  "slug": "prod-neuralyn",
+  "name": "Neuralyn",
+  "project_type": "ola_19",
+  "industry": "SaaS",
+  "source_prompt_id": "01-sites__336-neuralyn-neuralyn-hero",
+  "engine_used": "prompt_faithful_local_v1",
+  "preview_url": "/prod-neuralyn/index.html"
+}

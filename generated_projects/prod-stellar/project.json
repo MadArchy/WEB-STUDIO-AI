@@ -1,0 +1,9 @@
+{
+  "slug": "prod-stellar",
+  "name": "Stellar",
+  "project_type": "ola_18",
+  "industry": "Technology",
+  "source_prompt_id": "01-sites__339-stellar-stellar-ai-hero",
+  "engine_used": "prompt_faithful_local_v1",
+  "preview_url": "/prod-stellar/index.html"
+}

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KERBSIDE — Skate the city</title>
+  <style>
+    :root { --bg: #ECEAE7; --ink: #151919; --mid: #565957; --accent: #4F7FAE; --sheet: #BFBAB6; --line: #3A3F3F; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: var(--bg); color: var(--ink); overflow-x: hidden; }
+    body { font-family: "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+    button, a { font: inherit; color: inherit; }
+    a { text-decoration: none; }
+    .bk { font-family: "Arial Black", Impact, sans-serif; text-transform: uppercase; letter-spacing: -.04em; }
+    .it { font-family: "Palatino Linotype", Palatino, Georgia, serif; font-style: italic; font-weight: 600; text-transform: uppercase; }
+    nav { position: fixed; z-index: 20; top: 0; left: 0; right: 0; height: 70px; display: flex; align-items: center; padding: 0 48px; background: var(--bg); }
+    nav.scrolled { box-shadow: 0 1px 0 rgba(21,25,25,.12); }
+    .logo { font-size: 28px; }
+    .links { display: flex; gap: 28px; margin-left: 48px; font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+    .tools { margin-left: auto; display: flex; gap: 18px; align-items: center; font-weight: 700; letter-spacing: .18em; }
+    section { position: relative; }
+    .hero, .runway { min-height: 100svh; background: var(--bg); }
+    .hero { isolation: isolate; overflow: hidden; }
+    .ui { position: absolute; left: 48px; top: 300px; width: 260px; z-index: 4; }
+    .star { width: 28px; height: 28px; fill: var(--accent); vertical-align: middle; }
+    .ui p { display: inline; margin-left: 10px; font-size: 14px; font-weight: 700; letter-spacing: .04em; }
+    .cut { display: flex; align-items: center; justify-content: space-between; width: 238px; height: 60px; margin-top: 14px; padding: 0 22px; border: 0; background: var(--ink); color: var(--bg); font-weight: 700; cursor: pointer; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 13px), calc(100% - 13px) 100%, 0 100%); }
+    .cut.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.6px var(--ink); margin-top: 24px; }
+    .skater { position: absolute; z-index: 2; left: 50%; top: 66px; width: min(672px, 52vw); height: min(840px, 86vh); transform: translateX(-42%); background: url("assets/kerbside-skater.jpg") center / contain no-repeat; }
+    h1 { position: absolute; z-index: 3; left: 0; right: 0; bottom: 4vh; pointer-events: none; color: #fff; mix-blend-mode: difference; }
+    h1 .ln { display: block; }
+    h1 .a { font-size: clamp(64px, 11.6vw, 168px); line-height: 1; padding-left: 8px; }
+    h1 .b { font-size: clamp(72px, 11.8vw, 170px); line-height: .9; text-align: right; padding-right: 4vw; }
+    .runway { padding: 128px 48px 48px; }
+    .runway h2, .drop h2 { font-size: 52px; }
+    .stage { position: relative; height: 620px; margin-top: 12px; }
+    .model { position: absolute; bottom: 90px; width: 220px; height: 520px; background-repeat: no-repeat; background-size: 300% 100%; transition: transform .7s cubic-bezier(.22,1,.36,1), opacity .7s, left .7s; }
+    .model[data-i="0"] { background-image: url("assets/kerbside-models.jpg"); background-position: 0 50%; }
+    .model[data-i="1"] { background-image: url("assets/kerbside-models.jpg"); background-position: 50% 50%; }
+    .model[data-i="2"] { background-image: url("assets/kerbside-models.jpg"); background-position: 100% 50%; }
+    .tag { position: absolute; z-index: 4; background: #fff; padding: 6px 8px; font-size: 12px; font-weight: 700; text-transform: uppercase; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+    .tag::before { content: ""; position: absolute; top: 50%; width: 30px; height: 1px; background: var(--ink); }
+    .tag.left { left: 54%; top: 38%; }
+    .tag.left::before { right: 100%; }
+    .tag.right { right: 28%; top: 62%; }
+    .tag.right::before { left: 100%; }
+    .controls { position: absolute; left: 50%; bottom: 18px; transform: translateX(-70%); display: flex; align-items: center; gap: 14px; }
+    .round { width: 48px; height: 48px; border-radius: 50%; border: 1.6px solid var(--ink); background: transparent; cursor: pointer; }
+    .pager button { border: 0; background: transparent; width: 34px; height: 40px; font-weight: 700; font-size: 19px; cursor: pointer; }
+    .pager button.on { color: var(--accent); box-shadow: inset 0 -3px 0 var(--accent); }
+    .play { border: 0; background: transparent; font-weight: 800; cursor: pointer; }
+    .panel { position: absolute; right: 0; top: 20px; width: min(374px, 34vw); }
+    .panel small { color: var(--mid); font-weight: 700; letter-spacing: .04em; }
+    .panel h3 { margin-top: 8px; font-size: 27px; }
+    .panel p { color: var(--mid); margin-top: 6px; line-height: 1.42; }
+    .prod { display: flex; gap: 14px; margin-top: 18px; align-items: center; }
+    .th { width: 62px; height: 62px; background: var(--sheet) url("assets/kerbside-drop.jpg") no-repeat; background-size: 200% 200%; }
+    .sizes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin-top: 8px; }
+    .sizes button { height: 42px; border: 1px solid #A9A7A3; background: transparent; font-weight: 700; cursor: pointer; }
+    .sizes button.on { background: var(--ink); color: var(--bg); }
+    .add { width: 100%; margin-top: 22px; }
+    .drop { background: var(--ink); color: var(--bg); }
+    .pin { position: sticky; top: 0; height: 100svh; overflow: hidden; padding: 140px 44px 40px; }
+    .drop-head { display: flex; justify-content: space-between; align-items: flex-end; }
+    .track { display: flex; gap: 19px; margin-top: 36px; will-change: transform; }
+    .card { width: min(438px, 78vw); flex: none; }
+    .photo { height: 273px; background: var(--sheet) url("assets/kerbside-drop.jpg") no-repeat; background-size: 200% 200%; }
+    .card p { margin-top: 16px; font-size: 13px; font-weight: 700; letter-spacing: .04em; }
+    .card h3 { margin-top: 6px; font-size: 26px; }
+    .progress { margin-top: 28px; height: 5px; background: var(--line); }
+    .progress i { display: block; height: 100%; width: 100%; background: var(--accent); transform-origin: 0 50%; transform: scaleX(.375); }
+    .campaign { background: var(--ink); color: var(--bg); min-height: 100svh; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; padding: 120px 8vw 60px; }
+    .poster { position: relative; aspect-ratio: 1; background: #2A2D2D url("assets/kerbside-poster.jpg") center / cover; overflow: hidden; }
+    .poster b { position: absolute; left: 0; right: 0; bottom: 5%; text-align: center; font-size: 42px; color: #EFEDEA; }
+    .hot { position: absolute; left: 36%; top: 38%; width: 25%; height: 16%; border: 1.5px solid var(--accent); }
+    .hot span { position: absolute; left: calc(100% + 8px); top: -8px; background: var(--accent); color: #fff; font-size: 12px; font-weight: 700; padding: 6px 9px; white-space: nowrap; }
+    .campaign h2 { font-size: clamp(48px, 6.4vw, 92px); line-height: .9; }
+    .campaign h2 span { display: block; }
+    .campaign .it { font-size: clamp(64px, 8.4vw, 122px); }
+    .campaign .cut { background: var(--bg); color: var(--ink); margin-top: 36px; }
+    .bag { position: fixed; right: 18px; bottom: 18px; z-index: 30; background: var(--ink); color: var(--bg); padding: 10px 14px; font-weight: 700; }
+    @media (max-width: 899px) {
+      nav { height: 56px; padding: 0 16px; }
+      .links { display: none; }
+      .ui { position: relative; left: auto; top: auto; padding: 86px 20px 0; width: auto; }
+      .skater { position: relative; left: 50%; top: auto; width: min(78vw, 360px); height: 58vh; transform: translateX(-50%); margin-top: 8px; }
+      h1 { position: relative; bottom: auto; margin-top: -18vh; padding-bottom: 24px; }
+      h1 .a, h1 .b { text-align: center; padding: 0; }
+      .runway { padding: 80px 20px 40px; }
+      .stage { height: auto; }
+      .model { position: relative; display: none; left: auto !important; transform: none !important; opacity: 1 !important; margin: 0 auto; }
+      .model.on { display: block; }
+      .tag { position: relative; left: auto; right: auto; top: auto; display: inline-block; margin: 8px 8px 0 0; }
+      .tag::before { display: none; }
+      .controls { position: relative; left: auto; right: auto; top: auto; transform: none; }
+      .controls { justify-content: center; margin-top: 12px; }
+      .panel { position: relative; width: 100%; margin-top: 24px; }
+      .pin { position: relative; height: auto; max-width: 100%; }
+      .drop { overflow-x: hidden; }
+      .track { overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; }
+      .card { scroll-snap-align: start; }
+      .campaign { grid-template-columns: 1fr; padding: 90px 20px 40px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <nav id="nav">
+    <a class="logo bk" href="#hero">Kerbside</a>
+    <div class="links">
+      <a href="#drop">Shop</a><a href="#drop">Collection</a><a href="#runway">Runway</a><a href="#campaign">Campaigns</a><a href="#campaign">About</a>
+    </div>
+    <div class="tools"><span>⌕</span><span id="bag"> (0)</span></div>
+  </nav>
+  <section class="hero" id="hero">
+    <div class="ui">
+      <svg class="star" viewBox="0 0 24 24"><path d="M12 0c.9 6.3 5.7 11.1 12 12-6.3.9-11.1 5.7-12 12-.9-6.3-5.7-11.1-12-12C6.3 11.1 11.1 6.3 12 0z"/></svg>
+      <p>DROP 01</p>
+      <a class="cut" href="#drop">Shop collection <span>→</span></a>
+      <a class="cut ghost" href="#runway">Runway <span>→</span></a>
+    </div>
+    <div class="skater" role="img" aria-label="Skater seen from behind holding a board"></div>
+    <h1>
+      <span class="ln a bk" id="lineA">Skate the</span>
+      <span class="ln b it" id="lineB">City.</span>
+    </h1>
+  </section>
+  <section class="runway" id="runway">
+    <h2 class="bk">Runway</h2>
+    <div class="stage" id="stage">
+      <div class="model" data-i="0"></div>
+      <div class="model" data-i="1"></div>
+      <div class="model" data-i="2"></div>
+      <div class="tag left" id="tag1">Archive hoodie</div>
+      <div class="tag right" id="tag2">Cargo pant</div>
+      <div class="controls">
+        <button class="round" id="prev" type="button" aria-label="Previous look">←</button>
+        <div class="pager" id="pager"><button type="button">1</button><button type="button">2</button><button type="button">3</button></div>
+        <button class="round" id="next" type="button" aria-label="Next look">→</button>
+        <button class="play" id="play" type="button" aria-pressed="true">▶ Play</button>
+      </div>
+      <aside class="panel">
+        <small id="lookLabel">LOOK 1 / DROP 01</small>
+        <h3 id="lookName">ARCHIVE HOODIE</h3>
+        <p id="lookMeta">185 cm · 72 kg / Wears L tee / XL hoodie</p>
+        <div class="prod"><div class="th" id="th1"></div><div><b id="p1">ARCHIVE ZIP HOODIE</b><div id="p1m">WASHED GREY · $165</div></div></div>
+        <p style="margin-top:14px;font-weight:800">SELECT SIZE</p>
+        <div class="sizes" id="sizes1"></div>
+        <div class="prod"><div class="th" style="background-position:0 0"></div><div><b>BAGGY DENIM JEANS</b><div>MID BLUE · $175</div></div></div>
+        <div class="sizes" id="sizes2"></div>
+        <button class="cut add" id="add" type="button">Add look – $340</button>
+      </aside>
+    </div>
+  </section>
+  <section class="drop" id="drop">
+    <div class="pin">
+      <div class="drop-head"><h2 class="bk">Drop 01</h2><a href="#drop">Shop all →</a></div>
+      <div class="track" id="track">
+        <article class="card"><div class="photo" style="background-position:0 0"></div><p>■ 1 / BOTTOMS</p><h3>Baggy Denim Jeans</h3><p>$175</p></article>
+        <article class="card"><div class="photo" style="background-position:100% 0"></div><p>■ 2 / TOPS</p><h3>Boxy Tee</h3><p>$95</p></article>
+        <article class="card"><div class="photo" style="background-position:0 100%"></div><p>■ 3 / HOODIES</p><h3>Archive Zip Hoodie</h3><p>$165</p></article>
+        <article class="card"><div class="photo" style="background-position:100% 100%"></div><p>■ 4 / OUTERWEAR</p><h3>Denim Trucker</h3><p>$185</p></article>
+      </div>
+      <div class="progress"><i id="fill"></i></div>
+    </div>
+  </section>
+  <section class="campaign" id="campaign">
+    <div class="poster"><i class="hot"><span>ARCHIVE TEE</span></i><b class="bk">Kerbside</b></div>
+    <div>
+      <p>■ CAMPAIGN 02</p>
+      <h2><span class="bk" id="c1">Kerbside on</span><span class="it" id="c2">Concrete.</span></h2>
+      <a class="cut" href="#campaign">View campaign <span>→</span></a>
+    </div>
+  </section>
+  <div class="bag" id="toast" hidden>Look added</div>
+  <script>
+    const looks = [
+      { model: 1, name: "ARCHIVE HOODIE", meta: "185 cm · 72 kg / Wears L tee / XL hoodie", t1: "Archive hoodie", t2: "Cargo pant", p1: "ARCHIVE ZIP HOODIE", m1: "WASHED GREY · $165", pos: "0 100%", cta: "Add look – $340" },
+      { model: 2, name: "KERB SKATE TEE", meta: "182 cm · 70 kg / Wears L tee / M jeans", t1: "Boxy tee", t2: "Baggy jeans", p1: "BOXY TEE", m1: "WASHED GREY · $95", pos: "100% 0", cta: "Add look – $270" },
+      { model: 0, name: "DENIM TRUCKER", meta: "184 cm · 74 kg / Wears L jacket / M jeans", t1: "Trucker jacket", t2: "Baggy jeans", p1: "DENIM TRUCKER", m1: "MID BLUE · $185", pos: "100% 100%", cta: "Add look – $360" }
+    ];
+    let look = 0, playing = true, bag = 0;
+    const models = [...document.querySelectorAll(".model")];
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) playing = false;
+
+    function sizes(el) {
+      el.innerHTML = ["XS","S","M","L","XL"].map((s) => `<button type="button">${s}</button>`).join("");
+      el.addEventListener("click", (e) => {
+        const btn = e.target.closest("button");
+        if (!btn) return;
+        [...el.children].forEach((b) => b.classList.toggle("on", b === btn));
+      });
+    }
+    sizes(document.getElementById("sizes1"));
+    sizes(document.getElementById("sizes2"));
+
+    function place() {
+      const order = [(looks[look].model + 2) % 3, looks[look].model, (looks[look].model + 1) % 3];
+      const slots = [18, 42, 66];
+      models.forEach((m) => {
+        const slot = order.indexOf(+m.dataset.i);
+        m.classList.toggle("on", +m.dataset.i === looks[look].model);
+        if (innerWidth < 900) return;
+        m.style.left = slots[slot] + "%";
+        m.style.opacity = slot === 1 ? "1" : ".6";
+        m.style.transform = slot === 1 ? "scale(1)" : "scale(.82)";
+        m.style.zIndex = slot === 1 ? "3" : "2";
+      });
+      const L = looks[look];
+      document.getElementById("lookLabel").textContent = "LOOK " + (look + 1) + " / DROP 01";
+      document.getElementById("lookName").textContent = L.name;
+      document.getElementById("lookMeta").textContent = L.meta;
+      document.getElementById("tag1").textContent = L.t1;
+      document.getElementById("tag2").textContent = L.t2;
+      document.getElementById("p1").textContent = L.p1;
+      document.getElementById("p1m").textContent = L.m1;
+      document.getElementById("th1").style.backgroundPosition = L.pos;
+      document.getElementById("add").textContent = L.cta;
+      [...document.querySelectorAll("#pager button")].forEach((b, i) => b.classList.toggle("on", i === look));
+    }
+    function step(dir) { look = (look + dir + 3) % 3; place(); }
+    document.getElementById("next").onclick = () => { playing = false; step(1); };
+    document.getElementById("prev").onclick = () => { playing = false; step(-1); };
+    document.getElementById("pager").onclick = (e) => {
+      const btn = e.target.closest("button");
+      if (!btn) return;
+      playing = false;
+      look = [...btn.parentNode.children].indexOf(btn);
+      place();
+    };
+    document.getElementById("play").onclick = () => {
+      playing = !playing;
+      document.getElementById("play").setAttribute("aria-pressed", playing);
+      document.getElementById("play").textContent = playing ? "▶ Play" : "▶ Paused";
+    };
+    setInterval(() => { if (playing && document.getElementById("runway").getBoundingClientRect().top < innerHeight * .6) step(1); }, 1550);
+
+    const drop = document.getElementById("drop");
+    const track = document.getElementById("track");
+    function update() {
+      document.getElementById("nav").classList.toggle("scrolled", scrollY > 8);
+      const pHero = Math.min(1, Math.max(0, scrollY / innerHeight));
+      if (innerWidth >= 900 && !reduce) {
+        document.getElementById("lineA").style.transform = "translateX(" + (-pHero * 14) + "vw)";
+        document.getElementById("lineB").style.transform = "translateX(" + (pHero * 14) + "vw)";
+      }
+      if (innerWidth >= 900) {
+        const max = Math.max(1, track.scrollWidth - (innerWidth - 88));
+        drop.style.height = (innerHeight + max) + "px";
+        const p = Math.min(1, Math.max(0, (scrollY - drop.offsetTop) / max));
+        track.style.transform = "translate3d(" + (-p * max) + "px,0,0)";
+        document.getElementById("fill").style.transform = "scaleX(" + (0.375 + 0.625 * p) + ")";
+      }
+      const camp = document.getElementById("campaign").getBoundingClientRect();
+      const q = Math.min(1, Math.max(0, (innerHeight - camp.top) / (innerHeight * .85)));
+      if (!reduce) {
+        document.getElementById("c1").style.transform = "translateX(" + (-(1 - q) * 18) + "vw)";
+        document.getElementById("c2").style.transform = "translateX(" + ((1 - q) * 18) + "vw)";
+      }
+    }
+    addEventListener("scroll", update, { passive: true });
+    addEventListener("resize", () => { place(); update(); });
+    document.getElementById("add").onclick = () => {
+      bag += 1;
+      document.getElementById("bag").textContent = " (" + bag + ")";
+      const toast = document.getElementById("toast");
+      toast.hidden = false;
+      setTimeout(() => toast.hidden = true, 1200);
+    };
+    const photo = new Image();
+    photo.src = "assets/kerbside-skater.jpg";
+    photo.onload = () => {
+      const c = document.createElement("canvas");
+      c.width = photo.naturalWidth;
+      c.height = photo.naturalHeight;
+      const ctx = c.getContext("2d");
+      ctx.drawImage(photo, 0, 0);
+      const img = ctx.getImageData(0, 0, c.width, c.height);
+      const px = img.data;
+      const w = c.width, h = c.height;
+      const seen = new Uint8Array(w * h);
+      const stack = [];
+      const push = (x, y) => {
+        if (x < 0 || y < 0 || x >= w || y >= h) return;
+        const i = y * w + x;
+        if (seen[i]) return;
+        seen[i] = 1;
+        stack.push(i);
+      };
+      for (let x = 0; x < w; x++) { push(x, 0); push(x, h - 1); }
+      for (let y = 0; y < h; y++) { push(0, y); push(w - 1, y); }
+      while (stack.length) {
+        const i = stack.pop();
+        const o = i * 4;
+        const r = px[o], g = px[o + 1], b = px[o + 2];
+        const max = Math.max(r, g, b), min = Math.min(r, g, b);
+        const light = (r + g + b) / 3 > 168 && max - min < 28;
+        if (!light) continue;
+        px[o + 3] = 0;
+        const x = i % w, y = (i / w) | 0;
+        push(x + 1, y); push(x - 1, y); push(x, y + 1); push(x, y - 1);
+      }
+      ctx.putImageData(img, 0, 0);
+      document.querySelector(".skater").style.backgroundImage = "url(" + c.toDataURL("image/png") + ")";
+    };
+    place();
+    update();
+  </script>
+</body>
+</html>

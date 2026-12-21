@@ -1,0 +1,9 @@
+{
+  "slug": "prod-meridian",
+  "name": "Meridian",
+  "project_type": "ola_18",
+  "industry": "Finance",
+  "source_prompt_id": "01-sites__334-cobalt-cobalt-hour",
+  "engine_used": "prompt_faithful_local_v1",
+  "preview_url": "/prod-meridian/index.html"
+}

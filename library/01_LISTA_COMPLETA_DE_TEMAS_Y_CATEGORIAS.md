@@ -74,7 +74,7 @@ Este documento reúne **todos los temas, categorías, filtros de tipo, filtros d
 | 7 | **Easylog** | `https://motionsites.ai/design/data-storytelling` | Pro / Locked | Bloqueado (Plan Unlimited) |
 | 8 | **Peakline** | `https://motionsites.ai/design/peakline-redshift` | Pro / Locked | Bloqueado (Plan Unlimited) |
 | 9 | **Flowmead** | `https://motionsites.ai/design/grass-automation` | Gratis | [148-flowmead-grass-automation.md](prompts/01-sites/148-flowmead-grass-automation.md) |
-| 10 | **Fogdoor** | `https://motionsites.ai/design/intelligence-layer` | Gratis | Pendiente (Lote 4) |
+| 10 | **Fogdoor** | `https://motionsites.ai/design/intelligence-layer` | Gratis | **Extraído** -> `329-fogdoor-intelligence-layer.md` |
 | 11 | **GenoTrace** | `https://motionsites.ai/design/geno-trace` | Pro / Locked | Bloqueado (Plan Unlimited) |
 | 12 | **AetherX** | `https://motionsites.ai/design/apex-pulse` | Pro / Locked | Bloqueado (Plan Unlimited) |
 | 13 | **Verkos** | `https://motionsites.ai/design/verkos-robotics` | Pro / Locked | Bloqueado (Plan Unlimited) |
@@ -99,7 +99,7 @@ Este documento reúne **todos los temas, categorías, filtros de tipo, filtros d
 | 32 | **Driftbar** | `https://motionsites.ai/design/macos-widget` | Gratis | [219-driftbar-macos-widget.md](prompts/01-sites/219-driftbar-macos-widget.md) |
 | 33 | **Halcyonn** | `https://motionsites.ai/design/halcyonn` | Pro / Locked | Bloqueado (Plan Unlimited) |
 | 34 | **Anveril** | `https://motionsites.ai/design/anveril` | Gratis | Pendiente (Lote 4) |
-| 35 | **Vexel** | `https://motionsites.ai/design/vexela` | Gratis | Pendiente (Lote 4) |
+| 35 | **Vexel** | `https://motionsites.ai/design/vexela` | Gratis | **Extraído** -> `332-vexel-vexela.md` |
 | 36 | **Riverine** | `https://motionsites.ai/design/riverine` | Gratis | Pendiente (Lote 4) |
 | 37 | **Wayfinder** | `https://motionsites.ai/design/wayfinder` | Gratis | [46-wayfinder-wayfinder.md](prompts/03-sections/46-wayfinder-wayfinder.md) |
 | 38 | **Nox** | `https://motionsites.ai/design/nox-grid` | Pro / Locked | Bloqueado (Plan Unlimited) |
@@ -108,7 +108,7 @@ Este documento reúne **todos los temas, categorías, filtros de tipo, filtros d
 | 41 | **Gradia** | `https://motionsites.ai/design/intelligent-performance` | Gratis | Pendiente (Lote 4) |
 | 42 | **Codeveil** | `https://motionsites.ai/design/codeveil` | Pro / Locked | Bloqueado (Plan Unlimited) |
 | 43 | **Atlas** | `https://motionsites.ai/design/global-talent` | Pro / Locked | Bloqueado (Plan Unlimited) |
-| 44 | **JungleMind** | `https://motionsites.ai/design/junglemind` | Gratis | Pendiente (Lote 4) |
+| 44 | **JungleMind** | `https://motionsites.ai/design/junglemind` | Gratis | **Extraído** -> `333-junglemind-junglemind.md` |
 | 45 | **Ronin** | `https://motionsites.ai/design/cyber-ronin` | Gratis | Pendiente (Lote 4) |
 | 46 | **Androx** | `https://motionsites.ai/design/nex-robotics` | Pro / Locked | Bloqueado (Plan Unlimited) |
 | 47 | **Skytrace** | `https://motionsites.ai/design/skytrace` | Pro / Locked | Bloqueado (Plan Unlimited) |
@@ -146,7 +146,7 @@ Este documento reúne **todos los temas, categorías, filtros de tipo, filtros d
 | 79 | **Halftone** | `https://motionsites.ai/design/lending-ai-agents` | Pro / Locked | Bloqueado (Plan Unlimited) |
 | 80 | **DataVio** | `https://motionsites.ai/design/integration-saas` | Pro / Locked | Bloqueado (Plan Unlimited) |
 | 81 | **Contrail** | `https://motionsites.ai/design/vertex-sci` | Pro / Locked | Bloqueado (Plan Unlimited) |
-| 82 | **Valuepoint** | `https://motionsites.ai/design/saas-value` | Gratis | Pendiente (Lote 4) |
+| 82 | **Valuepoint** | `https://motionsites.ai/design/saas-value` | Gratis | **Extraído** -> `344-valuepoint-saas-value.md` |
 | 83 | **Conversion** | `https://motionsites.ai/design/conversion` | Pro / Locked | Bloqueado (Plan Unlimited) |
 | 84 | **Lithos** | `https://motionsites.ai/design/interactive-discovery` | Gratis | Pendiente (Lote 4) |
 | 85 | **Vertx** | `https://motionsites.ai/design/cinematic-brand` | Pro / Locked | Bloqueado (Plan Unlimited) |
@@ -161,13 +161,13 @@ Este documento reúne **todos los temas, categorías, filtros de tipo, filtros d
 | 94 | **Micro** | `https://motionsites.ai/design/waitlist-hero` | Pro / Locked | Bloqueado (Plan Unlimited) |
 | 95 | **AuraMail** | `https://motionsites.ai/design/auramail` | Pro / Locked | Bloqueado (Plan Unlimited) |
 | 96 | **Naturecore** | `https://motionsites.ai/design/naturecore-saas` | Pro / Locked | Bloqueado (Plan Unlimited) |
-| 97 | **Cipherly** | `https://motionsites.ai/design/cybersecurity-hero` | Gratis | Pendiente (Lote 4) |
+| 97 | **Cipherly** | `https://motionsites.ai/design/cybersecurity-hero` | Gratis | **Extraído** -> `341-cipherly-cybersecurity-hero.md` |
 | 98 | **CoderCrest** | `https://motionsites.ai/design/codercrest-hero` | Pro / Locked | Bloqueado (Plan Unlimited) |
 | 99 | **Slate** | `https://motionsites.ai/design/slate-hero` | Pro / Locked | Bloqueado (Plan Unlimited) |
 | 100 | **Convix** | `https://motionsites.ai/design/convix-software-hero` | Gratis | Pendiente (Lote 4) |
 | 101 | **Securify** | `https://motionsites.ai/design/securify-hero` | Gratis | [72-securify-securify-hero.md](prompts/01-sites/72-securify-securify-hero.md) |
 | 102 | **Rocket** | `https://motionsites.ai/design/design-rocket-email-hero` | Gratis | Pendiente (Lote 4) |
-| 103 | **Datatrail** | `https://motionsites.ai/design/transform-data-hero` | Gratis | Pendiente (Lote 4) |
+| 103 | **Datatrail** | `https://motionsites.ai/design/transform-data-hero` | Gratis | **Extraído** -> `337-datatrail-transform-data-hero.md` |
 | 104 | **Terra** | `https://motionsites.ai/design/terra-hero` | Pro / Locked | Bloqueado (Plan Unlimited) |
 | 105 | **Bionova** | `https://motionsites.ai/design/bionova-hero` | Pro / Locked | Bloqueado (Plan Unlimited) |
 | 106 | **Mindloop** | `https://motionsites.ai/design/mindloop-hero` | Pro / Locked | Bloqueado (Plan Unlimited) |
@@ -177,7 +177,7 @@ Este documento reúne **todos los temas, categorías, filtros de tipo, filtros d
 | 110 | **Targo** | `https://motionsites.ai/design/12` | Pro / Locked | Bloqueado (Plan Unlimited) |
 | 111 | **Pixelhire** | `https://motionsites.ai/design/16` | Pro / Locked | Bloqueado (Plan Unlimited) |
 | 112 | **ClearInvoice** | `https://motionsites.ai/design/3` | Pro / Locked | Bloqueado (Plan Unlimited) |
-| 113 | **Neuralyn** | `https://motionsites.ai/design/neuralyn-hero` | Gratis | Pendiente (Lote 4) |
+| 113 | **Neuralyn** | `https://motionsites.ai/design/neuralyn-hero` | Gratis | **Extraído** -> `336-neuralyn-neuralyn-hero.md` |
 | 114 | **Synapse** | `https://motionsites.ai/design/7` | Pro / Locked | Bloqueado (Plan Unlimited) |
 | 115 | **Datacore** | `https://motionsites.ai/design/4` | Pro / Locked | Bloqueado (Plan Unlimited) |
 | 116 | **Taskora** | `https://motionsites.ai/design/2` | Pro / Locked | Bloqueado (Plan Unlimited) |
@@ -267,7 +267,7 @@ Este documento reúne **todos los temas, categorías, filtros de tipo, filtros d
 | 72 | **Orris** | `https://motionsites.ai/design/orris-footer` | Pro / Locked | Bloqueado (Plan Unlimited) |
 | 73 | **Kairn** | `https://motionsites.ai/design/kairn` | Gratis | [79-kairn-kairn.md](prompts/01-sites/79-kairn-kairn.md) |
 | 74 | **Orla** | `https://motionsites.ai/design/orla-fashion` | Pro / Locked | Bloqueado (Plan Unlimited) |
-| 75 | **Vertex** | `https://motionsites.ai/design/vertex` | Gratis | Pendiente (Lote 4) |
+| 75 | **Vertex** | `https://motionsites.ai/design/vertex` | Gratis | **Extraído** -> `331-vertex-vertex.md` |
 | 76 | **Monolithic** | `https://motionsites.ai/design/monolithic` | Pro / Locked | Bloqueado (Plan Unlimited) |
 | 77 | **Dotworld** | `https://motionsites.ai/design/ltx-video` | Gratis | [121-dotworld-ltx-video.md](prompts/01-sites/121-dotworld-ltx-video.md) |
 | 78 | **Heritage** | `https://motionsites.ai/design/heritage-grove` | Gratis | [48-heritage-heritage-grove.md](prompts/03-sections/48-heritage-heritage-grove.md) |
@@ -307,7 +307,7 @@ Este documento reúne **todos los temas, categorías, filtros de tipo, filtros d
 | 15 | **Fuzzle** | `https://motionsites.ai/design/playful-idea` | Gratis | Pendiente (Lote 4) |
 | 16 | **Sur(face)** | `https://motionsites.ai/design/sur-face` | Pro / Locked | Bloqueado (Plan Unlimited) |
 | 17 | **Abyssal Ink Reveal** | `https://motionsites.ai/design/abyssal-ink-reveal` | Gratis | [59-abyssal-ink-reveal-abyssal-ink-reveal.md](prompts/01-sites/59-abyssal-ink-reveal-abyssal-ink-reveal.md) |
-| 18 | **Marsgate** | `https://motionsites.ai/design/space-voyage` | Gratis | Pendiente (Lote 4) |
+| 18 | **Marsgate** | `https://motionsites.ai/design/space-voyage` | Gratis | **Extraído** -> `328-marsgate-space-voyage.md` |
 | 19 | **Crimson** | `https://motionsites.ai/design/tattoo-studio` | Pro / Locked | Bloqueado (Plan Unlimited) |
 | 20 | **Carriage** | `https://motionsites.ai/design/ai-future-studio` | Pro / Locked | Bloqueado (Plan Unlimited) |
 | 21 | **Kolibrie** | `https://motionsites.ai/design/video-studio` | Gratis | [99-kolibrie-video-studio.md](prompts/01-sites/99-kolibrie-video-studio.md) |
@@ -488,10 +488,10 @@ Este documento reúne **todos los temas, categorías, filtros de tipo, filtros d
 | 48 | **Linkflow** | `https://motionsites.ai/design/ai-workflow` | Gratis | Pendiente (Lote 4) |
 | 49 | **MicroVisuals** | `https://motionsites.ai/design/visual-hero` | Gratis | Pendiente (Lote 4) |
 | 50 | **Axentra** | `https://motionsites.ai/design/futuristic-cinematic` | Pro / Locked | Bloqueado (Plan Unlimited) |
-| 51 | **Pixora** | `https://motionsites.ai/design/ai-image-generator-ui` | Gratis | Pendiente (Lote 4) |
+| 51 | **Pixora** | `https://motionsites.ai/design/ai-image-generator-ui` | Gratis | **Extraído** -> `343-pixora-ai-image-generator-ui.md` |
 | 52 | **Slidecraft** | `https://motionsites.ai/design/pro-ai-deck` | Pro / Locked | Bloqueado (Plan Unlimited) |
 | 53 | **Bastion** | `https://motionsites.ai/design/sentinel-ai-hero` | Gratis | Pendiente (Lote 4) |
-| 54 | **Stellar** | `https://motionsites.ai/design/stellar-ai-hero` | Gratis | Pendiente (Lote 4) |
+| 54 | **Stellar** | `https://motionsites.ai/design/stellar-ai-hero` | Gratis | **Extraído** -> `339-stellar-stellar-ai-hero.md` |
 | 55 | **PowerAI** | `https://motionsites.ai/design/power-ai-hero` | Gratis | Pendiente (Lote 4) |
 | 56 | **Viralmedia** | `https://motionsites.ai/design/ai-designer-agency` | Pro / Locked | Bloqueado (Plan Unlimited) |
 | 57 | **Automind** | `https://motionsites.ai/design/10` | Pro / Locked | Bloqueado (Plan Unlimited) |
@@ -634,7 +634,7 @@ Este documento reúne **todos los temas, categorías, filtros de tipo, filtros d
 | 27 | **Nuvo** | `https://motionsites.ai/design/nuvo-landing` | Gratis | [200-nuvo-nuvo-landing.md](prompts/01-sites/200-nuvo-nuvo-landing.md) |
 | 28 | **Vaultline** | `https://motionsites.ai/design/vaultline` | Pro / Locked | Bloqueado (Plan Unlimited) |
 | 29 | **Pulse** | `https://motionsites.ai/design/pulse` | Pro / Locked | Bloqueado (Plan Unlimited) |
-| 30 | **Cobalt** | `https://motionsites.ai/design/cobalt-hour` | Gratis | Pendiente (Lote 4) |
+| 30 | **Cobalt** | `https://motionsites.ai/design/cobalt-hour` | Gratis | **Extraído** -> `334-cobalt-cobalt-hour.md` |
 | 31 | **BridgeFlow** | `https://motionsites.ai/design/humanoid-flow` | Pro / Locked | Bloqueado (Plan Unlimited) |
 | 32 | **Frontier** | `https://motionsites.ai/design/frontier` | Pro / Locked | Bloqueado (Plan Unlimited) |
 | 33 | **Meridian** | `https://motionsites.ai/design/bitcoin-yield` | Pro / Locked | Bloqueado (Plan Unlimited) |
@@ -673,7 +673,7 @@ Este documento reúne **todos los temas, categorías, filtros de tipo, filtros d
 | 23 | **Measured** | `https://motionsites.ai/design/wellness-device` | Gratis | Pendiente (Lote 4) |
 | 24 | **Vitalis** | `https://motionsites.ai/design/vitalis` | Pro / Locked | Bloqueado (Plan Unlimited) |
 | 25 | **Mindwood** | `https://motionsites.ai/design/mindora-hero` | Gratis | [202-mindwood-mindora-hero.md](prompts/01-sites/202-mindwood-mindora-hero.md) |
-| 26 | **TrueEarth** | `https://motionsites.ai/design/trueearth` | Gratis | Pendiente (Lote 4) |
+| 26 | **TrueEarth** | `https://motionsites.ai/design/trueearth` | Gratis | **Extraído** -> `335-trueearth-trueearth.md` |
 | 27 | **Voral** | `https://motionsites.ai/design/inner-quest` | Pro / Locked | Bloqueado (Plan Unlimited) |
 | 28 | **Vibrant** | `https://motionsites.ai/design/mind-body-healing` | Gratis | Pendiente (Lote 4) |
 | 29 | **Serene** | `https://motionsites.ai/design/celestial-renewal` | Gratis | Pendiente (Lote 4) |

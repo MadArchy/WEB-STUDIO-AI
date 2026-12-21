@@ -1,0 +1,9 @@
+{
+  "slug": "prod-lingokit",
+  "name": "Lingokit",
+  "project_type": "ola_15",
+  "industry": "Education",
+  "source_prompt_id": "01-sites__342-lingokit-duolingo-styleguide-hero",
+  "engine_used": "prompt_faithful_local_v1",
+  "preview_url": "/prod-lingokit/index.html"
+}

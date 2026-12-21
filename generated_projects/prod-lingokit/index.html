@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lingokit — style guide</title>
+  <style>
+    :root {
+      --green: rgb(88, 204, 2); --green-hover: rgb(75, 178, 0); --green-shadow: #61B800;
+      --dark: rgb(16, 15, 62); --blue: rgb(28, 176, 246); --gray: rgb(75, 75, 75);
+      --gray-light: rgb(119, 119, 119); --border: rgb(229, 229, 229); --nav: rgb(175, 175, 175);
+      --red: #FF4B4B; --orange: #FF9600; --gold: #FFC800;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Trebuchet MS", "Segoe UI", sans-serif; color: var(--gray); background: #fff; }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    .nav { position: sticky; top: 0; z-index: 5; height: 64px; background: #fff; border-bottom: 1px solid var(--border); }
+    .nav-in { max-width: 1440px; height: 100%; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo { width: 36px; height: 36px; border-radius: 12px; background: var(--green); color: #fff; display: grid; place-items: center; font-weight: 800; box-shadow: 0 4px 0 var(--green-shadow); }
+    .brand b { font-size: 22px; color: var(--green); letter-spacing: -.03em; }
+    .div { width: 1px; height: 24px; background: var(--border); }
+    .tag { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gray-light); font-weight: 700; }
+    .links { display: flex; gap: 6px; }
+    .links a { font-size: 13px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; color: var(--nav); padding: 8px 10px; border-radius: 10px; }
+    .links a:hover, .links a.on { color: var(--green); background: rgba(88,204,2,.1); }
+    .hero { text-align: center; padding: 56px 40px 40px; background: linear-gradient(#e9fcd4, #fff); }
+    .hero h1 { font-size: 52px; color: var(--green); font-weight: 800; letter-spacing: -.04em; }
+    .hero p { margin: 12px auto 22px; max-width: 520px; color: var(--gray-light); font-size: 17px; line-height: 1.5; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 24px; border: 0; border-radius: 12px; font-size: 15px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; cursor: pointer; }
+    .btn:active { transform: translateY(4px); box-shadow: none !important; }
+    .pri { background: var(--green); color: #fff; box-shadow: 0 4px 0 var(--green-shadow); }
+    .pri:hover { background: var(--green-hover); }
+    .sec { background: transparent; color: var(--blue); border: 2px solid #cfcfcf; box-shadow: 0 4px 0 #cfcfcf; }
+    .hero .row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .grid { max-width: 1440px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; }
+    .panel { padding: 36px 40px; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); }
+    .panel:nth-child(2n) { border-right: 0; }
+    .panel.dark { background: var(--dark); color: #fff; }
+    .label { display: flex; align-items: center; gap: 12px; font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--nav); margin-bottom: 18px; }
+    .label::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+    .dark .label { color: rgba(255,255,255,.35); }
+    .dark .label::after { background: rgba(255,255,255,.1); }
+    .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 12px; }
+    .swatch i { display: block; aspect-ratio: 1; border-radius: 12px; border: 1px solid rgba(0,0,0,.06); transition: transform .15s, box-shadow .15s; }
+    .swatch:hover i { transform: scale(1.05); box-shadow: 0 8px 24px rgba(0,0,0,.12); }
+    .swatch b { display: block; margin-top: 6px; font-size: 12px; }
+    .swatch span { font-size: 10px; color: var(--gray-light); font-weight: 700; }
+    .type { display: grid; gap: 20px; }
+    .type div { display: flex; gap: 20px; align-items: baseline; }
+    .meta { width: 80px; text-align: right; }
+    .meta b { display: block; color: var(--blue); font-size: 11px; }
+    .meta span { font-size: 10px; color: var(--nav); }
+    .stack { display: grid; gap: 16px; }
+    .line { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .line em { width: 80px; font-style: normal; font-size: 10px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--nav); }
+    .sm { height: 36px; padding: 0 16px; font-size: 13px; border-radius: 10px; box-shadow: 0 3px 0 var(--green-shadow); }
+    .sec.sm { box-shadow: 0 3px 0 #cfcfcf; }
+    .off { opacity: .45; pointer-events: none; }
+    .danger { background: var(--red); color: #fff; box-shadow: 0 4px 0 #CC3C3C; }
+    .ghost { background: transparent; color: var(--green); box-shadow: none; }
+    .ghost:hover { background: rgba(88,204,2,.08); }
+    .white { background: #fff; color: var(--dark); box-shadow: 0 4px 0 #88879F; }
+    .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .card { border: 2px solid var(--border); border-radius: 16px; overflow: hidden; background: #fff; transition: transform .15s, box-shadow .15s; }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,.08); }
+    .card img { width: 100%; height: 120px; object-fit: cover; display: block; }
+    .card .body { padding: 14px 16px; }
+    .chip { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; padding: 3px 8px; border-radius: 6px; }
+    .card h3 { margin: 8px 0 4px; font-size: 16px; }
+    .card p { font-size: 13px; color: var(--gray-light); line-height: 1.5; }
+    .foot { display: flex; justify-content: space-between; border-top: 1px solid var(--border); padding: 12px 16px; font-size: 12px; font-weight: 800; text-transform: uppercase; color: var(--nav); }
+    .foot b { color: var(--blue); }
+    .dark .card { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.08); }
+    .dark .card h3 { color: #fff; }
+    .dark .card p { color: rgba(255,255,255,.5); }
+    .dark .foot { border-color: rgba(255,255,255,.08); color: rgba(255,255,255,.3); }
+    .badges, .pills, .tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .badge { padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 800; text-transform: uppercase; }
+    .field { display: flex; gap: 12px; }
+    .field input { flex: 1; height: 48px; padding: 0 16px; border: 2px solid var(--border); border-radius: 12px; font-weight: 600; }
+    .field input:focus { outline: none; border-color: var(--blue); }
+    .toggles { display: flex; gap: 18px; }
+    .tog { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .tog i { width: 48px; height: 28px; border-radius: 14px; background: var(--border); position: relative; }
+    .tog i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.15); transition: transform .15s; }
+    .tog.on i { background: var(--green); }
+    .tog.on i::after { transform: translateX(20px); }
+    .bars { display: grid; gap: 10px; }
+    .bars div { display: flex; gap: 12px; align-items: center; }
+    .bars span { flex: 1; height: 12px; background: var(--border); border-radius: 6px; overflow: hidden; }
+    .bars i { display: block; height: 100%; border-radius: 6px; }
+    .bars b { width: 32px; text-align: right; font-size: 12px; }
+    .tip { position: relative; }
+    .tip button { border: 0; background: rgba(88,204,2,.08); color: var(--green); font-weight: 800; font-size: 13px; padding: 8px 16px; border-radius: 8px; cursor: pointer; }
+    .tip span { display: none; position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); background: var(--dark); color: #fff; font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 8px; white-space: nowrap; }
+    .tip:hover span { display: block; }
+    .streak { display: inline-flex; gap: 6px; align-items: center; background: rgba(255,150,0,.1); color: var(--orange); padding: 6px 14px; border-radius: 20px; font-weight: 800; }
+    .pill { display: inline-flex; gap: 6px; align-items: center; padding: 6px 12px; border: 2px solid rgba(255,255,255,.12); border-radius: 12px; color: rgba(255,255,255,.7); font-size: 13px; font-weight: 800; cursor: pointer; background: transparent; }
+    .pill.on, .pill:hover { border-color: var(--green); background: rgba(88,204,2,.08); color: #fff; }
+    .avs { display: flex; align-items: center; }
+    .avs i { width: 36px; height: 36px; border-radius: 50%; border: 2px solid #fff; margin-left: -8px; display: grid; place-items: center; color: #fff; font-size: 12px; font-weight: 800; }
+    .avs i:first-child { margin-left: 0; }
+    .avs em { font-style: normal; margin-left: 10px; color: rgba(255,255,255,.5); font-size: 13px; font-weight: 700; }
+    @media (max-width: 900px) {
+      .links { display: none; }
+      .grid, .cards { grid-template-columns: 1fr; }
+      .panel { border-right: 0; }
+      .hero h1 { font-size: 36px; }
+      .hero .row { flex-direction: column; align-items: center; }
+      .hero .btn { width: min(280px, 100%); }
+    }
+    @media (max-width: 600px) {
+      .hero { padding: 40px 20px 32px; }
+      .hero h1 { font-size: 28px; }
+      .panel { padding: 28px 20px; }
+      .swatches { grid-template-columns: repeat(3, 1fr); }
+      .meta, .line em { display: none; }
+      .field { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-in">
+      <div class="brand"><span class="logo">L</span><b>lingokit</b><i class="div"></i><span class="tag">Style guide</span></div>
+      <nav class="links">
+        <a href="#colors">Colors</a><a href="#type">Type</a><a href="#buttons">Buttons</a><a href="#cards">Cards</a><a href="#components">Components</a>
+      </nav>
+    </div>
+  </header>
+  <section class="hero">
+    <h1>lingokit design</h1>
+    <p>A visual reference for the Lingokit language app: colors, type, buttons, course cards and the small pieces that keep a lesson moving.</p>
+    <div class="row">
+      <button class="btn pri" type="button">Get started</button>
+      <button class="btn sec" type="button">I already have an account</button>
+    </div>
+  </section>
+  <main class="grid">
+    <section class="panel" id="colors">
+      <p class="label">Color palette</p>
+      <div class="swatches" id="swatches"></div>
+    </section>
+    <section class="panel" id="type">
+      <p class="label">Typography</p>
+      <div class="type">
+        <div><div class="meta"><b>48px</b><span>Display</span></div><strong style="font-size:48px;color:var(--green);font-weight:800">Display</strong></div>
+        <div><div class="meta"><b>32px</b><span>Bold 700</span></div><strong style="font-size:32px">Heading One</strong></div>
+        <div><div class="meta"><b>28px</b><span>Display</span></div><strong style="font-size:28px;color:var(--green);font-weight:800">heading two</strong></div>
+        <div><div class="meta"><b>18px</b><span>Medium</span></div><p style="font-size:18px;color:var(--gray-light);line-height:1.6">Body text for paragraphs and descriptions with comfortable reading line-height.</p></div>
+        <div><div class="meta"><b>14px</b><span>Bold</span></div><p style="font-size:14px;font-weight:800;letter-spacing:.5px;color:var(--nav)">CAPTION LABEL</p></div>
+        <div><div class="meta"><b>12px</b><span>Semi</span></div><p style="font-size:12px;color:var(--gray-light);font-weight:600">Small utility text for metadata and hints</p></div>
+      </div>
+    </section>
+    <section class="panel" id="buttons">
+      <p class="label">Button variants</p>
+      <div class="stack">
+        <div class="line"><em>Primary</em><button class="btn pri" type="button">Get started</button><button class="btn pri sm" type="button">Small</button><button class="btn pri off" type="button">Disabled</button></div>
+        <div class="line"><em>Secondary</em><button class="btn sec" type="button">Learn more</button><button class="btn sec sm" type="button">Small</button><button class="btn sec off" type="button">Disabled</button></div>
+        <div class="line"><em>Danger</em><button class="btn danger" type="button">Delete</button><button class="btn danger sm" type="button">Remove</button></div>
+        <div class="line"><em>Ghost</em><button class="btn ghost" type="button">View all</button></div>
+      </div>
+    </section>
+    <section class="panel dark">
+      <p class="label">Dark theme buttons</p>
+      <div class="stack">
+        <div class="line"><button class="btn pri" type="button">Get started</button><button class="btn white" type="button">Try 1 week free</button></div>
+        <div class="line"><button class="btn pri sm" type="button">Get started</button><button class="btn white sm" type="button">Try 1 week free</button></div>
+      </div>
+    </section>
+    <section class="panel" id="cards">
+      <p class="label">Cards</p>
+      <div class="cards">
+        <article class="card"><img src="assets/lingokit-spanish.jpg" alt="Spanish lesson notes and flashcards"><div class="body"><span class="chip" style="color:var(--green);background:rgba(88,204,2,.1)">New</span><h3>Spanish for Beginners</h3><p>Start your language journey with interactive lessons designed to build fluency.</p></div><div class="foot"><span>12 units</span><b>Start</b></div></article>
+        <article class="card"><img src="assets/lingokit-french.jpg" alt="Two people practicing French conversation"><div class="body"><span class="chip" style="color:var(--blue);background:rgba(28,176,246,.1)">Popular</span><h3>French Conversations</h3><p>Practice real-world dialogue and improve pronunciation with native speakers.</p></div><div class="foot"><span>8 units</span><b>Continue</b></div></article>
+      </div>
+    </section>
+    <section class="panel dark">
+      <p class="label">Dark theme cards</p>
+      <div class="cards">
+        <article class="card"><div class="body"><span class="chip" style="color:var(--gold);background:rgba(255,200,0,.15)">Plus</span><h3>Unlimited Hearts</h3><p>Keep learning without interruption with Lingokit Plus benefits.</p></div><div class="foot"><span>Premium</span><b>Upgrade</b></div></article>
+        <article class="card"><div class="body"><span class="chip" style="color:var(--orange);background:rgba(255,150,0,.15)">Pro</span><h3>Mastery Quizzes</h3><p>Challenge yourself with advanced assessments to test your skill level.</p></div><div class="foot"><span>Advanced</span><b>Try now</b></div></article>
+      </div>
+    </section>
+    <section class="panel" id="components">
+      <p class="label">Components</p>
+      <div class="stack">
+        <div class="badges">
+          <span class="badge" style="color:var(--green);background:rgba(88,204,2,.12)">Completed</span>
+          <span class="badge" style="color:var(--blue);background:rgba(28,176,246,.12)">In progress</span>
+          <span class="badge" style="color:var(--red);background:rgba(255,75,75,.12)">Failed</span>
+          <span class="badge" style="color:var(--orange);background:rgba(255,150,0,.12)">Streak</span>
+          <span class="badge" style="color:#b8920f;background:rgba(255,200,0,.15)">Premium</span>
+        </div>
+        <div class="field"><input placeholder="Email address" aria-label="Email address"><button class="btn pri" type="button">Subscribe</button></div>
+        <div class="toggles">
+          <button class="tog on" type="button" aria-pressed="true"><i></i>Sound effects</button>
+          <button class="tog" type="button" aria-pressed="false"><i></i>Animations</button>
+        </div>
+        <div class="bars">
+          <div><span><i style="width:85%;background:var(--green)"></i></span><b>85%</b></div>
+          <div><span><i style="width:60%;background:var(--blue)"></i></span><b>60%</b></div>
+          <div><span><i style="width:35%;background:var(--orange)"></i></span><b>35%</b></div>
+        </div>
+        <div class="tools"><span class="tip"><button type="button">Hover me</button><span>Lesson hint</span></span><span class="streak">🔥 42</span></div>
+      </div>
+    </section>
+    <section class="panel dark">
+      <p class="label">Dark theme components</p>
+      <div class="stack">
+        <div class="pills" id="langs">
+          <button class="pill on" type="button">Spanish</button>
+          <button class="pill" type="button">French</button>
+          <button class="pill" type="button">German</button>
+          <button class="pill" type="button">Japanese</button>
+        </div>
+        <div class="avs"><i style="background:#58cc02">A</i><i style="background:#1cb0f6">M</i><i style="background:#ff9600">R</i><i style="background:#f0f0f0;color:#777">+5</i><em>8 learners active</em></div>
+        <div class="bars">
+          <div><span style="background:rgba(255,255,255,.08)"><i style="width:72%;background:var(--gold)"></i></span><b style="color:rgba(255,255,255,.6)">72%</b></div>
+          <div><span style="background:rgba(255,255,255,.08)"><i style="width:45%;background:var(--green)"></i></span><b style="color:rgba(255,255,255,.6)">45%</b></div>
+        </div>
+        <div class="badges">
+          <span class="badge" style="color:#7ADB2E;background:rgba(88,204,2,.15)">Mastered</span>
+          <span class="badge" style="color:#4DC4F8;background:rgba(28,176,246,.15)">Review</span>
+          <span class="badge" style="color:var(--gold);background:rgba(255,200,0,.15)">Crown</span>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script>
+    const colors = [
+      ["Green", "#58CC02"], ["Green Hover", "#4BB200"], ["Blue", "#1CB0F6"], ["Dark Blue", "#100F3E"],
+      ["Red", "#FF4B4B"], ["Orange", "#FF9600"], ["Golden", "#FFC800"], ["Footer Green", "#4EC604"],
+      ["Gray Text", "#4B4B4B"], ["Gray Light", "#777777"], ["Nav Text", "#AFAFAF"], ["Border", "#E5E5E5"]
+    ];
+    document.getElementById("swatches").innerHTML = colors.map(([name, hex]) => `<div class="swatch"><i style="background:${hex}"></i><b>${name}</b><span>${hex}</span></div>`).join("");
+    document.querySelectorAll(".tog").forEach((btn) => btn.addEventListener("click", () => {
+      btn.classList.toggle("on");
+      btn.setAttribute("aria-pressed", btn.classList.contains("on"));
+    }));
+    document.getElementById("langs").addEventListener("click", (e) => {
+      const btn = e.target.closest(".pill");
+      if (!btn) return;
+      document.querySelectorAll(".pill").forEach((el) => el.classList.toggle("on", el === btn));
+    });
+    const links = [...document.querySelectorAll(".links a")];
+    addEventListener("scroll", () => {
+      const ids = ["colors", "type", "buttons", "cards", "components"];
+      let current = ids[0];
+      ids.forEach((id) => { if (document.getElementById(id).getBoundingClientRect().top < 120) current = id; });
+      links.forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + current));
+    });
+  </script>
+</body>
+</html>

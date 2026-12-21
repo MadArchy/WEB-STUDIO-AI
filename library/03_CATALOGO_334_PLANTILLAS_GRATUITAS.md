@@ -1,6 +1,6 @@
-# Catálogo Completo de Plantillas Gratuitas (`/templates/free` — 338 diseños) — MotionSites.ai
+# Catálogo Completo de Plantillas Gratuitas (`/templates/free` — 349 diseños) — MotionSites.ai
 
-Estado actualizado tras el **Lote 4**: **321 plantillas ya extraídas en archivos `.md` individuales**, solo **16 pendientes** (para el próximo reinicio diario de cuota a las `00:00 UTC`) y **1 URL 404** (`/design/saas-value`).
+Estado actualizado el 21 de diciembre de 2026: **349 diseños** del catálogo gratuito, **348 extraídos** en archivos `.md` y **Novaai** cubierto por el prompt de Academy (`/design/intelligent-operations`). No quedan prompts gratuitos pendientes de descarga en `/templates/free`.
 
 | # | Nombre | Slug / Ruta | Categorías Detectadas | Estado / Archivo Markdown |
 | :---: | :--- | :--- | :--- | :--- |
@@ -41,7 +41,7 @@ Estado actualizado tras el **Lote 4**: **321 plantillas ya extraídas en archivo
 | 35 | **Harborlux** | `/design/penthouse-rain` | Real Estate | **Extraído** -> [31-harborlux-penthouse-rain.md](prompts/01-sites/31-harborlux-penthouse-rain.md) |
 | 36 | **Mint Tin** | `/design/mint-tin` | Stores & Fashion / E-commerce | **Extraído** -> [134-mint-tin-mint-tin.md](prompts/01-sites/134-mint-tin-mint-tin.md) |
 | 37 | **Phosphor** | `/design/crt-dive` | Website / Free Template | **Extraído** -> [146-phosphor-crt-dive.md](prompts/01-sites/146-phosphor-crt-dive.md) |
-| 38 | **Marsgate** | `/design/space-voyage` | Agency & Creative | Pendiente (`https://motionsites.ai/design/space-voyage`) |
+| 38 | **Marsgate** | `/design/space-voyage` | Agency & Creative | **Extraído** -> [328-marsgate-space-voyage.md](prompts/01-sites/328-marsgate-space-voyage.md) |
 | 39 | **Emberleaf** | `/design/tea-blends` | Food & Drink / Restaurant | **Extraído** -> [158-emberleaf-tea-blends.md](prompts/01-sites/158-emberleaf-tea-blends.md) |
 | 40 | **Ostara** | `/design/aged-cheese` | Food & Drink / Restaurant | **Extraído** -> [143-ostara-aged-cheese.md](prompts/01-sites/143-ostara-aged-cheese.md) |
 | 41 | **Solarly** | `/design/lumen-roof-hero` | 3D & Interactive | **Extraído** -> [183-solarly-lumen-roof-hero.md](prompts/01-sites/183-solarly-lumen-roof-hero.md) |
@@ -50,15 +50,15 @@ Estado actualizado tras el **Lote 4**: **321 plantillas ya extraídas en archivo
 | 44 | **Kolibrie** | `/design/video-studio` | Agency & Creative | **Extraído** -> [99-kolibrie-video-studio.md](prompts/01-sites/99-kolibrie-video-studio.md) |
 | 45 | **Contour** | `/design/spin-product` | Stores & Fashion / E-commerce | **Extraído** -> [44-contour-spin-product.md](prompts/01-sites/44-contour-spin-product.md) |
 | 46 | **Flowmead** | `/design/grass-automation` | SaaS & Tech | **Extraído** -> [148-flowmead-grass-automation.md](prompts/01-sites/148-flowmead-grass-automation.md) |
-| 47 | **Fogdoor** | `/design/intelligence-layer` | SaaS & Tech | Pendiente (`https://motionsites.ai/design/intelligence-layer`) |
+| 47 | **Fogdoor** | `/design/intelligence-layer` | SaaS & Tech | **Extraído** -> [329-fogdoor-intelligence-layer.md](prompts/01-sites/329-fogdoor-intelligence-layer.md) |
 | 48 | **Ostrel** | `/design/finance-hand` | Finance & Crypto | **Extraído** -> [151-ostrel-finance-hand.md](prompts/01-sites/151-ostrel-finance-hand.md) |
 | 49 | **Meli** | `/design/honey-pour` | Food & Drink / Restaurant | **Extraído** -> [144-meli-honey-pour.md](prompts/01-sites/144-meli-honey-pour.md) |
-| 50 | **Innovation** | `/design/innovation-landing` | Website / Free Template | Pendiente (`https://motionsites.ai/design/innovation-landing`) |
+| 50 | **Innovation** | `/design/innovation-landing` | Website / Free Template | **Extraído** -> [330-innovation-innovation-landing.md](prompts/01-sites/330-innovation-innovation-landing.md) |
 | 51 | **Kilnhouse** | `/design/ceramics-shop` | Stores & Fashion / E-commerce | **Extraído** -> [25-kilnhouse-ceramics-shop.md](prompts/01-sites/25-kilnhouse-ceramics-shop.md) |
 | 52 | **Ovra** | `/design/sportswear-store` | Stores & Fashion / E-commerce | **Extraído** -> [47-ovra-sportswear-store.md](prompts/01-sites/47-ovra-sportswear-store.md) |
 | 53 | **Nadia** | `/design/container-portfolio` | Portfolios | **Extraído** -> [102-nadia-container-portfolio.md](prompts/01-sites/102-nadia-container-portfolio.md) |
 | 54 | **Verane** | `/design/skyline-homes` | Real Estate | **Extraído** -> [166-verane-skyline-homes.md](prompts/01-sites/166-verane-skyline-homes.md) |
-| 55 | **Vertex** | `/design/vertex` | Stores & Fashion / E-commerce | Pendiente (`https://motionsites.ai/design/vertex`) |
+| 55 | **Vertex** | `/design/vertex` | Stores & Fashion / E-commerce | **Extraído** -> [331-vertex-vertex.md](prompts/01-sites/331-vertex-vertex.md) |
 | 56 | **Velorah** | `/design/velorah-hero` | Agency & Creative | **Extraído** -> [103-velorah-velorah-hero.md](prompts/01-sites/103-velorah-velorah-hero.md) |
 | 57 | **Halokit** | `/design/halo-prism` | 3D & Interactive | **Extraído** -> [50-halokit-halo-prism.md](prompts/01-sites/50-halokit-halo-prism.md) |
 | 58 | **Reelcut** | `/design/video-editor` | SaaS & Tech | **Extraído** -> [178-reelcut-video-editor.md](prompts/01-sites/178-reelcut-video-editor.md) |
@@ -318,27 +318,38 @@ Estado actualizado tras el **Lote 4**: **321 plantillas ya extraídas en archivo
 | 312 | **Greetly** | `/design/build-with-us` | Website / Free Template | **Extraído** -> [312-greetly-build-with-us.md](prompts/01-sites/312-greetly-build-with-us.md) |
 | 313 | **Portal** | `/design/portal` | SaaS & Tech | **Extraído** -> [313-portal-portal.md](prompts/01-sites/313-portal-portal.md) |
 | 314 | **Sparkform** | `/design/sparkform` | Agency & Creative | **Extraído** -> [314-sparkform-sparkform.md](prompts/01-sites/314-sparkform-sparkform.md) |
-| 315 | **Neuralyn** | `/design/neuralyn-hero` | SaaS & Tech | Pendiente (`https://motionsites.ai/design/neuralyn-hero`) |
-| 316 | **Datatrail** | `/design/transform-data-hero` | SaaS & Tech | Pendiente (`https://motionsites.ai/design/transform-data-hero`) |
+| 315 | **Neuralyn** | `/design/neuralyn-hero` | SaaS & Tech | **Extraído** -> [336-neuralyn-neuralyn-hero.md](prompts/01-sites/336-neuralyn-neuralyn-hero.md) |
+| 316 | **Datatrail** | `/design/transform-data-hero` | SaaS & Tech | **Extraído** -> [337-datatrail-transform-data-hero.md](prompts/01-sites/337-datatrail-transform-data-hero.md) |
 | 317 | **Synthora** | `/design/synthora-hero` | AI Products | **Extraído** -> [199-synthora-synthora-hero.md](prompts/01-sites/199-synthora-synthora-hero.md) |
-| 318 | **Vexel** | `/design/vexela` | SaaS & Tech | Pendiente (`https://motionsites.ai/design/vexela`) |
+| 318 | **Vexel** | `/design/vexela` | SaaS & Tech | **Extraído** -> [332-vexel-vexela.md](prompts/01-sites/332-vexel-vexela.md) |
 | 319 | **Fjordly** | `/design/wander-far` | Travel & Hotels | **Extraído** -> [210-fjordly-wander-far.md](prompts/01-sites/210-fjordly-wander-far.md) |
-| 320 | **JungleMind** | `/design/junglemind` | SaaS & Tech | Pendiente (`https://motionsites.ai/design/junglemind`) |
-| 321 | **Rivr** | `/design/rivr-hero` | Website / Free Template | Pendiente (`https://motionsites.ai/design/rivr-hero`) |
-| 322 | **Stellar** | `/design/stellar-ai-hero` | AI Products | Pendiente (`https://motionsites.ai/design/stellar-ai-hero`) |
+| 320 | **JungleMind** | `/design/junglemind` | SaaS & Tech | **Extraído** -> [333-junglemind-junglemind.md](prompts/01-sites/333-junglemind-junglemind.md) |
+| 321 | **Rivr** | `/design/rivr-hero` | Website / Free Template | **Extraído** -> [338-rivr-rivr-hero.md](prompts/01-sites/338-rivr-rivr-hero.md) |
+| 322 | **Stellar** | `/design/stellar-ai-hero` | AI Products | **Extraído** -> [339-stellar-stellar-ai-hero.md](prompts/01-sites/339-stellar-stellar-ai-hero.md) |
 | 323 | **Vocari** | `/design/vocari-hero` | AI Products | **Extraído** -> [205-vocari-vocari-hero.md](prompts/01-sites/205-vocari-vocari-hero.md) |
 | 324 | **Verra** | `/design/verra-events-hero` | Website / Free Template | **Extraído** -> [194-verra-verra-events-hero.md](prompts/01-sites/194-verra-verra-events-hero.md) |
 | 325 | **Gridwork** | `/design/gridwork-co` | Portfolios | **Extraído** -> [208-gridwork-gridwork-co.md](prompts/01-sites/208-gridwork-gridwork-co.md) |
-| 326 | **Dot** | `/design/dot-hero` | Website / Free Template | Pendiente (`https://motionsites.ai/design/dot-hero`) |
-| 327 | **Cipherly** | `/design/cybersecurity-hero` | SaaS & Tech | Pendiente (`https://motionsites.ai/design/cybersecurity-hero`) |
-| 328 | **TrueEarth** | `/design/trueearth` | Health & Wellness | Pendiente (`https://motionsites.ai/design/trueearth`) |
-| 329 | **Cobalt** | `/design/cobalt-hour` | Finance & Crypto | Pendiente (`https://motionsites.ai/design/cobalt-hour`) |
+| 326 | **Dot** | `/design/dot-hero` | Website / Free Template | **Extraído** -> [340-dot-dot-hero.md](prompts/01-sites/340-dot-dot-hero.md) |
+| 327 | **Cipherly** | `/design/cybersecurity-hero` | SaaS & Tech | **Extraído** -> [341-cipherly-cybersecurity-hero.md](prompts/01-sites/341-cipherly-cybersecurity-hero.md) |
+| 328 | **TrueEarth** | `/design/trueearth` | Health & Wellness | **Extraído** -> [335-trueearth-trueearth.md](prompts/01-sites/335-trueearth-trueearth.md) |
+| 329 | **Cobalt** | `/design/cobalt-hour` | Finance & Crypto | **Extraído** -> [334-cobalt-cobalt-hour.md](prompts/01-sites/334-cobalt-cobalt-hour.md) |
 | 330 | **Lantern Glow Store** | `/design/lantern-glow-store` | Stores & Fashion / E-commerce | **Extraído** -> [130-lantern-glow-store-lantern-glow-store.md](prompts/01-sites/130-lantern-glow-store-lantern-glow-store.md) |
-| 331 | **Lingokit** | `/design/duolingo-styleguide-hero` | Website / Free Template | Pendiente (`https://motionsites.ai/design/duolingo-styleguide-hero`) |
-| 332 | **Pixora** | `/design/ai-image-generator-ui` | AI Products | Pendiente (`https://motionsites.ai/design/ai-image-generator-ui`) |
+| 331 | **Lingokit** | `/design/duolingo-styleguide-hero` | Website / Free Template | **Extraído** -> [342-lingokit-duolingo-styleguide-hero.md](prompts/01-sites/342-lingokit-duolingo-styleguide-hero.md) |
+| 332 | **Pixora** | `/design/ai-image-generator-ui` | AI Products | **Extraído** -> [343-pixora-ai-image-generator-ui.md](prompts/01-sites/343-pixora-ai-image-generator-ui.md) |
 | 333 | **Vineyard Ops** | `/design/vineyard-ops` | SaaS & Tech | **Extraído** -> [131-vineyard-ops-vineyard-ops.md](prompts/01-sites/131-vineyard-ops-vineyard-ops.md) |
-| 334 | **Valuepoint** | `/design/saas-value` | SaaS & Tech | 404 en MotionSites (`Design not found`) |
+| 334 | **Valuepoint** | `/design/saas-value` | SaaS & Tech | **Extraído** -> [344-valuepoint-saas-value.md](prompts/01-sites/344-valuepoint-saas-value.md) |
 | 335 | **barbershop-walk-in** | `/design/barbershop-walk-in` | Website / Free Template | **Extraído** -> [127-barbershop-walk-in-barbershop-walk-in.md](prompts/01-sites/127-barbershop-walk-in-barbershop-walk-in.md) |
 | 336 | **gym-flythrough** | `/design/gym-flythrough` | Website / Free Template | **Extraído** -> [128-gym-flythrough-gym-flythrough.md](prompts/01-sites/128-gym-flythrough-gym-flythrough.md) |
 | 337 | **paris-bakery** | `/design/paris-bakery` | Website / Free Template | **Extraído** -> [129-paris-bakery-paris-bakery.md](prompts/01-sites/129-paris-bakery-paris-bakery.md) |
 | 338 | **Bakery Tour** | `/design/bakery-tour` | Website / Free Template | **Extraído** -> [126-bakery-tour-bakery-tour.md](prompts/01-sites/126-bakery-tour-bakery-tour.md) |
+| 339 | **Slhtte** | `/design/liquid-ripple-agency` | Agency | **Extraído** -> [317-slhtte-liquid-ripple-agency.md](prompts/01-sites/317-slhtte-liquid-ripple-agency.md) |
+| 340 | **Renaissance Film** | `/design/renaissance-film` | Art | **Extraído** -> [318-renaissance-film-renaissance-film.md](prompts/01-sites/318-renaissance-film-renaissance-film.md) |
+| 341 | **Fudge Brownie** | `/design/waffle-layer-scroll` | Food & Drink | **Extraído** -> [319-fudge-brownie-waffle-layer-scroll.md](prompts/01-sites/319-fudge-brownie-waffle-layer-scroll.md) |
+| 342 | **Sonu Studio** | `/design/bento-morph-studio` | Agency | **Extraído** -> [320-sonu-studio-bento-morph-studio.md](prompts/01-sites/320-sonu-studio-bento-morph-studio.md) |
+| 343 | **Kerbside** | `/design/streetwear-drop-landing` | Ecommerce | **Extraído** -> [321-kerbside-streetwear-drop-landing.md](prompts/01-sites/321-kerbside-streetwear-drop-landing.md) |
+| 344 | **Peanut Pasta** | `/design/peanut-pasta` | Food | **Extraído** -> [322-peanut-pasta-peanut-pasta.md](prompts/01-sites/322-peanut-pasta-peanut-pasta.md) |
+| 345 | **Coconut Water** | `/design/coconut-water` | Food | **Extraído** -> [323-coconut-water-coconut-water.md](prompts/01-sites/323-coconut-water-coconut-water.md) |
+| 346 | **Coffee Spiral** | `/design/coffee-spiral-scroll` | Food & Drink | **Extraído** -> [324-coffee-spiral-coffee-spiral-scroll.md](prompts/01-sites/324-coffee-spiral-coffee-spiral-scroll.md) |
+| 347 | **Knitwear** | `/design/knitwear` | Fashion | **Extraído** -> [325-knitwear-knitwear.md](prompts/01-sites/325-knitwear-knitwear.md) |
+| 348 | **Orchard Pie** | `/design/orchard-pie-scroll` | Food & Drink | **Extraído** -> [326-orchard-pie-orchard-pie-scroll.md](prompts/01-sites/326-orchard-pie-orchard-pie-scroll.md) |
+| 349 | **Strawberry Melt** | `/design/rubelle-strawberry-melt` | Food & Drink | **Extraído** -> [327-strawberry-melt-rubelle-strawberry-melt.md](prompts/01-sites/327-strawberry-melt-rubelle-strawberry-melt.md) |

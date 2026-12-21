@@ -1,0 +1,9 @@
+{
+  "slug": "prod-cipherly",
+  "name": "Cipherly",
+  "project_type": "ola_17",
+  "industry": "Security",
+  "source_prompt_id": "01-sites__341-cipherly-cybersecurity-hero",
+  "engine_used": "prompt_faithful_local_v1",
+  "preview_url": "/prod-cipherly/index.html"
+}

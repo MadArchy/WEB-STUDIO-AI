@@ -1,0 +1,9 @@
+{
+  "slug": "prod-ravel",
+  "name": "Ravel",
+  "project_type": "ola_16",
+  "industry": "Fashion",
+  "source_prompt_id": "01-sites__325-knitwear-knitwear",
+  "engine_used": "prompt_faithful_local_v1",
+  "preview_url": "/prod-ravel/index.html"
+}

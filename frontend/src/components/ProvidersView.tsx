@@ -237,7 +237,7 @@ export function ProvidersView({ health, projects, onOpenInEditor }: ProvidersVie
             Proveedores de IA Externos (Código + Imágenes)
           </h1>
           <p className="mt-1.5 text-sm text-slate-300">
-            Conecta tus propias API Keys de Google Gemini, Anthropic Claude, OpenAI u OpenRouter para
+            Conecta tus propias API Keys de Google Gemini, Anthropic Claude, OpenAI, DeepSeek u OpenRouter para
             elevar la calidad del código HTML/CSS/JS y generar fotografía editorial original dentro de cada proyecto.
           </p>
         </div>

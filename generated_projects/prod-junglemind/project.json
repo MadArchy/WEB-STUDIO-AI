@@ -1,0 +1,9 @@
+{
+  "slug": "prod-junglemind",
+  "name": "JungleMind",
+  "project_type": "ola_17",
+  "industry": "Technology",
+  "source_prompt_id": "01-sites__333-junglemind-junglemind",
+  "engine_used": "prompt_faithful_local_v1",
+  "preview_url": "/prod-junglemind/index.html"
+}

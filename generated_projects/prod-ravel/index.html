@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ravel — One thread</title>
+  <style>
+    :root { --ink:#100d0c; --paper:#ece0d8; --red:#c8101a; --cobalt:#0a2a9c; --ochre:#7a4a00; --pad: clamp(20px, 2.8vw, 48px); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: var(--paper); color: var(--ink); overflow-x: clip; }
+    body { font-family: "Segoe UI", system-ui, sans-serif; }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3 { font-weight: 900; letter-spacing: -.055em; line-height: .88; }
+    nav { position: fixed; z-index: 10; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 18px var(--pad); }
+    nav.paper { background: var(--paper); }
+    .logo { font-weight: 900; font-size: 34px; letter-spacing: -.06em; }
+    .links { display: flex; gap: clamp(18px, 2.4vw, 38px); font-size: 18px; }
+    .links a:hover { color: var(--red); }
+    .rail { position: fixed; z-index: 9; right: calc(var(--pad) - 14px); top: 50%; width: 28px; height: 34vh; transform: translateY(-50%); pointer-events: none; }
+    .rail i { position: absolute; left: 13px; top: 0; bottom: 0; width: 2px; background: var(--red); }
+    .ball { position: absolute; left: 3px; top: 0; width: 22px; height: 22px; }
+    #top { height: 700svh; background: #e0d4ce; }
+    .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+    canvas { width: 100%; height: 100%; display: block; }
+    .say { position: absolute; inset: 0; pointer-events: none; opacity: 0; }
+    .say.on { opacity: 1; }
+    .say a, .say .btn { pointer-events: auto; }
+    .block { position: absolute; }
+    .ln { display: block; overflow: hidden; }
+    .ln span { display: block; }
+    h1 { font-size: clamp(48px, 7.2vw, 132px); }
+    .big { font-size: clamp(54px, 12.2vw, 220px); }
+    .sub { font-size: clamp(18px, 1.75vw, 28px); line-height: 1.25; margin: .7em 0 .5em; font-weight: 600; }
+    .more { display: inline-block; border-bottom: 2px solid currentColor; padding: 10px 0 4px; font-size: clamp(17px, 1.5vw, 22px); }
+    .btn { display: inline-flex; align-items: center; min-height: 56px; padding: 0 32px; border-radius: 99px; background: var(--red); color: #fff; font-size: 20px; letter-spacing: -.02em; }
+    .s0 { left: var(--pad); top: 14%; }
+    .s1 { left: 45%; top: 34%; color: var(--cobalt); }
+    .s2 { left: var(--pad); top: 13%; color: var(--ochre); }
+    .s3 { left: 62%; top: 60%; color: #fff; font-size: clamp(34px, 4.6vw, 84px); font-weight: 900; }
+    .s4 h2 { position: absolute; left: var(--pad); right: calc(var(--pad) + 36px); top: 11%; display: flex; justify-content: space-between; font-size: clamp(54px, 11vw, 200px); color: #fff; }
+    .s4 .sub { position: absolute; left: var(--pad); bottom: 36px; max-width: 12em; color: #fff; }
+    .s4 .btn { position: absolute; right: calc(var(--pad) + 36px); bottom: 32px; }
+    #knits { position: relative; padding: clamp(110px, 12vw, 200px) var(--pad) clamp(60px, 8vw, 130px); overflow: clip; }
+    #knits h2 { font-size: clamp(46px, 8.6vw, 160px); position: relative; z-index: 1; }
+    .row { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 5vw, 90px); align-items: center; margin-top: clamp(60px, 8vw, 130px); }
+    .row img { width: 100%; max-height: 88vh; object-fit: contain; background: #e4d6cc; }
+    .row h3 { font-size: clamp(44px, 6.6vw, 122px); }
+    .row p { margin-top: 1.1em; max-width: 22em; font-size: clamp(18px, 1.6vw, 25px); }
+    #cobalt .copy { order: 0; padding-left: clamp(0px, 5vw, 90px); }
+    #yarn { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+    @media (max-width: 760px) {
+      .logo { font-size: 29px; }
+      .links { font-size: 16px; }
+      .s0, .s1, .s2 { left: 20px; right: 40px; top: 92px; }
+      h1 { font-size: min(14.4vw, 96px); }
+      .big { font-size: min(25vw, 150px); }
+      .s3 { left: 50%; top: 54%; font-size: 52px; }
+      .s4 h2 { top: 92px; flex-direction: column; font-size: min(23vw, 140px); }
+      .s4 .sub { top: calc(104px + min(44vw, 270px)); bottom: auto; }
+      .s4 .btn { left: 20px; right: auto; top: calc(176px + min(44vw, 270px)); bottom: auto; }
+      .row { grid-template-columns: 1fr; }
+      #cobalt .copy { padding-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <nav id="nav">
+    <a class="logo" href="#top">Ravel</a>
+    <div class="links"><a href="#knits">Knits</a><a href="#top">Match</a></div>
+  </nav>
+  <div class="rail" id="rail"><i></i>
+    <svg class="ball" id="ball" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#c8101a"/><path d="M4 8c4 2 10 2 14 0M4 14c4-2 10-2 14 0M8 3c2 5 2 11 0 16M14 3c-2 5-2 11 0 16" fill="none" stroke="#7d070d" stroke-width="1"/></svg>
+  </div>
+  <header id="top">
+    <div class="stage">
+      <canvas id="film"></canvas>
+      <div class="say s0" data-in="-1" data-full="-.5" data-out=".3" data-gone=".55">
+        <div class="block"><h1><span class="ln"><span>It starts with</span></span><span class="ln"><span>one thread.</span></span></h1><p class="sub">Knitwear for playing outside.</p></div>
+      </div>
+      <div class="say s1" data-in="1.4" data-full="1.65" data-out="2.05" data-gone="2.25">
+        <div class="block"><h2 class="big"><span class="ln"><span>Cobalt.</span></span></h2><p class="sub">Warm when it’s wet.</p><a class="more" href="#cobalt">See the Cobalt</a></div>
+      </div>
+      <div class="say s2" data-in="2.85" data-full="3.1" data-out="3.55" data-gone="3.75">
+        <div class="block"><h2 class="big"><span class="ln"><span>Butter.</span></span></h2><p class="sub">Soft enough to fall on.</p></div>
+      </div>
+      <div class="say s3" data-in="4.2" data-full="4.32" data-out="4.55" data-gone="4.68">Wait.</div>
+      <div class="say s4" data-in="5.15" data-full="5.5" data-out="9" data-gone="10">
+        <h2><span>One</span><span>thread.</span></h2>
+        <p class="sub">The whole world, in one jumper.</p>
+        <a class="btn" href="#world">Get the jumper</a>
+      </div>
+    </div>
+  </header>
+  <section id="knits">
+    <svg id="yarn" aria-hidden="true"><path id="thread" fill="none" stroke="#c8101a" stroke-linecap="round"/></svg>
+    <h2>Two jumpers.<br>One ball each.</h2>
+    <article class="row" id="world">
+      <img src="assets/ravel-world.jpg" alt="The World jumper with hills, sea and dunes">
+      <div><h3>The World</h3><p>Hills, sea and dunes, with the whole match stitched across the front.</p></div>
+    </article>
+    <article class="row" id="cobalt">
+      <div class="copy"><h3>The Cobalt</h3><p>Dense rib and a high neck. Made for wind, spray and diving for low ones.</p></div>
+      <img src="assets/ravel-jumper.jpg" alt="The Cobalt high-neck jumper">
+    </article>
+  </section>
+  <script>
+    const frames = ["assets/ravel-hills.jpg","assets/ravel-cobalt.jpg","assets/ravel-butter.jpg","assets/ravel-reveal.jpg","assets/ravel-end.jpg"].map((src) => { const im = new Image(); im.src = src; return im; });
+    const canvas = document.getElementById("film");
+    const ctx = canvas.getContext("2d");
+    const says = [...document.querySelectorAll(".say")];
+    const ball = document.getElementById("ball");
+    const nav = document.getElementById("nav");
+    const rail = document.getElementById("rail");
+    function seg(s, a, b) { return Math.min(1, Math.max(0, (s - a) / (b - a || 1))); }
+    function drawCover(img, w, h) {
+      if (!img.complete || !img.naturalWidth) return;
+      const scale = Math.max(w / img.naturalWidth, h / img.naturalHeight);
+      const dw = img.naturalWidth * scale, dh = img.naturalHeight * scale;
+      ctx.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
+    }
+    function paint() {
+      const stageH = innerHeight;
+      const s = scrollY / stageH;
+      const dpr = Math.min(devicePixelRatio || 1, 1.5);
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const film = Math.min(4, Math.max(0, (s / 6) * 4));
+      const i = Math.min(3, Math.floor(film));
+      const t = film - i;
+      ctx.fillStyle = "#e0d4ce"; ctx.fillRect(0, 0, w, h);
+      ctx.globalAlpha = 1; drawCover(frames[i], w, h);
+      ctx.globalAlpha = t; drawCover(frames[i + 1], w, h); ctx.globalAlpha = 1;
+      says.forEach((el) => {
+        const a = Number(el.dataset.in), b = Number(el.dataset.full), c = Number(el.dataset.out), d = Number(el.dataset.gone);
+        const on = s >= a && s <= d;
+        el.classList.toggle("on", on);
+        const inn = seg(s, a, b), out = seg(s, c, d);
+        el.querySelectorAll(".ln span").forEach((span, n) => {
+          const y = ((1 - inn) - out * out) * 112;
+          span.style.transform = "translateY(" + y + "%)";
+        });
+      });
+      const p = Math.min(1, Math.max(0, s / 6));
+      ball.style.transform = "translateY(" + (p * (rail.clientHeight - 22)) + "px) rotate(" + (p * 900) + "deg)";
+      rail.style.opacity = s > 6.3 ? "0" : "1";
+      nav.classList.toggle("paper", s > 6.5);
+      drawThread();
+    }
+    function drawThread() {
+      const section = document.getElementById("knits");
+      const svg = document.getElementById("yarn");
+      const path = document.getElementById("thread");
+      const box = section.getBoundingClientRect();
+      svg.setAttribute("viewBox", "0 0 " + section.clientWidth + " " + section.clientHeight);
+      const photos = [...section.querySelectorAll("img")].map((img) => {
+        const r = img.getBoundingClientRect();
+        return { x: r.left - box.left + r.width / 2, y: r.top - box.top + r.height / 2 };
+      });
+      let d = "M " + (section.clientWidth - 26) + " 0";
+      let x0 = section.clientWidth - 26, y0 = 0;
+      photos.forEach((pt) => {
+        const m = (pt.y - y0) * 0.55;
+        d += " C " + x0 + " " + (y0 + m) + ", " + pt.x + " " + (pt.y - m) + ", " + pt.x + " " + pt.y;
+        x0 = pt.x; y0 = pt.y;
+      });
+      path.setAttribute("d", d);
+      path.setAttribute("stroke-width", String(Math.max(5, section.clientWidth * 0.0065)));
+      const len = path.getTotalLength();
+      const drawn = Math.min(1, Math.max(0, (scrollY + innerHeight * 0.72 - section.offsetTop) / section.offsetHeight));
+      path.style.strokeDasharray = String(len);
+      path.style.strokeDashoffset = String(len * (1 - drawn));
+    }
+    addEventListener("scroll", paint, { passive: true });
+    addEventListener("resize", paint);
+    frames.forEach((im) => im.addEventListener("load", paint));
+    paint();
+  </script>
+</body>
+</html>

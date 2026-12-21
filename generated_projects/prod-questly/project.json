@@ -1,0 +1,9 @@
+{
+  "slug": "prod-questly",
+  "name": "Questly",
+  "project_type": "ola_20",
+  "industry": "SaaS",
+  "source_prompt_id": "01-sites__344-valuepoint-saas-value",
+  "engine_used": "prompt_faithful_local_v1",
+  "preview_url": "/prod-questly/index.html"
+}

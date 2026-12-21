@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#9B1013">
+  <title>NOCCIO — Follow the drip</title>
+  <style>
+    :root { --red:#9B1013; --butter:#FDE9AE; --deep:#5E070B; --pad: clamp(20px, 4vw, 64px); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: var(--red); color: var(--butter); }
+    body { font-family: Georgia, "Palatino Linotype", serif; font-style: italic; font-size: 20px; line-height: 1.35; }
+    a, button { font: inherit; color: inherit; }
+    a { text-decoration: none; }
+    .skip { position: absolute; left: -999px; }
+    .skip:focus { left: 12px; top: 12px; background: var(--butter); color: var(--red); padding: 8px; }
+    #top { height: 520vh; }
+    .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--red); }
+    .scene { position: absolute; inset: 0; background-position: right center; background-size: cover; background-repeat: no-repeat; opacity: 0; }
+    .scene.on { opacity: 1; }
+    .s1 { background-image: url("assets/noccio-jar.jpg"); }
+    .s2 { background-image: url("assets/noccio-spiral.jpg"); }
+    .s3 { background-image: url("assets/noccio-bowl.jpg"); }
+    nav { position: absolute; z-index: 4; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: clamp(20px, 3.4vw, 52px); padding: 20px var(--pad); color: var(--butter); }
+    nav.on-butter { color: var(--red); }
+    .mark, h1, h2, .btn, .tag, .qty { font-family: Impact, "Arial Narrow", sans-serif; font-style: normal; letter-spacing: .01em; }
+    .mark { font-size: clamp(34px, 3.4vw, 52px); }
+    nav a:hover, #bagBtn:hover { text-decoration: underline; text-underline-offset: 5px; }
+    #bagBtn { margin-left: auto; background: none; border: 0; cursor: pointer; font-family: Impact, "Arial Narrow", sans-serif; font-style: normal; }
+    .beat { position: absolute; z-index: 3; left: var(--pad); top: 16%; max-width: 15em; opacity: 0; pointer-events: none; }
+    .beat.on { opacity: 1; pointer-events: auto; }
+    h1 { font-size: min(8.4vw, 13.5vh); line-height: 1.04; }
+    h2 { font-size: min(7.4vw, 12vh); line-height: 1.04; }
+    .beat p { margin-top: 18px; max-width: 15em; font-size: clamp(18px, 1.6vw, 26px); }
+    .b2 { color: var(--red); }
+    .b2 p { max-width: 12.5em; }
+    .btn { display: inline-flex; align-items: center; min-height: 52px; margin-top: 22px; padding: 0 28px; border-radius: 99px; border: 0; background: var(--butter); color: var(--red); cursor: pointer; font-size: 17px; letter-spacing: .025em; }
+    .btn.red { background: var(--red); color: var(--butter); }
+    .tags { position: absolute; z-index: 3; inset: 0; pointer-events: none; opacity: 0; }
+    .tags.on { opacity: 1; }
+    .tag { position: absolute; color: var(--red); font-size: clamp(15px, 1.2vw, 20px); }
+    .tag::before { content: ""; display: block; height: 2px; width: 72px; background: var(--red); margin-bottom: 6px; }
+    main, footer.end { background: var(--butter); color: var(--red); padding: 80px var(--pad); }
+    .shop h2, .cook h2, footer.end h2 { font-size: clamp(42px, 7vw, 92px); }
+    .boxes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 36px; }
+    .box { background: #f6d98a; border-radius: 18px; overflow: hidden; }
+    .box img { width: 100%; height: 340px; object-fit: cover; display: block; }
+    .box div { padding: 16px 18px 22px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .cook ol { margin-top: 28px; display: grid; gap: 16px; padding-left: 1.2em; }
+    footer.end { text-align: left; }
+    dialog { border: 0; background: var(--butter); color: var(--red); width: min(420px, 92vw); padding: 24px; }
+    dialog::backdrop { background: #3d0306b3; }
+    .line { display: flex; justify-content: space-between; margin: 12px 0; }
+    @media (max-width: 800px) {
+      .boxes { grid-template-columns: 1fr; }
+      .tags { display: none; }
+      .scene { background-position: 78% center; }
+      .stage::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(to right, rgba(155,16,19,.88), rgba(155,16,19,.35) 58%, transparent 82%); }
+      .beat { top: 18%; right: var(--pad); z-index: 4; }
+      h1 { font-size: min(14vw, 64px); }
+      h2 { font-size: min(12vw, 52px); }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#shop">Skip to the pasta</a>
+  <header class="track" id="top">
+    <div class="stage">
+      <div class="scene s1 on"></div>
+      <div class="scene s2"></div>
+      <div class="scene s3"></div>
+      <nav id="nav">
+        <a class="mark" href="#top">NOCCIO</a>
+        <a href="#shop">Pasta</a>
+        <a href="#cook">Cook</a>
+        <button id="bagBtn" type="button">Bag (0)</button>
+      </nav>
+      <section class="beat b1 on"><h1>FOLLOW<br>THE DRIP.</h1><p>Peanut butter pasta. It starts with a jar and a little patience.</p></section>
+      <section class="beat b2"><h2>IT PICKS<br>THINGS<br>UP.</h2><p>Roasted peanuts, Calabrian chilli, garlic and sea salt.</p></section>
+      <ul class="tags" id="tags">
+        <li class="tag" style="left:72%;top:16%">ROASTED<br>PEANUTS</li>
+        <li class="tag" style="left:76%;top:40%">CALABRIAN<br>CHILLI</li>
+        <li class="tag" style="left:74%;top:78%">SEA SALT</li>
+      </ul>
+      <section class="beat b3"><h2>THEN<br>IT LANDS.</h2><p>On bronze-cut pasta, nine minutes after you got hungry.</p><a class="btn" href="#shop">Shop the pasta</a></section>
+    </div>
+  </header>
+  <main>
+    <section class="shop" id="shop">
+      <h2>Three shapes.<br>One sauce.</h2>
+      <div class="boxes">
+        <article class="box"><img src="assets/noccio-spaghetti.jpg" alt="NOCCIO spaghetti carton"><div><span>Spaghetti</span><button class="btn red add" data-name="Spaghetti" type="button">Add</button></div></article>
+        <article class="box"><img src="assets/noccio-rigatoni.jpg" alt="NOCCIO rigatoni carton"><div><span>Rigatoni</span><button class="btn red add" data-name="Rigatoni" type="button">Add</button></div></article>
+        <article class="box"><img src="assets/noccio-fusilli.jpg" alt="NOCCIO fusilli carton"><div><span>Fusilli</span><button class="btn red add" data-name="Fusilli" type="button">Add</button></div></article>
+      </div>
+    </section>
+    <section class="cook" id="cook">
+      <h2>Nine minutes.</h2>
+      <ol>
+        <li>Boil the pasta in salted water.</li>
+        <li>Warm a spoon of the peanut sauce.</li>
+        <li>Loosen it with a little pasta water.</li>
+        <li>Finish with peanuts, chilli and salt.</li>
+      </ol>
+    </section>
+  </main>
+  <footer class="end">
+    <h2>Keep a jar<br>by the stove.</h2>
+    <p>The drip is the recipe.</p>
+    <a class="btn red" href="#shop">Shop the pasta</a>
+  </footer>
+  <dialog id="bag">
+    <h2>Bag</h2>
+    <div id="lines"></div>
+    <button class="btn red" id="closeBag" type="button">Close</button>
+  </dialog>
+  <script>
+    const bag = [];
+    const nav = document.getElementById("nav");
+    const beats = [...document.querySelectorAll(".beat")];
+    const scenes = [...document.querySelectorAll(".scene")];
+    const tags = document.getElementById("tags");
+    function paint() {
+      const track = document.getElementById("top");
+      const p = Math.min(1, Math.max(0, scrollY / Math.max(1, track.offsetHeight - innerHeight)));
+      const beat = p < 0.34 ? 0 : p < 0.68 ? 1 : 2;
+      beats.forEach((el, i) => el.classList.toggle("on", i === beat));
+      scenes.forEach((el, i) => el.classList.toggle("on", i === beat));
+      tags.classList.toggle("on", beat === 1);
+      nav.classList.toggle("on-butter", beat === 1);
+    }
+    function renderBag() {
+      document.getElementById("bagBtn").textContent = "Bag (" + bag.length + ")";
+      document.getElementById("lines").innerHTML = bag.length ? bag.map((name) => "<div class='line'><span>" + name + "</span><span>1</span></div>").join("") : "<p>The bag is empty.</p>";
+    }
+    addEventListener("scroll", paint, { passive: true });
+    paint();
+    document.querySelectorAll(".add").forEach((btn) => btn.onclick = () => { bag.push(btn.dataset.name); renderBag(); });
+    document.getElementById("bagBtn").onclick = () => document.getElementById("bag").showModal();
+    document.getElementById("closeBag").onclick = () => document.getElementById("bag").close();
+    renderBag();
+  </script>
+</body>
+</html>

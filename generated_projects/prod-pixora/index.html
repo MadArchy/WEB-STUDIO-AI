@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pixora — Built for Speed &amp; Quality</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #fff; color: #0f172a; }
+    body { font-family: "Segoe UI", system-ui, sans-serif; padding: 80px 20px; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1100px; margin: 0 auto; text-align: center; }
+    .badge { font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; background: linear-gradient(90deg, #F5C344, #F28482, #B567C2); -webkit-background-clip: text; background-clip: text; color: transparent; margin-bottom: 16px; }
+    h1 { font-size: clamp(32px, 5vw, 44px); font-weight: 500; letter-spacing: -.02em; margin-bottom: 12px; }
+    .sub { color: #64748b; font-size: 18px; line-height: 1.5; margin-bottom: 50px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .card { position: relative; height: 340px; border-radius: 20px; overflow: hidden; text-align: left; background: #F4F8F9; box-shadow: 0 10px 30px -10px rgba(0,0,0,.1); display: flex; flex-direction: column; justify-content: flex-end; }
+    .card h2 { position: relative; z-index: 2; font-size: 17px; padding: 24px; color: #1e293b; }
+    .c1 { background: radial-gradient(circle at 50% 0%, #FFB347 0%, #F9ED96 30%, #F4F8F9 60%); }
+    .c2 { background: radial-gradient(circle at 50% 0%, #E5A1F5 0%, #F8ACA0 30%, #F4F8F9 60%); }
+    .c3 { background: radial-gradient(circle at 50% 0%, #F9ED96 0%, #E5A1F5 30%, #F4F8F9 60%); }
+    .prompt { position: absolute; top: 30px; left: 24px; right: 24px; background: #fff; border-radius: 12px; padding: 16px; font-size: 13px; color: #475569; line-height: 1.6; box-shadow: 0 8px 20px rgba(0,0,0,.04); }
+    .prompt b { background: linear-gradient(90deg, #FFB347, #E5A1F5); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .more { position: absolute; top: 180px; left: 40px; background: #fff; border: 1px solid #000; border-radius: 20px; padding: 5px 14px; font-size: 12px; font-weight: 600; }
+    .girl { position: absolute; right: 18px; top: 168px; width: 92px; height: 92px; object-fit: cover; border-radius: 18px; }
+    .net { position: absolute; left: 24px; right: 24px; top: 36px; height: 180px; display: grid; place-items: center; }
+    .node { width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 6px rgba(181,103,194,.18); position: absolute; }
+    .n1 { left: 18%; top: 30%; } .n2 { left: 48%; top: 18%; } .n3 { left: 74%; top: 42%; } .n4 { left: 36%; top: 62%; }
+    .mesh { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.8) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.8) 1px, transparent 1px); background-size: 16px 16px; mask-image: radial-gradient(circle at center top, #000 0%, transparent 80%); }
+    .folder { position: absolute; top: 50px; left: 50%; transform: translateX(-50%); width: 150px; height: 110px; border-radius: 16px; background: #fff; box-shadow: 0 15px 25px rgba(0,0,0,.08); display: grid; place-items: center; font-size: 42px; }
+    .search { position: absolute; top: 220px; left: 50%; transform: translateX(-50%); background: #fff; border: 1px solid #000; border-radius: 20px; padding: 6px 18px; font-size: 12px; white-space: nowrap; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } body { padding: 48px 16px; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <p class="badge">Core Features</p>
+    <h1>Built for Speed &amp; Quality</h1>
+    <p class="sub">Everything you need to go<br>from idea to image</p>
+    <div class="grid">
+      <article class="card c1">
+        <div class="prompt">A bright, high-resolution 3D illustration of a <b>cheerful cartoon</b> of a <b>girl character</b> <b>centred against a</b> smooth blue background</div>
+        <span class="more">✦ Add more details</span>
+        <img class="girl" src="assets/pixora-girl.jpg" alt="Cartoon girl on blue">
+        <h2>Smart Prompt Suggestions</h2>
+      </article>
+      <article class="card c2">
+        <div class="net"><i class="node n1"></i><i class="node n2"></i><i class="node n3"></i><i class="node n4"></i></div>
+        <h2>API Access</h2>
+      </article>
+      <article class="card c3">
+        <div class="mesh"></div>
+        <div class="folder">▣</div>
+        <div class="search">⌕ Search in library</div>
+        <h2>Project Library</h2>
+      </article>
+    </div>
+  </main>
+</body>
+</html>
