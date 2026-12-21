@@ -1,0 +1,10 @@
+{
+  "slug": "prod-michael",
+  "name": "Michael",
+  "project_type": "ola_21",
+  "industry": "Laboratorio",
+  "brand": "3i Baird Lab",
+  "source_prompt_id": "prod-michael",
+  "engine_used": "local_custom_brand",
+  "preview_url": "/prod-michael/index.html"
+}

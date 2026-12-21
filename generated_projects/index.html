@@ -326,7 +326,7 @@
       <p class="lead" data-i18n="heroLead">Cada tarjeta abre un visor. Ahí eliges escritorio, tablet o móvil y puedes cambiar de tamaño sin volver al catálogo. El icono descarga el Markdown con el que se creó.</p>
       <div class="stats">
         <div><b id="statPages">71</b><span data-i18n="statPages">páginas</span></div>
-        <div><b>20</b><span data-i18n="statWaves">olas reconstruidas</span></div>
+        <div><b>21</b><span data-i18n="statWaves">olas reconstruidas</span></div>
         <div><b data-i18n="statLocalValue">local</b><span data-i18n="statLocal">sin salir de esta máquina</span></div>
       </div>
     </div>
@@ -474,6 +474,7 @@
 
   <script>
     const items = [
+      { slug: "prod-michael", name: "Michael", wave: "Ola 21", cat: "Laboratorio", desc: "3i Baird Lab. Letras enormes con imágenes en blanco y negro, cortes diagonales y el grafiti Mi Legado." },
       { slug: "prod-prisma", name: "Prisma", wave: "Ola 1", cat: "Agencia", desc: "Portada sobre un mar de nubes, con video y grano de película." },
       { slug: "prod-kilnhouse", name: "Halden", wave: "Ola 1", cat: "Tienda", desc: "Galería de cerámica con piezas que se arrastran y una ficha de producto." },
       { slug: "prod-saltline", name: "Saltline", wave: "Ola 1", cat: "Arquitectura", desc: "La casa del acantilado pasa del boceto a la obra terminada." },
@@ -600,6 +601,7 @@
     ];
 
     const ITEM_EN = {
+      "prod-michael": { cat: "Laboratory", desc: "3i Baird Lab. Huge letters filled with black-and-white images, diagonal cuts and the Mi Legado graffiti." },
       "prod-prisma": { cat: "Agency", desc: "Cover over a sea of clouds, with video and film grain." },
       "prod-kilnhouse": { cat: "Shop", desc: "Ceramic gallery with draggable pieces and a product sheet." },
       "prod-saltline": { cat: "Architecture", desc: "The cliff house moves from sketch to finished build." },
@@ -948,7 +950,7 @@
 
     const LANG_KEY = "web-studio-lang";
     let lang = localStorage.getItem(LANG_KEY) === "en" ? "en" : "es";
-    const waves = ["Todas", "Ola 1", "Ola 2", "Ola 3", "Ola 4", "Ola 5", "Ola 6", "Ola 7", "Ola 8", "Ola 9", "Ola 10", "Ola 11", "Ola 12", "Ola 13", "Ola 14", "Ola 15", "Ola 16", "Ola 17", "Ola 18", "Ola 19", "Ola 20", "Etapas"];
+    const waves = ["Todas", "Ola 1", "Ola 2", "Ola 3", "Ola 4", "Ola 5", "Ola 6", "Ola 7", "Ola 8", "Ola 9", "Ola 10", "Ola 11", "Ola 12", "Ola 13", "Ola 14", "Ola 15", "Ola 16", "Ola 17", "Ola 18", "Ola 19", "Ola 20", "Ola 21", "Etapas"];
     let active = "Todas";
     const filtersEl = document.getElementById("filters");
     const gridEl = document.getElementById("grid");
