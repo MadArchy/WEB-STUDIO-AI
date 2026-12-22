@@ -1,0 +1,79 @@
+{
+  "id": "prueba-social",
+  "nombre": "Prueba social",
+  "familia": "contenido",
+  "descripcion": "Testimonios, citas o valoraciones respaldan la propuesta.",
+  "cuando": "Cuando la confianza influye en la decisión.",
+  "como": "Usa citas breves con nombre y contexto ficticios o autorizados, cerca de la acción principal.",
+  "layouts": [
+    "editorial",
+    "bento",
+    "tablero"
+  ],
+  "origen": "biblioteca",
+  "prompts": 68,
+  "paginas_construidas": 3,
+  "categorias": [
+    "SaaS & Tecnología",
+    "Portafolios & Creativos",
+    "Websites & Landing Pages",
+    "Secciones UI",
+    "E-Commerce & Moda"
+  ],
+  "ejemplos": [
+    {
+      "id": "01-sites__05-leon-vasari-vhs-hero",
+      "nombre": "Leon",
+      "coleccion": "01-sites",
+      "pagina": "prod-leon"
+    },
+    {
+      "id": "01-sites__08-mina-living-portrait-hero",
+      "nombre": "Mina",
+      "coleccion": "01-sites",
+      "pagina": "prod-mina"
+    },
+    {
+      "id": "01-sites__09-autoforge-car-configurator",
+      "nombre": "Autoforge",
+      "coleccion": "01-sites",
+      "pagina": "prod-autoforge"
+    },
+    {
+      "id": "01-sites__100-letterbloom-poppy-type",
+      "nombre": "Letterbloom",
+      "coleccion": "01-sites",
+      "pagina": "prod-letterbloom"
+    },
+    {
+      "id": "01-sites__111-nexum-agent-grove",
+      "nombre": "Nexum",
+      "coleccion": "01-sites",
+      "pagina": "prod-nexum"
+    },
+    {
+      "id": "01-sites__112-perle-dress-rail",
+      "nombre": "Perle",
+      "coleccion": "01-sites",
+      "pagina": "prod-perle"
+    },
+    {
+      "id": "01-sites__113-veyra-veyra-electric",
+      "nombre": "Veyra",
+      "coleccion": "01-sites",
+      "pagina": "prod-veyra"
+    },
+    {
+      "id": "01-sites__117-inboxly-email-landing-page",
+      "nombre": "Inboxly",
+      "coleccion": "01-sites",
+      "pagina": "prod-inboxly"
+    }
+  ],
+  "ejemplos_construidos": [
+    "prod-chainmind",
+    "prod-renn",
+    "prod-savarra"
+  ],
+  "preferencia": 0.0
+}

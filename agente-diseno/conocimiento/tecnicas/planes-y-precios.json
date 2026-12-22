@@ -1,0 +1,74 @@
+{
+  "id": "planes-y-precios",
+  "nombre": "Planes y precios",
+  "familia": "contenido",
+  "descripcion": "Los planes se comparan en tarjetas con precio y acción.",
+  "cuando": "Para servicios por suscripción o paquetes.",
+  "como": "Presenta pocos planes, destaca uno y repite la acción en cada tarjeta.",
+  "layouts": [
+    "bento",
+    "tablero"
+  ],
+  "origen": "biblioteca",
+  "prompts": 103,
+  "paginas_construidas": 0,
+  "categorias": [
+    "SaaS & Tecnología",
+    "Websites & Landing Pages",
+    "IA & Automatización",
+    "Secciones UI",
+    "Agencias & Estudios"
+  ],
+  "ejemplos": [
+    {
+      "id": "01-sites__02-reelmark-reelmark-v2",
+      "nombre": "Reelmark",
+      "coleccion": "01-sites",
+      "pagina": "prod-reelmark"
+    },
+    {
+      "id": "01-sites__04-archform-custom-spaces",
+      "nombre": "Archform",
+      "coleccion": "01-sites",
+      "pagina": "prod-archform"
+    },
+    {
+      "id": "01-sites__05-leon-vasari-vhs-hero",
+      "nombre": "Leon",
+      "coleccion": "01-sites",
+      "pagina": "prod-leon"
+    },
+    {
+      "id": "01-sites__10-nightward-velvet-shield-landing",
+      "nombre": "Nightward",
+      "coleccion": "01-sites",
+      "pagina": "demo-nightward"
+    },
+    {
+      "id": "01-sites__101-wickery-candle-shop",
+      "nombre": "Wickery",
+      "coleccion": "01-sites",
+      "pagina": "prod-wickery"
+    },
+    {
+      "id": "01-sites__110-alwayzz-subscription-agency",
+      "nombre": "Alwayzz",
+      "coleccion": "01-sites",
+      "pagina": "prod-alwayzz"
+    },
+    {
+      "id": "01-sites__113-veyra-veyra-electric",
+      "nombre": "Veyra",
+      "coleccion": "01-sites",
+      "pagina": "prod-veyra"
+    },
+    {
+      "id": "01-sites__117-inboxly-email-landing-page",
+      "nombre": "Inboxly",
+      "coleccion": "01-sites",
+      "pagina": "prod-inboxly"
+    }
+  ],
+  "ejemplos_construidos": [],
+  "preferencia": 0.0
+}

@@ -347,10 +347,23 @@ def test_v2_all_fifteen_projects_and_mobile_comparisons_exist():
 
 
 def test_unified_36_catalog_and_portal():
-    """Verifica el catálogo unificado de 36 proyectos (5 demo + 31 prod) y el Portal Vitrina sin enlaces externos."""
+    """Verifica el catálogo de la vitrina y que cada página listada tenga sus archivos locales."""
+    import re
+
     portal = (REAL_GEN / "index.html").read_text(encoding="utf-8")
     assert "fonts.googleapis.com" not in portal
-    assert "36 / 36 UNIFICADOS" in portal
+    catalogo = re.findall(
+        r'\{\s*slug:\s*"([^"]+)",\s*name:\s*"([^"]+)",\s*wave:\s*"([^"]+)",\s*cat:\s*"([^"]+)",\s*desc:\s*"([^"]+)"\s*\}',
+        portal,
+    )
+    assert len(catalogo) >= 124
+    slugs = [fila[0] for fila in catalogo]
+    assert len(slugs) == len(set(slugs))
+    assert "prod-michael" in slugs
+    for slug in slugs:
+        assert (REAL_GEN / slug / "index.html").is_file(), slug
+        assert (REAL_GEN / slug / "assets" / "hero-poster.jpg").is_file(), slug
+        assert (REAL_GEN / "prompts" / f"{slug}.md").is_file(), slug
 
     conn = sqlite3.connect(str(REAL_DB))
     distinct_projects = conn.execute("SELECT DISTINCT project_slug FROM visual_assets").fetchall()

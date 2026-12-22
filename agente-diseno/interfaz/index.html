@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d211c'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23b4502a'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23f4f0e8'/%3E%3C/svg%3E">
+  <title>Agente de diseño</title>
+  <style>
+    @font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url('/vitrina/demo-ember-bun/assets/fonts/inter-6327a85b529dde2b.woff2') format('woff2');}
+    @font-face{font-family:'Playfair Display';font-style:normal;font-weight:400 900;font-display:swap;src:url('/vitrina/demo-ember-bun/assets/fonts/playfair-display-ca7410285362337c.woff2') format('woff2');}
+    :root{--fondo:#f4f0e8;--panel:#fffdf8;--texto:#1e1b17;--suave:#6f675c;--linea:#e2dacb;--acento:#b4502a;--oscuro:#1d211c;--verde:#2f6b45;}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--fondo);color:var(--texto);font-family:'Inter','Segoe UI',Arial,sans-serif;font-size:15px;line-height:1.5}
+    a{color:var(--acento)}
+    button,input,textarea,select{font:inherit;color:inherit}
+    header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px clamp(16px,4vw,40px);border-bottom:1px solid var(--linea);background:var(--panel)}
+    .logo{display:flex;align-items:center;gap:12px;font-weight:650}
+    .logo i{width:30px;height:30px;border-radius:9px;background:conic-gradient(from 210deg,var(--acento),#e7b15b,var(--oscuro),var(--acento))}
+    .logo small{display:block;font-weight:400;color:var(--suave);font-size:12px}
+    .top nav{display:flex;gap:6px;flex-wrap:wrap}
+    .top nav button{border:1px solid transparent;background:transparent;border-radius:999px;padding:8px 14px;cursor:pointer;color:var(--suave)}
+    .top nav button.activo{background:var(--oscuro);color:#fff}
+    main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,.8fr);gap:22px;padding:22px clamp(16px,4vw,40px);max-width:1440px;margin:0 auto}
+    .panel{background:var(--panel);border:1px solid var(--linea);border-radius:22px;padding:20px}
+    .chat{display:flex;flex-direction:column;min-height:calc(100vh - 140px)}
+    .mensajes{flex:1;display:flex;flex-direction:column;gap:14px;overflow:auto;padding-bottom:16px;max-height:calc(100vh - 290px)}
+    .msg{max-width:92%;padding:14px 16px;border-radius:18px;white-space:normal}
+    .msg.usuario{align-self:flex-end;background:var(--oscuro);color:#f7f3ea;border-bottom-right-radius:6px}
+    .msg.agente{align-self:flex-start;background:#f7f2e8;border:1px solid var(--linea);border-bottom-left-radius:6px}
+    .msg p{margin:0 0 8px}
+    .msg p:last-child{margin-bottom:0}
+    .msg hr{border:0;border-top:1px solid var(--linea);margin:14px 0}
+    .msg code{background:rgba(0,0,0,.06);padding:1px 5px;border-radius:5px;font-size:13px}
+    h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:500;letter-spacing:-.01em}
+    h1{font-size:clamp(30px,4vw,44px);margin:4px 0 8px}
+    h2{font-size:24px;margin:0 0 12px}
+    h3{font-size:18px;margin:0 0 6px}
+    .intro{color:var(--suave);max-width:46em}
+    .sugerencias{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+    .sugerencias button,.chip{border:1px solid var(--linea);background:#fff;border-radius:999px;padding:7px 13px;cursor:pointer;font-size:13px}
+    form.envio{display:flex;gap:10px;border-top:1px solid var(--linea);padding-top:14px}
+    form.envio textarea{flex:1;resize:vertical;min-height:54px;border:1px solid var(--linea);border-radius:16px;padding:12px 14px;background:#fff}
+    .btn{border:0;border-radius:999px;background:var(--acento);color:#fff;padding:10px 18px;cursor:pointer;font-weight:600}
+    .btn:hover{filter:brightness(1.06)}
+    .btn.sec{background:transparent;color:var(--texto);border:1px solid var(--linea)}
+    .btn.ok{background:var(--verde)}
+    .btn.peligro{background:transparent;color:#8b2e22;border:1px solid #e2c3bc}
+    .btn[disabled]{opacity:.5;cursor:default}
+    .btn.mini{padding:6px 12px;font-size:13px}
+    .opciones{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin:12px 0}
+    .opcion{border:1px solid var(--linea);border-radius:16px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+    .opcion img{width:100%;aspect-ratio:16/10;object-fit:cover;background:#eee;display:block}
+    .opcion .sin-img{aspect-ratio:16/10;background:linear-gradient(135deg,#e9dfcf,#cdbb9f)}
+    .opcion div.info{padding:10px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+    .opcion b{font-size:15px}
+    .opcion small{color:var(--suave)}
+    .opcion .mejor{align-self:flex-start;font-size:11px;background:#f3dfc8;color:#7a3a16;border-radius:999px;padding:2px 8px}
+    .opcion .acciones{display:flex;gap:10px;font-size:13px;margin-top:auto;padding-top:6px}
+    .propuesta{border:1px solid var(--linea);border-radius:18px;padding:16px;background:#fff;margin-top:12px}
+    .propuesta .datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+    .propuesta .datos div{background:#f7f2e8;border-radius:12px;padding:10px}
+    .propuesta .datos span{display:block;font-size:12px;color:var(--suave)}
+    .muestras{display:flex;gap:6px;margin-top:6px}
+    .muestras i{width:26px;height:26px;border-radius:50%;border:1px solid rgba(0,0,0,.1)}
+    .fila-botones{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+    .lateral{display:flex;flex-direction:column;gap:16px}
+    .cifras{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .cifras div{background:#f7f2e8;border-radius:14px;padding:12px}
+    .cifras b{display:block;font-family:'Playfair Display',Georgia,serif;font-size:28px;font-weight:500}
+    .cifras span{font-size:12px;color:var(--suave)}
+    ul.lista{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+    ul.lista li{border:1px solid var(--linea);border-radius:14px;padding:10px 12px;background:#fff}
+    ul.lista li small{display:block;color:var(--suave)}
+    .estado{display:inline-block;font-size:11px;border-radius:999px;padding:2px 8px;background:#eee5d5;margin-left:6px}
+    .estado.aprobada,.estado.activa,.estado.construida{background:#d9ecdf;color:#22543a}
+    .estado.pendiente{background:#f6e6c4;color:#73520f}
+    .estado.rechazada{background:#f1d6d1;color:#7d2a1e}
+    .vista{display:none}
+    .vista.activa{display:block}
+    .campo{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+    .campo input,.campo textarea,.campo select{border:1px solid var(--linea);border-radius:12px;padding:10px 12px;background:#fff}
+    .rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+    .ficha{border:1px solid var(--linea);border-radius:18px;padding:16px;background:#fff}
+    .ficha p{color:var(--suave);margin:6px 0}
+    .barra{height:6px;border-radius:9px;background:#eee5d5;overflow:hidden;margin-top:8px}
+    .barra i{display:block;height:100%;background:var(--acento)}
+    .aviso{color:var(--suave);font-size:13px;min-height:1.4em}
+    .pagina-creada{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+    .pagina-creada iframe{width:100%;aspect-ratio:16/10;border:1px solid var(--linea);border-radius:12px;background:#fff;pointer-events:none}
+    .marca-form{border:1px solid var(--linea);border-radius:18px;padding:16px;background:#fff;margin:14px 0}
+    .marca-form summary{cursor:pointer;font-weight:650}
+    .marca-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:12px}
+    .marca-grid .campo{margin-bottom:0}
+    .marca-grid .ancho{grid-column:1 / -1}
+    .colores{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+    .colores label{display:flex;align-items:center;gap:6px;font-size:13px}
+    .colores input[type=color]{width:38px;height:32px;border:1px solid var(--linea);border-radius:8px;padding:2px;background:#fff}
+    .logo-vista{display:flex;align-items:center;gap:12px;margin-top:8px}
+    .logo-vista img{height:54px;max-width:150px;object-fit:contain;border:1px solid var(--linea);border-radius:10px;padding:4px;background:#f7f2e8}
+    .revision{font-size:13px;border-radius:10px;padding:8px 10px;margin:8px 0;background:#f7f2e8}
+    .revision.bien{background:#d9ecdf;color:#22543a}
+    .revision.mal{background:#f6e6c4;color:#73520f}
+    .revision ul{margin:6px 0 0;padding-left:18px}
+    .variantes{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:12px}
+    .variantes .propuesta{margin-top:0}
+    .variantes .propuesta.principal{outline:2px solid var(--acento)}
+    .miniaturas{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+    .miniaturas img{width:72px;height:72px;object-fit:cover;border-radius:10px;border:1px solid var(--linea)}
+    .filtros{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+    .filtros input,.filtros select{border:1px solid var(--linea);border-radius:12px;padding:9px 12px;background:#fff;width:100%}
+    .tipos{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+    .tipos button.activo{background:var(--oscuro);color:#fff;border-color:var(--oscuro)}
+    .bib{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+    .bib article{border:1px solid var(--linea);border-radius:16px;background:#fff;overflow:hidden;display:flex;flex-direction:column}
+    .bib img,.bib .muestra{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:#eee5d5}
+    .bib .cuerpo{padding:10px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+    .bib small{color:var(--suave)}
+    .bib .acciones{display:flex;flex-wrap:wrap;gap:10px;font-size:13px;margin-top:auto;padding-top:6px;align-items:center}
+    .editor{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:10px}
+    .editor .campo{margin:0}
+    .editor .ancho{grid-column:1 / -1}
+    .editor details{grid-column:1 / -1}
+    .etiqueta{display:inline-block;font-size:11px;border-radius:999px;padding:2px 8px;background:#eee5d5;color:#5b4b36}
+    @media (max-width: 980px){
+      main{grid-template-columns:1fr}
+      .mensajes{max-height:none}
+      .chat{min-height:auto}
+    }
+    @media (max-width: 600px){
+      header.top{flex-direction:column;align-items:flex-start}
+      form.envio{flex-direction:column}
+    }
+  </style>
+</head>
+<body>
+<header class="top">
+  <div class="logo"><i></i><div>Agente de diseño<small>Aprende de la biblioteca y crea páginas desde una idea</small></div></div>
+  <nav aria-label="Secciones">
+    <button type="button" class="activo" data-vista="conversar">Conversar</button>
+    <button type="button" data-vista="conocimiento">Conocimiento</button>
+    <button type="button" data-vista="tendencias">Tendencias</button>
+    <button type="button" data-vista="paginas">Páginas creadas</button>
+    <button type="button" data-vista="biblioteca">Biblioteca</button>
+    <button type="button" data-vista="favoritos">Favoritos</button>
+    <button type="button" data-vista="mensajes">Mensajes</button>
+    <a class="chip" href="/vitrina/index.html" target="_blank" rel="noopener">Abrir vitrina</a>
+  </nav>
+</header>
+
+<main>
+  <section class="panel vista-contenedor">
+    <div class="vista activa" id="vista-conversar">
+      <div class="chat">
+        <h1>¿Qué página quieres crear?</h1>
+        <p class="intro">Describe tu idea. Te mostraré cinco páginas de la vitrina y una propuesta nueva basada en las técnicas aprendidas, con dos variantes. La página se construye cuando apruebas la propuesta.</p>
+        <p class="aviso" id="estado-ia"></p>
+        <div class="sugerencias">
+          <button type="button" data-msg="Quiero una página para una panadería artesanal de barrio">Panadería artesanal</button>
+          <button type="button" data-msg="Necesito una página para una plataforma de gestión de reservas para clínicas">Plataforma de reservas</button>
+          <button type="button" data-msg="vitrina para una marca de ropa urbana">Vitrina: ropa urbana</button>
+          <button type="button" data-msg="técnicas">Ver técnicas</button>
+          <button type="button" data-msg="metodologías">Ver metodologías</button>
+          <button type="button" data-msg="ayuda">Ayuda</button>
+        </div>
+        <details class="marca-form" id="marca-form">
+          <summary>Crear con logo, imágenes propias, colores de marca, estilo guardado o composición cinematográfica</summary>
+          <form id="form-marca">
+            <div class="marca-grid">
+              <label class="campo ancho">Idea<textarea name="idea" required minlength="12" maxlength="1500" rows="3" placeholder="Qué ofrece la página y para quién es"></textarea></label>
+              <label class="campo">Nombre de la marca<input name="marca" maxlength="40" placeholder="Ej. 3i Baird Lab"></label>
+              <label class="campo">Público<input name="publico" maxlength="300"></label>
+              <label class="campo">Tono<input name="tono" maxlength="200"></label>
+              <label class="campo">Composición
+                <select name="composicion">
+                  <option value="">La que el agente considere adecuada</option>
+                  <option value="tipografico">Secuencia tipográfica cinematográfica, como Michael</option>
+                  <option value="capitulos">Capítulos</option>
+                  <option value="editorial">Editorial</option>
+                  <option value="cinematico">Cinematográfica</option>
+                  <option value="tablero">Tablero</option>
+                  <option value="bento">Retícula bento</option>
+                  <option value="galeria">Galería</option>
+                  <option value="dividida">Portada dividida</option>
+                </select>
+              </label>
+              <label class="campo">Estilo guardado
+                <select name="estilo" id="estilo-guardado"><option value="">Sin estilo guardado</option></select>
+              </label>
+              <label class="campo ancho">Logo (PNG, JPG o WEBP, hasta 1.5 MB)<input type="file" id="logo-archivo" name="logo" accept="image/png,image/jpeg,image/webp"></label>
+              <label class="campo ancho">Imágenes propias (hasta 6, PNG, JPG o WEBP, hasta 4 MB cada una). Si no subes imágenes, se usan imágenes locales relacionadas con el tema.<input type="file" id="imagenes-archivo" accept="image/png,image/jpeg,image/webp" multiple></label>
+              <div class="ancho miniaturas" id="imagenes-vista"></div>
+              <div class="ancho logo-vista" id="logo-vista" hidden></div>
+              <div class="ancho colores">
+                <label><input type="checkbox" id="usar-colores"> Usar estos colores</label>
+                <label>Fondo <input type="color" name="color_fondo" value="#142d35"></label>
+                <label>Acento <input type="color" name="color_acento" value="#4aaea4"></label>
+                <label>Texto <input type="color" name="color_texto" value="#ffffff"></label>
+              </div>
+            </div>
+            <div class="fila-botones"><button class="btn" type="submit" id="enviar-marca">Crear propuesta</button><span class="aviso" id="aviso-marca"></span></div>
+          </form>
+        </details>
+        <div class="mensajes" id="mensajes" aria-live="polite"></div>
+        <form class="envio" id="envio">
+          <textarea id="mensaje" placeholder="Escribe tu idea o una instrucción. Puedes añadir «público: ...» y «tono: ...»." aria-label="Mensaje"></textarea>
+          <button class="btn" type="submit" id="enviar">Enviar</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="vista" id="vista-conocimiento">
+      <h1>Conocimiento</h1>
+      <p class="intro">Técnicas y metodologías extraídas de los prompts de la biblioteca y de las páginas construidas. <a href="/conocimiento/RESUMEN.md" target="_blank">Ver resumen</a> · <a href="/instrucciones.md" target="_blank">Ver instrucciones del agente</a></p>
+      <div class="fila-botones"><button class="btn sec" type="button" id="reaprender">Volver a aprender de la biblioteca</button></div>
+      <p class="aviso" id="aviso-conocimiento"></p>
+      <h2>Metodologías nuevas propuestas</h2>
+      <div class="rejilla" id="metodologias-propuestas"></div>
+      <h2 style="margin-top:26px">Metodologías</h2>
+      <div class="rejilla" id="metodologias"></div>
+      <h2 style="margin-top:26px">Técnicas</h2>
+      <div class="rejilla" id="tecnicas"></div>
+    </div>
+
+    <div class="vista" id="vista-tendencias">
+      <h1>Tendencias</h1>
+      <p class="intro">Agrega referencias de diseño de plataformas, páginas y aplicaciones. Cada tendencia queda pendiente hasta que la apruebes; solo las aprobadas pasan al conocimiento.</p>
+      <div class="rejilla">
+        <form class="ficha" id="form-tendencia">
+          <h3>Nueva tendencia</h3>
+          <label class="campo">Nombre<input name="nombre" required maxlength="120"></label>
+          <label class="campo">Descripción<textarea name="resumen" required minlength="10" maxlength="1200" rows="3"></textarea></label>
+          <label class="campo">Fuente (opcional)<input name="fuente" type="url" placeholder="https://"></label>
+          <label class="campo">Cómo aplicarla (opcional)<textarea name="como" rows="2" maxlength="800"></textarea></label>
+          <label class="campo">Tipo<select name="tipo"><option value="tecnica">Técnica</option><option value="metodologia">Metodología</option></select></label>
+          <button class="btn" type="submit">Registrar como pendiente</button>
+          <p class="aviso" id="aviso-tendencia"></p>
+        </form>
+        <form class="ficha" id="form-fuente">
+          <h3>Fuentes para revisar</h3>
+          <p>El agente lee el título, la descripción y los encabezados de estas páginas públicas y propone tendencias pendientes. Las fuentes registradas se revisan una vez al día mientras el agente está abierto.</p>
+          <label class="campo">Dirección<input name="url" type="url" required placeholder="https://"></label>
+          <div class="fila-botones">
+            <button class="btn" type="submit">Agregar fuente</button>
+            <button class="btn sec" type="button" id="revisar-fuentes">Revisar fuentes ahora</button>
+          </div>
+          <p class="aviso" id="aviso-fuente"></p>
+          <ul class="lista" id="fuentes"></ul>
+        </form>
+      </div>
+      <h2 style="margin-top:26px">Tendencias registradas</h2>
+      <ul class="lista" id="tendencias"></ul>
+      <h2 style="margin-top:26px">Opiniones sobre propuestas</h2>
+      <p class="intro">Cada «Me gusta» o «No me gusta» ajusta las composiciones y paletas de las próximas propuestas. Puedes añadir un comentario para explicar el motivo.</p>
+      <ul class="lista" id="opiniones"></ul>
+      <h2 style="margin-top:26px">Fuentes de tendencias sugeridas</h2>
+      <p class="intro">Puedes agregar estas referencias públicas de diseño como fuentes. El agente solo propone tendencias a partir de ellas; tú decides cuáles aprobar.</p>
+      <div class="fila-botones" id="fuentes-sugeridas">
+        <button class="btn sec mini" type="button" data-fuente-sugerida="https://www.awwwards.com/websites/" data-nombre="Awwwards">Awwwards</button>
+        <button class="btn sec mini" type="button" data-fuente-sugerida="https://godly.website/" data-nombre="Godly">Godly</button>
+        <button class="btn sec mini" type="button" data-fuente-sugerida="https://www.siteinspire.com/" data-nombre="Siteinspire">Siteinspire</button>
+        <button class="btn sec mini" type="button" data-fuente-sugerida="https://land-book.com/" data-nombre="Land-book">Land-book</button>
+      </div>
+    </div>
+
+    <div class="vista" id="vista-paginas">
+      <h1>Páginas creadas</h1>
+      <p class="intro">Páginas construidas por el agente a partir de propuestas aprobadas. Se guardan en la carpeta <code>paginas</code> del agente.</p>
+      <div class="pagina-creada" id="paginas"></div>
+      <h2 style="margin-top:26px">Propuestas</h2>
+      <ul class="lista" id="propuestas"></ul>
+    </div>
+
+    <div class="vista" id="vista-biblioteca">
+      <h1>Biblioteca</h1>
+      <p class="intro">Recursos locales organizados por tipo. Cada página muestra por separado su prompt de producción y su código fuente descargable. Las secciones de la biblioteca se pueden incorporar a una página creada desde «Páginas creadas».</p>
+      <div class="tipos" id="tipos-biblioteca"></div>
+      <div class="filtros">
+        <input id="bib-q" type="search" placeholder="Buscar por nombre, tema o categoría" aria-label="Buscar en la biblioteca">
+        <select id="bib-tono" aria-label="Tono"><option value="">Tono: cualquiera</option><option value="claro">Claro</option><option value="oscuro">Oscuro</option></select>
+        <select id="bib-categoria" aria-label="Categoría"><option value="">Categoría: cualquiera</option></select>
+        <select id="bib-ola" aria-label="Ola"><option value="">Ola: cualquiera</option></select>
+        <select id="bib-medio" aria-label="Medio"><option value="">Medio: cualquiera</option><option value="video">Con video</option></select>
+      </div>
+      <p class="aviso" id="bib-total"></p>
+      <div class="bib" id="bib-lista"></div>
+      <div class="fila-botones"><button class="btn sec" type="button" id="bib-mas" hidden>Cargar más</button></div>
+    </div>
+
+    <div class="vista" id="vista-favoritos">
+      <h1>Favoritos y estilos</h1>
+      <p class="intro">Guarda páginas como favoritas y conserva la composición y la paleta de una propuesta como estilo reutilizable. El estilo se elige en el formulario de creación.</p>
+      <h2>Páginas favoritas</h2>
+      <ul class="lista" id="favoritos-paginas"></ul>
+      <h2 style="margin-top:26px">Estilos guardados</h2>
+      <ul class="lista" id="favoritos-estilos"></ul>
+    </div>
+
+    <div class="vista" id="vista-mensajes">
+      <h1>Mensajes de contacto</h1>
+      <p class="intro">Mensajes enviados desde los formularios de las páginas. Se guardan en este equipo, en <code>agente-diseno/mensajes/contacto.json</code>, y no se suben al repositorio.</p>
+      <ul class="lista" id="mensajes-contacto"></ul>
+    </div>
+  </section>
+
+  <aside class="lateral">
+    <section class="panel">
+      <h2>Estado</h2>
+      <div class="cifras" id="cifras"></div>
+    </section>
+    <section class="panel">
+      <h2>Últimas propuestas</h2>
+      <ul class="lista" id="ultimas"></ul>
+    </section>
+    <section class="panel">
+      <h2>Vitrina</h2>
+      <p class="intro" id="texto-vitrina"></p>
+      <a class="btn sec" style="display:inline-block;text-decoration:none" href="/vitrina/index.html" target="_blank" rel="noopener">Abrir la vitrina</a>
+    </section>
+  </aside>
+</main>
+
+<script>
+const $ = (sel) => document.querySelector(sel);
+const escapar = (t) => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let estadoActual = null;
+const PALETAS_UI = { lino: 'Lino y café', cobalto: 'Noche y cobalto', bosque: 'Bosque', ciruela: 'Ciruela y albaricoque', arena: 'Arena y oliva', tinta: 'Tinta y lima', vino: 'Crema y vino', bruma: 'Bruma y azul', coral: 'Coral y carbón' };
+const LAYOUTS_UI = { capitulos: 'Capítulos', editorial: 'Editorial', cinematico: 'Cinematográfica', tablero: 'Tablero', bento: 'Retícula bento', galeria: 'Galería', dividida: 'Portada dividida', tipografico: 'Tipográfica cinematográfica' };
+const SECCIONES_UI = { galeria: 'Galería de imágenes', precios: 'Planes y precios', proceso: 'Proceso de trabajo', preguntas: 'Preguntas frecuentes', cifras: 'Cifras destacadas', contacto: 'Formulario de contacto' };
+const DEGRADADOS_UI = [['degradado-local-1', 'Amanecer cálido'], ['degradado-local-2', 'Noche cobalto'], ['degradado-local-3', 'Bosque profundo'], ['degradado-local-4', 'Aurora suave'], ['degradado-local-5', 'Coral y carbón'], ['degradado-local-6', 'Lino dorado']];
+let imagenesIds = [];
+let tipoBiblioteca = '';
+let favoritosActuales = { paginas: [], estilos: [] };
+
+function enlaceSeguro(url) {
+  return /^(\/(?!\/)|https?:\/\/)/.test(url) ? url : '#';
+}
+
+function markdown(texto) {
+  const lineas = escapar(texto).split('\n');
+  let html = '';
+  let enLista = false;
+  const linea = (t) => t
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, txt, url) => `<a href="${enlaceSeguro(url.replace(/&amp;/g, '&'))}" target="_blank" rel="noopener">${txt}</a>`);
+  for (const l of lineas) {
+    if (/^\s*-\s+/.test(l)) {
+      if (!enLista) { html += '<ul>'; enLista = true; }
+      html += '<li>' + linea(l.replace(/^\s*-\s+/, '')) + '</li>';
+      continue;
+    }
+    if (enLista) { html += '</ul>'; enLista = false; }
+    if (/^\s*---\s*$/.test(l)) { html += '<hr>'; continue; }
+    if (l.trim() === '') continue;
+    html += '<p>' + linea(l).replace(/ {2}$/, '') + '</p>';
+  }
+  if (enLista) html += '</ul>';
+  return html;
+}
+
+async function api(ruta, cuerpo) {
+  const opciones = cuerpo === undefined ? {} : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cuerpo) };
+  const respuesta = await fetch(ruta, opciones);
+  const datos = await respuesta.json().catch(() => ({ error: 'Respuesta no válida.' }));
+  return datos;
+}
+
+function agregarMensaje(tipo, contenidoHtml) {
+  const div = document.createElement('div');
+  div.className = 'msg ' + tipo;
+  div.innerHTML = contenidoHtml;
+  $('#mensajes').appendChild(div);
+  div.scrollIntoView({ behavior: 'smooth', block: 'end' });
+  return div;
+}
+
+function tarjetaOpciones(opciones) {
+  if (!opciones || !opciones.length) return '';
+  return '<div class="opciones">' + opciones.map(o => `
+    <article class="opcion">
+      ${o.imagen ? `<img src="${escapar(o.imagen)}" alt="Vista de ${escapar(o.name)}" loading="lazy">` : '<div class="sin-img"></div>'}
+      <div class="info">
+        ${o.best ? '<span class="mejor">La más indicada</span>' : ''}
+        <b>${escapar(o.name)}</b>
+        <small>${escapar(o.wave)} · ${escapar(o.cat)}</small>
+        <small>${escapar(o.desc)}</small>
+        <div class="acciones"><a href="${escapar(o.url)}" target="_blank" rel="noopener">Abrir</a>${o.prompt_url ? `<a href="${escapar(o.prompt_url)}" target="_blank" rel="noopener">Prompt</a>` : ''}</div>
+      </div>
+    </article>`).join('') + '</div>';
+}
+
+function tarjetaPropuesta(p, etiqueta) {
+  const c = p.colores || {};
+  const id = escapar(p.id);
+  return `<div class="propuesta${etiqueta === 'Propuesta principal' ? ' principal' : ''}" data-propuesta="${id}">
+    ${etiqueta ? `<span class="etiqueta">${escapar(etiqueta)}</span>` : ''}
+    <h3>Propuesta nueva: ${escapar(p.marca)}</h3>
+    <small>${id}</small>
+    <div class="datos">
+      <div><span>Metodología</span>${escapar(p.metodologia_nombre)}</div>
+      <div><span>Composición</span>${escapar(p.layout_nombre)}</div>
+      <div><span>Paleta</span>${escapar(p.paleta_nombre)}<div class="muestras"><i style="background:${escapar(c.fondo)}"></i><i style="background:${escapar(c.texto)}"></i><i style="background:${escapar(c.acento)}"></i><i style="background:${escapar(c.superficie)}"></i></div></div>
+      <div><span>Titular</span>${escapar((p.titular || []).join(' '))}</div>
+      ${p.descripcion ? `<div><span>Descripción</span>${escapar(p.descripcion)}</div>` : ''}
+      ${p.contenido_origen ? `<div><span>Contenido</span>${escapar(p.contenido_origen)}</div>` : ''}
+      <div><span>Imágenes</span>${(p.imagenes || []).length ? `${p.imagenes.length} imagen(es) propia(s)` : 'Imágenes locales relacionadas con el tema'}</div>
+      ${p.logo ? `<div><span>Logo</span><img src="/propuestas/logos/${escapar(p.logo)}" alt="Logo de ${escapar(p.marca)}" style="height:44px;max-width:140px;object-fit:contain"></div>` : ''}
+    </div>
+    <small>Técnicas: ${escapar((p.tecnicas_detalle || []).map(t => t.nombre).join(', '))}</small>
+    ${(p.secciones || []).length ? `<ul>${p.secciones.map(s => `<li><b>${escapar(s.titulo)}</b>: ${escapar(s.texto)}</li>`).join('')}</ul>` : ''}
+    <div class="fila-botones">
+      <button class="btn ok" type="button" data-aprobar="${id}">Aprobar y construir</button>
+      <a class="btn sec" style="text-decoration:none" href="/propuestas/${id}.md" target="_blank">Ver prompt</a>
+      <button class="btn sec mini" type="button" data-favorito="${id}">Favorito</button>
+      <button class="btn sec mini" type="button" data-guardar-estilo="${id}">Guardar estilo</button>
+      <button class="btn sec mini" type="button" data-opinion="gusta" data-id="${id}">Me gusta</button>
+      <button class="btn peligro mini" type="button" data-opinion="no gusta" data-id="${id}">No me gusta</button>
+    </div>
+    <p class="aviso"></p>
+  </div>`;
+}
+
+function tarjetasPropuestas(p, variantes) {
+  if (!variantes || !variantes.length) return tarjetaPropuesta(p);
+  return `<p><b>Elige una de las ${variantes.length + 1} variantes antes de construir.</b></p><div class="variantes">` +
+    tarjetaPropuesta(p, 'Propuesta principal') +
+    variantes.map((v, i) => tarjetaPropuesta(v, `Variante ${i + 2}`)).join('') + '</div>';
+}
+
+async function enviar(texto) {
+  texto = (texto || '').trim();
+  if (!texto) return;
+  agregarMensaje('usuario', '<p>' + escapar(texto) + '</p>');
+  $('#mensaje').value = '';
+  $('#enviar').disabled = true;
+  const espera = agregarMensaje('agente', '<p>Pensando…</p>');
+  try {
+    const datos = await api('/api/mensaje', { mensaje: texto });
+    let html = markdown(datos.texto || datos.error || '');
+    if (datos.propuesta) {
+      const partes = (datos.texto || '').split('\n\n---\n\n');
+      html = markdown(partes[0].split('\n').slice(0, 2).join('\n')) + tarjetaOpciones(datos.vitrina) + '<hr>' + tarjetasPropuestas(datos.propuesta, datos.variantes);
+    } else if (datos.vitrina && datos.vitrina.length) {
+      html = markdown((datos.texto || '').split('\n').slice(0, 1).join('\n')) + tarjetaOpciones(datos.vitrina) + '<p><a href="/vitrina/index.html" target="_blank" rel="noopener">Abrir la vitrina completa</a></p>';
+    }
+    espera.innerHTML = html;
+    if (datos.actualizar) cargarEstado();
+  } catch (error) {
+    espera.innerHTML = '<p>No se pudo contactar con el agente.</p>';
+  } finally {
+    $('#enviar').disabled = false;
+  }
+}
+
+$('#envio').addEventListener('submit', (e) => { e.preventDefault(); enviar($('#mensaje').value); });
+$('#mensaje').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); enviar($('#mensaje').value); }
+});
+document.querySelectorAll('[data-msg]').forEach(b => b.addEventListener('click', () => enviar(b.dataset.msg)));
+
+document.addEventListener('click', async (e) => {
+  const aprobar = e.target.closest('[data-aprobar]');
+  if (aprobar) {
+    aprobar.disabled = true;
+    const caja = aprobar.closest('.propuesta');
+    const aviso = caja.querySelector('.aviso');
+    aviso.textContent = 'Construyendo la página…';
+    const r = await api('/api/propuesta/aprobar', { id: aprobar.dataset.aprobar });
+    if (r.ok) {
+      const enlaces = `<a href="${escapar(r.url)}" target="_blank" rel="noopener">abrir ${escapar(r.slug)}</a>` +
+        (r.prompt_url ? ` · <a href="${escapar(r.prompt_url)}" target="_blank" rel="noopener">prompt de producción</a>` : '') +
+        (r.descarga_url ? ` · <a href="${escapar(r.descarga_url)}">descargar código fuente (ZIP)</a>` : '');
+      aviso.innerHTML = `Página construida: ${enlaces}` + revisionHtml(r.revision);
+      agregarMensaje('agente', `<p>Construí la página <strong>${escapar(r.slug)}</strong>. ${enlaces}</p>` + revisionHtml(r.revision));
+    } else {
+      aviso.textContent = r.error || 'No se pudo construir.';
+      aprobar.disabled = false;
+    }
+    cargarEstado();
+    return;
+  }
+  const publicar = e.target.closest('[data-publicar]');
+  if (publicar) {
+    const slug = publicar.dataset.publicar;
+    if (!confirm(`¿Publicar la página «${slug}» en la vitrina? Se agregará su tarjeta, su imagen de portada y su prompt.`)) return;
+    publicar.disabled = true;
+    publicar.textContent = 'Publicando…';
+    const r = await api('/api/pagina/publicar', { slug, aprobado: true });
+    const aviso = publicar.parentElement.querySelector('.aviso-publicar');
+    if (aviso) aviso.innerHTML = r.ok ? `${escapar(r.mensaje)} <a href="${escapar(r.url)}" target="_blank" rel="noopener">Abrir en la vitrina</a>` : escapar(r.error || 'No se pudo publicar.');
+    if (!r.ok) { publicar.disabled = false; publicar.textContent = 'Publicar en la vitrina'; }
+    cargarEstado();
+    return;
+  }
+  const revisar = e.target.closest('[data-revisar]');
+  if (revisar) {
+    revisar.disabled = true;
+    const caja = revisar.closest('.ficha').querySelector('.revision-caja');
+    caja.innerHTML = '<div class="revision">Revisando escritorio y móvil…</div>';
+    const r = await api('/api/pagina/revisar', { slug: revisar.dataset.revisar });
+    caja.innerHTML = r.ok ? revisionHtml(r.revision) : `<div class="revision mal">${escapar(r.error || 'No se pudo revisar.')}</div>`;
+    revisar.disabled = false;
+    return;
+  }
+  const opinion = e.target.closest('[data-opinion]');
+  if (opinion) {
+    const comentario = prompt('Comentario opcional sobre esta propuesta:', '') || '';
+    const r = await api('/api/opinion', { id: opinion.dataset.id, valor: opinion.dataset.opinion, comentario });
+    const aviso = opinion.closest('.propuesta')?.querySelector('.aviso');
+    if (aviso) aviso.textContent = r.ok ? 'Opinión guardada. La usaré en las próximas propuestas.' : (r.error || 'No se pudo guardar.');
+    cargarEstado();
+    return;
+  }
+  const decidirT = e.target.closest('[data-tendencia]');
+  if (decidirT) {
+    await api('/api/tendencia/decidir', { id: decidirT.dataset.tendencia, aprobar: decidirT.dataset.decision === 'aprobar' });
+    cargarEstado();
+    return;
+  }
+  const decidirM = e.target.closest('[data-metodologia]');
+  if (decidirM) {
+    await api('/api/metodologia/decidir', { id: decidirM.dataset.metodologia, aprobar: decidirM.dataset.decision === 'aprobar' });
+    cargarEstado();
+    return;
+  }
+  const quitar = e.target.closest('[data-quitar-fuente]');
+  if (quitar) {
+    await api('/api/fuente', { url: quitar.dataset.quitarFuente, quitar: true });
+    cargarEstado();
+    return;
+  }
+  const vista = e.target.closest('[data-vista]');
+  if (vista) {
+    document.querySelectorAll('[data-vista]').forEach(b => b.classList.toggle('activo', b === vista));
+    document.querySelectorAll('.vista').forEach(v => v.classList.toggle('activa', v.id === 'vista-' + vista.dataset.vista));
+  }
+});
+
+$('#reaprender').addEventListener('click', async () => {
+  $('#aviso-conocimiento').textContent = 'Leyendo la biblioteca…';
+  const r = await api('/api/aprender', {});
+  $('#aviso-conocimiento').textContent = r.prompts_leidos ? `Leí ${r.prompts_leidos} prompts y ${r.paginas_construidas_leidas} páginas.` : (r.error || '');
+  cargarEstado();
+});
+
+$('#form-tendencia').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const datos = Object.fromEntries(new FormData(e.target).entries());
+  const r = await api('/api/tendencia', datos);
+  $('#aviso-tendencia').textContent = r.ok ? 'Tendencia registrada como pendiente.' : (r.error || 'No se pudo registrar.');
+  if (r.ok) e.target.reset();
+  cargarEstado();
+});
+
+$('#form-fuente').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const datos = Object.fromEntries(new FormData(e.target).entries());
+  const r = await api('/api/fuente', datos);
+  $('#aviso-fuente').textContent = r.ok ? 'Fuente agregada.' : (r.error || 'No se pudo agregar.');
+  if (r.ok) e.target.reset();
+  cargarEstado();
+});
+
+$('#revisar-fuentes').addEventListener('click', async () => {
+  $('#aviso-fuente').textContent = 'Revisando fuentes…';
+  const r = await api('/api/fuentes/revisar', {});
+  if (!r.fuentes) $('#aviso-fuente').textContent = 'No hay fuentes registradas.';
+  else $('#aviso-fuente').textContent = `Revisé ${r.fuentes} fuentes. Tendencias nuevas: ${r.nuevas.length}. Problemas: ${r.errores.length}.`;
+  cargarEstado();
+});
+
+function pintarEstado(s) {
+  estadoActual = s;
+  const c = s.conocimiento || {};
+  const pendientes = (s.tendencias || []).filter(t => t.estado === 'pendiente').length;
+  $('#cifras').innerHTML = [
+    [c.prompts_leidos, 'prompts leídos'],
+    [c.paginas_construidas_leidas, 'páginas estudiadas'],
+    [c.tecnicas, 'técnicas'],
+    [c.metodologias_activas, 'metodologías activas'],
+    [s.vitrina?.paginas, 'páginas en la vitrina'],
+    [(s.paginas || []).length, 'páginas del agente'],
+    [pendientes, 'tendencias pendientes'],
+    [s.opiniones, 'opiniones'],
+  ].map(([n, t]) => `<div><b>${escapar(n ?? 0)}</b><span>${t}</span></div>`).join('');
+
+  $('#texto-vitrina').textContent = `${s.vitrina?.paginas ?? 0} páginas construidas, organizadas en ${(s.vitrina?.olas || []).filter(o => o.startsWith('Ola')).length} olas.`;
+
+  $('#ultimas').innerHTML = (s.propuestas || []).slice(0, 5).map(p => `<li><b>${escapar(p.marca)}</b><span class="estado ${escapar(p.estado)}">${escapar(p.estado)}</span><small>${escapar(p.layout_nombre)} · ${escapar(p.metodologia_nombre)}</small>${p.slug ? `<a href="/paginas/${escapar(p.slug)}/index.html" target="_blank" rel="noopener">Abrir página</a>` : ''}</li>`).join('') || '<li><small>Aún no hay propuestas.</small></li>';
+
+  const maximo = Math.max(1, ...(s.tecnicas || []).map(t => t.prompts || 0));
+  $('#tecnicas').innerHTML = [...(s.tecnicas || [])].sort((a, b) => (b.prompts || 0) - (a.prompts || 0)).map(t => `
+    <article class="ficha"><h3><a href="/conocimiento/tecnicas/${escapar(t.id)}.md" target="_blank">${escapar(t.nombre)}</a></h3>
+    <p>${escapar(t.familia)} · ${t.prompts || 0} prompts · ${escapar(t.origen)}${t.preferencia ? ` · preferencia ${t.preferencia > 0 ? '+' : ''}${t.preferencia}` : ''}</p>
+    <div class="barra"><i style="width:${Math.round(((t.prompts || 0) / maximo) * 100)}%"></i></div></article>`).join('');
+
+  $('#metodologias').innerHTML = (s.metodologias || []).map(m => `<article class="ficha"><h3>${escapar(m.nombre)}</h3><p>${escapar(m.origen)}<span class="estado ${escapar(m.estado)}">${escapar(m.estado)}</span></p><small>${escapar((m.tecnicas || []).join(', '))}</small></article>`).join('');
+
+  $('#metodologias-propuestas').innerHTML = (s.metodologias_propuestas || []).map(m => `
+    <article class="ficha"><h3>${escapar(m.nombre)}</h3><p>${escapar(m.descripcion)}</p>
+    <div class="fila-botones"><button class="btn ok mini" type="button" data-metodologia="${escapar(m.id)}" data-decision="aprobar">Aprobar</button><button class="btn peligro mini" type="button" data-metodologia="${escapar(m.id)}" data-decision="rechazar">Rechazar</button></div></article>`).join('') || '<p class="intro">No hay metodologías nuevas pendientes.</p>';
+
+  $('#tendencias').innerHTML = (s.tendencias || []).map(t => `<li><b>${escapar(t.nombre)}</b><span class="estado ${escapar(t.estado)}">${escapar(t.estado)}</span>
+    <small>${escapar(t.resumen)}</small>
+    ${t.fuente ? `<small>Fuente: <a href="${enlaceSeguro(escapar(t.fuente))}" target="_blank" rel="noopener">${escapar(t.fuente)}</a></small>` : ''}
+    ${t.estado === 'pendiente' ? `<div class="fila-botones"><button class="btn ok mini" type="button" data-tendencia="${escapar(t.id)}" data-decision="aprobar">Aprobar</button><button class="btn peligro mini" type="button" data-tendencia="${escapar(t.id)}" data-decision="rechazar">Rechazar</button></div>` : ''}</li>`).join('') || '<li><small>No hay tendencias registradas.</small></li>';
+
+  $('#opiniones').innerHTML = (s.lista_opiniones || []).map(o => `<li><b>${escapar(o.referencia)}</b><span class="estado ${o.valor === 'gusta' ? 'aprobada' : 'rechazada'}">${escapar(o.valor)}</span><small>${escapar(o.layout)} · ${escapar(o.paleta)}</small>${o.comentario ? `<small>${escapar(o.comentario)}</small>` : ''}</li>`).join('') || '<li><small>Todavía no hay opiniones.</small></li>';
+  const ia = s.ia || {};
+  $('#estado-ia').textContent = ia.configurada
+    ? `El contenido de las propuestas se redacta con ${ia.proveedor || 'la IA configurada'}. Si la IA no responde, se usa la redacción local.`
+    : 'No hay una clave de IA configurada. El contenido de las propuestas se redacta localmente a partir de cada idea. Puedes configurar una clave en la vitrina.';
+
+  $('#fuentes').innerHTML = (s.fuentes || []).map(f => `<li><b>${escapar(f.nombre)}</b><small>${escapar(f.url)}</small><small>Última revisión: ${escapar(f.ultima_revision || 'pendiente')}</small><button class="btn peligro mini" type="button" data-quitar-fuente="${escapar(f.url)}">Quitar</button></li>`).join('') || '<li><small>No hay fuentes registradas.</small></li>';
+
+  $('#paginas').innerHTML = (s.paginas || []).map(p => `<article class="ficha"><iframe src="${escapar(p.url)}" title="Vista de ${escapar(p.name)}" loading="lazy" tabindex="-1"></iframe><h3>${escapar(p.name)}</h3><p>${escapar(p.layout)} · ${escapar(p.paleta)}</p><a href="${escapar(p.url)}" target="_blank" rel="noopener">Abrir página</a>${p.prompt_url ? ` · <a href="${escapar(p.prompt_url)}" target="_blank">Prompt de producción</a>` : ''} · <a href="/api/pagina/descargar?slug=${encodeURIComponent(p.slug)}">Descargar código fuente</a>
+    <div class="revision-caja">${revisionHtml(p.revision)}</div>
+    <div class="fila-botones">
+      <button class="btn sec mini" type="button" data-revisar="${escapar(p.slug)}">Revisar escritorio y móvil</button>
+      <button class="btn sec mini" type="button" data-favorito="${escapar(p.slug)}">Favorito</button>
+      <button class="btn sec mini" type="button" data-guardar-estilo="${escapar(p.slug)}">Guardar estilo</button>
+      <button class="btn sec mini" type="button" data-opinion-pagina="gusta" data-id="${escapar(p.slug)}">Me gusta</button>
+      <button class="btn peligro mini" type="button" data-opinion-pagina="no gusta" data-id="${escapar(p.slug)}">No me gusta</button>
+      ${p.en_vitrina ? `<a class="btn sec mini" style="text-decoration:none" href="/vitrina/${escapar(p.vitrina_slug || 'prod-' + p.slug)}/index.html" target="_blank" rel="noopener">Ya está en la vitrina</a>` : `<button class="btn ok mini" type="button" data-publicar="${escapar(p.slug)}">Publicar en la vitrina</button>`}
+    </div>
+    <p class="aviso aviso-publicar"></p>
+    <details class="marca-form"><summary>Modificar la página y ver versiones</summary>
+      <form class="editor" data-editar="${escapar(p.slug)}">
+        <label class="campo ancho">Titular<input name="titular" maxlength="120" placeholder="Nuevo titular. Usa | para separar dos líneas"></label>
+        <label class="campo ancho">Descripción<input name="descripcion" maxlength="300"></label>
+        <label class="campo">Texto del botón<input name="accion" maxlength="40"></label>
+        <label class="campo">Nombre<input name="marca" maxlength="40"></label>
+        <label class="campo">Paleta<select name="paleta"><option value="">Sin cambio</option>${Object.entries(PALETAS_UI).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></label>
+        <label class="campo">Composición<select name="layout"><option value="">Sin cambio</option>${Object.entries(LAYOUTS_UI).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></label>
+        <label class="campo">Tipografía del título<select name="fuente"><option value="">Sin cambio</option><option value="serif">Serif</option><option value="sans">Sans serif</option><option value="condensada">Condensada</option></select></label>
+        <label class="campo">Fondo degradado<select name="degradado"><option value="">Sin cambio</option>${DEGRADADOS_UI.map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}<option value="quitar">Quitar degradado</option></select></label>
+        <div class="ancho colores">
+          <label><input type="checkbox" name="usar_colores"> Cambiar colores</label>
+          <label>Fondo <input type="color" name="color_fondo" value="#142d35"></label>
+          <label>Acento <input type="color" name="color_acento" value="#4aaea4"></label>
+          <label>Texto <input type="color" name="color_texto" value="#ffffff"></label>
+        </div>
+        <label class="campo">Agregar sección<select name="agregar_seccion"><option value="">Ninguna</option>${Object.entries(SECCIONES_UI).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></label>
+        <label class="campo">Quitar sección<select name="quitar_seccion"><option value="">Ninguna</option>${Object.entries(SECCIONES_UI).filter(([k]) => k !== 'contacto').map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></label>
+        <label class="campo">Sección de contenido a cambiar<select name="seccion_indice"><option value="">Ninguna</option><option value="1">Sección 1</option><option value="2">Sección 2</option><option value="3">Sección 3</option></select></label>
+        <label class="campo">Nuevo título de esa sección<input name="seccion_titulo" maxlength="60"></label>
+        <label class="campo ancho">Nuevo texto de esa sección<input name="seccion_texto" maxlength="300"></label>
+        <label class="campo ancho">Reemplazar imágenes (PNG, JPG o WEBP)<input type="file" name="imagenes" accept="image/png,image/jpeg,image/webp" multiple></label>
+        <div class="ancho fila-botones"><button class="btn" type="submit">Aplicar cambios</button><span class="aviso aviso-editar"></span></div>
+      </form>
+      <div class="versiones" data-versiones="${escapar(p.slug)}"><button class="btn sec mini" type="button" data-ver-versiones="${escapar(p.slug)}">Ver versiones</button><ul class="lista"></ul></div>
+    </details>
+    </article>`).join('') || '<p class="intro">Todavía no hay páginas creadas.</p>';
+
+  $('#propuestas').innerHTML = (s.propuestas || []).map(p => `<li><b>${escapar(p.marca)}</b><span class="estado ${escapar(p.estado)}">${escapar(p.estado)}</span><small>${escapar(p.idea)}</small><small><code>${escapar(p.id)}</code> · <a href="/propuestas/${escapar(p.id)}.md" target="_blank">prompt</a></small></li>`).join('') || '<li><small>Aún no hay propuestas.</small></li>';
+}
+
+function revisionHtml(r) {
+  if (!r || !r.resumen) return '';
+  const problemas = (r.problemas || []).map(t => `<li>${escapar(t)}</li>`).join('');
+  const avisos = (r.avisos || []).map(t => `<li>${escapar(t)}</li>`).join('');
+  const peso = r.peso_mb !== undefined ? `<small>Peso de la página y sus recursos: ${escapar(r.peso_mb)} MB. La revisión incluye título, descripción, encabezados y textos alternativos.</small>` : '';
+  return `<div class="revision ${r.ok ? 'bien' : 'mal'}"><b>${escapar(r.resumen)}</b>${problemas ? `<ul>${problemas}</ul>` : ''}${avisos ? `<ul>${avisos}</ul>` : ''}${peso}</div>`;
+}
+
+let logoId = '';
+function leerArchivo(archivo) {
+  return new Promise((resolve, reject) => {
+    const lector = new FileReader();
+    lector.onload = () => resolve(lector.result);
+    lector.onerror = () => reject(lector.error);
+    lector.readAsDataURL(archivo);
+  });
+}
+
+$('#logo-archivo').addEventListener('change', async (e) => {
+  const archivo = e.target.files[0];
+  const vista = $('#logo-vista');
+  logoId = '';
+  if (!archivo) { vista.hidden = true; return; }
+  $('#aviso-marca').textContent = 'Leyendo el logo…';
+  try {
+    const contenido = await leerArchivo(archivo);
+    const r = await api('/api/logo', { nombre: archivo.name, contenido });
+    if (!r.ok) {
+      $('#aviso-marca').textContent = r.error || 'No pude leer el logo.';
+      vista.hidden = true;
+      return;
+    }
+    logoId = r.logo_id;
+    const colores = r.colores || {};
+    const form = $('#form-marca');
+    if (colores.fondo) form.color_fondo.value = colores.fondo;
+    if (colores.acento) form.color_acento.value = colores.acento;
+    if (colores.texto) form.color_texto.value = colores.texto;
+    $('#usar-colores').checked = true;
+    vista.innerHTML = `<img src="${escapar(r.url)}" alt="Logo cargado"><small>Colores del logo: ${escapar([colores.fondo, colores.acento, colores.texto].filter(Boolean).join(', ') || 'sin colores reconocidos')}. Puedes ajustarlos.</small>`;
+    vista.hidden = false;
+    $('#aviso-marca').textContent = '';
+  } catch (error) {
+    $('#aviso-marca').textContent = 'No pude leer el logo.';
+  }
+});
+
+$('#form-marca').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const form = e.target;
+  const datos = Object.fromEntries(new FormData(form).entries());
+  delete datos.logo;
+  datos.logo_id = logoId;
+  datos.imagenes = imagenesIds;
+  if (!$('#usar-colores').checked && !logoId) {
+    delete datos.color_fondo;
+    delete datos.color_acento;
+    delete datos.color_texto;
+  }
+  if (!$('#usar-colores').checked && logoId) {
+    delete datos.color_fondo;
+    delete datos.color_acento;
+    delete datos.color_texto;
+  }
+  $('#enviar-marca').disabled = true;
+  $('#aviso-marca').textContent = 'Preparando la propuesta…';
+  agregarMensaje('usuario', '<p>' + escapar(datos.idea) + (datos.marca ? ' · ' + escapar(datos.marca) : '') + (logoId ? ' · con logo' : '') + '</p>');
+  const espera = agregarMensaje('agente', '<p>Pensando…</p>');
+  try {
+    const r = await api('/api/propuesta/marca', datos);
+    if (r.ok && r.propuesta) {
+      espera.innerHTML = tarjetaOpciones(r.propuesta.vitrina) + '<hr>' + tarjetasPropuestas(r.propuesta, r.variantes);
+      $('#aviso-marca').textContent = 'Propuesta lista. Revísala en la conversación.';
+      cargarEstado();
+    } else {
+      espera.innerHTML = '<p>' + escapar(r.error || 'No se pudo crear la propuesta.') + '</p>';
+      $('#aviso-marca').textContent = r.error || 'No se pudo crear la propuesta.';
+    }
+  } catch (error) {
+    espera.innerHTML = '<p>No se pudo contactar con el agente.</p>';
+  } finally {
+    $('#enviar-marca').disabled = false;
+  }
+});
+
+async function subirImagenes(archivos) {
+  const ids = [];
+  for (const archivo of Array.from(archivos).slice(0, 6)) {
+    if (archivo.size > 4 * 1024 * 1024) throw new Error(`«${archivo.name}» pesa más de 4 MB.`);
+    const contenido = await leerArchivo(archivo);
+    const r = await api('/api/imagen', { nombre: archivo.name, contenido });
+    if (!r.ok) throw new Error(r.error || 'No pude subir una imagen.');
+    ids.push({ id: r.imagen_id, url: r.url });
+  }
+  return ids;
+}
+
+$('#imagenes-archivo').addEventListener('change', async (e) => {
+  const vista = $('#imagenes-vista');
+  imagenesIds = [];
+  vista.innerHTML = '';
+  if (!e.target.files.length) return;
+  $('#aviso-marca').textContent = 'Subiendo imágenes…';
+  try {
+    const subidas = await subirImagenes(e.target.files);
+    imagenesIds = subidas.map(s => s.id);
+    vista.innerHTML = subidas.map((s, i) => `<img src="${escapar(s.url)}" alt="Imagen propia ${i + 1}">`).join('');
+    $('#aviso-marca').textContent = `${subidas.length} imagen(es) lista(s).`;
+  } catch (error) {
+    $('#aviso-marca').textContent = error.message || 'No pude subir las imágenes.';
+  }
+});
+
+async function cargarFavoritos() {
+  const datos = await api('/api/favoritos');
+  favoritosActuales = { paginas: datos.paginas || [], estilos: datos.estilos || [] };
+  const selector = $('#estilo-guardado');
+  const elegido = selector.value;
+  selector.innerHTML = '<option value="">Sin estilo guardado</option>' + favoritosActuales.estilos.map(e => `<option value="${escapar(e.id)}">${escapar(e.nombre)} · ${escapar(e.layout_nombre)} · ${escapar(e.paleta_nombre)}</option>`).join('');
+  selector.value = elegido;
+  $('#favoritos-paginas').innerHTML = favoritosActuales.paginas.map(p => `<li><b><a href="${escapar(p.url)}" target="_blank" rel="noopener">${escapar(p.nombre)}</a></b><small>${escapar(p.tipo)}</small><button class="btn peligro mini" type="button" data-quitar-favorito="${escapar(p.referencia)}">Quitar</button></li>`).join('') || '<li><small>No hay páginas favoritas.</small></li>';
+  $('#favoritos-estilos').innerHTML = favoritosActuales.estilos.map(e => {
+    const c = e.colores || {};
+    return `<li><b>${escapar(e.nombre)}</b><small>${escapar(e.layout_nombre)} · ${escapar(e.paleta_nombre)} · origen: ${escapar(e.origen)}</small><div class="muestras"><i style="background:${escapar(c.fondo)}"></i><i style="background:${escapar(c.texto)}"></i><i style="background:${escapar(c.acento)}"></i></div><button class="btn peligro mini" type="button" data-quitar-estilo="${escapar(e.id)}">Quitar</button></li>`;
+  }).join('') || '<li><small>No hay estilos guardados.</small></li>';
+}
+
+async function cargarMensajes() {
+  const datos = await api('/api/contacto');
+  $('#mensajes-contacto').innerHTML = (datos.mensajes || []).map(m => `<li><b>${escapar(m.nombre || 'Sin nombre')}</b> · ${escapar(m.correo)}<small>Página: ${escapar(m.pagina)} · ${escapar((m.fecha || '').replace('T', ' ').slice(0, 16))} UTC</small><small>${escapar(m.mensaje)}</small></li>`).join('') || '<li><small>Todavía no hay mensajes de contacto.</small></li>';
+}
+
+function rellenarOpciones(selector, valores, etiqueta) {
+  const actual = selector.value;
+  selector.innerHTML = `<option value="">${etiqueta}</option>` + valores.map(v => `<option value="${escapar(v)}">${escapar(v)}</option>`).join('');
+  selector.value = actual;
+}
+
+let bibDesde = 0;
+
+async function cargarBiblioteca(agregar) {
+  if (agregar !== true) bibDesde = 0;
+  const params = new URLSearchParams({
+    q: $('#bib-q').value, tipo: tipoBiblioteca, tono: $('#bib-tono').value,
+    categoria: $('#bib-categoria').value, ola: $('#bib-ola').value, medio: $('#bib-medio').value,
+    desde: bibDesde,
+  });
+  const datos = await api('/api/biblioteca?' + params.toString());
+  bibDesde += (datos.elementos || []).length;
+  $('#bib-mas').hidden = bibDesde >= (datos.total || 0);
+  $('#tipos-biblioteca').innerHTML = `<button class="chip ${tipoBiblioteca === '' ? 'activo' : ''}" type="button" data-tipo="">Todos</button>` +
+    Object.entries(datos.tipos || {}).map(([k, v]) => `<button class="chip ${tipoBiblioteca === k ? 'activo' : ''}" type="button" data-tipo="${escapar(k)}">${escapar(v)} (${(datos.conteo || {})[k] ?? 0})</button>`).join('');
+  rellenarOpciones($('#bib-categoria'), datos.categorias || [], 'Categoría: cualquiera');
+  rellenarOpciones($('#bib-ola'), datos.olas || [], 'Ola: cualquiera');
+  $('#bib-total').textContent = `${datos.total || 0} resultado(s). Se muestran ${bibDesde}.`;
+  const favoritos = new Set(favoritosActuales.paginas.map(p => p.referencia));
+  const tarjetas = (datos.elementos || []).map(e => {
+    const vista = e.imagen ? `<img src="${escapar(e.imagen)}" alt="Vista de ${escapar(e.nombre)}" loading="lazy">`
+      : e.degradado ? `<div class="muestra" style="background:${escapar(e.degradado)}" role="img" aria-label="Degradado ${escapar(e.nombre)}"></div>`
+      : e.video_url ? `<video class="muestra" src="${escapar(e.video_url)}" muted loop autoplay playsinline preload="metadata"></video>`
+      : '<div class="muestra"></div>';
+    const puedeFavorito = e.formato === 'archivo fuente HTML';
+    return `<article>${vista}<div class="cuerpo">
+      <span>${(e.tipos_elemento || [e.tipo_nombre]).map(t => `<span class="etiqueta">${escapar(t)}</span>`).join(' ')}${e.formato === 'archivo fuente HTML' && e.en_catalogo === false ? ' <span class="etiqueta">Fuera del catálogo</span>' : ''}</span>
+      <b>${escapar(e.nombre)}</b>
+      <small>${escapar([e.categoria, e.ola].filter(Boolean).join(' · '))}</small>
+      ${e.descripcion ? `<small>${escapar(e.descripcion)}</small>` : ''}
+      <small>${escapar(e.formato || '')}</small>
+      <div class="acciones">
+        ${e.url ? `<a href="${escapar(e.url)}" target="_blank" rel="noopener">Abrir</a>` : ''}
+        ${e.prompt_url ? `<a href="${escapar(e.prompt_url)}" target="_blank" rel="noopener">Prompt</a>` : ''}
+        ${e.fuente_url ? `<a href="${escapar(e.fuente_url)}" target="_blank" rel="noopener">Archivo fuente</a>` : ''}
+        ${e.descarga_url ? `<a href="${escapar(e.descarga_url)}">Descargar ZIP</a>` : ''}
+        ${e.video_url ? `<a href="${escapar(e.video_url)}" target="_blank" rel="noopener">Video</a>` : ''}
+        ${puedeFavorito ? `<button class="btn sec mini" type="button" data-favorito="${escapar(e.id)}" data-quitar="${favoritos.has(e.id) ? '1' : ''}">${favoritos.has(e.id) ? 'Quitar favorito' : 'Favorito'}</button>` : ''}
+      </div></div></article>`;
+  }).join('');
+  if (agregar === true) $('#bib-lista').insertAdjacentHTML('beforeend', tarjetas);
+  else $('#bib-lista').innerHTML = tarjetas || '<p class="intro">No hay resultados con esos filtros.</p>';
+}
+
+$('#bib-mas').addEventListener('click', () => cargarBiblioteca(true));
+
+let temporizadorBusqueda;
+['#bib-q'].forEach(s => $(s).addEventListener('input', () => { clearTimeout(temporizadorBusqueda); temporizadorBusqueda = setTimeout(cargarBiblioteca, 250); }));
+['#bib-tono', '#bib-categoria', '#bib-ola', '#bib-medio'].forEach(s => $(s).addEventListener('change', cargarBiblioteca));
+
+document.addEventListener('submit', async (e) => {
+  const form = e.target.closest('[data-editar]');
+  if (!form) return;
+  e.preventDefault();
+  const slug = form.dataset.editar;
+  const aviso = form.querySelector('.aviso-editar');
+  const f = new FormData(form);
+  const cambios = {};
+  for (const campo of ['titular', 'descripcion', 'accion', 'marca', 'paleta', 'layout', 'fuente', 'agregar_seccion', 'quitar_seccion']) {
+    const valor = String(f.get(campo) || '').trim();
+    if (valor) cambios[campo] = valor;
+  }
+  const degradado = String(f.get('degradado') || '');
+  if (degradado === 'quitar') cambios.quitar_degradado = true;
+  else if (degradado) cambios.degradado = degradado;
+  if (f.get('usar_colores')) {
+    cambios.color_fondo = f.get('color_fondo');
+    cambios.color_acento = f.get('color_acento');
+    cambios.color_texto = f.get('color_texto');
+  }
+  if (f.get('seccion_indice')) {
+    cambios.seccion = { indice: Number(f.get('seccion_indice')), titulo: f.get('seccion_titulo'), texto: f.get('seccion_texto') };
+  }
+  aviso.textContent = 'Aplicando cambios y revisando la página…';
+  try {
+    const archivos = form.querySelector('input[name=imagenes]').files;
+    if (archivos.length) cambios.imagenes = (await subirImagenes(archivos)).map(s => s.id);
+    const r = await api('/api/pagina/modificar', { slug, cambios });
+    if (r.ok) {
+      aviso.innerHTML = `Cambios aplicados: ${escapar(r.cambios.join(', '))}. Versión ${escapar(r.version)}. <a href="${escapar(r.url)}?v=${Date.now()}" target="_blank" rel="noopener">Abrir la página</a>` + revisionHtml(r.revision);
+      cargarEstado();
+    } else {
+      aviso.textContent = r.error || 'No se pudieron aplicar los cambios.';
+    }
+  } catch (error) {
+    aviso.textContent = error.message || 'No se pudieron aplicar los cambios.';
+  }
+});
+
+document.addEventListener('click', async (e) => {
+  const tipo = e.target.closest('[data-tipo]');
+  if (tipo) { tipoBiblioteca = tipo.dataset.tipo; cargarBiblioteca(); return; }
+
+  const fav = e.target.closest('[data-favorito]');
+  if (fav) {
+    const r = await api('/api/favorito', { referencia: fav.dataset.favorito, quitar: fav.dataset.quitar === '1' });
+    const aviso = fav.closest('.propuesta')?.querySelector('.aviso') || fav.closest('.ficha')?.querySelector('.aviso-publicar');
+    if (aviso) aviso.textContent = r.ok ? (fav.dataset.quitar === '1' ? 'Quitado de favoritos.' : 'Guardado en favoritos.') : (r.error || 'No se pudo guardar.');
+    await cargarFavoritos();
+    if ($('#vista-biblioteca').classList.contains('activa')) cargarBiblioteca();
+    return;
+  }
+  const quitarFav = e.target.closest('[data-quitar-favorito]');
+  if (quitarFav) { await api('/api/favorito', { referencia: quitarFav.dataset.quitarFavorito, quitar: true }); cargarFavoritos(); return; }
+
+  const estilo = e.target.closest('[data-guardar-estilo]');
+  if (estilo) {
+    const nombre = prompt('Nombre del estilo (opcional):', '') ;
+    if (nombre === null) return;
+    const r = await api('/api/estilo', { referencia: estilo.dataset.guardarEstilo, nombre });
+    const aviso = estilo.closest('.propuesta')?.querySelector('.aviso') || estilo.closest('.ficha')?.querySelector('.aviso-publicar');
+    if (aviso) aviso.textContent = r.ok ? `Estilo «${r.estilo.nombre}» guardado. Puedes elegirlo al crear una propuesta.` : (r.error || 'No se pudo guardar el estilo.');
+    cargarFavoritos();
+    return;
+  }
+  const quitarEstilo = e.target.closest('[data-quitar-estilo]');
+  if (quitarEstilo) { await api('/api/estilo', { id: quitarEstilo.dataset.quitarEstilo, quitar: true }); cargarFavoritos(); return; }
+
+  const opinionPagina = e.target.closest('[data-opinion-pagina]');
+  if (opinionPagina) {
+    const comentario = prompt('Comentario opcional sobre esta página:', '') || '';
+    const r = await api('/api/opinion', { id: opinionPagina.dataset.id, valor: opinionPagina.dataset.opinionPagina, comentario });
+    const aviso = opinionPagina.closest('.ficha')?.querySelector('.aviso-publicar');
+    if (aviso) aviso.textContent = r.ok ? 'Opinión guardada. La usaré en las próximas propuestas.' : (r.error || 'No se pudo guardar.');
+    cargarEstado();
+    return;
+  }
+
+  const verVersiones = e.target.closest('[data-ver-versiones]');
+  if (verVersiones) {
+    const caja = verVersiones.closest('.versiones');
+    const r = await api('/api/pagina/versiones?slug=' + encodeURIComponent(verVersiones.dataset.verVersiones));
+    caja.querySelector('ul').innerHTML = (r.versiones || []).map(v => `<li><b>${escapar(v.version)}</b> · ${escapar(v.motivo || '')}<small>${escapar((v.fecha || '').replace('T', ' ').slice(0, 16))} UTC</small><a href="${escapar(v.url)}" target="_blank" rel="noopener">Ver esta versión</a> <button class="btn sec mini" type="button" data-restaurar="${escapar(v.version)}" data-slug="${escapar(verVersiones.dataset.verVersiones)}">Restaurar</button></li>`).join('') || '<li><small>Todavía no hay versiones guardadas.</small></li>';
+    return;
+  }
+  const restaurar = e.target.closest('[data-restaurar]');
+  if (restaurar) {
+    if (!confirm(`¿Restaurar la versión ${restaurar.dataset.restaurar}? La versión actual también se conserva en el historial.`)) return;
+    const r = await api('/api/pagina/restaurar', { slug: restaurar.dataset.slug, version: restaurar.dataset.restaurar });
+    const aviso = restaurar.closest('.ficha')?.querySelector('.aviso-publicar');
+    if (aviso) aviso.textContent = r.ok ? `Versión ${restaurar.dataset.restaurar} restaurada.` : (r.error || 'No se pudo restaurar.');
+    cargarEstado();
+    return;
+  }
+
+  const sugerida = e.target.closest('[data-fuente-sugerida]');
+  if (sugerida) {
+    const r = await api('/api/fuente', { url: sugerida.dataset.fuenteSugerida, nombre: sugerida.dataset.nombre });
+    $('#aviso-fuente').textContent = r.ok ? `Fuente «${sugerida.dataset.nombre}» agregada.` : (r.error || 'No se pudo agregar.');
+    cargarEstado();
+    return;
+  }
+
+  const vista = e.target.closest('[data-vista]');
+  if (vista) {
+    if (vista.dataset.vista === 'biblioteca') cargarBiblioteca();
+    if (vista.dataset.vista === 'favoritos') cargarFavoritos();
+    if (vista.dataset.vista === 'mensajes') cargarMensajes();
+  }
+});
+
+async function cargarEstado() {
+  try { pintarEstado(await api('/api/estado')); } catch (error) { /* el servidor no responde */ }
+  cargarFavoritos().catch(() => {});
+}
+
+agregarMensaje('agente', markdown('Hola. Cuéntame qué página quieres crear y te propondré cinco opciones de la vitrina junto con una página nueva.\n\nEscribe **ayuda** para ver todo lo que puedo hacer.'));
+cargarEstado();
+</script>
+</body>
+</html>

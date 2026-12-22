@@ -1,0 +1,37 @@
+{
+  "id": "composicion-editorial",
+  "nombre": "Composición editorial",
+  "descripcion": "Trata la página como una pieza de revista, guiada por la tipografía y el ritmo de lectura.",
+  "pasos": [
+    "Elegir una frase principal con voz propia.",
+    "Componer el titular con tipografía serif y escala grande.",
+    "Alternar bloques de texto, imagen y citas con márgenes amplios.",
+    "Usar revelados discretos para acompañar la lectura."
+  ],
+  "tecnicas": [
+    "tipografia-editorial",
+    "revelado-con-mascara",
+    "marquesina",
+    "minimalismo"
+  ],
+  "origen": "biblioteca",
+  "estado": "activa",
+  "layout": "editorial",
+  "prompts_de_respaldo": 186,
+  "ejemplos": [
+    "01-sites__08-mina-living-portrait-hero",
+    "01-sites__10-nightward-velvet-shield-landing",
+    "01-sites__11-orvante-orvante-agency",
+    "01-sites__12-tidewell-coastal-cards",
+    "01-sites__124-stormbeam-quantum-core",
+    "01-sites__127-barbershop-walk-in-barbershop-walk-in",
+    "01-sites__136-ambrel-energy-fibres",
+    "01-sites__137-jasmine-jasmine-cream-scroll"
+  ],
+  "frecuencia_tecnicas": {
+    "tipografia-editorial": 309,
+    "revelado-con-mascara": 143,
+    "marquesina": 30,
+    "minimalismo": 121
+  }
+}

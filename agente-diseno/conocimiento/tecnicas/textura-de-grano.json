@@ -1,0 +1,83 @@
+{
+  "id": "textura-de-grano",
+  "nombre": "Textura de grano",
+  "familia": "estilo",
+  "descripcion": "Una capa fina de ruido suaviza degradados y da carácter de película o papel.",
+  "cuando": "Sobre fondos de color plano o degradados amplios.",
+  "como": "Superpone un patrón SVG local de ruido con opacidad baja y sin bloquear los clics.",
+  "layouts": [
+    "cinematico",
+    "editorial"
+  ],
+  "origen": "biblioteca",
+  "prompts": 48,
+  "paginas_construidas": 13,
+  "categorias": [
+    "Portafolios & Creativos",
+    "E-Commerce & Moda",
+    "Websites & Landing Pages",
+    "Secciones UI",
+    "SaaS & Tecnología"
+  ],
+  "ejemplos": [
+    {
+      "id": "01-sites__05-leon-vasari-vhs-hero",
+      "nombre": "Leon",
+      "coleccion": "01-sites",
+      "pagina": "prod-leon"
+    },
+    {
+      "id": "01-sites__108-toonhub-3d-collectible-hero",
+      "nombre": "ToonHub",
+      "coleccion": "01-sites",
+      "pagina": "prod-toonhub"
+    },
+    {
+      "id": "01-sites__109-wick-home-scents",
+      "nombre": "Wick",
+      "coleccion": "01-sites",
+      "pagina": "prod-wick"
+    },
+    {
+      "id": "01-sites__117-inboxly-email-landing-page",
+      "nombre": "Inboxly",
+      "coleccion": "01-sites",
+      "pagina": "prod-inboxly"
+    },
+    {
+      "id": "01-sites__133-protein-snap-shop-protein-snap-shop",
+      "nombre": "Protein Snap Shop",
+      "coleccion": "01-sites",
+      "pagina": "prod-protein-snap-shop"
+    },
+    {
+      "id": "01-sites__134-mint-tin-mint-tin",
+      "nombre": "Mint Tin",
+      "coleccion": "01-sites",
+      "pagina": "prod-mint-tin"
+    },
+    {
+      "id": "01-sites__144-meli-honey-pour",
+      "nombre": "Meli",
+      "coleccion": "01-sites",
+      "pagina": "prod-meli"
+    },
+    {
+      "id": "01-sites__145-flyway-bird-migration",
+      "nombre": "Flyway",
+      "coleccion": "01-sites",
+      "pagina": "prod-flyway"
+    }
+  ],
+  "ejemplos_construidos": [
+    "demo-novu-couture",
+    "prod-abyssal-ink-reveal",
+    "prod-atrium",
+    "prod-cast",
+    "prod-ellsworth",
+    "prod-kyne",
+    "prod-meli",
+    "prod-michael"
+  ],
+  "preferencia": 0.0
+}

@@ -1,0 +1,24 @@
+{
+  "id": "combinacion-reticula-bento--texto-escrito",
+  "nombre": "Retícula bento con texto que se escribe",
+  "descripcion": "Combina retícula bento y texto que se escribe. Cada una aparece con frecuencia en la biblioteca, pero juntas solo están en 1 prompt.",
+  "pasos": [
+    "Partir de la técnica «Retícula bento» como estructura principal.",
+    "Incorporar «Texto que se escribe» en un momento concreto de la página.",
+    "Comprobar que ambas técnicas sirven a la misma idea y que la página sigue siendo legible.",
+    "Comparar el resultado con las páginas de la vitrina para evitar repetir una composición."
+  ],
+  "tecnicas": [
+    "reticula-bento",
+    "texto-escrito"
+  ],
+  "layout": "bento",
+  "origen": "combinación nueva propuesta por el agente",
+  "estado": "activa",
+  "apariciones_juntas": 1,
+  "apariciones": {
+    "reticula-bento": 29,
+    "texto-escrito": 55
+  },
+  "decidida": "2026-12-22T14:24:30+00:00"
+}

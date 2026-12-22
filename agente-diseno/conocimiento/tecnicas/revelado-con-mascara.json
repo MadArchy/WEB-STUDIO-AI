@@ -1,0 +1,83 @@
+{
+  "id": "revelado-con-mascara",
+  "nombre": "Revelado con máscara",
+  "familia": "movimiento",
+  "descripcion": "Texto o imágenes aparecen desde detrás de un recorte.",
+  "cuando": "Para entradas de titulares e imágenes con un gesto preciso.",
+  "como": "Encierra el elemento en un contenedor con overflow hidden o clip-path y anímalo desde fuera del recorte.",
+  "layouts": [
+    "editorial",
+    "cinematico"
+  ],
+  "origen": "biblioteca",
+  "prompts": 143,
+  "paginas_construidas": 22,
+  "categorias": [
+    "E-Commerce & Moda",
+    "SaaS & Tecnología",
+    "Portafolios & Creativos",
+    "Restaurantes & Gastronomía",
+    "Secciones UI"
+  ],
+  "ejemplos": [
+    {
+      "id": "01-sites__02-reelmark-reelmark-v2",
+      "nombre": "Reelmark",
+      "coleccion": "01-sites",
+      "pagina": "prod-reelmark"
+    },
+    {
+      "id": "01-sites__03-trylook-outfit-carousel",
+      "nombre": "Trylook",
+      "coleccion": "01-sites",
+      "pagina": "prod-trylook"
+    },
+    {
+      "id": "01-sites__05-leon-vasari-vhs-hero",
+      "nombre": "Leon",
+      "coleccion": "01-sites",
+      "pagina": "prod-leon"
+    },
+    {
+      "id": "01-sites__06-blendy-smoothie-slider",
+      "nombre": "Blendy",
+      "coleccion": "01-sites",
+      "pagina": "prod-blendy"
+    },
+    {
+      "id": "01-sites__09-autoforge-car-configurator",
+      "nombre": "Autoforge",
+      "coleccion": "01-sites",
+      "pagina": "prod-autoforge"
+    },
+    {
+      "id": "01-sites__10-nightward-velvet-shield-landing",
+      "nombre": "Nightward",
+      "coleccion": "01-sites",
+      "pagina": "demo-nightward"
+    },
+    {
+      "id": "01-sites__101-wickery-candle-shop",
+      "nombre": "Wickery",
+      "coleccion": "01-sites",
+      "pagina": "prod-wickery"
+    },
+    {
+      "id": "01-sites__104-qasr-oasis-retreat",
+      "nombre": "Qasr",
+      "coleccion": "01-sites",
+      "pagina": "prod-qasr"
+    }
+  ],
+  "ejemplos_construidos": [
+    "prod-bakery-tour",
+    "prod-barbershop-walk-in",
+    "prod-chainmind",
+    "prod-fennec",
+    "prod-flowmead",
+    "prod-haven",
+    "prod-jasmine",
+    "prod-kerbside"
+  ],
+  "preferencia": 0.0
+}

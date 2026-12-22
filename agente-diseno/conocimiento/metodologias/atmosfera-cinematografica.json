@@ -1,0 +1,39 @@
+{
+  "id": "atmosfera-cinematografica",
+  "nombre": "Atmósfera cinematográfica",
+  "descripcion": "Construye una primera impresión envolvente con fondo, capas y movimiento lento.",
+  "pasos": [
+    "Elegir un ambiente visual que represente la idea.",
+    "Ocupar la primera pantalla con ese ambiente.",
+    "Superponer el mensaje con contraste suficiente.",
+    "Añadir profundidad con capas, parallax o textura."
+  ],
+  "tecnicas": [
+    "portada-completa",
+    "parallax",
+    "textura-de-grano",
+    "cristal",
+    "video-de-fondo"
+  ],
+  "origen": "biblioteca",
+  "estado": "activa",
+  "layout": "cinematico",
+  "prompts_de_respaldo": 331,
+  "ejemplos": [
+    "01-sites__01-emberbun-burger-stack",
+    "01-sites__10-nightward-velvet-shield-landing",
+    "01-sites__11-orvante-orvante-agency",
+    "01-sites__115-mostar-mostar-guide",
+    "01-sites__12-tidewell-coastal-cards",
+    "01-sites__122-driftlab-driftlab-hero",
+    "01-sites__124-stormbeam-quantum-core",
+    "01-sites__127-barbershop-walk-in-barbershop-walk-in"
+  ],
+  "frecuencia_tecnicas": {
+    "portada-completa": 397,
+    "parallax": 73,
+    "textura-de-grano": 48,
+    "cristal": 184,
+    "video-de-fondo": 254
+  }
+}

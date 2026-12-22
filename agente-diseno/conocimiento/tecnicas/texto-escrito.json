@@ -1,0 +1,77 @@
+{
+  "id": "texto-escrito",
+  "nombre": "Texto que se escribe",
+  "familia": "movimiento",
+  "descripcion": "Una frase aparece letra por letra, como si se estuviera escribiendo.",
+  "cuando": "Para mensajes breves, conversaciones o titulares que cambian.",
+  "como": "Muestra los caracteres con un intervalo corto. Deja el texto completo disponible para lectores de pantalla.",
+  "layouts": [
+    "tablero",
+    "editorial"
+  ],
+  "origen": "biblioteca",
+  "prompts": 55,
+  "paginas_construidas": 2,
+  "categorias": [
+    "SaaS & Tecnología",
+    "Websites & Landing Pages",
+    "E-Commerce & Moda",
+    "3D & Experiencias Interactivas",
+    "Portafolios & Creativos"
+  ],
+  "ejemplos": [
+    {
+      "id": "01-sites__07-feltling-3d-character-studio",
+      "nombre": "Feltling",
+      "coleccion": "01-sites",
+      "pagina": "prod-feltling"
+    },
+    {
+      "id": "01-sites__08-mina-living-portrait-hero",
+      "nombre": "Mina",
+      "coleccion": "01-sites",
+      "pagina": "prod-mina"
+    },
+    {
+      "id": "01-sites__100-letterbloom-poppy-type",
+      "nombre": "Letterbloom",
+      "coleccion": "01-sites",
+      "pagina": "prod-letterbloom"
+    },
+    {
+      "id": "01-sites__111-nexum-agent-grove",
+      "nombre": "Nexum",
+      "coleccion": "01-sites",
+      "pagina": "prod-nexum"
+    },
+    {
+      "id": "01-sites__115-mostar-mostar-guide",
+      "nombre": "Mostar",
+      "coleccion": "01-sites",
+      "pagina": "prod-mostar"
+    },
+    {
+      "id": "01-sites__121-dotworld-ltx-video",
+      "nombre": "Dotworld",
+      "coleccion": "01-sites",
+      "pagina": "prod-dotworld"
+    },
+    {
+      "id": "01-sites__124-stormbeam-quantum-core",
+      "nombre": "Stormbeam",
+      "coleccion": "01-sites",
+      "pagina": "prod-stormbeam"
+    },
+    {
+      "id": "01-sites__133-protein-snap-shop-protein-snap-shop",
+      "nombre": "Protein Snap Shop",
+      "coleccion": "01-sites",
+      "pagina": "prod-protein-snap-shop"
+    }
+  ],
+  "ejemplos_construidos": [
+    "prod-vortex",
+    "prod-wandor"
+  ],
+  "preferencia": 0.0
+}

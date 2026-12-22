@@ -1,0 +1,37 @@
+{
+  "id": "producto-en-escena",
+  "nombre": "Producto en escena",
+  "descripcion": "Coloca el producto como centro visual y construye alrededor su presentación.",
+  "pasos": [
+    "Definir el objeto o servicio protagonista.",
+    "Crear una portada donde el producto tenga presencia y profundidad.",
+    "Mostrar variantes, detalles o beneficios en secciones posteriores.",
+    "Terminar con una acción de compra, reserva o contacto."
+  ],
+  "tecnicas": [
+    "movimiento-3d",
+    "capas-de-profundidad",
+    "configurador",
+    "lujo-oscuro"
+  ],
+  "origen": "biblioteca",
+  "estado": "activa",
+  "layout": "cinematico",
+  "prompts_de_respaldo": 293,
+  "ejemplos": [
+    "01-sites__01-emberbun-burger-stack",
+    "01-sites__08-mina-living-portrait-hero",
+    "01-sites__10-nightward-velvet-shield-landing",
+    "01-sites__100-letterbloom-poppy-type",
+    "01-sites__115-mostar-mostar-guide",
+    "01-sites__122-driftlab-driftlab-hero",
+    "01-sites__127-barbershop-walk-in-barbershop-walk-in",
+    "01-sites__128-gym-flythrough-gym-flythrough"
+  ],
+  "frecuencia_tecnicas": {
+    "movimiento-3d": 295,
+    "capas-de-profundidad": 244,
+    "configurador": 33,
+    "lujo-oscuro": 261
+  }
+}

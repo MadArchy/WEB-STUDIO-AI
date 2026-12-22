@@ -1,0 +1,75 @@
+{
+  "id": "narracion-por-scroll",
+  "nombre": "Narración por desplazamiento",
+  "familia": "movimiento",
+  "descripcion": "La página cuenta una historia en escenas que cambian mientras la persona baja.",
+  "cuando": "Cuando el producto, el proceso o el origen se entiende mejor por etapas.",
+  "como": "Divide el relato en escenas con un título corto por escena. Mantén un elemento visual que avance con cada escena y deja espacio para leer antes del siguiente cambio.",
+  "layouts": [
+    "capitulos"
+  ],
+  "origen": "biblioteca",
+  "prompts": 88,
+  "paginas_construidas": 1,
+  "categorias": [
+    "Restaurantes & Gastronomía",
+    "Websites & Landing Pages",
+    "Portafolios & Creativos",
+    "SaaS & Tecnología",
+    "E-Commerce & Moda"
+  ],
+  "ejemplos": [
+    {
+      "id": "01-sites__01-emberbun-burger-stack",
+      "nombre": "Emberbun",
+      "coleccion": "01-sites",
+      "pagina": "demo-ember-bun"
+    },
+    {
+      "id": "01-sites__08-mina-living-portrait-hero",
+      "nombre": "Mina",
+      "coleccion": "01-sites",
+      "pagina": "prod-mina"
+    },
+    {
+      "id": "01-sites__10-nightward-velvet-shield-landing",
+      "nombre": "Nightward",
+      "coleccion": "01-sites",
+      "pagina": "demo-nightward"
+    },
+    {
+      "id": "01-sites__100-letterbloom-poppy-type",
+      "nombre": "Letterbloom",
+      "coleccion": "01-sites",
+      "pagina": "prod-letterbloom"
+    },
+    {
+      "id": "01-sites__11-orvante-orvante-agency",
+      "nombre": "Orvante",
+      "coleccion": "01-sites",
+      "pagina": "prod-orvante"
+    },
+    {
+      "id": "01-sites__115-mostar-mostar-guide",
+      "nombre": "Mostar",
+      "coleccion": "01-sites",
+      "pagina": "prod-mostar"
+    },
+    {
+      "id": "01-sites__12-tidewell-coastal-cards",
+      "nombre": "Tidewell",
+      "coleccion": "01-sites",
+      "pagina": "prod-tidewell"
+    },
+    {
+      "id": "01-sites__122-driftlab-driftlab-hero",
+      "nombre": "Driftlab",
+      "coleccion": "01-sites",
+      "pagina": "prod-driftlab"
+    }
+  ],
+  "ejemplos_construidos": [
+    "prod-stacks"
+  ],
+  "preferencia": 0.0
+}

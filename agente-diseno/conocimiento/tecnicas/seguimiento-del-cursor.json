@@ -1,0 +1,83 @@
+{
+  "id": "seguimiento-del-cursor",
+  "nombre": "Seguimiento del cursor",
+  "familia": "interaccion",
+  "descripcion": "Un elemento visual, una luz o una inclinación sigue la posición del puntero.",
+  "cuando": "En portadas interactivas donde el visitante explora la escena.",
+  "como": "Escucha el movimiento del puntero y traslada el efecto con suavidad. Desactívalo en dispositivos táctiles.",
+  "layouts": [
+    "cinematico",
+    "tablero"
+  ],
+  "origen": "biblioteca",
+  "prompts": 123,
+  "paginas_construidas": 43,
+  "categorias": [
+    "E-Commerce & Moda",
+    "3D & Experiencias Interactivas",
+    "Portafolios & Creativos",
+    "Agencias & Estudios",
+    "Secciones UI"
+  ],
+  "ejemplos": [
+    {
+      "id": "01-sites__03-trylook-outfit-carousel",
+      "nombre": "Trylook",
+      "coleccion": "01-sites",
+      "pagina": "prod-trylook"
+    },
+    {
+      "id": "01-sites__04-archform-custom-spaces",
+      "nombre": "Archform",
+      "coleccion": "01-sites",
+      "pagina": "prod-archform"
+    },
+    {
+      "id": "01-sites__05-leon-vasari-vhs-hero",
+      "nombre": "Leon",
+      "coleccion": "01-sites",
+      "pagina": "prod-leon"
+    },
+    {
+      "id": "01-sites__06-blendy-smoothie-slider",
+      "nombre": "Blendy",
+      "coleccion": "01-sites",
+      "pagina": "prod-blendy"
+    },
+    {
+      "id": "01-sites__07-feltling-3d-character-studio",
+      "nombre": "Feltling",
+      "coleccion": "01-sites",
+      "pagina": "prod-feltling"
+    },
+    {
+      "id": "01-sites__08-mina-living-portrait-hero",
+      "nombre": "Mina",
+      "coleccion": "01-sites",
+      "pagina": "prod-mina"
+    },
+    {
+      "id": "01-sites__104-qasr-oasis-retreat",
+      "nombre": "Qasr",
+      "coleccion": "01-sites",
+      "pagina": "prod-qasr"
+    },
+    {
+      "id": "01-sites__106-figgo-toy-crowd",
+      "nombre": "Figgo",
+      "coleccion": "01-sites",
+      "pagina": "prod-figgo"
+    }
+  ],
+  "ejemplos_construidos": [
+    "prod-abyssal-ink-reveal",
+    "prod-aeris",
+    "prod-arbor",
+    "prod-axion",
+    "prod-axon",
+    "prod-bakery-tour",
+    "prod-bookshop",
+    "prod-chainmind"
+  ],
+  "preferencia": 0.0
+}

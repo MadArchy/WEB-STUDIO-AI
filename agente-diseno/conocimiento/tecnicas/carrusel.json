@@ -1,0 +1,78 @@
+{
+  "id": "carrusel",
+  "nombre": "Carrusel",
+  "familia": "composicion",
+  "descripcion": "Una fila de piezas se recorre de lado para mostrar más contenido en el mismo espacio.",
+  "cuando": "Para colecciones, testimonios, productos o trabajos.",
+  "como": "Permite avanzar con botones y con desplazamiento horizontal. Indica la posición actual.",
+  "layouts": [
+    "galeria"
+  ],
+  "origen": "biblioteca",
+  "prompts": 74,
+  "paginas_construidas": 4,
+  "categorias": [
+    "E-Commerce & Moda",
+    "Restaurantes & Gastronomía",
+    "Portafolios & Creativos",
+    "SaaS & Tecnología",
+    "Agencias & Estudios"
+  ],
+  "ejemplos": [
+    {
+      "id": "01-sites__01-emberbun-burger-stack",
+      "nombre": "Emberbun",
+      "coleccion": "01-sites",
+      "pagina": "demo-ember-bun"
+    },
+    {
+      "id": "01-sites__02-reelmark-reelmark-v2",
+      "nombre": "Reelmark",
+      "coleccion": "01-sites",
+      "pagina": "prod-reelmark"
+    },
+    {
+      "id": "01-sites__03-trylook-outfit-carousel",
+      "nombre": "Trylook",
+      "coleccion": "01-sites",
+      "pagina": "prod-trylook"
+    },
+    {
+      "id": "01-sites__04-archform-custom-spaces",
+      "nombre": "Archform",
+      "coleccion": "01-sites",
+      "pagina": "prod-archform"
+    },
+    {
+      "id": "01-sites__06-blendy-smoothie-slider",
+      "nombre": "Blendy",
+      "coleccion": "01-sites",
+      "pagina": "prod-blendy"
+    },
+    {
+      "id": "01-sites__08-mina-living-portrait-hero",
+      "nombre": "Mina",
+      "coleccion": "01-sites",
+      "pagina": "prod-mina"
+    },
+    {
+      "id": "01-sites__10-nightward-velvet-shield-landing",
+      "nombre": "Nightward",
+      "coleccion": "01-sites",
+      "pagina": "demo-nightward"
+    },
+    {
+      "id": "01-sites__108-toonhub-3d-collectible-hero",
+      "nombre": "ToonHub",
+      "coleccion": "01-sites",
+      "pagina": "prod-toonhub"
+    }
+  ],
+  "ejemplos_construidos": [
+    "prod-gelatolab",
+    "prod-halven",
+    "prod-trendcast",
+    "prod-wavebank"
+  ],
+  "preferencia": 0.0
+}

@@ -1,0 +1,82 @@
+{
+  "id": "parallax",
+  "nombre": "Parallax por capas",
+  "familia": "movimiento",
+  "descripcion": "Las capas del fondo y del primer plano se mueven a velocidades distintas.",
+  "cuando": "Para dar profundidad a paisajes, portadas y escenas con varios planos.",
+  "como": "Separa fondo, plano medio y primer plano. Mueve cada capa una distancia distinta y limita el efecto en pantallas pequeñas.",
+  "layouts": [
+    "cinematico",
+    "editorial"
+  ],
+  "origen": "biblioteca",
+  "prompts": 73,
+  "paginas_construidas": 7,
+  "categorias": [
+    "E-Commerce & Moda",
+    "Viajes & Hospitalidad",
+    "3D & Experiencias Interactivas",
+    "Websites & Landing Pages",
+    "Secciones UI"
+  ],
+  "ejemplos": [
+    {
+      "id": "01-sites__06-blendy-smoothie-slider",
+      "nombre": "Blendy",
+      "coleccion": "01-sites",
+      "pagina": "prod-blendy"
+    },
+    {
+      "id": "01-sites__104-qasr-oasis-retreat",
+      "nombre": "Qasr",
+      "coleccion": "01-sites",
+      "pagina": "prod-qasr"
+    },
+    {
+      "id": "01-sites__106-figgo-toy-crowd",
+      "nombre": "Figgo",
+      "coleccion": "01-sites",
+      "pagina": "prod-figgo"
+    },
+    {
+      "id": "01-sites__109-wick-home-scents",
+      "nombre": "Wick",
+      "coleccion": "01-sites",
+      "pagina": "prod-wick"
+    },
+    {
+      "id": "01-sites__115-mostar-mostar-guide",
+      "nombre": "Mostar",
+      "coleccion": "01-sites",
+      "pagina": "prod-mostar"
+    },
+    {
+      "id": "01-sites__120-wildline-wildlife-series",
+      "nombre": "Wildline",
+      "coleccion": "01-sites",
+      "pagina": "prod-wildline"
+    },
+    {
+      "id": "01-sites__121-dotworld-ltx-video",
+      "nombre": "Dotworld",
+      "coleccion": "01-sites",
+      "pagina": "prod-dotworld"
+    },
+    {
+      "id": "01-sites__126-bakery-tour-bakery-tour",
+      "nombre": "Bakery Tour",
+      "coleccion": "01-sites",
+      "pagina": "prod-bakery-tour"
+    }
+  ],
+  "ejemplos_construidos": [
+    "prod-halokit",
+    "prod-haven",
+    "prod-kilnhouse",
+    "prod-parallex",
+    "prod-prisma",
+    "prod-saltline",
+    "prod-wildline"
+  ],
+  "preferencia": 0.0
+}

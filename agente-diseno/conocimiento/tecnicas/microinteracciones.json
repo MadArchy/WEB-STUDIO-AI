@@ -1,0 +1,88 @@
+{
+  "id": "microinteracciones",
+  "nombre": "Microinteracciones al pasar el cursor",
+  "familia": "interaccion",
+  "descripcion": "Botones, tarjetas y enlaces responden con cambios pequeños de escala, color o posición.",
+  "cuando": "En cualquier página, para que los elementos accionables se sientan vivos.",
+  "como": "Define estados hover y focus visibles. Usa transiciones cortas y conserva el mismo estado para el teclado.",
+  "layouts": [
+    "bento",
+    "editorial",
+    "galeria",
+    "tablero",
+    "dividida",
+    "cinematico",
+    "capitulos"
+  ],
+  "origen": "biblioteca",
+  "prompts": 370,
+  "paginas_construidas": 199,
+  "categorias": [
+    "SaaS & Tecnología",
+    "Secciones UI",
+    "Websites & Landing Pages",
+    "E-Commerce & Moda",
+    "Portafolios & Creativos"
+  ],
+  "ejemplos": [
+    {
+      "id": "01-sites__01-emberbun-burger-stack",
+      "nombre": "Emberbun",
+      "coleccion": "01-sites",
+      "pagina": "demo-ember-bun"
+    },
+    {
+      "id": "01-sites__03-trylook-outfit-carousel",
+      "nombre": "Trylook",
+      "coleccion": "01-sites",
+      "pagina": "prod-trylook"
+    },
+    {
+      "id": "01-sites__04-archform-custom-spaces",
+      "nombre": "Archform",
+      "coleccion": "01-sites",
+      "pagina": "prod-archform"
+    },
+    {
+      "id": "01-sites__05-leon-vasari-vhs-hero",
+      "nombre": "Leon",
+      "coleccion": "01-sites",
+      "pagina": "prod-leon"
+    },
+    {
+      "id": "01-sites__07-feltling-3d-character-studio",
+      "nombre": "Feltling",
+      "coleccion": "01-sites",
+      "pagina": "prod-feltling"
+    },
+    {
+      "id": "01-sites__08-mina-living-portrait-hero",
+      "nombre": "Mina",
+      "coleccion": "01-sites",
+      "pagina": "prod-mina"
+    },
+    {
+      "id": "01-sites__09-autoforge-car-configurator",
+      "nombre": "Autoforge",
+      "coleccion": "01-sites",
+      "pagina": "prod-autoforge"
+    },
+    {
+      "id": "01-sites__10-nightward-velvet-shield-landing",
+      "nombre": "Nightward",
+      "coleccion": "01-sites",
+      "pagina": "demo-nightward"
+    }
+  ],
+  "ejemplos_construidos": [
+    "demo-ember-bun",
+    "demo-harborlux",
+    "demo-novu-couture",
+    "prod-aeris",
+    "prod-aethera",
+    "prod-afterburn",
+    "prod-agentlab",
+    "prod-alpine-tower-ride"
+  ],
+  "preferencia": 0.0
+}

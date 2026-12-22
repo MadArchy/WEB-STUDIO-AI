@@ -1,0 +1,40 @@
+{
+  "id": "tipografia-cinematografica",
+  "nombre": "Secuencia tipográfica cinematográfica",
+  "descripcion": "Presenta la marca mediante frases enormes que funcionan como ventanas hacia imágenes, siguiendo el lenguaje visual de la página Michael.",
+  "pasos": [
+    "Elegir el nombre y las frases cortas que resumen la marca.",
+    "Rellenar las letras grandes con imágenes en blanco y negro.",
+    "Ordenar las frases como escenas que cambian al desplazarse, con interferencias entre ellas.",
+    "Usar una palabra vertical, un corte diagonal y un cierre con grafiti.",
+    "Aplicar el logo y los colores de la marca, y revisar la lectura en escritorio y móvil."
+  ],
+  "tecnicas": [
+    "tipografia-mascara-cinematografica",
+    "revelado-con-mascara",
+    "narracion-por-scroll",
+    "escena-fija",
+    "textura-de-grano"
+  ],
+  "origen": "biblioteca",
+  "estado": "activa",
+  "layout": "tipografico",
+  "prompts_de_respaldo": 95,
+  "ejemplos": [
+    "01-sites__01-emberbun-burger-stack",
+    "01-sites__08-mina-living-portrait-hero",
+    "01-sites__10-nightward-velvet-shield-landing",
+    "01-sites__115-mostar-mostar-guide",
+    "01-sites__12-tidewell-coastal-cards",
+    "01-sites__122-driftlab-driftlab-hero",
+    "01-sites__127-barbershop-walk-in-barbershop-walk-in",
+    "01-sites__129-paris-bakery-paris-bakery"
+  ],
+  "frecuencia_tecnicas": {
+    "tipografia-mascara-cinematografica": 33,
+    "revelado-con-mascara": 143,
+    "narracion-por-scroll": 88,
+    "escena-fija": 48,
+    "textura-de-grano": 48
+  }
+}

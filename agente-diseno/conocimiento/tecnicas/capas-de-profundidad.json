@@ -1,0 +1,83 @@
+{
+  "id": "capas-de-profundidad",
+  "nombre": "Capas de profundidad",
+  "familia": "composicion",
+  "descripcion": "Elementos superpuestos con distinto orden crean planos delante y detrás del contenido.",
+  "cuando": "Para portadas con objetos, recortes o imágenes que rodean el titular.",
+  "como": "Asigna z-index a cada plano y comprueba que ningún elemento decorativo tape el texto ni los botones.",
+  "layouts": [
+    "cinematico",
+    "capitulos"
+  ],
+  "origen": "biblioteca",
+  "prompts": 244,
+  "paginas_construidas": 366,
+  "categorias": [
+    "SaaS & Tecnología",
+    "E-Commerce & Moda",
+    "Websites & Landing Pages",
+    "Restaurantes & Gastronomía",
+    "Secciones UI"
+  ],
+  "ejemplos": [
+    {
+      "id": "01-sites__01-emberbun-burger-stack",
+      "nombre": "Emberbun",
+      "coleccion": "01-sites",
+      "pagina": "demo-ember-bun"
+    },
+    {
+      "id": "01-sites__03-trylook-outfit-carousel",
+      "nombre": "Trylook",
+      "coleccion": "01-sites",
+      "pagina": "prod-trylook"
+    },
+    {
+      "id": "01-sites__05-leon-vasari-vhs-hero",
+      "nombre": "Leon",
+      "coleccion": "01-sites",
+      "pagina": "prod-leon"
+    },
+    {
+      "id": "01-sites__06-blendy-smoothie-slider",
+      "nombre": "Blendy",
+      "coleccion": "01-sites",
+      "pagina": "prod-blendy"
+    },
+    {
+      "id": "01-sites__07-feltling-3d-character-studio",
+      "nombre": "Feltling",
+      "coleccion": "01-sites",
+      "pagina": "prod-feltling"
+    },
+    {
+      "id": "01-sites__08-mina-living-portrait-hero",
+      "nombre": "Mina",
+      "coleccion": "01-sites",
+      "pagina": "prod-mina"
+    },
+    {
+      "id": "01-sites__09-autoforge-car-configurator",
+      "nombre": "Autoforge",
+      "coleccion": "01-sites",
+      "pagina": "prod-autoforge"
+    },
+    {
+      "id": "01-sites__10-nightward-velvet-shield-landing",
+      "nombre": "Nightward",
+      "coleccion": "01-sites",
+      "pagina": "demo-nightward"
+    }
+  ],
+  "ejemplos_construidos": [
+    "demo-ember-bun",
+    "demo-harborlux",
+    "demo-nightward",
+    "demo-novu-couture",
+    "demo-solvane",
+    "prod-abyssal-ink-reveal",
+    "prod-aeris",
+    "prod-aetheris"
+  ],
+  "preferencia": 0.0
+}

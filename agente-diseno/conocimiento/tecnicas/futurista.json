@@ -1,0 +1,74 @@
+{
+  "id": "futurista",
+  "nombre": "Lenguaje futurista",
+  "familia": "estilo",
+  "descripcion": "Degradados luminosos, datos, retículas y detalles técnicos asociados a inteligencia artificial.",
+  "cuando": "Para software, automatización, datos y productos tecnológicos.",
+  "como": "Combina una interfaz oscura o clara con acentos luminosos, etiquetas pequeñas y paneles de datos.",
+  "layouts": [
+    "tablero",
+    "bento"
+  ],
+  "origen": "biblioteca",
+  "prompts": 170,
+  "paginas_construidas": 0,
+  "categorias": [
+    "SaaS & Tecnología",
+    "E-Commerce & Moda",
+    "Secciones UI",
+    "Websites & Landing Pages",
+    "3D & Experiencias Interactivas"
+  ],
+  "ejemplos": [
+    {
+      "id": "01-sites__03-trylook-outfit-carousel",
+      "nombre": "Trylook",
+      "coleccion": "01-sites",
+      "pagina": "prod-trylook"
+    },
+    {
+      "id": "01-sites__10-nightward-velvet-shield-landing",
+      "nombre": "Nightward",
+      "coleccion": "01-sites",
+      "pagina": "demo-nightward"
+    },
+    {
+      "id": "01-sites__101-wickery-candle-shop",
+      "nombre": "Wickery",
+      "coleccion": "01-sites",
+      "pagina": "prod-wickery"
+    },
+    {
+      "id": "01-sites__104-qasr-oasis-retreat",
+      "nombre": "Qasr",
+      "coleccion": "01-sites",
+      "pagina": "prod-qasr"
+    },
+    {
+      "id": "01-sites__106-figgo-toy-crowd",
+      "nombre": "Figgo",
+      "coleccion": "01-sites",
+      "pagina": "prod-figgo"
+    },
+    {
+      "id": "01-sites__111-nexum-agent-grove",
+      "nombre": "Nexum",
+      "coleccion": "01-sites",
+      "pagina": "prod-nexum"
+    },
+    {
+      "id": "01-sites__112-perle-dress-rail",
+      "nombre": "Perle",
+      "coleccion": "01-sites",
+      "pagina": "prod-perle"
+    },
+    {
+      "id": "01-sites__114-solvane-dna-helix",
+      "nombre": "Solvane",
+      "coleccion": "01-sites",
+      "pagina": "demo-solvane"
+    }
+  ],
+  "ejemplos_construidos": [],
+  "preferencia": 0.0
+}

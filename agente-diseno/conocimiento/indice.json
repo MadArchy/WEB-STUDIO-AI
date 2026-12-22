@@ -1,0 +1,439 @@
+{
+  "actualizado": "2026-12-22T15:24:23+00:00",
+  "prompts_leidos": 422,
+  "prompts_por_coleccion": {
+    "01-sites": 344,
+    "02-dashboards-apps": 14,
+    "03-sections": 59,
+    "04-academy": 5
+  },
+  "prompts_por_estado": {
+    "generated": 411,
+    "indexed": 11
+  },
+  "paginas_construidas_leidas": 412,
+  "tecnicas": 31,
+  "metodologias_activas": 10,
+  "metodologias_propuestas": 0,
+  "tecnicas_mas_frecuentes": [
+    {
+      "id": "portada-completa",
+      "nombre": "Portada a pantalla completa",
+      "prompts": 397
+    },
+    {
+      "id": "microinteracciones",
+      "nombre": "Microinteracciones al pasar el cursor",
+      "prompts": 370
+    },
+    {
+      "id": "luz-limpia",
+      "nombre": "Luz limpia",
+      "prompts": 331
+    },
+    {
+      "id": "tipografia-editorial",
+      "nombre": "Tipografía editorial",
+      "prompts": 309
+    },
+    {
+      "id": "movimiento-3d",
+      "nombre": "Movimiento tridimensional",
+      "prompts": 295
+    },
+    {
+      "id": "lujo-oscuro",
+      "nombre": "Lujo oscuro",
+      "prompts": 261
+    },
+    {
+      "id": "video-de-fondo",
+      "nombre": "Video de fondo",
+      "prompts": 254
+    },
+    {
+      "id": "revelado-escalonado",
+      "nombre": "Revelado escalonado",
+      "prompts": 247
+    },
+    {
+      "id": "capas-de-profundidad",
+      "nombre": "Capas de profundidad",
+      "prompts": 244
+    },
+    {
+      "id": "cristal",
+      "nombre": "Superficies de cristal",
+      "prompts": 184
+    }
+  ],
+  "lista_tecnicas": [
+    {
+      "id": "narracion-por-scroll",
+      "nombre": "Narración por desplazamiento",
+      "familia": "movimiento",
+      "prompts": 88,
+      "origen": "biblioteca",
+      "preferencia": 0.0
+    },
+    {
+      "id": "escena-fija",
+      "nombre": "Escena fija",
+      "familia": "composicion",
+      "prompts": 48,
+      "origen": "biblioteca",
+      "preferencia": 0.0
+    },
+    {
+      "id": "video-ligado-al-scroll",
+      "nombre": "Video ligado al desplazamiento",
+      "familia": "movimiento",
+      "prompts": 69,
+      "origen": "biblioteca",
+      "preferencia": 0.0
+    },
+    {
+      "id": "parallax",
+      "nombre": "Parallax por capas",
+      "familia": "movimiento",
+      "prompts": 73,
+      "origen": "biblioteca",
+      "preferencia": 0.0
+    },
+    {
+      "id": "revelado-escalonado",
+      "nombre": "Revelado escalonado",
+      "familia": "movimiento",
+      "prompts": 247,
+      "origen": "biblioteca",
+      "preferencia": 0.0
+    },
+    {
+      "id": "microinteracciones",
+      "nombre": "Microinteracciones al pasar el cursor",
+      "familia": "interaccion",
+      "prompts": 370,
+      "origen": "biblioteca",
+      "preferencia": 0.0
+    },
+    {
+      "id": "seguimiento-del-cursor",
+      "nombre": "Seguimiento del cursor",
+      "familia": "interaccion",
+      "prompts": 123,
+      "origen": "biblioteca",
+      "preferencia": 0.0
+    },
+    {
+      "id": "texto-escrito",
+      "nombre": "Texto que se escribe",
+      "familia": "movimiento",
+      "prompts": 55,
+      "origen": "biblioteca",
+      "preferencia": 0.0
+    },
+    {
+      "id": "movimiento-3d",
+      "nombre": "Movimiento tridimensional",
+      "familia": "movimiento",
+      "prompts": 295,
+      "origen": "biblioteca",
+      "preferencia": 0.0
+    },
+    {
+      "id": "cristal",
+      "nombre": "Superficies de cristal",
+      "familia": "estilo",
+      "prompts": 184,
+      "origen": "biblioteca",
+      "preferencia": 0.0
+    },
+    {
+      "id": "tipografia-editorial",
+      "nombre": "Tipografía editorial",
+      "familia": "tipografia",
+      "prompts": 309,
+      "origen": "biblioteca",
+      "preferencia": 0.0
+    },
+    {
+      "id": "lujo-oscuro",
+      "nombre": "Lujo oscuro",
+      "familia": "estilo",
+      "prompts": 261,
+      "origen": "biblioteca",
+      "preferencia": 0.0
+    },
+    {
+      "id": "luz-limpia",
+      "nombre": "Luz limpia",
+      "familia": "estilo",
+      "prompts": 331,
+      "origen": "biblioteca",
+      "preferencia": 0.0
+    },
+    {
+      "id": "minimalismo",
+      "nombre": "Minimalismo",
+      "familia": "estilo",
+      "prompts": 121,
+      "origen": "biblioteca",
+      "preferencia": 0.0
+    },
+    {
+      "id": "futurista",
+      "nombre": "Lenguaje futurista",
+      "familia": "estilo",
+      "prompts": 170,
+      "origen": "biblioteca",
+      "preferencia": 0.0
+    },
+    {
+      "id": "reticula-bento",
+      "nombre": "Retícula bento",
+      "familia": "composicion",
+      "prompts": 29,
+      "origen": "biblioteca",
+      "preferencia": 0.0
+    },
+    {
+      "id": "tablero-protagonista",
+      "nombre": "Tablero como protagonista",
+      "familia": "composicion",
+      "prompts": 181,
+      "origen": "biblioteca",
+      "preferencia": 0.0
+    },
+    {
+      "id": "carrusel",
+      "nombre": "Carrusel",
+      "familia": "composicion",
+      "prompts": 74,
+      "origen": "biblioteca",
+      "preferencia": 0.0
+    },
+    {
+      "id": "portada-completa",
+      "nombre": "Portada a pantalla completa",
+      "familia": "composicion",
+      "prompts": 397,
+      "origen": "biblioteca",
+      "preferencia": 0.0
+    },
+    {
+      "id": "marquesina",
+      "nombre": "Marquesina continua",
+      "familia": "movimiento",
+      "prompts": 30,
+      "origen": "biblioteca",
+      "preferencia": 0.0
+    },
+    {
+      "id": "desplazamiento-horizontal",
+      "nombre": "Desplazamiento horizontal",
+      "familia": "movimiento",
+      "prompts": 113,
+      "origen": "biblioteca",
+      "preferencia": 0.0
+    },
+    {
+      "id": "pantalla-dividida",
+      "nombre": "Pantalla dividida",
+      "familia": "composicion",
+      "prompts": 80,
+      "origen": "biblioteca",
+      "preferencia": 0.0
+    },
+    {
+      "id": "revelado-con-mascara",
+      "nombre": "Revelado con máscara",
+      "familia": "movimiento",
+      "prompts": 143,
+      "origen": "biblioteca",
+      "preferencia": 0.0
+    },
+    {
+      "id": "textura-de-grano",
+      "nombre": "Textura de grano",
+      "familia": "estilo",
+      "prompts": 48,
+      "origen": "biblioteca",
+      "preferencia": 0.0
+    },
+    {
+      "id": "capas-de-profundidad",
+      "nombre": "Capas de profundidad",
+      "familia": "composicion",
+      "prompts": 244,
+      "origen": "biblioteca",
+      "preferencia": 0.0
+    },
+    {
+      "id": "video-de-fondo",
+      "nombre": "Video de fondo",
+      "familia": "medios",
+      "prompts": 254,
+      "origen": "biblioteca",
+      "preferencia": 0.0
+    },
+    {
+      "id": "configurador",
+      "nombre": "Configurador de producto",
+      "familia": "interaccion",
+      "prompts": 33,
+      "origen": "biblioteca",
+      "preferencia": 0.0
+    },
+    {
+      "id": "prueba-social",
+      "nombre": "Prueba social",
+      "familia": "contenido",
+      "prompts": 68,
+      "origen": "biblioteca",
+      "preferencia": 0.0
+    },
+    {
+      "id": "preguntas-desplegables",
+      "nombre": "Preguntas desplegables",
+      "familia": "contenido",
+      "prompts": 23,
+      "origen": "biblioteca",
+      "preferencia": 0.0
+    },
+    {
+      "id": "planes-y-precios",
+      "nombre": "Planes y precios",
+      "familia": "contenido",
+      "prompts": 103,
+      "origen": "biblioteca",
+      "preferencia": 0.0
+    },
+    {
+      "id": "tipografia-mascara-cinematografica",
+      "nombre": "Tipografía gigante como máscara cinematográfica",
+      "familia": "tipografia",
+      "prompts": 33,
+      "origen": "biblioteca",
+      "preferencia": 0.0
+    }
+  ],
+  "lista_metodologias": [
+    {
+      "id": "de-la-idea-a-la-pagina",
+      "nombre": "De la idea a la página",
+      "estado": "activa",
+      "origen": "biblioteca",
+      "tecnicas": [
+        "portada-completa",
+        "microinteracciones",
+        "revelado-escalonado"
+      ]
+    },
+    {
+      "id": "relato-por-escenas",
+      "nombre": "Relato por escenas",
+      "estado": "activa",
+      "origen": "biblioteca",
+      "tecnicas": [
+        "narracion-por-scroll",
+        "escena-fija",
+        "capas-de-profundidad"
+      ]
+    },
+    {
+      "id": "composicion-editorial",
+      "nombre": "Composición editorial",
+      "estado": "activa",
+      "origen": "biblioteca",
+      "tecnicas": [
+        "tipografia-editorial",
+        "revelado-con-mascara",
+        "marquesina",
+        "minimalismo"
+      ]
+    },
+    {
+      "id": "producto-en-escena",
+      "nombre": "Producto en escena",
+      "estado": "activa",
+      "origen": "biblioteca",
+      "tecnicas": [
+        "movimiento-3d",
+        "capas-de-profundidad",
+        "configurador",
+        "lujo-oscuro"
+      ]
+    },
+    {
+      "id": "interfaz-como-prueba",
+      "nombre": "La interfaz como prueba",
+      "estado": "activa",
+      "origen": "biblioteca",
+      "tecnicas": [
+        "tablero-protagonista",
+        "reticula-bento",
+        "futurista",
+        "luz-limpia",
+        "preguntas-desplegables"
+      ]
+    },
+    {
+      "id": "atmosfera-cinematografica",
+      "nombre": "Atmósfera cinematográfica",
+      "estado": "activa",
+      "origen": "biblioteca",
+      "tecnicas": [
+        "portada-completa",
+        "parallax",
+        "textura-de-grano",
+        "cristal",
+        "video-de-fondo"
+      ]
+    },
+    {
+      "id": "recorrido-de-coleccion",
+      "nombre": "Recorrido de colección",
+      "estado": "activa",
+      "origen": "biblioteca",
+      "tecnicas": [
+        "carrusel",
+        "desplazamiento-horizontal",
+        "tipografia-editorial",
+        "microinteracciones"
+      ]
+    },
+    {
+      "id": "tipografia-cinematografica",
+      "nombre": "Secuencia tipográfica cinematográfica",
+      "estado": "activa",
+      "origen": "biblioteca",
+      "tecnicas": [
+        "tipografia-mascara-cinematografica",
+        "revelado-con-mascara",
+        "narracion-por-scroll",
+        "escena-fija",
+        "textura-de-grano"
+      ]
+    },
+    {
+      "id": "combinacion-configurador--planes-y-precios",
+      "nombre": "Configurador de producto con planes y precios",
+      "estado": "activa",
+      "origen": "combinación nueva propuesta por el agente",
+      "tecnicas": [
+        "configurador",
+        "planes-y-precios"
+      ]
+    },
+    {
+      "id": "combinacion-reticula-bento--texto-escrito",
+      "nombre": "Retícula bento con texto que se escribe",
+      "estado": "activa",
+      "origen": "combinación nueva propuesta por el agente",
+      "tecnicas": [
+        "reticula-bento",
+        "texto-escrito"
+      ]
+    }
+  ]
+}

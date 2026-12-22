@@ -1,0 +1,74 @@
+{
+  "id": "lujo-oscuro",
+  "nombre": "Lujo oscuro",
+  "familia": "estilo",
+  "descripcion": "Fondos muy oscuros, acentos contenidos y mucho espacio alrededor de pocos elementos.",
+  "cuando": "Para productos premium, cine, moda nocturna y tecnología de alta gama.",
+  "como": "Usa un fondo casi negro, texto claro y un solo acento. Evita llenar la pantalla de adornos.",
+  "layouts": [
+    "cinematico",
+    "editorial"
+  ],
+  "origen": "biblioteca",
+  "prompts": 261,
+  "paginas_construidas": 0,
+  "categorias": [
+    "SaaS & Tecnología",
+    "Secciones UI",
+    "Websites & Landing Pages",
+    "E-Commerce & Moda",
+    "Portafolios & Creativos"
+  ],
+  "ejemplos": [
+    {
+      "id": "01-sites__01-emberbun-burger-stack",
+      "nombre": "Emberbun",
+      "coleccion": "01-sites",
+      "pagina": "demo-ember-bun"
+    },
+    {
+      "id": "01-sites__02-reelmark-reelmark-v2",
+      "nombre": "Reelmark",
+      "coleccion": "01-sites",
+      "pagina": "prod-reelmark"
+    },
+    {
+      "id": "01-sites__03-trylook-outfit-carousel",
+      "nombre": "Trylook",
+      "coleccion": "01-sites",
+      "pagina": "prod-trylook"
+    },
+    {
+      "id": "01-sites__04-archform-custom-spaces",
+      "nombre": "Archform",
+      "coleccion": "01-sites",
+      "pagina": "prod-archform"
+    },
+    {
+      "id": "01-sites__07-feltling-3d-character-studio",
+      "nombre": "Feltling",
+      "coleccion": "01-sites",
+      "pagina": "prod-feltling"
+    },
+    {
+      "id": "01-sites__08-mina-living-portrait-hero",
+      "nombre": "Mina",
+      "coleccion": "01-sites",
+      "pagina": "prod-mina"
+    },
+    {
+      "id": "01-sites__09-autoforge-car-configurator",
+      "nombre": "Autoforge",
+      "coleccion": "01-sites",
+      "pagina": "prod-autoforge"
+    },
+    {
+      "id": "01-sites__10-nightward-velvet-shield-landing",
+      "nombre": "Nightward",
+      "coleccion": "01-sites",
+      "pagina": "demo-nightward"
+    }
+  ],
+  "ejemplos_construidos": [],
+  "preferencia": 0.0
+}

@@ -1,0 +1,73 @@
+{
+  "id": "tablero-protagonista",
+  "nombre": "Tablero como protagonista",
+  "familia": "composicion",
+  "descripcion": "Una vista de panel, métricas o aplicación muestra el producto en funcionamiento.",
+  "cuando": "Para software, plataformas y herramientas cuyo valor se ve en su interfaz.",
+  "como": "Coloca una maqueta de la interfaz cerca del titular, con datos de ejemplo claros y pocos indicadores.",
+  "layouts": [
+    "tablero"
+  ],
+  "origen": "biblioteca",
+  "prompts": 181,
+  "paginas_construidas": 0,
+  "categorias": [
+    "E-Commerce & Moda",
+    "SaaS & Tecnología",
+    "Secciones UI",
+    "Websites & Landing Pages",
+    "Restaurantes & Gastronomía"
+  ],
+  "ejemplos": [
+    {
+      "id": "01-sites__01-emberbun-burger-stack",
+      "nombre": "Emberbun",
+      "coleccion": "01-sites",
+      "pagina": "demo-ember-bun"
+    },
+    {
+      "id": "01-sites__03-trylook-outfit-carousel",
+      "nombre": "Trylook",
+      "coleccion": "01-sites",
+      "pagina": "prod-trylook"
+    },
+    {
+      "id": "01-sites__05-leon-vasari-vhs-hero",
+      "nombre": "Leon",
+      "coleccion": "01-sites",
+      "pagina": "prod-leon"
+    },
+    {
+      "id": "01-sites__06-blendy-smoothie-slider",
+      "nombre": "Blendy",
+      "coleccion": "01-sites",
+      "pagina": "prod-blendy"
+    },
+    {
+      "id": "01-sites__09-autoforge-car-configurator",
+      "nombre": "Autoforge",
+      "coleccion": "01-sites",
+      "pagina": "prod-autoforge"
+    },
+    {
+      "id": "01-sites__10-nightward-velvet-shield-landing",
+      "nombre": "Nightward",
+      "coleccion": "01-sites",
+      "pagina": "demo-nightward"
+    },
+    {
+      "id": "01-sites__100-letterbloom-poppy-type",
+      "nombre": "Letterbloom",
+      "coleccion": "01-sites",
+      "pagina": "prod-letterbloom"
+    },
+    {
+      "id": "01-sites__101-wickery-candle-shop",
+      "nombre": "Wickery",
+      "coleccion": "01-sites",
+      "pagina": "prod-wickery"
+    }
+  ],
+  "ejemplos_construidos": [],
+  "preferencia": 0.0
+}

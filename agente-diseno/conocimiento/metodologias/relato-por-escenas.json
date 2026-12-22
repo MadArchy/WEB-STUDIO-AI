@@ -1,0 +1,35 @@
+{
+  "id": "relato-por-escenas",
+  "nombre": "Relato por escenas",
+  "descripcion": "Organiza la página como una secuencia donde cada desplazamiento revela una etapa.",
+  "pasos": [
+    "Escribir la historia en tres o cuatro momentos.",
+    "Asignar a cada momento una escena visual y un título breve.",
+    "Mantener una escena fija o un objeto que evolucione entre momentos.",
+    "Cerrar con la acción principal cuando termina el relato."
+  ],
+  "tecnicas": [
+    "narracion-por-scroll",
+    "escena-fija",
+    "capas-de-profundidad"
+  ],
+  "origen": "biblioteca",
+  "estado": "activa",
+  "layout": "capitulos",
+  "prompts_de_respaldo": 82,
+  "ejemplos": [
+    "01-sites__01-emberbun-burger-stack",
+    "01-sites__08-mina-living-portrait-hero",
+    "01-sites__10-nightward-velvet-shield-landing",
+    "01-sites__100-letterbloom-poppy-type",
+    "01-sites__115-mostar-mostar-guide",
+    "01-sites__12-tidewell-coastal-cards",
+    "01-sites__122-driftlab-driftlab-hero",
+    "01-sites__127-barbershop-walk-in-barbershop-walk-in"
+  ],
+  "frecuencia_tecnicas": {
+    "narracion-por-scroll": 88,
+    "escena-fija": 48,
+    "capas-de-profundidad": 244
+  }
+}

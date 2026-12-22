@@ -17,3 +17,7 @@ backend/web_studio.db
 backend/*.db
 .env
 *.pem
+agente-diseno/michael.copia-anterior/
+agente-diseno/mensajes/
+agente-diseno/**/_revision.html
+agente-diseno/**/_revision_marco.html

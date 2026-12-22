@@ -1,0 +1,83 @@
+{
+  "id": "video-ligado-al-scroll",
+  "nombre": "Video ligado al desplazamiento",
+  "familia": "movimiento",
+  "descripcion": "El avance de un video o de una secuencia de fotogramas depende de la posición del desplazamiento.",
+  "cuando": "Cuando el movimiento de un objeto es el centro de la experiencia.",
+  "como": "Relaciona el progreso del desplazamiento con el tiempo del video local. Ofrece una imagen fija si el navegador reduce el movimiento.",
+  "layouts": [
+    "capitulos",
+    "cinematico"
+  ],
+  "origen": "biblioteca",
+  "prompts": 69,
+  "paginas_construidas": 16,
+  "categorias": [
+    "Restaurantes & Gastronomía",
+    "Websites & Landing Pages",
+    "E-Commerce & Moda",
+    "Agencias & Estudios",
+    "3D & Experiencias Interactivas"
+  ],
+  "ejemplos": [
+    {
+      "id": "01-sites__01-emberbun-burger-stack",
+      "nombre": "Emberbun",
+      "coleccion": "01-sites",
+      "pagina": "demo-ember-bun"
+    },
+    {
+      "id": "01-sites__07-feltling-3d-character-studio",
+      "nombre": "Feltling",
+      "coleccion": "01-sites",
+      "pagina": "prod-feltling"
+    },
+    {
+      "id": "01-sites__08-mina-living-portrait-hero",
+      "nombre": "Mina",
+      "coleccion": "01-sites",
+      "pagina": "prod-mina"
+    },
+    {
+      "id": "01-sites__106-figgo-toy-crowd",
+      "nombre": "Figgo",
+      "coleccion": "01-sites",
+      "pagina": "prod-figgo"
+    },
+    {
+      "id": "01-sites__113-veyra-veyra-electric",
+      "nombre": "Veyra",
+      "coleccion": "01-sites",
+      "pagina": "prod-veyra"
+    },
+    {
+      "id": "01-sites__115-mostar-mostar-guide",
+      "nombre": "Mostar",
+      "coleccion": "01-sites",
+      "pagina": "prod-mostar"
+    },
+    {
+      "id": "01-sites__121-dotworld-ltx-video",
+      "nombre": "Dotworld",
+      "coleccion": "01-sites",
+      "pagina": "prod-dotworld"
+    },
+    {
+      "id": "01-sites__123-trustflow-trustflow",
+      "nombre": "TrustFlow",
+      "coleccion": "01-sites",
+      "pagina": "prod-trustflow"
+    }
+  ],
+  "ejemplos_construidos": [
+    "prod-barbershop-walk-in",
+    "prod-cast",
+    "prod-cordex",
+    "prod-dotworld",
+    "prod-flowmead",
+    "prod-grilled",
+    "prod-gym-flythrough",
+    "prod-honey-lab"
+  ],
+  "preferencia": 0.0
+}

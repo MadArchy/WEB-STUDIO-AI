@@ -1,0 +1,82 @@
+{
+  "id": "reticula-bento",
+  "nombre": "Retícula bento",
+  "familia": "composicion",
+  "descripcion": "Tarjetas de distintos tamaños forman una cuadrícula que resume funciones o contenidos.",
+  "cuando": "Para mostrar varias ventajas, servicios o características de un vistazo.",
+  "como": "Define una cuadrícula con tarjetas de uno o dos módulos. Da más espacio a la idea principal.",
+  "layouts": [
+    "bento"
+  ],
+  "origen": "biblioteca",
+  "prompts": 29,
+  "paginas_construidas": 87,
+  "categorias": [
+    "Secciones UI",
+    "Agencias & Estudios",
+    "Portafolios & Creativos",
+    "SaaS & Tecnología",
+    "Finanzas & Fintech"
+  ],
+  "ejemplos": [
+    {
+      "id": "01-sites__123-trustflow-trustflow",
+      "nombre": "TrustFlow",
+      "coleccion": "01-sites",
+      "pagina": "prod-trustflow"
+    },
+    {
+      "id": "01-sites__141-petalyx-petalyx",
+      "nombre": "Petalyx",
+      "coleccion": "01-sites",
+      "pagina": "prod-petalyx"
+    },
+    {
+      "id": "01-sites__156-berrywell-smoothie-bowls",
+      "nombre": "Berrywell",
+      "coleccion": "01-sites",
+      "pagina": "prod-berrywell"
+    },
+    {
+      "id": "01-sites__158-emberleaf-tea-blends",
+      "nombre": "Emberleaf",
+      "coleccion": "01-sites",
+      "pagina": "prod-emberleaf"
+    },
+    {
+      "id": "01-sites__196-maya-maya-lind-profile",
+      "nombre": "Maya",
+      "coleccion": "01-sites",
+      "pagina": "prod-maya"
+    },
+    {
+      "id": "01-sites__220-velia-velia",
+      "nombre": "Velia",
+      "coleccion": "01-sites",
+      "pagina": "prod-velia"
+    },
+    {
+      "id": "01-sites__229-terrarium-digital-experiences",
+      "nombre": "Terrarium",
+      "coleccion": "01-sites",
+      "pagina": "prod-terrarium"
+    },
+    {
+      "id": "01-sites__246-orbis-orbis-nft-landing",
+      "nombre": "Orbis",
+      "coleccion": "01-sites",
+      "pagina": "prod-orbis"
+    }
+  ],
+  "ejemplos_construidos": [
+    "demo-nightward",
+    "prod-agentlab",
+    "prod-anveril",
+    "prod-asme",
+    "prod-aurevon",
+    "prod-autobento",
+    "prod-autoforge",
+    "prod-bastion"
+  ],
+  "preferencia": 0.0
+}

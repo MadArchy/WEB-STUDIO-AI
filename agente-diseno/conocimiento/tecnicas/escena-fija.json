@@ -1,0 +1,82 @@
+{
+  "id": "escena-fija",
+  "nombre": "Escena fija",
+  "familia": "composicion",
+  "descripcion": "Una escena permanece fija en pantalla mientras el contenido que la acompaña sigue avanzando.",
+  "cuando": "Cuando una imagen o un objeto debe seguir presente durante varias explicaciones.",
+  "como": "Usa un contenedor alto y un bloque con position sticky. Cambia el texto o los detalles alrededor del bloque fijo.",
+  "layouts": [
+    "capitulos"
+  ],
+  "origen": "biblioteca",
+  "prompts": 48,
+  "paginas_construidas": 273,
+  "categorias": [
+    "Restaurantes & Gastronomía",
+    "Websites & Landing Pages",
+    "E-Commerce & Moda",
+    "Portafolios & Creativos",
+    "Viajes & Hospitalidad"
+  ],
+  "ejemplos": [
+    {
+      "id": "01-sites__01-emberbun-burger-stack",
+      "nombre": "Emberbun",
+      "coleccion": "01-sites",
+      "pagina": "demo-ember-bun"
+    },
+    {
+      "id": "01-sites__08-mina-living-portrait-hero",
+      "nombre": "Mina",
+      "coleccion": "01-sites",
+      "pagina": "prod-mina"
+    },
+    {
+      "id": "01-sites__115-mostar-mostar-guide",
+      "nombre": "Mostar",
+      "coleccion": "01-sites",
+      "pagina": "prod-mostar"
+    },
+    {
+      "id": "01-sites__12-tidewell-coastal-cards",
+      "nombre": "Tidewell",
+      "coleccion": "01-sites",
+      "pagina": "prod-tidewell"
+    },
+    {
+      "id": "01-sites__122-driftlab-driftlab-hero",
+      "nombre": "Driftlab",
+      "coleccion": "01-sites",
+      "pagina": "prod-driftlab"
+    },
+    {
+      "id": "01-sites__127-barbershop-walk-in-barbershop-walk-in",
+      "nombre": "Barbershop Walk-In",
+      "coleccion": "01-sites",
+      "pagina": "prod-barbershop-walk-in"
+    },
+    {
+      "id": "01-sites__129-paris-bakery-paris-bakery",
+      "nombre": "Paris Bakery",
+      "coleccion": "01-sites",
+      "pagina": "prod-paris-bakery"
+    },
+    {
+      "id": "01-sites__135-seoul-seoul-street-menu",
+      "nombre": "Seoul",
+      "coleccion": "01-sites",
+      "pagina": "prod-seoul"
+    }
+  ],
+  "ejemplos_construidos": [
+    "prod-aetheris",
+    "prod-afterburn",
+    "prod-agentlab",
+    "prod-alpine-tower-ride",
+    "prod-alwayzz",
+    "prod-anveril",
+    "prod-aperture",
+    "prod-arceage"
+  ],
+  "preferencia": 0.0
+}

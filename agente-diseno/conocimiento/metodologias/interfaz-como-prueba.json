@@ -1,0 +1,39 @@
+{
+  "id": "interfaz-como-prueba",
+  "nombre": "La interfaz como prueba",
+  "descripcion": "Demuestra el valor de un software mostrando su interfaz junto a la promesa.",
+  "pasos": [
+    "Resumir el beneficio en un titular directo.",
+    "Mostrar un tablero o una vista de la aplicación con datos de ejemplo.",
+    "Ordenar las funciones en tarjetas.",
+    "Añadir preguntas frecuentes y una acción para empezar."
+  ],
+  "tecnicas": [
+    "tablero-protagonista",
+    "reticula-bento",
+    "futurista",
+    "luz-limpia",
+    "preguntas-desplegables"
+  ],
+  "origen": "biblioteca",
+  "estado": "activa",
+  "layout": "tablero",
+  "prompts_de_respaldo": 242,
+  "ejemplos": [
+    "01-sites__10-nightward-velvet-shield-landing",
+    "01-sites__100-letterbloom-poppy-type",
+    "01-sites__115-mostar-mostar-guide",
+    "01-sites__124-stormbeam-quantum-core",
+    "01-sites__127-barbershop-walk-in-barbershop-walk-in",
+    "01-sites__136-ambrel-energy-fibres",
+    "01-sites__137-jasmine-jasmine-cream-scroll",
+    "01-sites__14-railcrest-freight-scroll-hero"
+  ],
+  "frecuencia_tecnicas": {
+    "tablero-protagonista": 181,
+    "reticula-bento": 29,
+    "futurista": 170,
+    "luz-limpia": 331,
+    "preguntas-desplegables": 23
+  }
+}

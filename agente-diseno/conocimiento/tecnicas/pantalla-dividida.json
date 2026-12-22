@@ -1,0 +1,73 @@
+{
+  "id": "pantalla-dividida",
+  "nombre": "Pantalla dividida",
+  "familia": "composicion",
+  "descripcion": "La portada separa el mensaje y la imagen en dos mitades.",
+  "cuando": "Cuando el texto y una pieza visual tienen la misma importancia.",
+  "como": "Usa dos columnas en escritorio y apílalas en móvil, con el mensaje antes de la imagen.",
+  "layouts": [
+    "dividida"
+  ],
+  "origen": "biblioteca",
+  "prompts": 80,
+  "paginas_construidas": 0,
+  "categorias": [
+    "Websites & Landing Pages",
+    "Portafolios & Creativos",
+    "SaaS & Tecnología",
+    "Secciones UI",
+    "E-Commerce & Moda"
+  ],
+  "ejemplos": [
+    {
+      "id": "01-sites__08-mina-living-portrait-hero",
+      "nombre": "Mina",
+      "coleccion": "01-sites",
+      "pagina": "prod-mina"
+    },
+    {
+      "id": "01-sites__09-autoforge-car-configurator",
+      "nombre": "Autoforge",
+      "coleccion": "01-sites",
+      "pagina": "prod-autoforge"
+    },
+    {
+      "id": "01-sites__100-letterbloom-poppy-type",
+      "nombre": "Letterbloom",
+      "coleccion": "01-sites",
+      "pagina": "prod-letterbloom"
+    },
+    {
+      "id": "01-sites__11-orvante-orvante-agency",
+      "nombre": "Orvante",
+      "coleccion": "01-sites",
+      "pagina": "prod-orvante"
+    },
+    {
+      "id": "01-sites__112-perle-dress-rail",
+      "nombre": "Perle",
+      "coleccion": "01-sites",
+      "pagina": "prod-perle"
+    },
+    {
+      "id": "01-sites__113-veyra-veyra-electric",
+      "nombre": "Veyra",
+      "coleccion": "01-sites",
+      "pagina": "prod-veyra"
+    },
+    {
+      "id": "01-sites__117-inboxly-email-landing-page",
+      "nombre": "Inboxly",
+      "coleccion": "01-sites",
+      "pagina": "prod-inboxly"
+    },
+    {
+      "id": "01-sites__118-mittmachine-mitten-shop",
+      "nombre": "Mittmachine",
+      "coleccion": "01-sites",
+      "pagina": "prod-mittmachine"
+    }
+  ],
+  "ejemplos_construidos": [],
+  "preferencia": 0.0
+}

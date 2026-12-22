@@ -1,0 +1,82 @@
+{
+  "id": "desplazamiento-horizontal",
+  "nombre": "Desplazamiento horizontal",
+  "familia": "movimiento",
+  "descripcion": "El contenido avanza de lado, a veces mientras la página baja.",
+  "cuando": "Para recorridos, galerías y secuencias que se leen como una tira.",
+  "como": "En móvil permite deslizar la fila. En escritorio puede convertir el desplazamiento vertical en avance lateral.",
+  "layouts": [
+    "galeria"
+  ],
+  "origen": "biblioteca",
+  "prompts": 113,
+  "paginas_construidas": 25,
+  "categorias": [
+    "E-Commerce & Moda",
+    "Websites & Landing Pages",
+    "Portafolios & Creativos",
+    "Restaurantes & Gastronomía",
+    "SaaS & Tecnología"
+  ],
+  "ejemplos": [
+    {
+      "id": "01-sites__03-trylook-outfit-carousel",
+      "nombre": "Trylook",
+      "coleccion": "01-sites",
+      "pagina": "prod-trylook"
+    },
+    {
+      "id": "01-sites__08-mina-living-portrait-hero",
+      "nombre": "Mina",
+      "coleccion": "01-sites",
+      "pagina": "prod-mina"
+    },
+    {
+      "id": "01-sites__09-autoforge-car-configurator",
+      "nombre": "Autoforge",
+      "coleccion": "01-sites",
+      "pagina": "prod-autoforge"
+    },
+    {
+      "id": "01-sites__100-letterbloom-poppy-type",
+      "nombre": "Letterbloom",
+      "coleccion": "01-sites",
+      "pagina": "prod-letterbloom"
+    },
+    {
+      "id": "01-sites__101-wickery-candle-shop",
+      "nombre": "Wickery",
+      "coleccion": "01-sites",
+      "pagina": "prod-wickery"
+    },
+    {
+      "id": "01-sites__105-shadeorb-lens-grid",
+      "nombre": "Shadeorb",
+      "coleccion": "01-sites",
+      "pagina": "prod-shadeorb"
+    },
+    {
+      "id": "01-sites__107-hina-clothes-rail",
+      "nombre": "Hina",
+      "coleccion": "01-sites",
+      "pagina": "prod-hina"
+    },
+    {
+      "id": "01-sites__112-perle-dress-rail",
+      "nombre": "Perle",
+      "coleccion": "01-sites",
+      "pagina": "prod-perle"
+    }
+  ],
+  "ejemplos_construidos": [
+    "prod-atelia",
+    "prod-aurora",
+    "prod-cordex",
+    "prod-cross-border",
+    "prod-drift",
+    "prod-eclipsio",
+    "prod-fellowship",
+    "prod-ghost-gallery"
+  ],
+  "preferencia": 0.0
+}

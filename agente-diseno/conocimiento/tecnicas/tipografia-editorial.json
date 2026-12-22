@@ -1,0 +1,84 @@
+{
+  "id": "tipografia-editorial",
+  "nombre": "Tipografía editorial",
+  "familia": "tipografia",
+  "descripcion": "Titulares con serifas y tamaños grandes organizan la página como una revista.",
+  "cuando": "Para marcas de autor, cultura, gastronomía, moda y relatos.",
+  "como": "Combina un titular serif grande con texto de lectura en sans serif. Deja márgenes amplios y una jerarquía clara.",
+  "layouts": [
+    "editorial",
+    "capitulos",
+    "galeria"
+  ],
+  "origen": "biblioteca",
+  "prompts": 309,
+  "paginas_construidas": 405,
+  "categorias": [
+    "SaaS & Tecnología",
+    "Secciones UI",
+    "Websites & Landing Pages",
+    "E-Commerce & Moda",
+    "Portafolios & Creativos"
+  ],
+  "ejemplos": [
+    {
+      "id": "01-sites__03-trylook-outfit-carousel",
+      "nombre": "Trylook",
+      "coleccion": "01-sites",
+      "pagina": "prod-trylook"
+    },
+    {
+      "id": "01-sites__04-archform-custom-spaces",
+      "nombre": "Archform",
+      "coleccion": "01-sites",
+      "pagina": "prod-archform"
+    },
+    {
+      "id": "01-sites__05-leon-vasari-vhs-hero",
+      "nombre": "Leon",
+      "coleccion": "01-sites",
+      "pagina": "prod-leon"
+    },
+    {
+      "id": "01-sites__06-blendy-smoothie-slider",
+      "nombre": "Blendy",
+      "coleccion": "01-sites",
+      "pagina": "prod-blendy"
+    },
+    {
+      "id": "01-sites__07-feltling-3d-character-studio",
+      "nombre": "Feltling",
+      "coleccion": "01-sites",
+      "pagina": "prod-feltling"
+    },
+    {
+      "id": "01-sites__08-mina-living-portrait-hero",
+      "nombre": "Mina",
+      "coleccion": "01-sites",
+      "pagina": "prod-mina"
+    },
+    {
+      "id": "01-sites__09-autoforge-car-configurator",
+      "nombre": "Autoforge",
+      "coleccion": "01-sites",
+      "pagina": "prod-autoforge"
+    },
+    {
+      "id": "01-sites__100-letterbloom-poppy-type",
+      "nombre": "Letterbloom",
+      "coleccion": "01-sites",
+      "pagina": "prod-letterbloom"
+    }
+  ],
+  "ejemplos_construidos": [
+    "demo-ember-bun",
+    "demo-harborlux",
+    "demo-nightward",
+    "demo-novu-couture",
+    "demo-solvane",
+    "prod-abyssal-ink-reveal",
+    "prod-aeris",
+    "prod-aethera"
+  ],
+  "preferencia": 0.0
+}

@@ -1,0 +1,37 @@
+{
+  "id": "de-la-idea-a-la-pagina",
+  "nombre": "De la idea a la página",
+  "descripcion": "Convierte una idea en una página local mediante decisiones ordenadas y revisables.",
+  "pasos": [
+    "Aclarar qué ofrece la idea, para quién es y qué acción debe lograr.",
+    "Buscar en la vitrina páginas que ya resuelvan una necesidad parecida.",
+    "Elegir una metodología y de tres a cinco técnicas respaldadas por la biblioteca.",
+    "Definir estructura, paleta, tipografía, contenido y recursos locales.",
+    "Presentar la propuesta y esperar aprobación.",
+    "Construir la página, revisar escritorio y móvil, y registrar la opinión."
+  ],
+  "tecnicas": [
+    "portada-completa",
+    "microinteracciones",
+    "revelado-escalonado"
+  ],
+  "origen": "biblioteca",
+  "estado": "activa",
+  "layout": "dividida",
+  "prompts_de_respaldo": 385,
+  "ejemplos": [
+    "01-sites__01-emberbun-burger-stack",
+    "01-sites__08-mina-living-portrait-hero",
+    "01-sites__10-nightward-velvet-shield-landing",
+    "01-sites__100-letterbloom-poppy-type",
+    "01-sites__11-orvante-orvante-agency",
+    "01-sites__115-mostar-mostar-guide",
+    "01-sites__12-tidewell-coastal-cards",
+    "01-sites__122-driftlab-driftlab-hero"
+  ],
+  "frecuencia_tecnicas": {
+    "portada-completa": 397,
+    "microinteracciones": 370,
+    "revelado-escalonado": 247
+  }
+}

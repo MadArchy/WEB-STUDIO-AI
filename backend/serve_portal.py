@@ -119,6 +119,19 @@ class RangeHandler(SimpleHTTPRequestHandler):
         if path == "/api/config":
             self._json(200, api_config_status())
             return
+        if path == "/favicon.ico":
+            icono = (
+                "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'>"
+                "<rect width='32' height='32' rx='8' fill='#111'/>"
+                "<circle cx='16' cy='16' r='7' fill='#f3efe6'/></svg>"
+            ).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "image/svg+xml")
+            self.send_header("Content-Length", str(len(icono)))
+            self.send_header("Cache-Control", "public, max-age=86400")
+            self.end_headers()
+            self.wfile.write(icono)
+            return
         return super().do_GET()
 
     def do_POST(self):
@@ -179,6 +192,28 @@ class RangeHandler(SimpleHTTPRequestHandler):
                 self._json(500, {"ok": False, "error": "No se pudieron proponer páginas.", "picks": []})
                 return
             self._json(200 if result.get("ok") else 400, result)
+            return
+        if path == "/api/contacto":
+            origen = self.headers.get("Origin")
+            if origen:
+                from urllib.parse import urlparse
+                if urlparse(origen).hostname not in ("127.0.0.1", "localhost"):
+                    self._json(403, {"ok": False, "error": "Origen no permitido."})
+                    return
+            try:
+                payload = self._read_json_body(20_000)
+                agente = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "agente-diseno")
+                if agente not in sys.path:
+                    sys.path.insert(0, agente)
+                from agente.contacto import guardar
+                resultado = guardar(payload)
+            except ValueError as exc:
+                self._json(400, {"ok": False, "error": str(exc)})
+                return
+            except Exception:
+                self._json(500, {"ok": False, "error": "No se pudo guardar el mensaje."})
+                return
+            self._json(200 if resultado.get("ok") else 400, resultado)
             return
         if path != "/api/sesion/crear":
             self.send_error(404, "No encontrado")

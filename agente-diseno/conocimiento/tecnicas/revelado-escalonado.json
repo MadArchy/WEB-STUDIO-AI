@@ -1,0 +1,85 @@
+{
+  "id": "revelado-escalonado",
+  "nombre": "Revelado escalonado",
+  "familia": "movimiento",
+  "descripcion": "Los elementos aparecen uno detrás de otro, con una pausa breve entre ellos.",
+  "cuando": "Para presentar titulares, tarjetas y listas sin que todo aparezca a la vez.",
+  "como": "Aplica una transición de opacidad y desplazamiento, y aumenta el retraso de cada elemento siguiente.",
+  "layouts": [
+    "bento",
+    "editorial",
+    "galeria",
+    "tablero"
+  ],
+  "origen": "biblioteca",
+  "prompts": 247,
+  "paginas_construidas": 19,
+  "categorias": [
+    "E-Commerce & Moda",
+    "SaaS & Tecnología",
+    "Websites & Landing Pages",
+    "Secciones UI",
+    "Portafolios & Creativos"
+  ],
+  "ejemplos": [
+    {
+      "id": "01-sites__01-emberbun-burger-stack",
+      "nombre": "Emberbun",
+      "coleccion": "01-sites",
+      "pagina": "demo-ember-bun"
+    },
+    {
+      "id": "01-sites__02-reelmark-reelmark-v2",
+      "nombre": "Reelmark",
+      "coleccion": "01-sites",
+      "pagina": "prod-reelmark"
+    },
+    {
+      "id": "01-sites__03-trylook-outfit-carousel",
+      "nombre": "Trylook",
+      "coleccion": "01-sites",
+      "pagina": "prod-trylook"
+    },
+    {
+      "id": "01-sites__04-archform-custom-spaces",
+      "nombre": "Archform",
+      "coleccion": "01-sites",
+      "pagina": "prod-archform"
+    },
+    {
+      "id": "01-sites__08-mina-living-portrait-hero",
+      "nombre": "Mina",
+      "coleccion": "01-sites",
+      "pagina": "prod-mina"
+    },
+    {
+      "id": "01-sites__09-autoforge-car-configurator",
+      "nombre": "Autoforge",
+      "coleccion": "01-sites",
+      "pagina": "prod-autoforge"
+    },
+    {
+      "id": "01-sites__101-wickery-candle-shop",
+      "nombre": "Wickery",
+      "coleccion": "01-sites",
+      "pagina": "prod-wickery"
+    },
+    {
+      "id": "01-sites__102-nadia-container-portfolio",
+      "nombre": "Nadia",
+      "coleccion": "01-sites",
+      "pagina": "prod-nadia"
+    }
+  ],
+  "ejemplos_construidos": [
+    "prod-aeris",
+    "prod-dotworld",
+    "prod-ellsworth",
+    "prod-fennec",
+    "prod-figgo",
+    "prod-flowmead",
+    "prod-halokit",
+    "prod-haven"
+  ],
+  "preferencia": 0.0
+}

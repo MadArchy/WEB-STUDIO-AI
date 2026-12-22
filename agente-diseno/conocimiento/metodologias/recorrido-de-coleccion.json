@@ -1,0 +1,37 @@
+{
+  "id": "recorrido-de-coleccion",
+  "nombre": "Recorrido de colección",
+  "descripcion": "Presenta varias piezas como un recorrido que se explora de lado o en galería.",
+  "pasos": [
+    "Agrupar las piezas por tema.",
+    "Dar a cada pieza imagen, nombre y una línea de descripción.",
+    "Permitir recorrerlas en carrusel o desplazamiento horizontal.",
+    "Enlazar cada pieza con su detalle o acción."
+  ],
+  "tecnicas": [
+    "carrusel",
+    "desplazamiento-horizontal",
+    "tipografia-editorial",
+    "microinteracciones"
+  ],
+  "origen": "biblioteca",
+  "estado": "activa",
+  "layout": "galeria",
+  "prompts_de_respaldo": 321,
+  "ejemplos": [
+    "01-sites__01-emberbun-burger-stack",
+    "01-sites__08-mina-living-portrait-hero",
+    "01-sites__10-nightward-velvet-shield-landing",
+    "01-sites__100-letterbloom-poppy-type",
+    "01-sites__11-orvante-orvante-agency",
+    "01-sites__115-mostar-mostar-guide",
+    "01-sites__12-tidewell-coastal-cards",
+    "01-sites__122-driftlab-driftlab-hero"
+  ],
+  "frecuencia_tecnicas": {
+    "carrusel": 74,
+    "desplazamiento-horizontal": 113,
+    "tipografia-editorial": 309,
+    "microinteracciones": 370
+  }
+}

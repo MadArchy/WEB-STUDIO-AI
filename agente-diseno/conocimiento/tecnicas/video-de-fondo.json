@@ -1,0 +1,82 @@
+{
+  "id": "video-de-fondo",
+  "nombre": "Video de fondo",
+  "familia": "medios",
+  "descripcion": "Un video local en bucle ocupa el fondo de una escena.",
+  "cuando": "Cuando el ambiente o el movimiento real aporta más que una imagen fija.",
+  "como": "Usa un archivo local, silenciado y en bucle, con una imagen de portada. Respeta la preferencia de movimiento reducido.",
+  "layouts": [
+    "cinematico"
+  ],
+  "origen": "biblioteca",
+  "prompts": 254,
+  "paginas_construidas": 48,
+  "categorias": [
+    "SaaS & Tecnología",
+    "Websites & Landing Pages",
+    "Secciones UI",
+    "Restaurantes & Gastronomía",
+    "Agencias & Estudios"
+  ],
+  "ejemplos": [
+    {
+      "id": "01-sites__01-emberbun-burger-stack",
+      "nombre": "Emberbun",
+      "coleccion": "01-sites",
+      "pagina": "demo-ember-bun"
+    },
+    {
+      "id": "01-sites__02-reelmark-reelmark-v2",
+      "nombre": "Reelmark",
+      "coleccion": "01-sites",
+      "pagina": "prod-reelmark"
+    },
+    {
+      "id": "01-sites__07-feltling-3d-character-studio",
+      "nombre": "Feltling",
+      "coleccion": "01-sites",
+      "pagina": "prod-feltling"
+    },
+    {
+      "id": "01-sites__10-nightward-velvet-shield-landing",
+      "nombre": "Nightward",
+      "coleccion": "01-sites",
+      "pagina": "demo-nightward"
+    },
+    {
+      "id": "01-sites__101-wickery-candle-shop",
+      "nombre": "Wickery",
+      "coleccion": "01-sites",
+      "pagina": "prod-wickery"
+    },
+    {
+      "id": "01-sites__103-velorah-velorah-hero",
+      "nombre": "Velorah",
+      "coleccion": "01-sites",
+      "pagina": "prod-velorah"
+    },
+    {
+      "id": "01-sites__106-figgo-toy-crowd",
+      "nombre": "Figgo",
+      "coleccion": "01-sites",
+      "pagina": "prod-figgo"
+    },
+    {
+      "id": "01-sites__111-nexum-agent-grove",
+      "nombre": "Nexum",
+      "coleccion": "01-sites",
+      "pagina": "prod-nexum"
+    }
+  ],
+  "ejemplos_construidos": [
+    "demo-ember-bun",
+    "demo-harborlux",
+    "demo-nightward",
+    "demo-novu-couture",
+    "demo-solvane",
+    "prod-axion",
+    "prod-axon",
+    "prod-barbershop-walk-in"
+  ],
+  "preferencia": 0.0
+}

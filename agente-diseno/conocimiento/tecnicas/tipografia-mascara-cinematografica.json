@@ -1,0 +1,82 @@
+{
+  "id": "tipografia-mascara-cinematografica",
+  "nombre": "Tipografía gigante como máscara cinematográfica",
+  "familia": "tipografia",
+  "descripcion": "Letras enormes y condensadas dejan ver imágenes en blanco y negro. El recorrido cambia de frase con cortes diagonales, una franja vertical, interferencias en rojo y cian y un cierre con letras de grafiti. Se aprendió de la página Michael de 3i Baird Lab.",
+  "cuando": "Cuando la marca necesita una presentación contundente, con una frase central y una secuencia que se descubre al desplazarse.",
+  "como": "Usa una tipografía condensada a gran escala y rellena las letras con una imagen monocroma. Ordena frases cortas en escenas fijas que cambian con el desplazamiento. Entre escenas aplica una interferencia breve. Incluye una palabra vertical, un corte diagonal y un cierre con el nombre de la marca. Conserva el contraste del texto y una versión sin movimiento.",
+  "layouts": [
+    "tipografico"
+  ],
+  "origen": "biblioteca",
+  "prompts": 33,
+  "paginas_construidas": 8,
+  "categorias": [
+    "Websites & Landing Pages",
+    "Portafolios & Creativos",
+    "Secciones UI",
+    "E-Commerce & Moda",
+    "SaaS & Tecnología"
+  ],
+  "ejemplos": [
+    {
+      "id": "01-sites__08-mina-living-portrait-hero",
+      "nombre": "Mina",
+      "coleccion": "01-sites",
+      "pagina": "prod-mina"
+    },
+    {
+      "id": "01-sites__106-figgo-toy-crowd",
+      "nombre": "Figgo",
+      "coleccion": "01-sites",
+      "pagina": "prod-figgo"
+    },
+    {
+      "id": "01-sites__117-inboxly-email-landing-page",
+      "nombre": "Inboxly",
+      "coleccion": "01-sites",
+      "pagina": "prod-inboxly"
+    },
+    {
+      "id": "01-sites__143-ostara-aged-cheese",
+      "nombre": "Ostara",
+      "coleccion": "01-sites",
+      "pagina": "prod-ostara"
+    },
+    {
+      "id": "01-sites__145-flyway-bird-migration",
+      "nombre": "Flyway",
+      "coleccion": "01-sites",
+      "pagina": "prod-flyway"
+    },
+    {
+      "id": "01-sites__146-phosphor-crt-dive",
+      "nombre": "Phosphor",
+      "coleccion": "01-sites",
+      "pagina": "prod-phosphor"
+    },
+    {
+      "id": "01-sites__15-saltline-cliff-house-build",
+      "nombre": "Saltline",
+      "coleccion": "01-sites",
+      "pagina": "prod-saltline"
+    },
+    {
+      "id": "01-sites__16-vasari-vhs-archive",
+      "nombre": "Vasari",
+      "coleccion": "01-sites",
+      "pagina": "prod-vasari"
+    }
+  ],
+  "ejemplos_construidos": [
+    "prod-cipherly",
+    "prod-jack",
+    "prod-kyne",
+    "prod-michael",
+    "prod-mina",
+    "prod-ostara",
+    "prod-pixora",
+    "prod-stellar"
+  ],
+  "preferencia": 0.0
+}

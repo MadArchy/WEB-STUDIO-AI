@@ -1,0 +1,84 @@
+{
+  "id": "preguntas-desplegables",
+  "nombre": "Preguntas desplegables",
+  "familia": "contenido",
+  "descripcion": "Las preguntas frecuentes se abren y se cierran para mantener la página ordenada.",
+  "cuando": "Cuando hay dudas repetidas antes de comprar o registrarse.",
+  "como": "Usa botones con aria-expanded y muestra la respuesta al activarlos.",
+  "layouts": [
+    "bento",
+    "tablero",
+    "editorial"
+  ],
+  "origen": "biblioteca",
+  "prompts": 23,
+  "paginas_construidas": 15,
+  "categorias": [
+    "E-Commerce & Moda",
+    "SaaS & Tecnología",
+    "Secciones UI",
+    "Finanzas & Fintech",
+    "Agencias & Estudios"
+  ],
+  "ejemplos": [
+    {
+      "id": "01-sites__130-lantern-glow-store-lantern-glow-store",
+      "nombre": "Lantern Glow Store",
+      "coleccion": "01-sites",
+      "pagina": "prod-lantern-glow-store"
+    },
+    {
+      "id": "01-sites__141-petalyx-petalyx",
+      "nombre": "Petalyx",
+      "coleccion": "01-sites",
+      "pagina": "prod-petalyx"
+    },
+    {
+      "id": "01-sites__15-saltline-cliff-house-build",
+      "nombre": "Saltline",
+      "coleccion": "01-sites",
+      "pagina": "prod-saltline"
+    },
+    {
+      "id": "01-sites__163-ghost-gallery-print-gallery",
+      "nombre": "Ghost Gallery",
+      "coleccion": "01-sites",
+      "pagina": "prod-ghost-gallery"
+    },
+    {
+      "id": "01-sites__171-lookbook-lookbook",
+      "nombre": "Lookbook",
+      "coleccion": "01-sites",
+      "pagina": "prod-lookbook"
+    },
+    {
+      "id": "01-sites__182-hearth-solace-faq",
+      "nombre": "Hearth",
+      "coleccion": "01-sites",
+      "pagina": "prod-hearth"
+    },
+    {
+      "id": "01-sites__197-zapline-zapline-cta",
+      "nombre": "Zapline",
+      "coleccion": "01-sites",
+      "pagina": "prod-zapline"
+    },
+    {
+      "id": "01-sites__22-skyelite-skyelite-hero",
+      "nombre": "SkyElite",
+      "coleccion": "01-sites",
+      "pagina": "prod-skyelite"
+    }
+  ],
+  "ejemplos_construidos": [
+    "prod-aurelia",
+    "prod-datatrail",
+    "prod-fennec",
+    "prod-meridian",
+    "prod-michael",
+    "prod-neuralyn",
+    "prod-noirco",
+    "prod-oceanpulse"
+  ],
+  "preferencia": 0.0
+}

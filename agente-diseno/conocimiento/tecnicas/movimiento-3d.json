@@ -1,0 +1,83 @@
+{
+  "id": "movimiento-3d",
+  "nombre": "Movimiento tridimensional",
+  "familia": "movimiento",
+  "descripcion": "Objetos o tarjetas usan perspectiva, rotación o una escena tridimensional.",
+  "cuando": "Para productos físicos, experiencias espaciales y portadas con volumen.",
+  "como": "Usa perspectiva CSS para objetos simples. Reserva escenas 3D complejas para cuando el objeto sea el protagonista.",
+  "layouts": [
+    "cinematico",
+    "galeria"
+  ],
+  "origen": "biblioteca",
+  "prompts": 295,
+  "paginas_construidas": 109,
+  "categorias": [
+    "E-Commerce & Moda",
+    "SaaS & Tecnología",
+    "Restaurantes & Gastronomía",
+    "Websites & Landing Pages",
+    "Portafolios & Creativos"
+  ],
+  "ejemplos": [
+    {
+      "id": "01-sites__01-emberbun-burger-stack",
+      "nombre": "Emberbun",
+      "coleccion": "01-sites",
+      "pagina": "demo-ember-bun"
+    },
+    {
+      "id": "01-sites__02-reelmark-reelmark-v2",
+      "nombre": "Reelmark",
+      "coleccion": "01-sites",
+      "pagina": "prod-reelmark"
+    },
+    {
+      "id": "01-sites__03-trylook-outfit-carousel",
+      "nombre": "Trylook",
+      "coleccion": "01-sites",
+      "pagina": "prod-trylook"
+    },
+    {
+      "id": "01-sites__04-archform-custom-spaces",
+      "nombre": "Archform",
+      "coleccion": "01-sites",
+      "pagina": "prod-archform"
+    },
+    {
+      "id": "01-sites__05-leon-vasari-vhs-hero",
+      "nombre": "Leon",
+      "coleccion": "01-sites",
+      "pagina": "prod-leon"
+    },
+    {
+      "id": "01-sites__06-blendy-smoothie-slider",
+      "nombre": "Blendy",
+      "coleccion": "01-sites",
+      "pagina": "prod-blendy"
+    },
+    {
+      "id": "01-sites__08-mina-living-portrait-hero",
+      "nombre": "Mina",
+      "coleccion": "01-sites",
+      "pagina": "prod-mina"
+    },
+    {
+      "id": "01-sites__09-autoforge-car-configurator",
+      "nombre": "Autoforge",
+      "coleccion": "01-sites",
+      "pagina": "prod-autoforge"
+    }
+  ],
+  "ejemplos_construidos": [
+    "prod-abyssal-ink-reveal",
+    "prod-aeris",
+    "prod-alpine-tower-ride",
+    "prod-ambrel",
+    "prod-arbor",
+    "prod-atelia",
+    "prod-aurora",
+    "prod-axion"
+  ],
+  "preferencia": 0.0
+}

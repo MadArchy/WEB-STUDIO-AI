@@ -1,0 +1,24 @@
+{
+  "id": "combinacion-configurador--planes-y-precios",
+  "nombre": "Configurador de producto con planes y precios",
+  "descripcion": "Combina configurador de producto y planes y precios. Cada una aparece con frecuencia en la biblioteca, pero juntas solo están en 4 prompts.",
+  "pasos": [
+    "Partir de la técnica «Configurador de producto» como estructura principal.",
+    "Incorporar «Planes y precios» en un momento concreto de la página.",
+    "Comprobar que ambas técnicas sirven a la misma idea y que la página sigue siendo legible.",
+    "Comparar el resultado con las páginas de la vitrina para evitar repetir una composición."
+  ],
+  "tecnicas": [
+    "configurador",
+    "planes-y-precios"
+  ],
+  "layout": "dividida",
+  "origen": "combinación nueva propuesta por el agente",
+  "estado": "activa",
+  "apariciones_juntas": 4,
+  "apariciones": {
+    "configurador": 33,
+    "planes-y-precios": 103
+  },
+  "decidida": "2026-12-22T14:24:28+00:00"
+}

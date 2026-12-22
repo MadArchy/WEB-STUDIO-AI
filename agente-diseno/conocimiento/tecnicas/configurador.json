@@ -1,0 +1,74 @@
+{
+  "id": "configurador",
+  "nombre": "Configurador de producto",
+  "familia": "interaccion",
+  "descripcion": "La persona cambia opciones del producto y ve el resultado.",
+  "cuando": "Para productos con variantes de color, modelo o composición.",
+  "como": "Ofrece controles de opción y actualiza la vista del producto al elegir.",
+  "layouts": [
+    "dividida",
+    "galeria"
+  ],
+  "origen": "biblioteca",
+  "prompts": 33,
+  "paginas_construidas": 0,
+  "categorias": [
+    "E-Commerce & Moda",
+    "Websites & Landing Pages",
+    "Restaurantes & Gastronomía",
+    "Portafolios & Creativos",
+    "3D & Experiencias Interactivas"
+  ],
+  "ejemplos": [
+    {
+      "id": "01-sites__09-autoforge-car-configurator",
+      "nombre": "Autoforge",
+      "coleccion": "01-sites",
+      "pagina": "prod-autoforge"
+    },
+    {
+      "id": "01-sites__106-figgo-toy-crowd",
+      "nombre": "Figgo",
+      "coleccion": "01-sites",
+      "pagina": "prod-figgo"
+    },
+    {
+      "id": "01-sites__126-bakery-tour-bakery-tour",
+      "nombre": "Bakery Tour",
+      "coleccion": "01-sites",
+      "pagina": "prod-bakery-tour"
+    },
+    {
+      "id": "01-sites__134-mint-tin-mint-tin",
+      "nombre": "Mint Tin",
+      "coleccion": "01-sites",
+      "pagina": "prod-mint-tin"
+    },
+    {
+      "id": "01-sites__147-vellum-turntable-shop",
+      "nombre": "Vellum",
+      "coleccion": "01-sites",
+      "pagina": "prod-vellum"
+    },
+    {
+      "id": "01-sites__150-stacks-pancake-cafe",
+      "nombre": "Stacks",
+      "coleccion": "01-sites",
+      "pagina": "prod-stacks"
+    },
+    {
+      "id": "01-sites__152-sidewall-record-wall",
+      "nombre": "Sidewall",
+      "coleccion": "01-sites",
+      "pagina": "prod-sidewall"
+    },
+    {
+      "id": "01-sites__153-moomoo-oat-milk",
+      "nombre": "Moomoo",
+      "coleccion": "01-sites",
+      "pagina": "prod-moomoo"
+    }
+  ],
+  "ejemplos_construidos": [],
+  "preferencia": 0.0
+}

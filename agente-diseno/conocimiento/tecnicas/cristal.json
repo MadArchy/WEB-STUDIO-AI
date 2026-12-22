@@ -1,0 +1,84 @@
+{
+  "id": "cristal",
+  "nombre": "Superficies de cristal",
+  "familia": "estilo",
+  "descripcion": "Paneles translúcidos dejan ver el fondo difuminado detrás de ellos.",
+  "cuando": "Sobre fotografías, degradados o escenas con color, para colocar texto y controles.",
+  "como": "Usa un fondo semitransparente, backdrop-filter y un borde claro fino. Comprueba el contraste del texto.",
+  "layouts": [
+    "cinematico",
+    "tablero",
+    "bento"
+  ],
+  "origen": "biblioteca",
+  "prompts": 184,
+  "paginas_construidas": 294,
+  "categorias": [
+    "SaaS & Tecnología",
+    "Websites & Landing Pages",
+    "Secciones UI",
+    "E-Commerce & Moda",
+    "Agencias & Estudios"
+  ],
+  "ejemplos": [
+    {
+      "id": "01-sites__02-reelmark-reelmark-v2",
+      "nombre": "Reelmark",
+      "coleccion": "01-sites",
+      "pagina": "prod-reelmark"
+    },
+    {
+      "id": "01-sites__03-trylook-outfit-carousel",
+      "nombre": "Trylook",
+      "coleccion": "01-sites",
+      "pagina": "prod-trylook"
+    },
+    {
+      "id": "01-sites__04-archform-custom-spaces",
+      "nombre": "Archform",
+      "coleccion": "01-sites",
+      "pagina": "prod-archform"
+    },
+    {
+      "id": "01-sites__07-feltling-3d-character-studio",
+      "nombre": "Feltling",
+      "coleccion": "01-sites",
+      "pagina": "prod-feltling"
+    },
+    {
+      "id": "01-sites__103-velorah-velorah-hero",
+      "nombre": "Velorah",
+      "coleccion": "01-sites",
+      "pagina": "prod-velorah"
+    },
+    {
+      "id": "01-sites__105-shadeorb-lens-grid",
+      "nombre": "Shadeorb",
+      "coleccion": "01-sites",
+      "pagina": "prod-shadeorb"
+    },
+    {
+      "id": "01-sites__11-orvante-orvante-agency",
+      "nombre": "Orvante",
+      "coleccion": "01-sites",
+      "pagina": "prod-orvante"
+    },
+    {
+      "id": "01-sites__111-nexum-agent-grove",
+      "nombre": "Nexum",
+      "coleccion": "01-sites",
+      "pagina": "prod-nexum"
+    }
+  ],
+  "ejemplos_construidos": [
+    "demo-ember-bun",
+    "demo-harborlux",
+    "demo-nightward",
+    "demo-novu-couture",
+    "demo-solvane",
+    "prod-aetheris",
+    "prod-afterburn",
+    "prod-agentlab"
+  ],
+  "preferencia": 0.0
+}
